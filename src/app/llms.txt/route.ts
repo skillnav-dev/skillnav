@@ -23,6 +23,7 @@ SkillNav (skillnav.dev) is an editorially curated directory of AI agent tools, f
 - [MCP Servers](/mcp): Hand-picked MCP (Model Context Protocol) servers
 - [MCP Servers (English)](/en/mcp): English version of the MCP directory
 - [Models & Free APIs](/models): Live LLM API pricing comparison and permanent free API tiers (JSON API: /api/models)
+- [Topic Hubs](/topics): Entity pillar pages combining live API pricing, free quotas, curated Skills/MCP, articles, and FAQs (/topics/claude, /topics/openai, /topics/gemini, /topics/deepseek, /topics/qwen, /topics/glm, /topics/mcp, /topics/agent, /topics/ai-coding)
 - [Agent Integration](/agent): One-line Agent Skill (/agent/skill.md), anonymous REST API, and RSS (/api/rss)
 - [Articles](/articles): AI agent news and analysis, compiled in Chinese
 - [GitHub Projects](/github): 50 curated open-source AI projects

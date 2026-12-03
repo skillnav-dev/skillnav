@@ -8,6 +8,7 @@ import {
 } from "@/lib/data";
 import { LEARN_CONCEPTS } from "@/data/learn";
 import { SERIES_META } from "@/data/series";
+import { TOPICS } from "@/data/topics";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [skills, articles, mcpServers, weeklies] = await Promise.all([
@@ -53,6 +54,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    {
+      url: `${siteConfig.url}/topics`,
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    ...TOPICS.map((t) => ({
+      url: `${siteConfig.url}/topics/${t.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "daily" as const,
+      priority: 0.85,
+    })),
     {
       url: `${siteConfig.url}/grok-bot`,
       changeFrequency: "weekly",
