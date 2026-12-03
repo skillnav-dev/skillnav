@@ -28,6 +28,7 @@ export const AFFILIATE_OVERRIDES: Record<string, string> = {
   siliconflow: "https://cloud.siliconflow.cn/i/cpZlRoZv",
   "z-ai-zhipu-ai":
     "https://www.bigmodel.cn/invite?icode=ZJjyZVA6Im2s0tGsooIiMrC%2Fk7jQAKmT1mpEiZXXnFw%3D",
+  "aliyun-bailian": "https://www.aliyun.com/minisite/goods?userCode=n8tlbu7p",
 };
 
 interface ZhLocalization {
