@@ -1,0 +1,46 @@
+name: Sync Model Pricing
+
+on:
+  schedule:
+    - cron: "30 1 * * *" # UTC 01:30 = CST 09:30 daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-models
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Sync model pricing & check free-token links
+        run: node scripts/sync-models.mjs --check-links
+
+      - name: Commit pricing changes if any
+        run: |
+          if git diff --quiet src/data/models-pricing.json; then
+            echo "No pricing changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/models-pricing.json
+          git commit -m "chore(models): auto-sync model pricing ($(date -u +%Y-%m-%d))"
+          git push
+
+      - name: Notify Slack on failure
+        if: failure()
+        run: |
+          curl -sS -X POST -H 'Content-type: application/json' \
+            --data "{\"text\":\"❌ *Sync Model Pricing* failed (check pricing sync or broken free-token links)\n<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Run>\"}" \
+            ${{ secrets.SLACK_WEBHOOK_URL }}

@@ -16,6 +16,7 @@ export const siteConfig = {
 export const navItems = [
   { title: "Skills", href: "/skills" },
   { title: "MCP", href: "/mcp" },
+  { title: "模型", href: "/models" },
   { title: "Grok Bot", href: "/grok-bot" },
   { title: "热度", href: "/trending" },
   { title: "日报", href: "/daily" },
@@ -33,6 +34,7 @@ export const footerLinks = {
     links: [
       { title: "Skills 导航", href: "/skills" },
       { title: "MCP 导航", href: "/mcp" },
+      { title: "模型价格与免费额度", href: "/models" },
       { title: "Grok Bot", href: "/grok-bot" },
       { title: "日报", href: "/daily" },
       { title: "专栏", href: "/guides" },
