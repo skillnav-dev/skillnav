@@ -28,7 +28,7 @@ interface ModelsWorkbenchProps {
 type TabKey = "pricing" | "free";
 type SortKey = "created" | "prompt" | "completion" | "context";
 type Currency = "USD" | "RMB";
-type RegionFilter = "全部" | "国内" | "海外";
+type RegionFilter = "全部" | "国内" | "海外" | "免绑卡";
 
 const USD_TO_RMB = 7.25;
 const CLAIMED_STORAGE_KEY = "skillnav:claimed-free-tokens:v1";
@@ -114,6 +114,12 @@ export function ModelsWorkbench({
 
   const filteredFreeItems = useMemo(() => {
     if (regionFilter === "全部") return freeItems;
+    if (regionFilter === "免绑卡") {
+      return freeItems.filter(
+        (item) =>
+          item.tags.includes("免绑卡") || item.tags.includes("免注册")
+      );
+    }
     return freeItems.filter(
       (item) => item.region === regionFilter || item.region === "全球"
     );
@@ -369,6 +375,7 @@ export function ModelsWorkbench({
                   { key: "全部", label: "全部" },
                   { key: "国内", label: "国内直连" },
                   { key: "海外", label: "海外" },
+                  { key: "免绑卡", label: "免绑卡" },
                 ] as const
               ).map((r) => (
                 <button
@@ -397,8 +404,8 @@ export function ModelsWorkbench({
                 <tr className="border-b border-border/60 bg-muted/30 text-xs text-muted-foreground">
                   <th className="w-10 px-3 py-2.5 text-center font-medium">已领</th>
                   <th className="px-3 py-2.5 font-medium">平台</th>
-                  <th className="px-3 py-2.5 font-medium">覆盖模型</th>
-                  <th className="px-3 py-2.5 font-medium">免费额度与限制</th>
+                  <th className="px-3 py-2.5 font-medium">额度</th>
+                  <th className="px-3 py-2.5 font-medium">覆盖模型与限制</th>
                   <th className="px-3 py-2.5 font-medium">核验</th>
                   <th className="px-4 py-2.5 text-right font-medium">入口</th>
                 </tr>
@@ -413,12 +420,12 @@ export function ModelsWorkbench({
                         isClaimed ? "opacity-60" : ""
                       }`}
                     >
-                      <td className="px-3 py-3 text-center">
+                      <td className="px-3 py-3 text-center align-top">
                         <button
                           type="button"
                           onClick={() => toggleClaimed(item.id)}
                           aria-label={`标记 ${item.provider} 已领`}
-                          className={`inline-flex size-4 items-center justify-center rounded border transition-colors ${
+                          className={`mt-0.5 inline-flex size-4 items-center justify-center rounded border transition-colors ${
                             isClaimed
                               ? "border-emerald-500 bg-emerald-500 text-white"
                               : "border-border/80 hover:border-foreground/50"
@@ -427,8 +434,8 @@ export function ModelsWorkbench({
                           {isClaimed && <Check className="size-3" />}
                         </button>
                       </td>
-                      <td className="whitespace-nowrap px-3 py-3">
-                        <div className="flex items-center gap-2 font-medium text-foreground">
+                      <td className="whitespace-nowrap px-3 py-3 align-top">
+                        <div className="flex items-center gap-1.5 font-medium text-foreground">
                           <span>{item.provider}</span>
                           <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-normal text-muted-foreground">
                             {item.region}
@@ -440,16 +447,37 @@ export function ModelsWorkbench({
                           )}
                         </div>
                       </td>
-                      <td className="px-3 py-3 text-xs text-muted-foreground">
-                        {item.models}
+                      <td className="whitespace-nowrap px-3 py-3 align-top">
+                        <span className="inline-block rounded bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                          {item.quotaAmount}
+                        </span>
                       </td>
-                      <td className="px-3 py-3 text-xs text-foreground/90">
-                        {item.quota}
+                      <td className="px-3 py-3 align-top">
+                        <div className="space-y-1.5">
+                          <div className="text-xs font-medium text-foreground/90">
+                            {item.models}
+                          </div>
+                          <div className="text-xs leading-relaxed text-muted-foreground">
+                            {item.quota}
+                          </div>
+                          {item.tags.length > 0 && (
+                            <div className="flex flex-wrap gap-1 pt-0.5">
+                              {item.tags.map((tag) => (
+                                <span
+                                  key={tag}
+                                  className="rounded border border-border/60 bg-muted/40 px-1.5 py-0.5 text-[10px] text-muted-foreground"
+                                >
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
                       </td>
-                      <td className="whitespace-nowrap px-3 py-3 font-mono text-xs tabular-nums text-muted-foreground">
+                      <td className="whitespace-nowrap px-3 py-3 align-top font-mono text-xs tabular-nums text-muted-foreground">
                         {item.lastVerified}
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3 text-right">
+                      <td className="whitespace-nowrap px-4 py-3 text-right align-top">
                         <a
                           href={item.url}
                           target="_blank"
@@ -464,7 +492,7 @@ export function ModelsWorkbench({
                           }
                           className="inline-flex items-center gap-1 text-xs font-medium text-foreground/80 transition-colors hover:text-foreground"
                         >
-                          前往
+                          去领
                           <ExternalLink className="size-3" />
                         </a>
                       </td>
