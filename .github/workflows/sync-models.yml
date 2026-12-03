@@ -26,16 +26,16 @@ jobs:
       - name: Sync model pricing & check free-token links
         run: node scripts/sync-models.mjs --check-links
 
-      - name: Commit pricing changes if any
+      - name: Commit synced data changes if any
         run: |
-          if git diff --quiet src/data/models-pricing.json; then
-            echo "No pricing changes to commit."
+          if git diff --quiet src/data/models-pricing.json src/data/free-tokens-synced.json; then
+            echo "No model or free-token changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/models-pricing.json
-          git commit -m "chore(models): auto-sync model pricing ($(date -u +%Y-%m-%d))"
+          git add src/data/models-pricing.json src/data/free-tokens-synced.json
+          git commit -m "chore(models): auto-sync model pricing & free APIs ($(date -u +%Y-%m-%d))"
           git push
 
       - name: Notify Slack on failure

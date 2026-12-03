@@ -5,7 +5,7 @@ import {
   type ModelPricingItem,
 } from "@/components/models/models-workbench";
 import modelsPricingData from "@/data/models-pricing.json";
-import { FREE_TOKEN_ITEMS } from "@/data/free-tokens";
+import { getFreeTokenItems } from "@/data/free-tokens";
 
 export const metadata: Metadata = {
   title: "模型价格与免费额度",
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 
 export default function ModelsPage() {
   const models = (modelsPricingData.models ?? []) as ModelPricingItem[];
+  const freeItems = getFreeTokenItems();
 
   return (
     <>
@@ -33,7 +34,7 @@ export default function ModelsPage() {
         <ModelsWorkbench
           models={models}
           updatedAt={modelsPricingData.updatedAt}
-          freeItems={FREE_TOKEN_ITEMS}
+          freeItems={freeItems}
         />
       </div>
     </>

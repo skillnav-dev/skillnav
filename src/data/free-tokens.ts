@@ -1,3 +1,5 @@
+import syncedData from "./free-tokens-synced.json";
+
 export interface FreeTokenItem {
   id: string;
   provider: string;
@@ -6,42 +8,21 @@ export interface FreeTokenItem {
   region: "海外" | "国内" | "全球";
   lastVerified: string;
   url: string;
+  baseUrl?: string;
   isAffiliate?: boolean;
 }
 
 /**
- * Evergreen free / developer-tier LLM API quotas.
- * Checked daily by `scripts/sync-models.mjs --check-links`.
- * Replace `url` and set `isAffiliate: true` when an affiliate link is active.
+ * Affiliate link overrides by provider `id` (e.g. "siliconflow": "https://...").
+ * Daily upstream sync updates `free-tokens-synced.json` without ever overwriting these.
  */
-export const FREE_TOKEN_ITEMS: FreeTokenItem[] = [
-  {
-    id: "google-ai-studio",
-    provider: "Google AI Studio",
-    models: "Gemini Flash / Pro 系列",
-    quota: "免费 API Key，按 RPM / 每日请求限额免费调用",
-    region: "海外",
-    lastVerified: "2026-12-03",
-    url: "https://aistudio.google.com/apikey",
-  },
-  {
-    id: "openrouter-free",
-    provider: "OpenRouter Free",
-    models: "多款带 :free 后缀开源模型",
-    quota: "免绑卡可用，按每分钟与每日请求次数限流",
-    region: "海外",
-    lastVerified: "2026-12-03",
-    url: "https://openrouter.ai/models?max_price=0",
-  },
-  {
-    id: "groq",
-    provider: "Groq Cloud",
-    models: "Llama / Qwen / DeepSeek 蒸馏版",
-    quota: "免费开发层，高速推理，按 RPM / TPD 限额",
-    region: "海外",
-    lastVerified: "2026-12-03",
-    url: "https://console.groq.com/keys",
-  },
+export const AFFILIATE_OVERRIDES: Record<string, string> = {};
+
+/**
+ * Supplementary providers not covered by mnfst/awesome-free-llm-apis.
+ * Checked daily by `scripts/sync-models.mjs --check-links`.
+ */
+const EXTRA_FREE_TOKEN_ITEMS: FreeTokenItem[] = [
   {
     id: "cerebras",
     provider: "Cerebras Inference",
@@ -52,49 +33,13 @@ export const FREE_TOKEN_ITEMS: FreeTokenItem[] = [
     url: "https://cloud.cerebras.ai/",
   },
   {
-    id: "github-models",
-    provider: "GitHub Models",
-    models: "GPT / Llama / DeepSeek / Mistral",
-    quota: "GitHub 账号直接领 PAT 免费调试，按日限额",
-    region: "全球",
-    lastVerified: "2026-12-03",
-    url: "https://docs.github.com/en/github-models",
-  },
-  {
-    id: "cloudflare-workers-ai",
-    provider: "Cloudflare Workers AI",
-    models: "Llama / Qwen / Embedding / Whisper",
-    quota: "每日 10,000 Neurons 免费额度，边缘直接调用",
-    region: "全球",
-    lastVerified: "2026-12-03",
-    url: "https://developers.cloudflare.com/workers-ai/",
-  },
-  {
-    id: "mistral-la-plateforme",
+    id: "mistral-experiment",
     provider: "Mistral Experiment",
     models: "Mistral / Codestral 系列",
     quota: "免费 Experiment 套餐，需手机验证，按 RPS 限流",
     region: "海外",
     lastVerified: "2026-12-03",
     url: "https://console.mistral.ai/",
-  },
-  {
-    id: "siliconflow",
-    provider: "硅基流动 SiliconFlow",
-    models: "DeepSeek / Qwen / GLM 开源系列",
-    quota: "新注册赠额度 + 部分小参数开源模型长期免费",
-    region: "国内",
-    lastVerified: "2026-12-03",
-    url: "https://cloud.siliconflow.cn/",
-  },
-  {
-    id: "zhipu-bigmodel",
-    provider: "智谱 BigModel",
-    models: "GLM Flash 系列",
-    quota: "Flash 轻量模型开放免费调用，新用户赠体验包",
-    region: "国内",
-    lastVerified: "2026-12-03",
-    url: "https://open.bigmodel.cn/",
   },
   {
     id: "aliyun-bailian",
@@ -115,3 +60,45 @@ export const FREE_TOKEN_ITEMS: FreeTokenItem[] = [
     url: "https://platform.deepseek.com/",
   },
 ];
+
+// Prioritize well-known developer platforms at the top of the table
+const PRIORITY_IDS = [
+  "google-gemini",
+  "openrouter",
+  "groq",
+  "cerebras",
+  "nvidia-nim",
+  "cloudflare-workers-ai",
+  "siliconflow",
+  "z-ai-zhipu-ai",
+  "modelscope",
+  "aliyun-bailian",
+  "deepseek-official",
+];
+
+export function getFreeTokenItems(): FreeTokenItem[] {
+  const upstream = (syncedData.items ?? []) as FreeTokenItem[];
+  const seen = new Set(upstream.map((item) => item.id));
+
+  const merged = [
+    ...upstream,
+    ...EXTRA_FREE_TOKEN_ITEMS.filter((item) => !seen.has(item.id)),
+  ].map((item) => {
+    const affiliateUrl = AFFILIATE_OVERRIDES[item.id];
+    if (affiliateUrl) {
+      return { ...item, url: affiliateUrl, isAffiliate: true };
+    }
+    return item;
+  });
+
+  merged.sort((a, b) => {
+    const ia = PRIORITY_IDS.indexOf(a.id);
+    const ib = PRIORITY_IDS.indexOf(b.id);
+    if (ia !== -1 && ib !== -1) return ia - ib;
+    if (ia !== -1) return -1;
+    if (ib !== -1) return 1;
+    return a.provider.localeCompare(b.provider);
+  });
+
+  return merged;
+}
