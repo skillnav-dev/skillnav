@@ -69,8 +69,8 @@ async function loadRawEntities(): Promise<{
     return { articles: [], skills: [], mcpServers: [] };
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
-  const supabase = await createServerClient();
+  const { createStaticClient } = await import("@/lib/supabase/static");
+  const supabase = createStaticClient();
 
   const [articlesRes, skillsRes, mcpRes] = await Promise.all([
     supabase
@@ -173,14 +173,28 @@ function filterFreeTokensForTopic(topic: TopicConfig): FreeTokenItem[] {
     .filter((x): x is FreeTokenItem => Boolean(x));
 }
 
+function filterArticlesForTopic(
+  articles: TopicArticleItem[],
+  keywords: string[]
+): TopicArticleItem[] {
+  // Prioritize strict title matches so topic hubs never surface unrelated articles
+  // that only mention a keyword in passing inside their summary.
+  const titleHits = articles.filter((a) => matchesKeywords(a.title, keywords));
+  if (titleHits.length >= 6) return titleHits;
+
+  const hitSlugs = new Set(titleHits.map((a) => a.slug));
+  const summaryHits = articles.filter(
+    (a) => !hitSlugs.has(a.slug) && matchesKeywords(`${a.summary} ${a.slug}`, keywords)
+  );
+  return [...titleHits, ...summaryHits];
+}
+
 export async function getTopicsIndex(): Promise<TopicIndexEntry[]> {
   const { articles, skills, mcpServers } = await loadRawEntities();
   const cutoff30d = Date.now() - 30 * 24 * 60 * 60 * 1000;
 
   return TOPICS.map((config) => {
-    const matchedArticles = articles.filter((a) =>
-      matchesKeywords(`${a.title} ${a.summary} ${a.slug}`, config.keywords)
-    );
+    const matchedArticles = filterArticlesForTopic(articles, config.keywords);
     const recent30dArticles = matchedArticles.filter((a) => {
       const ts = Date.parse(a.publishedAt);
       return Number.isFinite(ts) && ts >= cutoff30d;
@@ -219,9 +233,7 @@ export async function getTopicDetail(
   const { articles, skills, mcpServers } = await loadRawEntities();
   const cutoff30d = Date.now() - 30 * 24 * 60 * 60 * 1000;
 
-  const matchedArticles = articles.filter((a) =>
-    matchesKeywords(`${a.title} ${a.summary} ${a.slug}`, config.keywords)
-  );
+  const matchedArticles = filterArticlesForTopic(articles, config.keywords);
   const recent30dArticles = matchedArticles.filter((a) => {
     const ts = Date.parse(a.publishedAt);
     return Number.isFinite(ts) && ts >= cutoff30d;
@@ -242,10 +254,12 @@ export async function getTopicDetail(
   const models = filterModelsForTopic(config);
   const freeTokens = filterFreeTokensForTopic(config);
 
+  const articleTs = Date.parse(matchedArticles[0]?.publishedAt || "") || 0;
+  const modelsTs = Date.parse(modelsPricingData.updatedAt || "") || 0;
   const lastModified =
-    matchedArticles[0]?.publishedAt ||
-    modelsPricingData.updatedAt ||
-    new Date().toISOString();
+    modelsTs >= articleTs && modelsPricingData.updatedAt
+      ? modelsPricingData.updatedAt
+      : matchedArticles[0]?.publishedAt || new Date().toISOString();
 
   return {
     config,
