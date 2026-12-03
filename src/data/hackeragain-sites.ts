@@ -288,8 +288,8 @@ export const hackerAgainSites: HackerAgainSite[] = [
     blurbZh: "HN 与黑客圈相关播客导航。",
     category: "播客",
     language: "en",
-    url: "https://hackerpodcasts.org",
-    status: "unverified",
+    url: "https://www.hackerpodcasts.org/",
+    status: "online",
   },
   {
     slug: "hackercast",

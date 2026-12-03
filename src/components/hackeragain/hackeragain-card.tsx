@@ -9,6 +9,7 @@ import {
   hackerAgainLanguageLabel,
   type HackerAgainSite,
 } from "@/data/hackeragain-sites";
+import { HACKERAGAIN_PROMPTS } from "@/data/hackeragain-prompts";
 
 interface HackerAgainCardProps {
   site: HackerAgainSite;
@@ -16,11 +17,12 @@ interface HackerAgainCardProps {
 
 export function HackerAgainCard({ site }: HackerAgainCardProps) {
   const [copied, setCopied] = useState(false);
+  const clonePrompt = site.clonePrompt ?? HACKERAGAIN_PROMPTS[site.slug];
 
   const handleCopyPrompt = async () => {
-    if (!site.clonePrompt) return;
+    if (!clonePrompt) return;
     try {
-      await navigator.clipboard.writeText(site.clonePrompt);
+      await navigator.clipboard.writeText(clonePrompt);
       setCopied(true);
       trackEvent("hackeragain_prompt_copy", {
         slug: site.slug,
@@ -130,7 +132,7 @@ export function HackerAgainCard({ site }: HackerAgainCardProps) {
             )}
           </div>
 
-          {site.clonePrompt && (
+          {clonePrompt && (
             <button
               type="button"
               onClick={handleCopyPrompt}
