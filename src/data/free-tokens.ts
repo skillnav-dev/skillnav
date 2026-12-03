@@ -24,7 +24,11 @@ export interface FreeTokenItem {
  *   siliconflow: "https://cloud.siliconflow.cn/i/YOUR_CODE",
  *   "aliyun-bailian": "https://...",
  */
-export const AFFILIATE_OVERRIDES: Record<string, string> = {};
+export const AFFILIATE_OVERRIDES: Record<string, string> = {
+  siliconflow: "https://cloud.siliconflow.cn/i/cpZlRoZv",
+  "z-ai-zhipu-ai":
+    "https://www.bigmodel.cn/invite?icode=ZJjyZVA6Im2s0tGsooIiMrC%2Fk7jQAKmT1mpEiZXXnFw%3D",
+};
 
 interface ZhLocalization {
   provider?: string;
