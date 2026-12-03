@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { ArrowUpDown, ExternalLink, Search } from "lucide-react";
+import { useMemo, useState, useSyncExternalStore } from "react";
+import { ArrowUpDown, Check, ExternalLink, Search } from "lucide-react";
 import { trackEvent } from "@/lib/track";
 import type { FreeTokenItem } from "@/data/free-tokens";
 
@@ -28,8 +28,33 @@ interface ModelsWorkbenchProps {
 type TabKey = "pricing" | "free";
 type SortKey = "created" | "prompt" | "completion" | "context";
 type Currency = "USD" | "RMB";
+type RegionFilter = "全部" | "国内" | "海外";
 
 const USD_TO_RMB = 7.25;
+const CLAIMED_STORAGE_KEY = "skillnav:claimed-free-tokens:v1";
+const CLAIMED_EVENT = "skillnav:claimed-updated";
+const EMPTY_CLAIMED = "[]";
+
+function subscribeClaimed(onStoreChange: () => void) {
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener(CLAIMED_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener(CLAIMED_EVENT, onStoreChange);
+  };
+}
+
+function getClaimedSnapshot(): string {
+  try {
+    return window.localStorage.getItem(CLAIMED_STORAGE_KEY) || EMPTY_CLAIMED;
+  } catch {
+    return EMPTY_CLAIMED;
+  }
+}
+
+function getServerClaimedSnapshot(): string {
+  return EMPTY_CLAIMED;
+}
 
 function formatContext(len: number): string {
   if (len >= 1_000_000) {
@@ -59,6 +84,40 @@ export function ModelsWorkbench({
   const [currency, setCurrency] = useState<Currency>("USD");
   const [sortKey, setSortKey] = useState<SortKey>("created");
   const [sortAsc, setSortAsc] = useState(false);
+  const [regionFilter, setRegionFilter] = useState<RegionFilter>("全部");
+  const claimedRaw = useSyncExternalStore(
+    subscribeClaimed,
+    getClaimedSnapshot,
+    getServerClaimedSnapshot
+  );
+
+  const claimedIds = useMemo<string[]>(() => {
+    try {
+      const parsed = JSON.parse(claimedRaw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }, [claimedRaw]);
+
+  const toggleClaimed = (id: string) => {
+    const next = claimedIds.includes(id)
+      ? claimedIds.filter((x) => x !== id)
+      : [...claimedIds, id];
+    try {
+      window.localStorage.setItem(CLAIMED_STORAGE_KEY, JSON.stringify(next));
+      window.dispatchEvent(new Event(CLAIMED_EVENT));
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const filteredFreeItems = useMemo(() => {
+    if (regionFilter === "全部") return freeItems;
+    return freeItems.filter(
+      (item) => item.region === regionFilter || item.region === "全球"
+    );
+  }, [freeItems, regionFilter]);
 
   const providers = useMemo(() => {
     const set = new Set(models.map((m) => m.provider));
@@ -302,68 +361,119 @@ export function ModelsWorkbench({
         </div>
       ) : (
         /* Free Tokens Tab */
-        <div className="overflow-x-auto rounded-lg border border-border/60">
-          <table className="w-full border-collapse text-left text-sm">
-            <thead>
-              <tr className="border-b border-border/60 bg-muted/30 text-xs text-muted-foreground">
-                <th className="px-4 py-2.5 font-medium">平台</th>
-                <th className="px-3 py-2.5 font-medium">覆盖模型</th>
-                <th className="px-3 py-2.5 font-medium">免费额度与限制</th>
-                <th className="px-3 py-2.5 font-medium">核验</th>
-                <th className="px-4 py-2.5 text-right font-medium">入口</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border/40">
-              {freeItems.map((item) => (
-                <tr
-                  key={item.id}
-                  className="transition-colors hover:bg-muted/30"
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-1.5">
+              {(
+                [
+                  { key: "全部", label: "全部" },
+                  { key: "国内", label: "国内直连" },
+                  { key: "海外", label: "海外" },
+                ] as const
+              ).map((r) => (
+                <button
+                  key={r.key}
+                  type="button"
+                  onClick={() => setRegionFilter(r.key)}
+                  className={`rounded-md px-2.5 py-1 text-xs transition-colors ${
+                    regionFilter === r.key
+                      ? "bg-accent font-medium text-foreground"
+                      : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
+                  }`}
                 >
-                  <td className="whitespace-nowrap px-4 py-3">
-                    <div className="flex items-center gap-2 font-medium text-foreground">
-                      <span>{item.provider}</span>
-                      <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-normal text-muted-foreground">
-                        {item.region}
-                      </span>
-                      {item.isAffiliate && (
-                        <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-normal text-amber-600 dark:text-amber-400">
-                          推广
-                        </span>
-                      )}
-                    </div>
-                  </td>
-                  <td className="px-3 py-3 text-xs text-muted-foreground">
-                    {item.models}
-                  </td>
-                  <td className="px-3 py-3 text-xs text-foreground/90">
-                    {item.quota}
-                  </td>
-                  <td className="whitespace-nowrap px-3 py-3 font-mono text-xs tabular-nums text-muted-foreground">
-                    {item.lastVerified}
-                  </td>
-                  <td className="whitespace-nowrap px-4 py-3 text-right">
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() =>
-                        trackEvent("model_outbound_click", {
-                          tab: "free",
-                          provider: item.provider,
-                          model_or_item: item.id,
-                          is_affiliate: Boolean(item.isAffiliate),
-                        })
-                      }
-                      className="inline-flex items-center gap-1 text-xs font-medium text-foreground/80 transition-colors hover:text-foreground"
-                    >
-                      前往
-                      <ExternalLink className="size-3" />
-                    </a>
-                  </td>
-                </tr>
+                  {r.label}
+                </button>
               ))}
-            </tbody>
-          </table>
+            </div>
+
+            <span className="font-mono text-xs tabular-nums text-muted-foreground">
+              已领 {claimedIds.filter((id) => freeItems.some((f) => f.id === id)).length} / {freeItems.length}
+            </span>
+          </div>
+
+          <div className="overflow-x-auto rounded-lg border border-border/60">
+            <table className="w-full border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-border/60 bg-muted/30 text-xs text-muted-foreground">
+                  <th className="w-10 px-3 py-2.5 text-center font-medium">已领</th>
+                  <th className="px-3 py-2.5 font-medium">平台</th>
+                  <th className="px-3 py-2.5 font-medium">覆盖模型</th>
+                  <th className="px-3 py-2.5 font-medium">免费额度与限制</th>
+                  <th className="px-3 py-2.5 font-medium">核验</th>
+                  <th className="px-4 py-2.5 text-right font-medium">入口</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border/40">
+                {filteredFreeItems.map((item) => {
+                  const isClaimed = claimedIds.includes(item.id);
+                  return (
+                    <tr
+                      key={item.id}
+                      className={`transition-colors hover:bg-muted/30 ${
+                        isClaimed ? "opacity-60" : ""
+                      }`}
+                    >
+                      <td className="px-3 py-3 text-center">
+                        <button
+                          type="button"
+                          onClick={() => toggleClaimed(item.id)}
+                          aria-label={`标记 ${item.provider} 已领`}
+                          className={`inline-flex size-4 items-center justify-center rounded border transition-colors ${
+                            isClaimed
+                              ? "border-emerald-500 bg-emerald-500 text-white"
+                              : "border-border/80 hover:border-foreground/50"
+                          }`}
+                        >
+                          {isClaimed && <Check className="size-3" />}
+                        </button>
+                      </td>
+                      <td className="whitespace-nowrap px-3 py-3">
+                        <div className="flex items-center gap-2 font-medium text-foreground">
+                          <span>{item.provider}</span>
+                          <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-normal text-muted-foreground">
+                            {item.region}
+                          </span>
+                          {item.isAffiliate && (
+                            <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-normal text-amber-600 dark:text-amber-400">
+                              推广
+                            </span>
+                          )}
+                        </div>
+                      </td>
+                      <td className="px-3 py-3 text-xs text-muted-foreground">
+                        {item.models}
+                      </td>
+                      <td className="px-3 py-3 text-xs text-foreground/90">
+                        {item.quota}
+                      </td>
+                      <td className="whitespace-nowrap px-3 py-3 font-mono text-xs tabular-nums text-muted-foreground">
+                        {item.lastVerified}
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3 text-right">
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() =>
+                            trackEvent("model_outbound_click", {
+                              tab: "free",
+                              provider: item.provider,
+                              model_or_item: item.id,
+                              is_affiliate: Boolean(item.isAffiliate),
+                            })
+                          }
+                          className="inline-flex items-center gap-1 text-xs font-medium text-foreground/80 transition-colors hover:text-foreground"
+                        >
+                          前往
+                          <ExternalLink className="size-3" />
+                        </a>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </div>
