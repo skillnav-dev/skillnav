@@ -1,8 +1,21 @@
 {
-  "updatedAt": "2026-12-04T13:35:24.323Z",
+  "updatedAt": "2026-12-05T09:28:02.966Z",
   "source": "openrouter",
   "count": 86,
   "models": [
+    {
+      "id": "qwen/qwen4-35b-a3b",
+      "name": "Qwen4 35B A3B",
+      "provider": "Qwen",
+      "providerSlug": "qwen",
+      "contextLength": 1048576,
+      "promptPerMillion": 0.06,
+      "completionPerMillion": 0.36,
+      "isFree": false,
+      "created": 1796350868,
+      "url": "https://openrouter.ai/qwen/qwen4-35b-a3b",
+      "officialPricingUrl": "https://help.aliyun.com/zh/model-studio/models"
+    },
     {
       "id": "minimax/minimax-m4",
       "name": "MiniMax M4",
@@ -264,6 +277,19 @@
       "officialPricingUrl": "https://docs.anthropic.com/en/docs/about-claude/pricing"
     },
     {
+      "id": "anthropic/claude-mythos-5.2",
+      "name": "Claude Mythos 5.2",
+      "provider": "Anthropic",
+      "providerSlug": "anthropic",
+      "contextLength": 1000000,
+      "promptPerMillion": 8,
+      "completionPerMillion": 40,
+      "isFree": false,
+      "created": 1794189415,
+      "url": "https://openrouter.ai/anthropic/claude-mythos-5.2",
+      "officialPricingUrl": "https://docs.anthropic.com/en/docs/about-claude/pricing"
+    },
+    {
       "id": "google/gemini-omni-1.2-flash",
       "name": "Gemini Omni 1.2 Flash",
       "provider": "Google",
@@ -301,6 +327,32 @@
       "created": 1793626154,
       "url": "https://openrouter.ai/z-ai/glm-5.3-flashx-legal",
       "officialPricingUrl": "https://open.bigmodel.cn/pricing"
+    },
+    {
+      "id": "anthropic/claude-mythos-5",
+      "name": "Claude Mythos 5",
+      "provider": "Anthropic",
+      "providerSlug": "anthropic",
+      "contextLength": 1000000,
+      "promptPerMillion": 10,
+      "completionPerMillion": 50,
+      "isFree": false,
+      "created": 1793287254,
+      "url": "https://openrouter.ai/anthropic/claude-mythos-5",
+      "officialPricingUrl": "https://docs.anthropic.com/en/docs/about-claude/pricing"
+    },
+    {
+      "id": "anthropic/claude-mythos-5.1",
+      "name": "Claude Mythos 5.1",
+      "provider": "Anthropic",
+      "providerSlug": "anthropic",
+      "contextLength": 1000000,
+      "promptPerMillion": 10,
+      "completionPerMillion": 50,
+      "isFree": false,
+      "created": 1793287252,
+      "url": "https://openrouter.ai/anthropic/claude-mythos-5.1",
+      "officialPricingUrl": "https://docs.anthropic.com/en/docs/about-claude/pricing"
     },
     {
       "id": "moonshotai/kimi-k3.1-pro",
@@ -433,19 +485,6 @@
       "officialPricingUrl": "https://docs.anthropic.com/en/docs/about-claude/pricing"
     },
     {
-      "id": "anthropic/claude-sonnet-5.5:batch",
-      "name": "Claude Sonnet 5.5 (batch)",
-      "provider": "Anthropic",
-      "providerSlug": "anthropic",
-      "contextLength": 1000000,
-      "promptPerMillion": 1,
-      "completionPerMillion": 5,
-      "isFree": false,
-      "created": 1790618686,
-      "url": "https://openrouter.ai/anthropic/claude-sonnet-5.5:batch",
-      "officialPricingUrl": "https://docs.anthropic.com/en/docs/about-claude/pricing"
-    },
-    {
       "id": "z-ai/glm-5.3-prime",
       "name": "GLM 5.3 Prime",
       "provider": "Zhipu",
@@ -470,32 +509,6 @@
       "created": 1790191228,
       "url": "https://openrouter.ai/qwen/qwen3.8-max-prime",
       "officialPricingUrl": "https://help.aliyun.com/zh/model-studio/models"
-    },
-    {
-      "id": "anthropic/claude-opus-5.5",
-      "name": "Claude Opus 5.5",
-      "provider": "Anthropic",
-      "providerSlug": "anthropic",
-      "contextLength": 1000000,
-      "promptPerMillion": 4,
-      "completionPerMillion": 20,
-      "isFree": false,
-      "created": 1790094732,
-      "url": "https://openrouter.ai/anthropic/claude-opus-5.5",
-      "officialPricingUrl": "https://docs.anthropic.com/en/docs/about-claude/pricing"
-    },
-    {
-      "id": "anthropic/claude-opus-5.5:batch",
-      "name": "Claude Opus 5.5 (batch)",
-      "provider": "Anthropic",
-      "providerSlug": "anthropic",
-      "contextLength": 1000000,
-      "promptPerMillion": 2,
-      "completionPerMillion": 10,
-      "isFree": false,
-      "created": 1790094732,
-      "url": "https://openrouter.ai/anthropic/claude-opus-5.5:batch",
-      "officialPricingUrl": "https://docs.anthropic.com/en/docs/about-claude/pricing"
     },
     {
       "id": "x-ai/grok-4.7",
@@ -693,25 +706,12 @@
       "officialPricingUrl": "https://help.aliyun.com/zh/model-studio/models"
     },
     {
-      "id": "qwen/qwen3.8-27b:batch",
-      "name": "Qwen3.8 27B (batch)",
-      "provider": "Qwen",
-      "providerSlug": "qwen",
-      "contextLength": 262144,
-      "promptPerMillion": 0.16,
-      "completionPerMillion": 2,
-      "isFree": false,
-      "created": 1786722910,
-      "url": "https://openrouter.ai/qwen/qwen3.8-27b:batch",
-      "officialPricingUrl": "https://help.aliyun.com/zh/model-studio/models"
-    },
-    {
       "id": "deepseek/deepseek-v4-pro-0813",
       "name": "DeepSeek V4 Pro 0813",
       "provider": "DeepSeek",
       "providerSlug": "deepseek",
       "contextLength": 1048576,
-      "promptPerMillion": 0.2506,
+      "promptPerMillion": 0.1307,
       "completionPerMillion": 4.4,
       "isFree": false,
       "created": 1786549364,
@@ -764,7 +764,7 @@
       "providerSlug": "moonshotai",
       "contextLength": 1048576,
       "promptPerMillion": 0.192,
-      "completionPerMillion": 16,
+      "completionPerMillion": 15.9,
       "isFree": false,
       "created": 1784215858,
       "url": "https://openrouter.ai/moonshotai/kimi-k3",
@@ -893,8 +893,8 @@
       "provider": "Moonshot",
       "providerSlug": "moonshotai",
       "contextLength": 262144,
-      "promptPerMillion": 0.65,
-      "completionPerMillion": 3.41,
+      "promptPerMillion": 0.95,
+      "completionPerMillion": 4,
       "isFree": false,
       "created": 1776699402,
       "url": "https://openrouter.ai/moonshotai/kimi-k2.6",
