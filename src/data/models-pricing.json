@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T09:28:02.966Z",
+  "updatedAt": "2026-12-06T09:07:51.166Z",
   "source": "openrouter",
   "count": 86,
   "models": [
@@ -361,7 +361,7 @@
       "providerSlug": "moonshotai",
       "contextLength": 1048576,
       "promptPerMillion": 0.253,
-      "completionPerMillion": 8.8,
+      "completionPerMillion": 8.1,
       "isFree": false,
       "created": 1792778188,
       "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
@@ -750,8 +750,8 @@
       "provider": "DeepSeek",
       "providerSlug": "deepseek",
       "contextLength": 1048576,
-      "promptPerMillion": 0.0458,
-      "completionPerMillion": 0.27,
+      "promptPerMillion": 0.06,
+      "completionPerMillion": 0.18,
       "isFree": false,
       "created": 1785478908,
       "url": "https://openrouter.ai/deepseek/deepseek-v4-flash-0731",
@@ -1005,19 +1005,6 @@
       "officialPricingUrl": "https://platform.moonshot.cn/docs/pricing/chat"
     },
     {
-      "id": "mistralai/devstral-2512",
-      "name": "Devstral 2 2512",
-      "provider": "Mistral",
-      "providerSlug": "mistralai",
-      "contextLength": 262144,
-      "promptPerMillion": 0.4,
-      "completionPerMillion": 2,
-      "isFree": false,
-      "created": 1765285419,
-      "url": "https://openrouter.ai/mistralai/devstral-2512",
-      "officialPricingUrl": "https://mistral.ai/pricing"
-    },
-    {
       "id": "mistralai/ministral-14b-2512",
       "name": "Ministral 3 14B 2512",
       "provider": "Mistral",
@@ -1028,6 +1015,19 @@
       "isFree": false,
       "created": 1764681735,
       "url": "https://openrouter.ai/mistralai/ministral-14b-2512",
+      "officialPricingUrl": "https://mistral.ai/pricing"
+    },
+    {
+      "id": "mistralai/ministral-8b-2512",
+      "name": "Ministral 3 8B 2512",
+      "provider": "Mistral",
+      "providerSlug": "mistralai",
+      "contextLength": 262144,
+      "promptPerMillion": 0.15,
+      "completionPerMillion": 0.15,
+      "isFree": false,
+      "created": 1764681654,
+      "url": "https://openrouter.ai/mistralai/ministral-8b-2512",
       "officialPricingUrl": "https://mistral.ai/pricing"
     },
     {
