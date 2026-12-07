@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-03T05:10:50.785Z",
+  "updatedAt": "2026-12-07T10:10:30.308Z",
   "upstreamLastUpdated": "2026-11-15",
   "source": "mnfst/awesome-free-llm-apis",
   "license": "CC0-1.0",
-  "count": 16,
+  "count": 17,
   "items": [
     {
       "id": "aion-labs",
@@ -32,13 +32,13 @@
     {
       "id": "google-gemini",
       "provider": "Google Gemini",
-      "models": "Gemini 3.8 Flash / Gemini 3.6 Flash / Gemini 3.5 Flash-Lite 等 8 款",
+      "models": "Gemini 3.8 Flash / Gemini 3.6 Flash / Gemini 3.5 Flash-Lite 等 7 款",
       "quota": "Free tier, no credit card. Free-tier prompts may be used by Google to improve products.",
       "region": "海外",
       "lastVerified": "2026-11-15",
       "url": "https://aistudio.google.com/app/apikey",
       "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
-      "modelCount": 8,
+      "modelCount": 7,
       "source": "mnfst/awesome-free-llm-apis"
     },
     {
@@ -102,6 +102,18 @@
       "source": "mnfst/awesome-free-llm-apis"
     },
     {
+      "id": "inpherio",
+      "provider": "Inpherio",
+      "models": "qwen3.5:2b / qwen3.5:0.8b / granite3.3:2b",
+      "quota": "Permanent free tier, no credit card: any account with a verified email can call the models marked Free*, up to 100 free calls a day across them. A UK marketplace where independent hosts serve open models on their own GPUs and Macs. OpenAI SDK-compatible.",
+      "region": "海外",
+      "lastVerified": "2026-11-15",
+      "url": "https://inpherio.co.uk/register",
+      "baseUrl": "https://inpherio.co.uk/v1",
+      "modelCount": 3,
+      "source": "mnfst/awesome-free-llm-apis"
+    },
+    {
       "id": "kilo-code",
       "provider": "Kilo Code",
       "models": "nemotron-3-ultra-550b-a55b:free / nemotron-3-nano-omni-30b-a3b-reasoning:free / free 等 7 款",
@@ -116,13 +128,13 @@
     {
       "id": "llm7-io",
       "provider": "LLM7.io",
-      "models": "gpt-oss:20b / codestral-latest",
+      "models": "gpt-oss:20b",
       "quota": "API gateway whose `turbo` models answer with no key and no account. LLM7 no longer documents this free access or its limits, so it can end without notice.",
       "region": "海外",
       "lastVerified": "2026-11-15",
       "url": "https://token.llm7.io",
       "baseUrl": "https://api.llm7.io/v1",
-      "modelCount": 2,
+      "modelCount": 1,
       "source": "mnfst/awesome-free-llm-apis"
     },
     {
@@ -152,13 +164,13 @@
     {
       "id": "openrouter",
       "provider": "OpenRouter",
-      "models": "gemma-4-26b-a4b-it:free / gemma-4-31b-it:free / nemotron-3.5-lightning:free 等 7 款",
+      "models": "gemma-4-26b-a4b-it:free / gemma-4-31b-it:free / nemotron-3.5-lightning:free 等 6 款",
       "quota": "17 free models (marked with `:free` suffix). OpenAI SDK-compatible.",
       "region": "海外",
       "lastVerified": "2026-11-15",
       "url": "https://openrouter.ai/keys",
       "baseUrl": "https://openrouter.ai/api/v1",
-      "modelCount": 7,
+      "modelCount": 6,
       "source": "mnfst/awesome-free-llm-apis"
     },
     {
@@ -188,13 +200,13 @@
     {
       "id": "siliconflow",
       "provider": "SiliconFlow",
-      "models": "Hunyuan-MT-7B / Xing4.0-29B",
+      "models": "Hunyuan-MT-7B",
       "quota": "Permanently free models, no credit card required. Identity verification required. 100+ models in the catalog, most of them paid.",
       "region": "国内",
       "lastVerified": "2026-11-15",
       "url": "https://cloud.siliconflow.cn/account/ak",
       "baseUrl": "https://api.siliconflow.cn/v1",
-      "modelCount": 2,
+      "modelCount": 1,
       "source": "mnfst/awesome-free-llm-apis"
     }
   ]
