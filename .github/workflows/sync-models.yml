@@ -7,6 +7,9 @@ on:
 
 permissions:
   contents: write
+  # Needed to dispatch deploy.yml: pushes made with GITHUB_TOKEN do not trigger
+  # `on: push` workflows, but workflow_dispatch from GITHUB_TOKEN is allowed.
+  actions: write
 
 concurrency:
   group: sync-models
@@ -27,9 +30,11 @@ jobs:
         run: node scripts/sync-models.mjs --check-links
 
       - name: Commit synced data changes if any
+        id: commit
         run: |
           if git diff --quiet src/data/models-pricing.json src/data/free-tokens-synced.json; then
             echo "No model or free-token changes to commit."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -37,6 +42,15 @@ jobs:
           git add src/data/models-pricing.json src/data/free-tokens-synced.json
           git commit -m "chore(models): auto-sync model pricing & free APIs ($(date -u +%Y-%m-%d))"
           git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # The bot push above does not fire deploy.yml's `on: push`, so the live
+      # /models page would stay on stale data. Dispatch the deploy explicitly.
+      - name: Trigger deploy for synced data
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref "${{ github.ref_name }}"
 
       - name: Notify Slack on failure
         if: failure()
