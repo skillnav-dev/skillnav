@@ -11,6 +11,7 @@ import { SERIES_META } from "@/data/series";
 import { TOPICS } from "@/data/topics";
 import { getModelCatalog } from "@/data/model-catalog";
 import { CN_MODEL_PROVIDERS } from "@/data/model-providers";
+import { getComparePairs } from "@/data/model-compare";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [skills, articles, mcpServers, weeklies] = await Promise.all([
@@ -68,6 +69,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    {
+      url: `${siteConfig.url}/models/compare`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    ...getComparePairs().map((p) => ({
+      url: `${siteConfig.url}/models/compare/${p.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    })),
     ...CN_MODEL_PROVIDERS.map((p) => ({
       url: `${siteConfig.url}/models/providers/${p.slug}`,
       lastModified: new Date(),
