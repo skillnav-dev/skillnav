@@ -39,11 +39,7 @@ jobs:
       - run: npm ci
       - name: Run governance
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            FLAGS="--apply"
-          else
-            FLAGS="--${{ inputs.mode }}"
-          fi
+          FLAGS="--${{ inputs.mode }}"
 
           if [ -n "${{ inputs.limit }}" ]; then
             FLAGS="$FLAGS --limit ${{ inputs.limit }}"
