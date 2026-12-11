@@ -34,9 +34,10 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-  // Google Search Console verification
+  // Search engine ownership verification (Google via env; Baidu code is public)
   verification: {
     google: process.env.NEXT_PUBLIC_GSC_VERIFICATION,
+    other: { "baidu-site-verification": "codeva-zh4JiXa2n3" },
   },
 };
 
