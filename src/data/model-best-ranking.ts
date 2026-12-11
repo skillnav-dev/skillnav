@@ -76,7 +76,7 @@ function minEvals(metric: BestMetric): number {
   return 1;
 }
 
-export function rankJob(job: BestJob): BestRow[] {
+export function rankJob(job: Pick<BestJob, "metric" | "filter">): BestRow[] {
   const f = job.filter ?? {};
   const rows: BestRow[] = [];
   for (const model of getModelCatalog()) {

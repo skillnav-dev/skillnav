@@ -86,7 +86,7 @@ const CHINESE_PROVIDERS = new Set([
 ]);
 
 // Slugs taken by static routes under /models.
-const RESERVED_SLUGS = new Set(["leaderboard", "providers", "compare", "best"]);
+const RESERVED_SLUGS = new Set(["leaderboard", "providers", "compare", "best", "alternatives"]);
 
 export function modelSlug(input: string): string {
   const base = input.includes("/") ? input.split("/")[1] : input;

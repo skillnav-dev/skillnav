@@ -75,6 +75,10 @@ export default function ModelsPage() {
             <Link href="/tools/cost-calculator" className="text-foreground underline-offset-4 hover:underline">
               API 费用计算器
             </Link>
+            <span aria-hidden>·</span>
+            <Link href="/models/alternatives" className="text-foreground underline-offset-4 hover:underline">
+              国内替代品
+            </Link>
           </nav>
         </div>
         <ModelsWorkbench
