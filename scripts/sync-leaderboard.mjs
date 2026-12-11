@@ -190,6 +190,10 @@ async function main() {
     m.valueIndex = best > 0 && priced.includes(m) ? Math.round((valueOf(m) / best) * 1000) / 10 : null;
   }
 
+  // Keep every ranked model plus the strongest unranked ones (shown as "暂不排名").
+  const unrankedShown = models.filter((m) => !m.rank && m.coverage >= 6).slice(0, config.maxUnrankedShown);
+  const shown = models.filter((m) => m.rank || unrankedShown.includes(m));
+
   const benchmarks = config.benchmarks
     .filter((b) => activeBenchmarks.has(b.id))
     .map(({ id, name, domain, org, url }) => ({
@@ -198,7 +202,7 @@ async function main() {
       domain,
       org,
       url,
-      models: models.filter((m) => m.evals.some((e) => e.id === id)).length,
+      models: shown.filter((m) => m.evals.some((e) => e.id === id)).length,
     }));
 
   const payload = {
@@ -207,7 +211,7 @@ async function main() {
     domains: config.domains.map(({ id, label, weight }) => ({ id, label, weight })),
     dataSources: config.dataSources,
     benchmarks,
-    models,
+    models: shown,
   };
 
   const ranked = models.filter((m) => m.rank).length;

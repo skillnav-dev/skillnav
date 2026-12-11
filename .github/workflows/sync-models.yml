@@ -29,18 +29,25 @@ jobs:
       - name: Sync model pricing & check free-token links
         run: node scripts/sync-models.mjs --check-links
 
+      # Leaderboard is built from third-party evals plus the OpenRouter price
+      # list. A failure here must not block the pricing sync above.
+      - name: Sync model leaderboard
+        id: leaderboard
+        continue-on-error: true
+        run: node scripts/sync-leaderboard.mjs
+
       - name: Commit synced data changes if any
         id: commit
         run: |
-          if git diff --quiet src/data/models-pricing.json src/data/free-tokens-synced.json; then
+          if git diff --quiet src/data/models-pricing.json src/data/free-tokens-synced.json src/data/models-leaderboard.json; then
             echo "No model or free-token changes to commit."
             echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/models-pricing.json src/data/free-tokens-synced.json
-          git commit -m "chore(models): auto-sync model pricing & free APIs ($(date -u +%Y-%m-%d))"
+          git add src/data/models-pricing.json src/data/free-tokens-synced.json src/data/models-leaderboard.json
+          git commit -m "chore(models): auto-sync model pricing, leaderboard & free APIs ($(date -u +%Y-%m-%d))"
           git push
           echo "pushed=true" >> "$GITHUB_OUTPUT"
 
@@ -57,4 +64,11 @@ jobs:
         run: |
           curl -sS -X POST -H 'Content-type: application/json' \
             --data "{\"text\":\"❌ *Sync Model Pricing* failed (check pricing sync or broken free-token links)\n<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Run>\"}" \
+            ${{ secrets.SLACK_WEBHOOK_URL }}
+
+      - name: Notify Slack on leaderboard failure
+        if: steps.leaderboard.outcome == 'failure'
+        run: |
+          curl -sS -X POST -H 'Content-type: application/json' \
+            --data "{\"text\":\"⚠️ *Sync Model Leaderboard* failed, pricing sync still ran\n<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Run>\"}" \
             ${{ secrets.SLACK_WEBHOOK_URL }}

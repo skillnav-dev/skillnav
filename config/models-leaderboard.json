@@ -36,6 +36,7 @@
   "minEvalsInPool": 3,
   "minEvalsForReference": 6,
   "minEvalOrgsForRank": 2,
+  "maxUnrankedShown": 10,
   "benchmarks": [
     {
       "id": "scicode",
