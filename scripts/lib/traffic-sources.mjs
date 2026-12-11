@@ -137,7 +137,8 @@ export async function gscReport({ serviceAccountJson, siteUrl, sitemapUrl, start
 
 /** Pushes URLs via 普通收录 API. Returns { success, remain }. */
 export async function baiduPush({ token, site, urls }) {
-  const url = `http://data.zz.baidu.com/urls?site=${encodeURIComponent(site)}&token=${token}`;
+  // Baidu rejects a percent-encoded site ("site init fail"); pass it raw as its docs show.
+  const url = `http://data.zz.baidu.com/urls?site=${site}&token=${token.trim()}`;
   const data = await getJson(url, {
     method: "POST",
     headers: { "Content-Type": "text/plain" },
