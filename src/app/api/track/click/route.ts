@@ -1,0 +1,59 @@
+import { NextRequest } from "next/server";
+
+/**
+ * Records an outbound link click in Supabase (issue #53).
+ * Called via navigator.sendBeacon from src/lib/track.ts; always answers 204
+ * so analytics never affects the page.
+ */
+
+const EVENT_RE = /^[a-z0-9_]{1,64}$/;
+
+function str(value: unknown, max: number): string | null {
+  if (typeof value !== "string" && typeof value !== "number") return null;
+  const s = String(value).trim();
+  return s ? s.slice(0, max) : null;
+}
+
+export async function POST(request: NextRequest) {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const done = new Response(null, { status: 204 });
+  if (!url || !key) return done;
+
+  let body: Record<string, unknown>;
+  try {
+    body = JSON.parse(await request.text());
+  } catch {
+    return done;
+  }
+
+  const event = str(body.event, 64);
+  if (!event || !EVENT_RE.test(event) || !event.endsWith("_outbound_click")) {
+    return done;
+  }
+
+  const row = {
+    event,
+    tab: str(body.tab, 64),
+    provider: str(body.provider, 128),
+    item: str(body.model_or_item ?? body.item, 256),
+    is_affiliate: body.is_affiliate === true || body.is_affiliate === "true",
+    path: str(body.path, 512),
+  };
+
+  try {
+    await fetch(`${url}/rest/v1/outbound_clicks`, {
+      method: "POST",
+      headers: {
+        apikey: key,
+        Authorization: `Bearer ${key}`,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify(row),
+    });
+  } catch {
+    // Analytics must never fail the request
+  }
+  return done;
+}

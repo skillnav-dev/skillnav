@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Weekly traffic baseline (issue #53).
- * Pulls Umami + Google Search Console numbers, submits the sitemap to Google,
+ * Pulls Cloudflare Web Analytics, outbound clicks from Supabase and Google
+ * Search Console numbers, submits the sitemap to Google,
  * pushes recent URLs to Baidu, and appends one row to the weekly table in
  * docs/operations-manual.md §7.5 (between the traffic-weekly markers).
  *
@@ -9,7 +10,8 @@
  * that column and a warning, so one broken source never blocks the others.
  *
  * Env:
- *   UMAMI_API_KEY, UMAMI_WEBSITE_ID       Umami Cloud
+ *   CF_ANALYTICS_TOKEN, CLOUDFLARE_ACCOUNT_ID   Cloudflare Web Analytics (Account Analytics: Read)
+ *   NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY   outbound_clicks
  *   GSC_SERVICE_ACCOUNT_JSON              Google service account key (whole JSON)
  *   GSC_SITE_URL                          default https://skillnav.dev/ (or sc-domain:skillnav.dev)
  *   BAIDU_PUSH_TOKEN                      百度普通收录 API token
@@ -22,8 +24,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  umamiStats,
-  umamiEventSplit,
+  cloudflareRum,
+  outboundClickSplit,
   gscReport,
   baiduPush,
   sitemapEntries,
@@ -60,22 +62,31 @@ const endAt = Math.floor((Date.now() + cstOffset) / DAY) * DAY - cstOffset;
 const runDate = new Date(endAt + cstOffset).toISOString().slice(0, 10);
 const ymd = (ms) => new Date(ms + cstOffset).toISOString().slice(0, 10);
 
-const umamiArgs = { apiKey: env.UMAMI_API_KEY, websiteId: env.UMAMI_WEBSITE_ID, endAt };
-const UMAMI_ENV = ["UMAMI_API_KEY", "UMAMI_WEBSITE_ID"];
+const cfArgs = {
+  apiToken: env.CF_ANALYTICS_TOKEN,
+  accountId: env.CLOUDFLARE_ACCOUNT_ID,
+  host: "skillnav.dev",
+  endAt,
+};
+const CF_ENV = ["CF_ANALYTICS_TOKEN", "CLOUDFLARE_ACCOUNT_ID"];
 
-const week = await attempt("Umami 7d", UMAMI_ENV, () =>
-  umamiStats({ ...umamiArgs, startAt: endAt - 7 * DAY }),
+const week = await attempt("Cloudflare 7d", CF_ENV, () =>
+  cloudflareRum({ ...cfArgs, startAt: endAt - 7 * DAY }),
 );
-const month = await attempt("Umami 30d", UMAMI_ENV, () =>
-  umamiStats({ ...umamiArgs, startAt: endAt - 30 * DAY }),
+const month = await attempt("Cloudflare 30d", CF_ENV, () =>
+  cloudflareRum({ ...cfArgs, startAt: endAt - 30 * DAY }),
 );
-const clicks = await attempt("Umami clicks", UMAMI_ENV, () =>
-  umamiEventSplit({
-    ...umamiArgs,
-    startAt: endAt - 7 * DAY,
-    event: "model_outbound_click",
-    property: "is_affiliate",
-  }),
+const clicks = await attempt(
+  "Outbound clicks",
+  ["NEXT_PUBLIC_SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"],
+  () =>
+    outboundClickSplit({
+      supabaseUrl: env.NEXT_PUBLIC_SUPABASE_URL,
+      serviceKey: env.SUPABASE_SERVICE_ROLE_KEY,
+      event: "model_outbound_click",
+      startAt: endAt - 7 * DAY,
+      endAt,
+    }),
 );
 
 // GSC data lags 2-3 days; use the 28 days ending 3 days before the window end.
@@ -100,9 +111,9 @@ const baidu = await attempt("Baidu push", ["BAIDU_PUSH_TOKEN"], async () => {
 const v = (x) => (x === null || x === undefined ? "—" : String(x));
 const row = [
   runDate,
-  v(week?.visitors),
+  v(week?.visits),
   v(week?.pageviews),
-  v(month?.visitors),
+  v(month?.visits),
   v(month?.pageviews),
   v(clicks?.true),
   v(clicks?.false),

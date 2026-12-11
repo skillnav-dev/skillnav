@@ -74,6 +74,7 @@
 | SEO-04 | Umami + GA + GSC | shipped | 三重分析 |
 | SEO-05 | 动态 OG:Image | shipped | 5 个路由级动态生成（Skills/MCP/Articles/Weekly/Learn） |
 | SEO-06 | Hidden 文章 301 重定向 | shipped | 避免 404 死链损害站点信任 |
+| SEO-07 | 每周流量基线自动采集 | shipped | `traffic-baseline.yml` 每周一拉 Cloudflare Web Analytics（访问/PV）、`outbound_clicks` 表（推广/非推广点击）、GSC（曝光页、提交 sitemap）并推送百度，写入运营手册 §7.5（issue #53） |
 
 ## 待开发
 

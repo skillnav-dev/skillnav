@@ -47,6 +47,7 @@ GITHUB_TOKEN=
 
 # 数据分析（本地开发可选）
 NEXT_PUBLIC_UMAMI_WEBSITE_ID=
+NEXT_PUBLIC_CF_BEACON_TOKEN=
 NEXT_PUBLIC_GSC_VERIFICATION=
 
 # 通知（仅 CI 使用）
@@ -472,13 +473,15 @@ mkdir -p ~/.claude/skills/skillnav && curl -sL \
 | 列 | 来源 | 口径 |
 |----|------|------|
 | 日期 | 运行日 | 窗口截止到当天 00:00 CST |
-| 7天访客 / 7天PV | Umami API `/websites/:id/stats` | visitors / pageviews |
-| 30天访客 / 30天PV | 同上 | 30 天窗口 |
-| 推广点击 / 非推广点击 | Umami API `/event-data/values` | `model_outbound_click` 按 `is_affiliate` 为 true / false 计数，7 天 |
+| 7天访问 / 7天PV | Cloudflare Web Analytics GraphQL | `sum.visits` / `count`（Cloudflare 抽样估算，无独立访客指标） |
+| 30天访问 / 30天PV | 同上 | 30 天窗口 |
+| 推广点击 / 非推广点击 | Supabase `outbound_clicks` | `model_outbound_click` 按 `is_affiliate` 为 true / false 计数，7 天 |
 | G曝光页 | GSC Search Analytics | 28 天内有曝光的页面数（收录数的代理指标） |
 | G点击 / G展示 | 同上 | 28 天合计，截止日比窗口早 3 天（GSC 数据延迟） |
 | sitemap URL | GSC Sitemaps API | Google 读到的 sitemap URL 数；脚本每次运行会重新提交 sitemap |
 | 百度推送 | 百度普通收录 API | 本次推送成功数 / 当日剩余额度；推 sitemap 里最新的 N 条 |
+
+Umami 继续作为日常看板，但它的 API 要付费套餐，所以脚本不读 Umami。所有 `*_outbound_click` 事件除了发 Umami，还会经 `POST /api/track/click` 写进 `outbound_clicks` 表（`src/lib/track.ts`）。
 
 API 拿不到的两个数每月手动记一次：GSC「索引 → 网页 → 已编入索引」和百度「数据统计 → 索引量」（百度没有读数据的 API）。
 
@@ -490,8 +493,9 @@ Key 的唯一来源是私有仓库 `HuiW86/ai-dotfiles` 里 age 加密的 `keys.
 
 | Secret | 用途 | 获取 |
 |--------|------|------|
-| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | 已有，复用 | — |
-| `UMAMI_API_KEY` | 读 Umami 数据 | Umami Cloud → 头像 → Settings → API keys → Create key |
+| `CLOUDFLARE_ACCOUNT_ID`、`NEXT_PUBLIC_SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY` | 已有，复用 | — |
+| `NEXT_PUBLIC_CF_BEACON_TOKEN` | 页面加载 Cloudflare Web Analytics 脚本（部署时注入） | Cloudflare → Analytics & Logs → Web Analytics → Add a site → skillnav.dev → 选手动 JS 片段，复制 `token` 的值 |
+| `CF_ANALYTICS_TOKEN` | 读 Web Analytics | Cloudflare → My Profile → API Tokens → Create Custom Token，权限 Account → Account Analytics → Read |
 | `GSC_SERVICE_ACCOUNT_JSON` | 读 GSC、提交 sitemap | GCP 建服务账号并下载 JSON 密钥；启用 Google Search Console API；把服务账号邮箱加到 GSC「设置 → 用户和权限」，权限选「完整」。存成一行 base64（原始 JSON 也能用） |
 | `GSC_SITE_URL`（可选） | GSC 资源名 | 默认 `https://skillnav.dev/`；网域资源填 `sc-domain:skillnav.dev` |
 | `BAIDU_PUSH_TOKEN` | 百度推送 | 百度搜索资源平台 → 普通收录 → API 提交，接口地址里 `token=` 后面那串 |
@@ -500,12 +504,12 @@ Key 的唯一来源是私有仓库 `HuiW86/ai-dotfiles` 里 age 加密的 `keys.
 
 ```bash
 # 1. 写进 keys.env（GSC 密钥先转成一行 base64：base64 -i key.json | tr -d '\n'）
-chezmoi edit ~/.config/sandbox-keys/keys.env   # 加 UMAMI_API_KEY= / GSC_SERVICE_ACCOUNT_JSON= / BAIDU_PUSH_TOKEN=
+chezmoi edit ~/.config/sandbox-keys/keys.env   # 加 CF_ANALYTICS_TOKEN= / NEXT_PUBLIC_CF_BEACON_TOKEN= / GSC_SERVICE_ACCOUNT_JSON= / BAIDU_PUSH_TOKEN=
 chezmoi apply && rm key.json                    # 然后在 ai-dotfiles 里 commit + push
 
 # 2. 只把这几项同步到 skillnav 的 GitHub secrets（值走 stdin，不进 shell 历史）
 set -a; . ~/.config/sandbox-keys/keys.env; set +a
-for k in UMAMI_API_KEY GSC_SERVICE_ACCOUNT_JSON BAIDU_PUSH_TOKEN; do
+for k in CF_ANALYTICS_TOKEN NEXT_PUBLIC_CF_BEACON_TOKEN GSC_SERVICE_ACCOUNT_JSON BAIDU_PUSH_TOKEN GSC_SITE_URL; do
   v=$(printenv "$k") && printf %s "$v" | gh secret set "$k" -R skillnav-dev/skillnav
 done
 ```
@@ -513,10 +517,11 @@ done
 #### 一次性检查（2026-12）
 
 ```
-[ ] 线上页面源码里有 cloud.umami.is/script.js 且 data-website-id 非空
+[ ] 在 Supabase SQL Editor 执行 supabase/migrations/20261211_outbound_clicks.sql
+[ ] 线上页面源码里有 static.cloudflareinsights.com/beacon.min.js（部署后）
 [ ] 本地预跑（不写文件、不提交 sitemap、不推百度）：
     set -a; . ~/.config/sandbox-keys/keys.env; set +a
-    UMAMI_WEBSITE_ID=<站点 ID> node scripts/traffic-baseline.mjs --dry-run
+    CLOUDFLARE_ACCOUNT_ID=<账户 ID> node scripts/traffic-baseline.mjs --dry-run
 [ ] 合并后在 Actions 手动运行一次 Traffic Baseline，日志里没有 ⚠️
 [ ] 百度：站点管理添加并验证 https://skillnav.dev（推荐 CNAME，在 Cloudflare DNS 加一条）
 [ ] 手动记一次 GSC 已编入索引页数和百度索引量（下表）
@@ -530,7 +535,7 @@ done
 
 #### 周记录（自动追加，第一行即 12 月基线）
 
-| 日期 | 7天访客 | 7天PV | 30天访客 | 30天PV | 推广点击 | 非推广点击 | G曝光页 | G点击 | G展示 | sitemap URL | 百度推送 |
+| 日期 | 7天访问 | 7天PV | 30天访问 | 30天PV | 推广点击 | 非推广点击 | G曝光页 | G点击 | G展示 | sitemap URL | 百度推送 |
 |------|--------|------|---------|-------|---------|-----------|--------|------|------|------------|---------|
 <!-- traffic-weekly:end -->
 

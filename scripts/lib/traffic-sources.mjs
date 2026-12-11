@@ -2,14 +2,15 @@
  * Data sources for scripts/traffic-baseline.mjs.
  * Each fetcher returns plain numbers, or throws; the caller decides how to degrade.
  *
- * - Umami Cloud API: https://api.umami.is/v1, Bearer API key
+ * - Cloudflare Web Analytics via GraphQL (free; Umami Cloud's API needs a paid plan)
+ * - Supabase outbound_clicks table (written by /api/track/click)
  * - Google Search Console API: service account JWT (no googleapis dependency)
  * - Baidu 普通收录 API push: data.zz.baidu.com (write-only, Baidu has no read API)
  */
 
 import { createSign } from "node:crypto";
 
-const UMAMI_BASE = "https://api.umami.is/v1";
+const CF_GRAPHQL = "https://api.cloudflare.com/client/v4/graphql";
 const GSC_BASE = "https://www.googleapis.com/webmasters/v3";
 const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
 
@@ -20,44 +21,53 @@ async function getJson(url, init = {}) {
   return text ? JSON.parse(text) : {};
 }
 
-// ---------- Umami ----------
-
-// Stats values were `{ value, prev }` before 2025-10 and plain numbers after.
-const num = (v) => (typeof v === "object" && v !== null ? Number(v.value ?? 0) : Number(v ?? 0));
-
-export async function umamiStats({ apiKey, websiteId, startAt, endAt }) {
-  const url = `${UMAMI_BASE}/websites/${websiteId}/stats?startAt=${startAt}&endAt=${endAt}`;
-  const data = await getJson(url, { headers: { Authorization: `Bearer ${apiKey}` } });
-  return { visitors: num(data.visitors), pageviews: num(data.pageviews) };
-}
+// ---------- Cloudflare Web Analytics ----------
 
 /**
- * Count of one event split by a boolean property, e.g. model_outbound_click by is_affiliate.
- * Uses /event-data/values; falls back to /event-data/events if the shape is unexpected.
+ * Page views (count) and visits (sum.visits) from the Web Analytics beacon.
+ * Cloudflare samples these, so they are estimates; it has no unique-visitor metric.
  */
-export async function umamiEventSplit({ apiKey, websiteId, startAt, endAt, event, property }) {
-  const headers = { Authorization: `Bearer ${apiKey}` };
-  const base = `${UMAMI_BASE}/websites/${websiteId}/event-data`;
-  const q = `startAt=${startAt}&endAt=${endAt}&event=${encodeURIComponent(event)}`;
-  const split = { true: 0, false: 0 };
+export async function cloudflareRum({ apiToken, accountId, host, startAt, endAt }) {
+  const query = `query ($account: String!, $filter: AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject!) {
+    viewer { accounts(filter: { accountTag: $account }) {
+      rumPageloadEventsAdaptiveGroups(limit: 1, filter: $filter) { count sum { visits } }
+    } }
+  }`;
+  const filter = {
+    requestHost: host,
+    datetime_geq: new Date(startAt).toISOString(),
+    datetime_lt: new Date(endAt).toISOString(),
+  };
+  const data = await getJson(CF_GRAPHQL, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiToken}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ query, variables: { account: accountId, filter } }),
+  });
+  if (data.errors?.length) throw new Error(data.errors.map((e) => e.message).join("; "));
+  const group = data.data?.viewer?.accounts?.[0]?.rumPageloadEventsAdaptiveGroups?.[0];
+  return { pageviews: Number(group?.count ?? 0), visits: Number(group?.sum?.visits ?? 0) };
+}
 
-  const values = await getJson(`${base}/values?${q}&propertyName=${property}`, { headers });
-  const rows = Array.isArray(values) ? values : values.data;
-  if (Array.isArray(rows)) {
-    for (const r of rows) {
-      const key = String(r.value).toLowerCase() === "true" ? "true" : "false";
-      split[key] += Number(r.total ?? r.count ?? 0);
-    }
-    return split;
-  }
+// ---------- Supabase (outbound_clicks) ----------
 
-  const events = await getJson(`${base}/events?${q}`, { headers });
-  for (const e of events.data ?? []) {
-    for (const [value, count] of Object.entries(e.properties?.[property] ?? {})) {
-      split[String(value).toLowerCase() === "true" ? "true" : "false"] += Number(count);
-    }
-  }
-  return split;
+async function countRows(base, key, params) {
+  const res = await fetch(`${base}/rest/v1/outbound_clicks?select=id&${params}`, {
+    method: "HEAD",
+    headers: { apikey: key, Authorization: `Bearer ${key}`, Prefer: "count=exact" },
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!res.ok) throw new Error(`${res.status} outbound_clicks`);
+  return Number(res.headers.get("content-range")?.split("/")[1] ?? 0);
+}
+
+/** Clicks of one event in the window, split by is_affiliate. */
+export async function outboundClickSplit({ supabaseUrl, serviceKey, event, startAt, endAt }) {
+  const range = `event=eq.${event}&created_at=gte.${new Date(startAt).toISOString()}&created_at=lt.${new Date(endAt).toISOString()}`;
+  const [aff, other] = await Promise.all([
+    countRows(supabaseUrl, serviceKey, `${range}&is_affiliate=is.true`),
+    countRows(supabaseUrl, serviceKey, `${range}&is_affiliate=is.false`),
+  ]);
+  return { true: aff, false: other };
 }
 
 // ---------- Google Search Console ----------

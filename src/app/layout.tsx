@@ -66,6 +66,16 @@ export default function RootLayout({
             strategy="afterInteractive"
           />
         )}
+        {/* Cloudflare Web Analytics — free visits/PV API for the traffic baseline */}
+        {process.env.NEXT_PUBLIC_CF_BEACON_TOKEN && (
+          <Script
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({
+              token: process.env.NEXT_PUBLIC_CF_BEACON_TOKEN,
+            })}
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   );
