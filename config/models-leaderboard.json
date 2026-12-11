@@ -1,0 +1,277 @@
+{
+  "methodVersion": "2026.12-v1",
+  "maxAgeMonths": 18,
+  "domains": [
+    {
+      "id": "coding",
+      "label": "编程",
+      "weight": 0.38,
+      "minEvals": 2
+    },
+    {
+      "id": "science",
+      "label": "科研推理",
+      "weight": 0.19,
+      "minEvals": 2
+    },
+    {
+      "id": "office",
+      "label": "专业办公",
+      "weight": 0.19,
+      "minEvals": 1
+    },
+    {
+      "id": "knowledge",
+      "label": "知识问答",
+      "weight": 0.14,
+      "minEvals": 1
+    },
+    {
+      "id": "preference",
+      "label": "人类盲评",
+      "weight": 0.1,
+      "minEvals": 0
+    }
+  ],
+  "minEvalsInPool": 3,
+  "minEvalsForReference": 6,
+  "minEvalOrgsForRank": 2,
+  "maxUnrankedShown": 10,
+  "benchmarks": [
+    {
+      "id": "scicode",
+      "name": "SciCode",
+      "domain": "coding",
+      "org": "Artificial Analysis",
+      "file": "scicode_external.csv",
+      "column": "Score",
+      "transform": "logit",
+      "url": "https://artificialanalysis.ai/evaluations/scicode"
+    },
+    {
+      "id": "frontiercode",
+      "name": "FrontierCode",
+      "domain": "coding",
+      "org": "Cognition",
+      "file": "frontiercode_external.csv",
+      "column": "Main score",
+      "transform": "logit",
+      "url": "https://cognition.com/frontiercode"
+    },
+    {
+      "id": "mirrorcode",
+      "name": "MirrorCode",
+      "domain": "coding",
+      "org": "Epoch AI",
+      "file": "mirrorcode.csv",
+      "column": "Best score (across scorers)",
+      "transform": "logit",
+      "url": "https://epoch.ai/benchmarks"
+    },
+    {
+      "id": "weirdml-v3",
+      "name": "WeirdML v3",
+      "domain": "coding",
+      "org": "Håvard Tveit Ihle",
+      "file": "weirdml_v3_external.csv",
+      "column": "Max performance",
+      "transform": "logit",
+      "url": "https://htihle.github.io/weirdml.html"
+    },
+    {
+      "id": "frontierswe",
+      "name": "FrontierSWE",
+      "domain": "coding",
+      "org": "Proximal Labs",
+      "file": "frontierswe_external.csv",
+      "column": "Score",
+      "transform": "logit",
+      "url": "https://www.frontierswe.com/"
+    },
+    {
+      "id": "ale-bench",
+      "name": "ALE-Bench",
+      "domain": "coding",
+      "org": "Sakana AI",
+      "file": "ale_bench_external.csv",
+      "column": "Performance",
+      "transform": "linear",
+      "url": "https://epoch.ai/benchmarks"
+    },
+    {
+      "id": "frontiermath-1-3",
+      "name": "FrontierMath（1–3 级）",
+      "domain": "science",
+      "org": "Epoch AI",
+      "file": "frontiermath_tiers_1_3_v2.csv",
+      "column": "Best score (across scorers)",
+      "transform": "logit",
+      "url": "https://epoch.ai/benchmarks"
+    },
+    {
+      "id": "frontiermath-4",
+      "name": "FrontierMath（4 级）",
+      "domain": "science",
+      "org": "Epoch AI",
+      "file": "frontiermath_tier_4_v2.csv",
+      "column": "Best score (across scorers)",
+      "transform": "logit",
+      "url": "https://epoch.ai/benchmarks"
+    },
+    {
+      "id": "critpt",
+      "name": "CritPt",
+      "domain": "science",
+      "org": "Artificial Analysis",
+      "file": "critpt_external.csv",
+      "column": "Accuracy",
+      "transform": "logit",
+      "url": "https://epoch.ai/benchmarks"
+    },
+    {
+      "id": "chess-puzzles",
+      "name": "Chess Puzzles",
+      "domain": "science",
+      "org": "Epoch AI",
+      "file": "chess_puzzles.csv",
+      "column": "Best score (across scorers)",
+      "transform": "logit",
+      "url": "https://epoch.ai/benchmarks"
+    },
+    {
+      "id": "mystery-game",
+      "name": "Mystery Game Puzzles",
+      "domain": "science",
+      "org": "Epoch AI",
+      "file": "mystery_game_puzzles.csv",
+      "column": "Best score (across scorers)",
+      "transform": "logit",
+      "url": "https://epoch.ai/benchmarks"
+    },
+    {
+      "id": "proofbench",
+      "name": "ProofBench",
+      "domain": "science",
+      "org": "Vals AI",
+      "file": "proofbench_external.csv",
+      "column": "Accuracy",
+      "transform": "logit",
+      "url": "https://www.vals.ai/benchmarks/proof_bench"
+    },
+    {
+      "id": "arc-agi-2",
+      "name": "ARC-AGI-2",
+      "domain": "science",
+      "org": "ARC Prize",
+      "file": "arc_agi_2_external.csv",
+      "column": "Score",
+      "transform": "logit",
+      "url": "https://epoch.ai/benchmarks"
+    },
+    {
+      "id": "apex-agents",
+      "name": "APEX-Agents",
+      "domain": "office",
+      "org": "Mercor",
+      "file": "apex_agents_external.csv",
+      "column": "Pass@1 score",
+      "transform": "logit",
+      "url": "https://epoch.ai/benchmarks"
+    },
+    {
+      "id": "vending-bench-2",
+      "name": "Vending-Bench 2",
+      "domain": "office",
+      "org": "Andon Labs",
+      "file": "vending_bench_2_external.csv",
+      "column": "Score",
+      "transform": "signedLog",
+      "url": "https://epoch.ai/benchmarks"
+    },
+    {
+      "id": "gdp-pdf",
+      "name": "GDP.pdf",
+      "domain": "office",
+      "org": "Surge AI",
+      "file": "gdp_pdf_external.csv",
+      "column": "GDP.pdf score",
+      "transform": "logit",
+      "url": "https://surgehq.ai/benchmarks/gdp-pdf"
+    },
+    {
+      "id": "rli",
+      "name": "Remote Labor Index",
+      "domain": "office",
+      "org": "Scale AI",
+      "file": "rli_external.csv",
+      "column": "Score",
+      "transform": "logit",
+      "url": "https://epoch.ai/benchmarks"
+    },
+    {
+      "id": "simpleqa-verified",
+      "name": "SimpleQA Verified",
+      "domain": "knowledge",
+      "org": "Epoch AI",
+      "file": "simpleqa_verified.csv",
+      "column": "Best score (across scorers)",
+      "transform": "logit",
+      "url": "https://epoch.ai/benchmarks"
+    },
+    {
+      "id": "gpqa-diamond",
+      "name": "GPQA Diamond",
+      "domain": "knowledge",
+      "org": "Epoch AI",
+      "file": "gpqa_diamond.csv",
+      "column": "Best score (across scorers)",
+      "transform": "logit",
+      "url": "https://epoch.ai/benchmarks"
+    },
+    {
+      "id": "arena-text",
+      "name": "Arena Text",
+      "domain": "preference",
+      "org": "LMArena",
+      "arenaConfig": "text",
+      "transform": "linear",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    },
+    {
+      "id": "arena-webdev",
+      "name": "Arena WebDev",
+      "domain": "preference",
+      "org": "LMArena",
+      "arenaConfig": "webdev",
+      "transform": "linear",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    }
+  ],
+  "dataSources": [
+    {
+      "name": "Epoch AI · Capabilities & benchmarking",
+      "url": "https://epoch.ai/benchmarks",
+      "license": "CC BY 4.0"
+    },
+    {
+      "name": "LMArena · Leaderboard dataset",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "license": "CC BY 4.0"
+    },
+    {
+      "name": "OpenRouter · 模型价格",
+      "url": "https://openrouter.ai/models",
+      "license": "公开 API，仅展示价格"
+    }
+  ],
+  "aliases": {
+    "DeepSeek-V4.1-Flash-20261017": "DeepSeek V4.1 Flash 1017",
+    "DeepSeek-V4.1-Flash-20260910": "DeepSeek V4.1 Flash",
+    "DeepSeek-V4-Pro (High, 20260813)": "DeepSeek V4 Pro 0813",
+    "Qwen3.7-Max (20260517)": "Qwen3.7-Max",
+    "Gemini 3.1 Pro Preview": "Gemini 3.1 Pro",
+    "Claude Opus 4.5 (20251101)": "Claude Opus 4.5",
+    "Claude Opus 4.5 (High, 32K, 20251101)": "Claude Opus 4.5"
+  },
+  "openrouterOverrides": {}
+}

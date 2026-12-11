@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { ArrowUpDown, Check, ExternalLink, Search } from "lucide-react";
 import { trackEvent } from "@/lib/track";
 import type { FreeTokenItem } from "@/data/free-tokens";
@@ -192,6 +193,12 @@ export function ModelsWorkbench({
           >
             免费额度 ({freeItems.length})
           </button>
+          <Link
+            href="/models/leaderboard"
+            className="rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
+            综合榜
+          </Link>
         </div>
 
         <div className="flex items-center gap-3 text-xs text-muted-foreground">
