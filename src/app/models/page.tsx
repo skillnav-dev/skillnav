@@ -71,6 +71,10 @@ export default function ModelsPage() {
             <Link href="/models/compare" className="text-foreground underline-offset-4 hover:underline">
               热门模型对比
             </Link>
+            <span aria-hidden>·</span>
+            <Link href="/tools/cost-calculator" className="text-foreground underline-offset-4 hover:underline">
+              API 费用计算器
+            </Link>
           </nav>
         </div>
         <ModelsWorkbench
