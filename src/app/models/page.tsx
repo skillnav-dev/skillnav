@@ -52,6 +52,10 @@ export default function ModelsPage() {
             <Link href="/models/coding-plans" className="text-foreground underline-offset-4 hover:underline">
               编程套餐对比
             </Link>
+            <span aria-hidden>·</span>
+            <Link href="/models/best" className="text-foreground underline-offset-4 hover:underline">
+              按任务选模型
+            </Link>
           </nav>
         </div>
         <ModelsWorkbench
