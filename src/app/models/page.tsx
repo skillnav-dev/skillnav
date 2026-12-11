@@ -79,6 +79,10 @@ export default function ModelsPage() {
             <Link href="/models/alternatives" className="text-foreground underline-offset-4 hover:underline">
               国内替代品
             </Link>
+            <span aria-hidden>·</span>
+            <Link href="/models/monthly" className="text-foreground underline-offset-4 hover:underline">
+              月榜
+            </Link>
           </nav>
         </div>
         <ModelsWorkbench

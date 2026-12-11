@@ -36,17 +36,23 @@ jobs:
         continue-on-error: true
         run: node scripts/sync-leaderboard.mjs
 
+      # Freeze the monthly ranking snapshot on the 1st (no-op if already frozen).
+      - name: Freeze monthly ranking snapshot
+        if: steps.leaderboard.outcome == 'success'
+        run: |
+          if [ "$(date -u +%d)" = "01" ]; then node scripts/snapshot-monthly-rankings.mjs; fi
+
       - name: Commit synced data changes if any
         id: commit
         run: |
-          if git diff --quiet src/data/models-pricing.json src/data/free-tokens-synced.json src/data/models-leaderboard.json; then
+          if git diff --quiet src/data/models-pricing.json src/data/free-tokens-synced.json src/data/models-leaderboard.json && [ -z "$(git status --porcelain src/data/monthly-rankings)" ]; then
             echo "No model or free-token changes to commit."
             echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/models-pricing.json src/data/free-tokens-synced.json src/data/models-leaderboard.json
+          git add src/data/models-pricing.json src/data/free-tokens-synced.json src/data/models-leaderboard.json src/data/monthly-rankings
           git commit -m "chore(models): auto-sync model pricing, leaderboard & free APIs ($(date -u +%Y-%m-%d))"
           git push
           echo "pushed=true" >> "$GITHUB_OUTPUT"
