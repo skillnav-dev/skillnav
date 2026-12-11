@@ -34,7 +34,14 @@ function pillClass(active: boolean): string {
   }`;
 }
 
-export function LeaderboardBoard({ data }: { data: LeaderboardData }) {
+export function LeaderboardBoard({
+  data,
+  detailSlugs = {},
+}: {
+  data: LeaderboardData;
+  /** Leaderboard key → /models/[slug] detail page slug */
+  detailSlugs?: Record<string, string>;
+}) {
   const [view, setView] = useState<ViewId>("overall");
   const [sortKey, setSortKey] = useState<SortKey>("score");
   const [onlyChinese, setOnlyChinese] = useState(false);
@@ -161,6 +168,7 @@ export function LeaderboardBoard({ data }: { data: LeaderboardData }) {
                 domains={data.domains}
                 benchmarks={data.benchmarks}
                 totalBenchmarks={data.benchmarks.length}
+                detailSlug={detailSlugs[m.key]}
               />
             ))}
           </tbody>
