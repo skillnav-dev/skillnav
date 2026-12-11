@@ -7,6 +7,8 @@ import { ModelKeyFacts } from "@/components/models/model-detail/model-key-facts"
 import { ModelScores } from "@/components/models/model-detail/model-scores";
 import { ModelAccess } from "@/components/models/model-detail/model-access";
 import { ModelRelated } from "@/components/models/model-detail/model-related";
+import { ModelArticles } from "@/components/models/model-detail/model-articles";
+import { getArticlesMentioningModel } from "@/lib/model-mentions";
 import { ModelCompareLinks } from "@/components/models/compare/model-compare-links";
 import { describeModel, modelFaq } from "@/components/models/model-detail/model-text";
 import {
@@ -95,6 +97,7 @@ export default async function ModelDetailPage({ params }: PageProps) {
           {model.leaderboard && <ModelScores model={model.leaderboard} data={leaderboardData} />}
           <ModelAccess model={model} provider={provider} freeTier={freeTier} />
           <ModelCompareLinks modelSlug={model.slug} pairs={getComparePairsForModel(model.slug)} />
+          <ModelArticles modelName={model.name} articles={await getArticlesMentioningModel(model.slug)} />
           <ModelRelated model={model} catalog={getModelCatalog()} />
           <p className="text-xs text-muted-foreground">
             价格来自 OpenRouter 公开 API，按 1 美元约 {USD_TO_RMB} 元折算，官方直连价格可能不同。价格更新于{" "}

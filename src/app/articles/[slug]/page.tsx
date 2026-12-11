@@ -21,6 +21,7 @@ import {
 import { getSkills } from "@/lib/data/skills";
 import { SERIES_META } from "@/data/series";
 import { SeriesNav } from "@/components/articles/series-nav";
+import { ArticleModelMentions } from "@/components/articles/article-model-mentions";
 import { LEARN_CONCEPTS } from "@/data/learn";
 import Link from "next/link";
 
@@ -198,6 +199,7 @@ export default async function ArticlePage({ params }: PageProps) {
             ，版权归原作者所有。
           </div>
         )}
+        <ArticleModelMentions title={`${article.titleZh ?? ""} | ${article.title}`} />
         {/* Bottom share buttons */}
         <div className="mt-8 flex items-center justify-between border-t border-border/40 pt-6">
           <p className="text-sm text-muted-foreground">
