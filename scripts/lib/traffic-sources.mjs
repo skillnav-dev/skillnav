@@ -139,11 +139,18 @@ export async function gscReport({ serviceAccountJson, siteUrl, sitemapUrl, start
 export async function baiduPush({ token, site, urls }) {
   // Baidu rejects a percent-encoded site ("site init fail"); pass it raw as its docs show.
   const url = `http://data.zz.baidu.com/urls?site=${site}&token=${token.trim()}`;
-  const data = await getJson(url, {
-    method: "POST",
-    headers: { "Content-Type": "text/plain" },
-    body: urls.join("\n"),
-  });
+  let data;
+  try {
+    data = await getJson(url, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: urls.join("\n"),
+    });
+  } catch (err) {
+    // Daily quota already used (e.g. a same-day re-run): not a failure.
+    if (String(err.message).includes("over quota")) return { success: 0, remain: 0 };
+    throw err;
+  }
   return { success: Number(data.success ?? 0), remain: Number(data.remain ?? 0) };
 }
 
