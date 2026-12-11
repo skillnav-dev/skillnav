@@ -1,6 +1,6 @@
 # SkillNav 运营手册
 
-> 版本: 1.1 | 日期: 2026-03-24 | 维护人: CEO + Claude Code
+> 版本: 1.2 | 日期: 2026-12-11 | 维护人: CEO + Claude Code
 >
 > 技术栈、架构、编码规范 → 见 `CLAUDE.md`
 > 本手册覆盖**运营 SOP、编辑标准、监控与故障排查**。
@@ -458,7 +458,61 @@ mkdir -p ~/.claude/skills/skillnav && curl -sL \
 [ ] 周刊已生成 (generate-weekly)
 [ ] 审核草稿文章 /admin/articles
 [ ] 查看 health-check 报告
+[ ] 按 7.5 记一行流量基线（周记录表）
 ```
+
+### 7.5 流量基线
+
+> 来源：issue #53。后续每项对标功能都用这里的数字回答「带来多少流量和收入」。口径固定，不要中途改。
+
+#### 口径定义
+
+| 指标 | 取数位置 | 口径 |
+|------|---------|------|
+| 访客 | Umami → 网站 → 概览 | 「访客」(Visitors)，时间范围按表头 |
+| PV | Umami → 网站 → 概览 | 「浏览量」(Views) |
+| Google 收录 | GSC → 索引 → 网页 | 「已编入索引」页数 |
+| 百度收录 | 百度搜索资源平台 → 数据统计 → 索引量 | 最新一天的索引量 |
+| 推广点击 | Umami → 事件 → 属性 → `model_outbound_click` / `is_affiliate` | `true` 的次数 |
+| 非推广点击 | 同上 | `false` 的次数 |
+
+`model_outbound_click` 的埋点在 `src/components/models/model-detail/outbound-link.tsx` 和 `src/components/models/models-workbench.tsx`，属性有 `tab`、`provider`、`model_or_item`、`is_affiliate`。
+
+#### 一次性检查（2026-12）
+
+```
+[ ] 线上任意页面源码里有 cloud.umami.is/script.js 且 data-website-id 非空
+    （GitHub secret NEXT_PUBLIC_UMAMI_WEBSITE_ID 为空时 layout.tsx 不会输出脚本）
+[ ] Umami 实时页打开 skillnav.dev 后能看到自己这 1 个访客
+[ ] Umami 概览切到「最近 7 天」有数据
+[ ] 在 /models 点一个「官网」链接后，Umami 事件里出现 model_outbound_click
+[ ] GSC：资源 https://skillnav.dev 已验证 → 站点地图 → 提交 sitemap.xml → 状态「成功」
+[ ] 百度：站点管理添加 https://skillnav.dev（验证推荐 CNAME，在 Cloudflare DNS 加一条）
+    → 普通收录 → sitemap 提交 https://skillnav.dev/sitemap.xml
+    （若 sitemap 入口不可用，先用「手动提交」提交首页和 /models 等核心页）
+[ ] 填写下面的 12 月基线
+```
+
+#### 12 月基线（2026-12）
+
+| 项 | 数值 | 备注 |
+|----|-----|------|
+| 记录日期 | 2026-12-__ | |
+| 最近 30 天访客 | | Umami |
+| 最近 30 天 PV | | Umami |
+| 最近 7 天访客 | | Umami，用于和周记录对齐 |
+| Google 已编入索引页数 | | GSC |
+| sitemap 提交 URL 数（Google 已发现） | | GSC 站点地图页 |
+| 百度索引量 | | 新站可能为 0 |
+| 最近 30 天推广点击 | | `is_affiliate = true` |
+| 最近 30 天非推广点击 | | `is_affiliate = false` |
+| Umami 采集开始日期 | | 若刚修好，写实际日期，30 天数据不完整要注明 |
+
+#### 周记录（每周一，取上周一到周日）
+
+| 周 | 访客 | PV | Google 收录 | 百度索引 | 推广点击 | 非推广点击 | 当周上线 |
+|----|-----|----|-----------|---------|---------|-----------|---------|
+| 2026-W51 | | | | | | | |
 
 ---
 
