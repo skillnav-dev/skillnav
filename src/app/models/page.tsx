@@ -44,6 +44,10 @@ export default function ModelsPage() {
                 {p.shortName}
               </Link>
             ))}
+            <span aria-hidden>·</span>
+            <Link href="/models/coding-plans" className="text-foreground underline-offset-4 hover:underline">
+              编程套餐对比
+            </Link>
           </nav>
         </div>
         <ModelsWorkbench
