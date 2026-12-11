@@ -28,3 +28,7 @@ jobs:
         run: node scripts/sync-leaderboard.mjs --dry-run
       - name: Next build
         run: npx next build
+        env:
+          # Placeholders only, so pages that create a Supabase client can load.
+          NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder
