@@ -168,6 +168,12 @@ export default async function ProviderPage({ params }: PageProps) {
                 全部免费额度
               </Link>
               <Link
+                href="/models/coding-plans"
+                className="rounded-md border border-border/60 px-3 py-1.5 text-foreground transition-colors hover:bg-muted/30"
+              >
+                编程套餐对比
+              </Link>
+              <Link
                 href="/models/leaderboard"
                 className="rounded-md border border-border/60 px-3 py-1.5 text-foreground transition-colors hover:bg-muted/30"
               >

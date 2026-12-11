@@ -31,6 +31,7 @@
 | MOD-01 | 模型详情页 | shipped | `/models/[slug]`：价格表和综合榜合并成一份目录（`src/data/model-catalog.ts`），每个模型一页，含价格（美元+人民币折算）、上下文、分领域评测原始成绩、其它计费方式、调用入口、同厂商与排名相近模型、FAQ JSON-LD。数据随每日模型同步重建，进 sitemap |
 | MOD-02 | 国产厂商 API 价格页 + 推广链接说明 | shipped | `/models/providers/[provider]`（DeepSeek / 通义千问 / 智谱 GLM / Kimi / MiniMax，配置在 `src/data/model-providers.ts`），开通入口复用 `free-tokens.ts` 的推广链接，标「推广」并带 `rel="sponsored"`；外链点击上报 Umami `model_outbound_click`。`/about/affiliate` 说明推广链接规则 |
 | MOD-03 | 免费 API 额度专页 | shipped | `/models/free`：复用 `free-tokens.ts`（去掉只按量付费的条目），按国内 / 海外 / 全球分组，可按限制标签筛选；页首三家推荐、适合谁 / 不适合谁、FAQ JSON-LD；每条带核对日期、数据来源和官方页链接，「去领」走推广链接（标「推广」+ `rel="sponsored"`），点击上报 `model_outbound_click`（tab=free_page）。`/models` 和各厂商价格页有入口，进 sitemap |
+| MOD-04 | AI 编程套餐对比页 | shipped | `/models/coding-plans`：Claude、ChatGPT（Codex）、Cursor/Grok Build、GitHub Copilot 与阿里云百炼、Kimi Code、火山方舟、智谱、MiniMax 的编程套餐，数据手工维护在 `src/data/coding-plans.ts`（每家带官方来源和核对日期，官网没写的标「官网未写明」）。页首按重度 / 轻度 / 只用国产给推荐，页尾变更记录；百炼和智谱接现有推广链接（标「推广」+ `rel="sponsored"`）。改价格时同步更新 `CODING_PLAN_CHANGES` |
 
 ## 运营系统
 

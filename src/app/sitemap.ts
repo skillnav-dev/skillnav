@@ -62,6 +62,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 0.8,
     },
+    {
+      url: `${siteConfig.url}/models/coding-plans`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
     ...CN_MODEL_PROVIDERS.map((p) => ({
       url: `${siteConfig.url}/models/providers/${p.slug}`,
       lastModified: new Date(),
