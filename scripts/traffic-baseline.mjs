@@ -12,7 +12,8 @@
  * Env:
  *   CF_ANALYTICS_TOKEN, CLOUDFLARE_ACCOUNT_ID   Cloudflare Web Analytics (Account Analytics: Read)
  *   NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY   outbound_clicks
- *   GSC_SERVICE_ACCOUNT_JSON              Google service account key (whole JSON)
+ *   GSC_OAUTH_JSON                        Google OAuth token from scripts/gsc-auth.mjs (preferred)
+ *   GSC_SERVICE_ACCOUNT_JSON              or a Google service account key (whole JSON)
  *   GSC_SITE_URL                          default https://skillnav.dev/ (or sc-domain:skillnav.dev)
  *   BAIDU_PUSH_TOKEN                      百度普通收录 API token
  *   BAIDU_PUSH_LIMIT                      default 10 (new sites get a small daily quota)
@@ -90,9 +91,10 @@ const clicks = await attempt(
 );
 
 // GSC data lags 2-3 days; use the 28 days ending 3 days before the window end.
-const gsc = await attempt("GSC", ["GSC_SERVICE_ACCOUNT_JSON"], () =>
+const GSC_ENV = env.GSC_OAUTH_JSON ? ["GSC_OAUTH_JSON"] : ["GSC_SERVICE_ACCOUNT_JSON"];
+const gsc = await attempt("GSC", GSC_ENV, () =>
   gscReport({
-    serviceAccountJson: env.GSC_SERVICE_ACCOUNT_JSON,
+    credentialJson: env.GSC_OAUTH_JSON || env.GSC_SERVICE_ACCOUNT_JSON,
     siteUrl: env.GSC_SITE_URL || `${SITE}/`,
     sitemapUrl: SITEMAP_URL,
     startDate: ymd(endAt - 31 * DAY),

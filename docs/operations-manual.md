@@ -494,7 +494,8 @@ Key 的唯一来源是私有仓库 `HuiW86/ai-dotfiles` 里 age 加密的 `keys.
 | `CLOUDFLARE_ACCOUNT_ID`、`NEXT_PUBLIC_SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY` | 已有，复用 | — |
 | `NEXT_PUBLIC_CF_BEACON_TOKEN` | 页面加载 Cloudflare Web Analytics 脚本（部署时注入） | Cloudflare → Analytics & Logs → Web Analytics → Add a site → skillnav.dev → 选手动 JS 片段，复制 `token` 的值 |
 | `CF_ANALYTICS_TOKEN` | 读 Web Analytics | Cloudflare → My Profile → API Tokens → Create Custom Token，权限 Account → Account Analytics → Read |
-| `GSC_SERVICE_ACCOUNT_JSON` | 读 GSC、提交 sitemap | GCP 建服务账号并下载 JSON 密钥；启用 Google Search Console API；把服务账号邮箱加到 GSC「设置 → 用户和权限」，权限选「完整」。存成一行 base64（原始 JSON 也能用） |
+| `GSC_OAUTH_JSON` | 读 GSC、提交 sitemap（优先） | 自 2026-04 起新建服务账号加不进 Search Console（Google 已知 bug），改用本人授权：GCP → Google Auth Platform → 受众群体设为「正式版」（否则令牌 7 天过期）→ 客户端 → 创建「桌面应用」并下载 JSON → 本机运行 `node scripts/gsc-auth.mjs <client.json> \| gh secret set GSC_OAUTH_JSON -R skillnav-dev/skillnav` |
+| `GSC_SERVICE_ACCOUNT_JSON` | 备选：服务账号 | GCP 建服务账号并下载 JSON 密钥；启用 Google Search Console API；把服务账号邮箱加到 GSC「设置 → 用户和权限」，权限选「完整」。存成一行 base64（原始 JSON 也能用） |
 | `GSC_SITE_URL`（可选） | GSC 资源名 | 默认 `https://skillnav.dev/`；网域资源填 `sc-domain:skillnav.dev` |
 | `BAIDU_PUSH_TOKEN` | 百度推送 | 百度搜索资源平台 → 普通收录 → API 提交，接口地址里 `token=` 后面那串 |
 
