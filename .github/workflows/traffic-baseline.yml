@@ -1,0 +1,55 @@
+name: Traffic Baseline
+
+# Weekly traffic snapshot for docs/operations-manual.md §7.5 (issue #53).
+# Commits only the manual; pushes made with GITHUB_TOKEN do not trigger deploy.yml.
+
+on:
+  schedule:
+    - cron: "0 1 * * 1" # UTC 01:00 Monday = CST 09:00 Monday
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: traffic-baseline
+  cancel-in-progress: false
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Collect traffic baseline
+        run: node scripts/traffic-baseline.mjs
+        env:
+          UMAMI_API_KEY: ${{ secrets.UMAMI_API_KEY }}
+          UMAMI_WEBSITE_ID: ${{ secrets.NEXT_PUBLIC_UMAMI_WEBSITE_ID }}
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
+          BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
+
+      - name: Commit baseline row if any
+        run: |
+          if git diff --quiet docs/operations-manual.md; then
+            echo "No new baseline row."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/operations-manual.md
+          git commit -m "docs(config): traffic baseline $(date -u +%Y-%m-%d)"
+          git push
+
+      - name: Notify Slack on failure
+        if: failure()
+        run: |
+          curl -sS -X POST -H 'Content-type: application/json' \
+            --data "{\"text\":\"❌ *Traffic Baseline* failed (all sources down or secrets missing)\n<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Run>\"}" \
+            ${{ secrets.SLACK_WEBHOOK_URL }}

@@ -458,61 +458,78 @@ mkdir -p ~/.claude/skills/skillnav && curl -sL \
 [ ] 周刊已生成 (generate-weekly)
 [ ] 审核草稿文章 /admin/articles
 [ ] 查看 health-check 报告
-[ ] 按 7.5 记一行流量基线（周记录表）
+[ ] 看 7.5 周记录是否自动追加了新行
 ```
 
 ### 7.5 流量基线
 
 > 来源：issue #53。后续每项对标功能都用这里的数字回答「带来多少流量和收入」。口径固定，不要中途改。
 
+**自动采集**：`.github/workflows/traffic-baseline.yml` 每周一 CST 09:00 运行 `scripts/traffic-baseline.mjs`，往下面「周记录」表追加一行并提交（GITHUB_TOKEN 推送不会触发部署）。也可在 Actions 页手动运行；本地预览用 `node scripts/traffic-baseline.mjs --dry-run`。缺哪个 secret，那几列就是「—」，其余照常。
+
 #### 口径定义
 
-| 指标 | 取数位置 | 口径 |
-|------|---------|------|
-| 访客 | Umami → 网站 → 概览 | 「访客」(Visitors)，时间范围按表头 |
-| PV | Umami → 网站 → 概览 | 「浏览量」(Views) |
-| Google 收录 | GSC → 索引 → 网页 | 「已编入索引」页数 |
-| 百度收录 | 百度搜索资源平台 → 数据统计 → 索引量 | 最新一天的索引量 |
-| 推广点击 | Umami → 事件 → 属性 → `model_outbound_click` / `is_affiliate` | `true` 的次数 |
-| 非推广点击 | 同上 | `false` 的次数 |
+| 列 | 来源 | 口径 |
+|----|------|------|
+| 日期 | 运行日 | 窗口截止到当天 00:00 CST |
+| 7天访客 / 7天PV | Umami API `/websites/:id/stats` | visitors / pageviews |
+| 30天访客 / 30天PV | 同上 | 30 天窗口 |
+| 推广点击 / 非推广点击 | Umami API `/event-data/values` | `model_outbound_click` 按 `is_affiliate` 为 true / false 计数，7 天 |
+| G曝光页 | GSC Search Analytics | 28 天内有曝光的页面数（收录数的代理指标） |
+| G点击 / G展示 | 同上 | 28 天合计，截止日比窗口早 3 天（GSC 数据延迟） |
+| sitemap URL | GSC Sitemaps API | Google 读到的 sitemap URL 数；脚本每次运行会重新提交 sitemap |
+| 百度推送 | 百度普通收录 API | 本次推送成功数 / 当日剩余额度；推 sitemap 里最新的 N 条 |
+
+API 拿不到的两个数每月手动记一次：GSC「索引 → 网页 → 已编入索引」和百度「数据统计 → 索引量」（百度没有读数据的 API）。
 
 `model_outbound_click` 的埋点在 `src/components/models/model-detail/outbound-link.tsx` 和 `src/components/models/models-workbench.tsx`，属性有 `tab`、`provider`、`model_or_item`、`is_affiliate`。
+
+#### 凭据（GitHub secrets）
+
+Key 的唯一来源是私有仓库 `HuiW86/ai-dotfiles` 里 age 加密的 `keys.env`（chezmoi 管理）。CI 只拿同步过去的 GitHub secrets，**age 私钥永远不进 CI**。
+
+| Secret | 用途 | 获取 |
+|--------|------|------|
+| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | 已有，复用 | — |
+| `UMAMI_API_KEY` | 读 Umami 数据 | Umami Cloud → 头像 → Settings → API keys → Create key |
+| `GSC_SERVICE_ACCOUNT_JSON` | 读 GSC、提交 sitemap | GCP 建服务账号并下载 JSON 密钥；启用 Google Search Console API；把服务账号邮箱加到 GSC「设置 → 用户和权限」，权限选「完整」。存成一行 base64（原始 JSON 也能用） |
+| `GSC_SITE_URL`（可选） | GSC 资源名 | 默认 `https://skillnav.dev/`；网域资源填 `sc-domain:skillnav.dev` |
+| `BAIDU_PUSH_TOKEN` | 百度推送 | 百度搜索资源平台 → 普通收录 → API 提交，接口地址里 `token=` 后面那串 |
+
+新增或轮换时：
+
+```bash
+# 1. 写进 keys.env（GSC 密钥先转成一行 base64：base64 -i key.json | tr -d '\n'）
+chezmoi edit ~/.config/sandbox-keys/keys.env   # 加 UMAMI_API_KEY= / GSC_SERVICE_ACCOUNT_JSON= / BAIDU_PUSH_TOKEN=
+chezmoi apply && rm key.json                    # 然后在 ai-dotfiles 里 commit + push
+
+# 2. 只把这几项同步到 skillnav 的 GitHub secrets（值走 stdin，不进 shell 历史）
+set -a; . ~/.config/sandbox-keys/keys.env; set +a
+for k in UMAMI_API_KEY GSC_SERVICE_ACCOUNT_JSON BAIDU_PUSH_TOKEN; do
+  v=$(printenv "$k") && printf %s "$v" | gh secret set "$k" -R skillnav-dev/skillnav
+done
+```
 
 #### 一次性检查（2026-12）
 
 ```
-[ ] 线上任意页面源码里有 cloud.umami.is/script.js 且 data-website-id 非空
-    （GitHub secret NEXT_PUBLIC_UMAMI_WEBSITE_ID 为空时 layout.tsx 不会输出脚本）
-[ ] Umami 实时页打开 skillnav.dev 后能看到自己这 1 个访客
-[ ] Umami 概览切到「最近 7 天」有数据
-[ ] 在 /models 点一个「官网」链接后，Umami 事件里出现 model_outbound_click
-[ ] GSC：资源 https://skillnav.dev 已验证 → 站点地图 → 提交 sitemap.xml → 状态「成功」
-[ ] 百度：站点管理添加 https://skillnav.dev（验证推荐 CNAME，在 Cloudflare DNS 加一条）
-    → 普通收录 → sitemap 提交 https://skillnav.dev/sitemap.xml
-    （若 sitemap 入口不可用，先用「手动提交」提交首页和 /models 等核心页）
-[ ] 填写下面的 12 月基线
+[ ] 线上页面源码里有 cloud.umami.is/script.js 且 data-website-id 非空
+[ ] 上面 secrets 配好后，手动运行一次 Traffic Baseline workflow，日志里没有 ⚠️
+[ ] 百度：站点管理添加并验证 https://skillnav.dev（推荐 CNAME，在 Cloudflare DNS 加一条）
+[ ] 手动记一次 GSC 已编入索引页数和百度索引量（下表）
 ```
 
-#### 12 月基线（2026-12）
+#### 月度手动项
 
-| 项 | 数值 | 备注 |
-|----|-----|------|
-| 记录日期 | 2026-12-__ | |
-| 最近 30 天访客 | | Umami |
-| 最近 30 天 PV | | Umami |
-| 最近 7 天访客 | | Umami，用于和周记录对齐 |
-| Google 已编入索引页数 | | GSC |
-| sitemap 提交 URL 数（Google 已发现） | | GSC 站点地图页 |
-| 百度索引量 | | 新站可能为 0 |
-| 最近 30 天推广点击 | | `is_affiliate = true` |
-| 最近 30 天非推广点击 | | `is_affiliate = false` |
-| Umami 采集开始日期 | | 若刚修好，写实际日期，30 天数据不完整要注明 |
+| 月份 | Google 已编入索引 | 百度索引量 | 备注 |
+|------|-----------------|-----------|------|
+| 2026-12 | | | 基线 |
 
-#### 周记录（每周一，取上周一到周日）
+#### 周记录（自动追加，第一行即 12 月基线）
 
-| 周 | 访客 | PV | Google 收录 | 百度索引 | 推广点击 | 非推广点击 | 当周上线 |
-|----|-----|----|-----------|---------|---------|-----------|---------|
-| 2026-W51 | | | | | | | |
+| 日期 | 7天访客 | 7天PV | 30天访客 | 30天PV | 推广点击 | 非推广点击 | G曝光页 | G点击 | G展示 | sitemap URL | 百度推送 |
+|------|--------|------|---------|-------|---------|-----------|--------|------|------|------------|---------|
+<!-- traffic-weekly:end -->
 
 ---
 
