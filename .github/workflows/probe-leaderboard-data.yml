@@ -3,7 +3,7 @@ name: Probe leaderboard data (temporary)
 on:
   push:
     branches: [feat/models-leaderboard]
-    paths: [".github/workflows/probe-leaderboard-data.yml"]
+    paths: [".github/workflows/probe-leaderboard-data.yml", "scripts/sync-leaderboard.mjs", "scripts/lib/leaderboard-*.mjs", "config/models-leaderboard.json"]
 
 permissions:
   contents: read
@@ -13,24 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Dump Epoch zip as base64
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Dump OpenRouter models
         run: |
-          curl -sSL -o b.zip https://epoch.ai/data/benchmark_data.zip
-          sha256sum b.zip
-          echo "BEGIN_EPOCH_B64"
-          base64 -w 8000 b.zip
-          echo "END_EPOCH_B64"
-      - name: Dump LMArena overall rows
+          curl -sS https://openrouter.ai/api/v1/models -o or.json
+          echo "BEGIN_OR_B64"; gzip -c or.json | base64 -w 8000; echo "END_OR_B64"
+      - name: Run leaderboard sync
         run: |
-          for cfg in text webdev; do
-            for off in 0 100 200 300 400; do
-              echo "BEGIN_ARENA $cfg $off"
-              curl -sS -G "https://datasets-server.huggingface.co/filter" \
-                --data-urlencode "dataset=lmarena-ai/leaderboard-dataset" \
-                --data-urlencode "config=$cfg" --data-urlencode "split=latest" \
-                --data-urlencode "where=\"category\"='overall'" \
-                --data-urlencode "offset=$off" --data-urlencode "length=100"
-              echo
-              echo "END_ARENA"
-            done
-          done
+          node scripts/sync-leaderboard.mjs --out /tmp/lb.json
+          echo "BEGIN_LB_B64"; gzip -c /tmp/lb.json | base64 -w 8000; echo "END_LB_B64"
