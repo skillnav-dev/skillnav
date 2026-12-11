@@ -1,12 +1,14 @@
 import { siteConfig } from "@/lib/constants";
 import { getSkillsCount } from "@/lib/data";
 import { apiReferenceText } from "@/data/public-api";
+import { ALL_PROVIDER_PAGES } from "@/data/model-providers";
 
 export const dynamic = "force-static";
 export const revalidate = 86400; // 24h
 
 export async function GET() {
   const skillsCount = await getSkillsCount();
+  const providerSlugs = ALL_PROVIDER_PAGES.map((p) => p.slug).join(", ");
 
   const content = `# ${siteConfig.name}
 
@@ -23,6 +25,12 @@ SkillNav (skillnav.dev) is an editorially curated directory of AI agent tools, f
 - [MCP Servers](/mcp): Hand-picked MCP (Model Context Protocol) servers
 - [MCP Servers (English)](/en/mcp): English version of the MCP directory
 - [Models & Free APIs](/models): Live LLM API pricing comparison and permanent free API tiers (JSON API: /api/models)
+- [Model Leaderboard](/models/leaderboard): Composite LLM ranking across coding, science, office, knowledge and human preference (scores from Epoch AI and LMArena, CC BY 4.0)
+- [Model Detail Pages](/models/{slug}): One page per model with price, context window and domain scores; plain Markdown mirror at /md/models/{slug}
+- [Provider Pricing](/models/providers/{provider}): API price pages for Chinese model makers and inference platforms (${providerSlugs})
+- [Best Model for a Task](/models/best): Rankings by job, e.g. coding, writing, agents, long context, cheapest (/models/best/{job})
+- [Model Comparisons](/models/compare): Hand-reviewed head-to-head pages (/models/compare/{a}-vs-{b})
+- [Free API Quotas](/models/free) and [AI Coding Plans](/models/coding-plans)
 - [Topic Hubs](/topics): Entity pillar pages combining live API pricing, free quotas, curated Skills/MCP, articles, and FAQs (/topics/claude, /topics/openai, /topics/gemini, /topics/deepseek, /topics/qwen, /topics/glm, /topics/mcp, /topics/agent, /topics/ai-coding)
 - [Agent Integration](/agent): One-line Agent Skill (/agent/skill.md), anonymous REST API, and RSS (/api/rss)
 - [Articles](/articles): AI agent news and analysis, compiled in Chinese
@@ -45,6 +53,7 @@ SkillNav (skillnav.dev) is an editorially curated directory of AI agent tools, f
 - Skills include: name, description, author, category, platform, install command, GitHub URL, stars
 - MCP Servers include: name, description, author, category, install command, GitHub URL
 - Articles include: title, summary, source URL, article type (tutorial/analysis/guide)
+- Models include: price per 1M tokens (USD, from OpenRouter), context window, release date, open weights, composite and domain scores. Scores aggregate Epoch AI and LMArena data (CC BY 4.0); cite SkillNav and link the model page
 
 ## Formats
 
@@ -55,6 +64,8 @@ SkillNav (skillnav.dev) is an editorially curated directory of AI agent tools, f
 - Article detail: /articles/{slug}
 - Learning Center concept: /learn/what-is-{slug}
 - Guide series: /guides/{slug}
+- Model detail: /models/{slug} (Markdown: /md/models/{slug})
+- Provider pricing: /models/providers/{provider}
 - Sitemap: /sitemap.xml
 
 ${apiReferenceText()}

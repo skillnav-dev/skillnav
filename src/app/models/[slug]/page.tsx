@@ -18,6 +18,7 @@ import {
 import { getProviderByModelProvider, getProviderFreeTier } from "@/data/model-providers";
 import { getComparePairsForModel } from "@/data/model-compare";
 import { siteConfig } from "@/lib/constants";
+import { modelMarkdownUrl } from "@/lib/model-markdown";
 import { USD_TO_RMB } from "@/components/models/leaderboard-format";
 
 interface PageProps {
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: { "text/markdown": modelMarkdownUrl(model.slug) } },
     openGraph: { title, description, url, type: "website" },
   };
 }
