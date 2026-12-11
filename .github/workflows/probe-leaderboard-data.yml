@@ -13,18 +13,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Epoch AI benchmark zip
+      - name: Dump Epoch zip as base64
         run: |
-          set -x
           curl -sSL -o b.zip https://epoch.ai/data/benchmark_data.zip
-          ls -la b.zip
-          mkdir epoch && cd epoch && unzip -q ../b.zip && find . -type f | head -200
-          for f in $(find . -name '*.csv' | head -120); do echo "=== $f ($(wc -l < "$f") lines)"; head -c 1500 "$f" | head -4; echo; done
-      - name: LMArena via datasets-server
+          sha256sum b.zip
+          echo "BEGIN_EPOCH_B64"
+          base64 -w 8000 b.zip
+          echo "END_EPOCH_B64"
+      - name: Dump LMArena overall rows
         run: |
-          curl -sS "https://datasets-server.huggingface.co/splits?dataset=lmarena-ai/leaderboard-dataset" | head -c 3000; echo
           for cfg in text webdev; do
-            echo "=== $cfg"
-            curl -sS "https://datasets-server.huggingface.co/size?dataset=lmarena-ai/leaderboard-dataset&config=$cfg" | head -c 800; echo
-            curl -sS "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai/leaderboard-dataset&config=$cfg&split=latest&offset=0&length=5" | head -c 3000; echo
+            for off in 0 100 200 300 400; do
+              echo "BEGIN_ARENA $cfg $off"
+              curl -sS -G "https://datasets-server.huggingface.co/filter" \
+                --data-urlencode "dataset=lmarena-ai/leaderboard-dataset" \
+                --data-urlencode "config=$cfg" --data-urlencode "split=latest" \
+                --data-urlencode "where=\"category\"='overall'" \
+                --data-urlencode "offset=$off" --data-urlencode "length=100"
+              echo
+              echo "END_ARENA"
+            done
           done
