@@ -5,6 +5,7 @@ import { LeaderboardBoard } from "@/components/models/leaderboard-board";
 import { LeaderboardMethod } from "@/components/models/leaderboard-method";
 import type { LeaderboardData } from "@/components/models/leaderboard-types";
 import leaderboardJson from "@/data/models-leaderboard.json";
+import { getLeaderboardSlugMap } from "@/data/model-catalog";
 
 // Data is bundled at build time; the daily sync commits new JSON and redeploys.
 export const revalidate = 86400;
@@ -47,7 +48,7 @@ export default function ModelsLeaderboardPage() {
           </Link>
         </div>
         <div className="space-y-10">
-          <LeaderboardBoard data={data} />
+          <LeaderboardBoard data={data} detailSlugs={getLeaderboardSlugMap()} />
           <LeaderboardMethod data={data} />
         </div>
       </div>

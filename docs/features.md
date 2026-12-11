@@ -28,6 +28,8 @@
 | GH-01 | GitHub 开源导航页 | shipped | AI Agent 生态项目导航 |
 | GROK-01 | Grok Bot 栏目 | shipped | `/grok-bot` 静态精选页（xAI 桌面 Agent）：速览、核心能力、上手步骤、落地场景、与 Skills/MCP 定位对比、教程、FAQ。数据在 `src/data/grok-bot.ts` |
 | HN-01 | HN 灵感站导航 | shipped | `/hackeragain` 外链导航页：按品类筛选（视频/书/论文/电影/游戏/地点/工具/产品/播客/维基/目录/评测/博客/代码库）+ 搜索，34 个站点，含 HackerTV、HackerBlogs、hnrepos、HackerPapers、HackerGames、HackerEverything、HackerShow、Hacker Living、HackTok、Y Recombinator、Still Working On It 等。数据在 `src/data/hackeragain-sites.ts`，条目按筛选按钮的品类顺序排列 |
+| MOD-01 | 模型详情页 | shipped | `/models/[slug]`：价格表和综合榜合并成一份目录（`src/data/model-catalog.ts`），每个模型一页，含价格（美元+人民币折算）、上下文、分领域评测原始成绩、其它计费方式、调用入口、同厂商与排名相近模型、FAQ JSON-LD。数据随每日模型同步重建，进 sitemap |
+| MOD-02 | 国产厂商 API 价格页 + 推广链接说明 | shipped | `/models/providers/[provider]`（DeepSeek / 通义千问 / 智谱 GLM / Kimi / MiniMax，配置在 `src/data/model-providers.ts`），开通入口复用 `free-tokens.ts` 的推广链接，标「推广」并带 `rel="sponsored"`；外链点击上报 Umami `model_outbound_click`。`/about/affiliate` 说明推广链接规则 |
 
 ## 运营系统
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import {
   ModelsWorkbench,
@@ -6,6 +7,8 @@ import {
 } from "@/components/models/models-workbench";
 import modelsPricingData from "@/data/models-pricing.json";
 import { getFreeTokenItems } from "@/data/free-tokens";
+import { getDetailSlugMap } from "@/data/model-catalog";
+import { CN_MODEL_PROVIDERS } from "@/data/model-providers";
 
 export const metadata: Metadata = {
   title: "模型价格与免费额度",
@@ -30,11 +33,24 @@ export default function ModelsPage() {
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">
             模型价格与免费额度
           </h1>
+          <nav className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+            <span>国产模型 API 价格：</span>
+            {CN_MODEL_PROVIDERS.map((p) => (
+              <Link
+                key={p.slug}
+                href={`/models/providers/${p.slug}`}
+                className="text-foreground underline-offset-4 hover:underline"
+              >
+                {p.shortName}
+              </Link>
+            ))}
+          </nav>
         </div>
         <ModelsWorkbench
           models={models}
           updatedAt={modelsPricingData.updatedAt}
           freeItems={freeItems}
+          detailSlugs={getDetailSlugMap()}
         />
       </div>
     </>

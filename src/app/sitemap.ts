@@ -9,6 +9,8 @@ import {
 import { LEARN_CONCEPTS } from "@/data/learn";
 import { SERIES_META } from "@/data/series";
 import { TOPICS } from "@/data/topics";
+import { getModelCatalog } from "@/data/model-catalog";
+import { CN_MODEL_PROVIDERS } from "@/data/model-providers";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [skills, articles, mcpServers, weeklies] = await Promise.all([
@@ -54,6 +56,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 0.9,
     },
+    ...CN_MODEL_PROVIDERS.map((p) => ({
+      url: `${siteConfig.url}/models/providers/${p.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "daily" as const,
+      priority: 0.8,
+    })),
+    ...getModelCatalog().map((m) => ({
+      url: `${siteConfig.url}/models/${m.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    })),
     {
       url: `${siteConfig.url}/agent`,
       lastModified: new Date(),

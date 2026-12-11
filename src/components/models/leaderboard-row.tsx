@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type {
@@ -26,6 +27,7 @@ interface LeaderboardRowProps {
   domains: LeaderboardDomain[];
   benchmarks: LeaderboardBenchmark[];
   totalBenchmarks: number;
+  detailSlug?: string;
 }
 
 export function LeaderboardRow({
@@ -38,6 +40,7 @@ export function LeaderboardRow({
   domains,
   benchmarks,
   totalBenchmarks,
+  detailSlug,
 }: LeaderboardRowProps) {
   const rawById = new Map(model.evals.map((e) => [e.id, e.raw]));
   const Chevron = expanded ? ChevronDown : ChevronRight;
@@ -109,11 +112,21 @@ export function LeaderboardRow({
                 </div>
               ))}
             </div>
-            {model.price?.cacheRead != null && (
-              <p className="mt-3 text-xs text-muted-foreground">
-                缓存读取 {formatPrice(model.price.cacheRead, currency)} / 1M tokens
-              </p>
-            )}
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+              <span>
+                {model.price?.cacheRead != null &&
+                  `缓存读取 ${formatPrice(model.price.cacheRead, currency)} / 1M tokens`}
+              </span>
+              {detailSlug && (
+                <Link
+                  href={`/models/${detailSlug}`}
+                  onClick={(e) => e.stopPropagation()}
+                  className="text-foreground underline-offset-4 hover:underline"
+                >
+                  看 {model.name} 详情 →
+                </Link>
+              )}
+            </div>
           </td>
         </tr>
       )}

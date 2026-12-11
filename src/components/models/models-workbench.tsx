@@ -24,6 +24,8 @@ interface ModelsWorkbenchProps {
   models: ModelPricingItem[];
   updatedAt: string;
   freeItems: FreeTokenItem[];
+  /** OpenRouter id → /models/[slug] detail page slug */
+  detailSlugs?: Record<string, string>;
 }
 
 type TabKey = "pricing" | "free";
@@ -78,6 +80,7 @@ export function ModelsWorkbench({
   models,
   updatedAt,
   freeItems,
+  detailSlugs = {},
 }: ModelsWorkbenchProps) {
   const [tab, setTab] = useState<TabKey>("pricing");
   const [query, setQuery] = useState("");
@@ -307,7 +310,16 @@ export function ModelsWorkbench({
                   >
                     <td className="px-4 py-2.5">
                       <div className="font-medium text-foreground">
-                        {m.name}
+                        {detailSlugs[m.id] ? (
+                          <Link
+                            href={`/models/${detailSlugs[m.id]}`}
+                            className="underline-offset-4 hover:underline"
+                          >
+                            {m.name}
+                          </Link>
+                        ) : (
+                          m.name
+                        )}
                       </div>
                       <div className="font-mono text-xs text-muted-foreground">
                         {m.id}
@@ -488,7 +500,7 @@ export function ModelsWorkbench({
                         <a
                           href={item.url}
                           target="_blank"
-                          rel="noopener noreferrer"
+                          rel={item.isAffiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"}
                           onClick={() =>
                             trackEvent("model_outbound_click", {
                               tab: "free",
