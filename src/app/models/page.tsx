@@ -45,6 +45,10 @@ export default function ModelsPage() {
               </Link>
             ))}
             <span aria-hidden>·</span>
+            <Link href="/models/free" className="text-foreground underline-offset-4 hover:underline">
+              免费 API 额度汇总
+            </Link>
+            <span aria-hidden>·</span>
             <Link href="/models/coding-plans" className="text-foreground underline-offset-4 hover:underline">
               编程套餐对比
             </Link>
