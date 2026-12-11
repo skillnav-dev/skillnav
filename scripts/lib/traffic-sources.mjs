@@ -4,7 +4,7 @@
  *
  * - Cloudflare Web Analytics via GraphQL (free; Umami Cloud's API needs a paid plan)
  * - Supabase outbound_clicks table (written by /api/track/click)
- * - Google Search Console API: service account JWT (no googleapis dependency)
+ * - Google Search Console API: OAuth refresh token or service account JWT (no googleapis dependency)
  * - Baidu 普通收录 API push: data.zz.baidu.com (write-only, Baidu has no read API)
  */
 
@@ -72,14 +72,31 @@ export async function outboundClickSplit({ supabaseUrl, serviceKey, event, start
 
 // ---------- Google Search Console ----------
 
-// Accepts the key file as raw JSON or base64 (single line, easier to keep in a .env file).
-function parseServiceAccount(value) {
+// Accepts raw JSON or base64 (single line, easier to keep in a .env file).
+function parseCredential(value) {
   const raw = value.trim().startsWith("{") ? value : Buffer.from(value, "base64").toString("utf8");
   return JSON.parse(raw);
 }
 
-async function googleAccessToken(serviceAccountJson) {
-  const sa = parseServiceAccount(serviceAccountJson);
+/**
+ * Two credential shapes:
+ * - OAuth user token { client_id, client_secret, refresh_token } from scripts/gsc-auth.mjs
+ *   (used because new service accounts cannot be added to Search Console since 2026-04)
+ * - Service account key file { client_email, private_key }
+ */
+async function googleAccessToken(credentialJson) {
+  const cred = parseCredential(credentialJson);
+  if (cred.refresh_token) {
+    const body = new URLSearchParams({
+      grant_type: "refresh_token",
+      client_id: cred.client_id,
+      client_secret: cred.client_secret,
+      refresh_token: cred.refresh_token,
+    });
+    const data = await getJson(GOOGLE_TOKEN_URL, { method: "POST", body });
+    return data.access_token;
+  }
+  const sa = cred;
   const now = Math.floor(Date.now() / 1000);
   const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
   const unsigned = `${b64({ alg: "RS256", typ: "JWT" })}.${b64({
@@ -103,8 +120,8 @@ async function googleAccessToken(serviceAccountJson) {
  * The API no longer reports indexed page counts, so "pages with impressions"
  * over the window is the proxy; the exact indexed count stays a manual read.
  */
-export async function gscReport({ serviceAccountJson, siteUrl, sitemapUrl, startDate, endDate, submit }) {
-  const token = await googleAccessToken(serviceAccountJson);
+export async function gscReport({ credentialJson, siteUrl, sitemapUrl, startDate, endDate, submit }) {
+  const token = await googleAccessToken(credentialJson);
   const headers = { Authorization: `Bearer ${token}` };
   const site = encodeURIComponent(siteUrl);
   const feed = encodeURIComponent(sitemapUrl);
