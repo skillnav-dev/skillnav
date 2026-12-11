@@ -36,6 +36,7 @@ export const footerLinks = {
     links: [
       { title: "Skills 导航", href: "/skills" },
       { title: "MCP 导航", href: "/mcp" },
+      { title: "装机包", href: "/packs" },
       { title: "模型价格与免费额度", href: "/models" },
       { title: "AI 专题中枢", href: "/topics" },
       { title: "Grok Bot", href: "/grok-bot" },
