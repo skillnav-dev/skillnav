@@ -1,4 +1,4 @@
-import { createServerClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/data/admin";
 import { requireAdmin } from "@/lib/admin-auth";
 import { notFound } from "next/navigation";
 import type { DailyBriefRow, BriefPublicationRow } from "@/lib/supabase/types";
@@ -13,7 +13,7 @@ export default async function DailyBriefDetailPage({
 }) {
   await requireAdmin();
   const { id } = await params;
-  const supabase = await createServerClient();
+  const supabase = createAdminClient();
 
   const { data: briefRaw } = await supabase
     .from("daily_briefs" as "skills")

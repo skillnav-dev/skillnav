@@ -1,4 +1,4 @@
-import { createServerClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/data/admin";
 import { requireAdmin } from "@/lib/admin-auth";
 import type { DailyBriefRow, BriefPublicationRow } from "@/lib/supabase/types";
 import Link from "next/link";
@@ -22,7 +22,7 @@ const channelEmoji: Record<string, string> = {
 
 export default async function DailyBriefsPage() {
   await requireAdmin();
-  const supabase = await createServerClient();
+  const supabase = createAdminClient();
 
   // Fetch recent briefs with publication status
   const { data: briefsRaw } = await supabase

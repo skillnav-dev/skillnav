@@ -1,4 +1,4 @@
-import { createServerClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/data/admin";
 import { isAdmin } from "@/lib/admin-auth";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -18,7 +18,7 @@ export async function PATCH(
     return NextResponse.json({ error: "content_md must be a non-empty string" }, { status: 400 });
   }
 
-  const supabase = await createServerClient();
+  const supabase = createAdminClient();
 
   const { error } = await supabase
     .from("daily_briefs" as "skills")
