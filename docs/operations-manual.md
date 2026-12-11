@@ -211,7 +211,7 @@ node scripts/govern-skills.mjs --apply                          # 应用治理�
 ```bash
 node scripts/sync-mcp-servers.mjs --dry-run                    # 预览
 node scripts/govern-mcp-servers.mjs --audit                     # 治理审计
-node scripts/govern-mcp-servers.mjs --apply                     # 应用规则
+node scripts/govern-mcp-servers.mjs --apply                     # 回填 tools_count + 隐藏垃圾条目（不会发布，发布只走白名单，ADR-009）
 ```
 
 **编辑字段保护**: 同步时会剥离 `status`、`quality_tier`、`editor_comment_zh`，防止覆盖人工编辑。
