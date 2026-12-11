@@ -1,4 +1,4 @@
-import { createServerClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/data/admin";
 import { isAdmin } from "@/lib/admin-auth";
 import { NextResponse } from "next/server";
 
@@ -12,7 +12,7 @@ export async function POST(
   }
 
   const { id } = await params;
-  const supabase = await createServerClient();
+  const supabase = createAdminClient();
 
   const { error, count } = await supabase
     .from("daily_briefs" as "skills")
