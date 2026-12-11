@@ -1,88 +1,45 @@
 import { getFreeTokenItems, type FreeTokenItem } from "./free-tokens";
+import { getModelCatalog, getModelsByProvider, type CatalogModel } from "./model-catalog";
+import { CN_MODEL_PROVIDERS, MODEL_HOSTS } from "./model-provider-list";
+
+export { CN_MODEL_PROVIDERS, MODEL_HOSTS };
 
 /**
- * Chinese model makers that get a /models/providers/[slug] price page.
- * `providerSlug` matches the OpenRouter prefix used in models-pricing.json;
+ * One /models/providers/[slug] price page: either a model maker or an
+ * inference platform ("host") that resells several makers' models.
  * `freeTokenId` points at the matching row in free-tokens.ts (which carries
  * the affiliate URL, if any).
  */
 export interface ModelProvider {
   slug: string;
-  providerSlug: string;
+  kind: "maker" | "host";
+  /** Maker only: OpenRouter prefix used in models-pricing.json */
+  providerSlug?: string;
+  /** Host only: maker prefixes whose catalog models the platform serves */
+  hostedProviders?: string[];
+  /** Host only: list open-weight models only */
+  openWeightsOnly?: boolean;
   name: string;
   shortName: string;
   platform: string;
   intro: string;
+  /** Who this platform suits, one sentence */
+  fit: string;
+  /** Who should look elsewhere, one sentence */
+  notFit: string;
   officialPricingUrl: string;
   consoleUrl: string;
   freeTokenId?: string;
 }
 
-export const CN_MODEL_PROVIDERS: ModelProvider[] = [
-  {
-    slug: "deepseek",
-    providerSlug: "deepseek",
-    name: "DeepSeek（深度求索）",
-    shortName: "DeepSeek",
-    platform: "DeepSeek 开放平台",
-    intro:
-      "DeepSeek 以低价和开放权重出名，官方 API 按量计费、缓存命中价格很低，适合大批量调用和编程场景。",
-    officialPricingUrl: "https://api-docs.deepseek.com/quick_start/pricing",
-    consoleUrl: "https://platform.deepseek.com/",
-    freeTokenId: "deepseek-official",
-  },
-  {
-    slug: "qwen",
-    providerSlug: "qwen",
-    name: "通义千问（阿里云百炼）",
-    shortName: "通义千问",
-    platform: "阿里云百炼",
-    intro:
-      "通义千问是阿里的大模型系列，官方 API 在阿里云百炼开通，新开通的模型通常带免费试用额度，开源版本也能在各家平台调用。",
-    officialPricingUrl: "https://help.aliyun.com/zh/model-studio/models",
-    consoleUrl: "https://bailian.console.aliyun.com/",
-    freeTokenId: "aliyun-bailian",
-  },
-  {
-    slug: "zhipu",
-    providerSlug: "z-ai",
-    name: "智谱 GLM（BigModel）",
-    shortName: "智谱 GLM",
-    platform: "智谱 BigModel 开放平台",
-    intro:
-      "智谱的 GLM 系列覆盖旗舰到 Flash 轻量版，官方平台有长期免费的 Flash 模型，适合先免费试再按量付费。",
-    officialPricingUrl: "https://open.bigmodel.cn/pricing",
-    consoleUrl: "https://open.bigmodel.cn/",
-    freeTokenId: "z-ai-zhipu-ai",
-  },
-  {
-    slug: "kimi",
-    providerSlug: "moonshotai",
-    name: "Kimi（月之暗面）",
-    shortName: "Kimi",
-    platform: "Moonshot AI 开放平台",
-    intro:
-      "Kimi 是月之暗面的大模型系列，长上下文和编程能力是主要卖点，官方 API 在 Moonshot 开放平台按量计费。",
-    officialPricingUrl: "https://platform.moonshot.cn/docs/pricing/chat",
-    consoleUrl: "https://platform.moonshot.cn/",
-  },
-  {
-    slug: "minimax",
-    providerSlug: "minimax",
-    name: "MiniMax",
-    shortName: "MiniMax",
-    platform: "MiniMax 开放平台",
-    intro:
-      "MiniMax 的 M 系列主打超长上下文和较低单价，官方 API 在 MiniMax 开放平台按量计费。",
-    officialPricingUrl: "https://platform.minimaxi.com/document/Price",
-    consoleUrl: "https://platform.minimaxi.com/",
-  },
-];
+/** Every provider page: makers first, then inference platforms. */
+export const ALL_PROVIDER_PAGES: ModelProvider[] = [...CN_MODEL_PROVIDERS, ...MODEL_HOSTS];
 
 export function getModelProvider(slug: string): ModelProvider | null {
-  return CN_MODEL_PROVIDERS.find((p) => p.slug === slug) ?? null;
+  return ALL_PROVIDER_PAGES.find((p) => p.slug === slug) ?? null;
 }
 
+/** Maker page for a model's OpenRouter prefix (hosts are never returned). */
 export function getProviderByModelProvider(providerSlug: string): ModelProvider | null {
   return CN_MODEL_PROVIDERS.find((p) => p.providerSlug === providerSlug) ?? null;
 }
@@ -91,4 +48,24 @@ export function getProviderByModelProvider(providerSlug: string): ModelProvider 
 export function getProviderFreeTier(provider: ModelProvider): FreeTokenItem | null {
   if (!provider.freeTokenId) return null;
   return getFreeTokenItems().find((item) => item.id === provider.freeTokenId) ?? null;
+}
+
+const HOST_TABLE_LIMIT = 30;
+
+/**
+ * Models shown in a provider page's price table. Makers list their own
+ * lineup; hosts list priced models from the makers they serve, best-ranked
+ * first, capped so the page stays readable.
+ */
+export function getProviderPageModels(provider: ModelProvider): CatalogModel[] {
+  if (provider.kind === "maker") {
+    return provider.providerSlug ? getModelsByProvider(provider.providerSlug) : [];
+  }
+  const hosted = new Set(provider.hostedProviders ?? []);
+  const rank = (m: CatalogModel) => m.leaderboard?.rank ?? Number.MAX_SAFE_INTEGER;
+  return getModelCatalog()
+    .filter((m) => hosted.has(m.providerSlug) && m.pricing && !m.pricing.isFree)
+    .filter((m) => !provider.openWeightsOnly || m.isOpen === true)
+    .sort((a, b) => rank(a) - rank(b) || a.pricing!.prompt - b.pricing!.prompt)
+    .slice(0, HOST_TABLE_LIMIT);
 }

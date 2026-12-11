@@ -11,7 +11,7 @@ import { LEARN_CONCEPTS } from "@/data/learn";
 import { SERIES_META } from "@/data/series";
 import { TOPICS } from "@/data/topics";
 import { getModelCatalog } from "@/data/model-catalog";
-import { CN_MODEL_PROVIDERS } from "@/data/model-providers";
+import { ALL_PROVIDER_PAGES } from "@/data/model-providers";
 import { BEST_JOBS } from "@/data/model-best-for";
 import { getComparePairs } from "@/data/model-compare";
 
@@ -95,7 +95,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.7,
     })),
-    ...CN_MODEL_PROVIDERS.map((p) => ({
+    ...ALL_PROVIDER_PAGES.map((p) => ({
       url: `${siteConfig.url}/models/providers/${p.slug}`,
       lastModified: new Date(),
       changeFrequency: "daily" as const,

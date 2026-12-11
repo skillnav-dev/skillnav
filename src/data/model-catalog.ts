@@ -65,9 +65,25 @@ const ORG_BY_PROVIDER: Record<string, string> = {
   deepseek: "DeepSeek",
   moonshotai: "Moonshot",
   minimax: "MiniMax",
+  "bytedance-seed": "ByteDance Seed",
+  baidu: "Baidu",
+  tencent: "Tencent",
+  stepfun: "StepFun",
+  xiaomi: "Xiaomi Corp",
 };
 
-const CHINESE_PROVIDERS = new Set(["qwen", "z-ai", "deepseek", "moonshotai", "minimax", "xiaomi"]);
+const CHINESE_PROVIDERS = new Set([
+  "qwen",
+  "z-ai",
+  "deepseek",
+  "moonshotai",
+  "minimax",
+  "xiaomi",
+  "bytedance-seed",
+  "baidu",
+  "tencent",
+  "stepfun",
+]);
 
 // Slugs taken by static routes under /models.
 const RESERVED_SLUGS = new Set(["leaderboard", "providers", "compare", "best"]);
@@ -97,7 +113,8 @@ function toPricing(row: PricingRow): CatalogPricing {
 function providerFromId(id: string | undefined, organization: string): string {
   if (id?.includes("/")) {
     const prefix = id.split("/")[0];
-    return prefix === "meta" ? "meta-llama" : prefix;
+    if (prefix === "meta") return "meta-llama";
+    return prefix === "stepfun-ai" ? "stepfun" : prefix;
   }
   const hit = Object.entries(ORG_BY_PROVIDER).find(([, org]) => org === organization);
   return hit ? hit[0] : modelSlug(organization);
