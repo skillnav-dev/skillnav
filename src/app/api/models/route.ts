@@ -1,6 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import modelsPricingData from "@/data/models-pricing.json";
 import { getFreeTokenItems } from "@/data/free-tokens";
+import { getDetailSlugMap } from "@/data/model-catalog";
+import {
+  MODEL_DATA_ATTRIBUTION,
+  MODEL_DATA_SOURCES,
+  modelMarkdownUrl,
+  modelPageUrl,
+} from "@/lib/model-markdown";
+
+const ATTRIBUTION = { attribution: MODEL_DATA_ATTRIBUTION, sources: MODEL_DATA_SOURCES };
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -19,7 +28,11 @@ export async function GET(request: NextRequest) {
   const q = (searchParams.get("q") || "").trim().toLowerCase();
   const freeOnly = searchParams.get("free") === "true";
 
-  const rawModels = modelsPricingData.models ?? [];
+  const slugMap = getDetailSlugMap();
+  const rawModels = (modelsPricingData.models ?? []).map((m) => {
+    const slug = slugMap[m.id];
+    return slug ? { ...m, pageUrl: modelPageUrl(slug), markdownUrl: modelMarkdownUrl(slug) } : m;
+  });
   const filteredModels = rawModels.filter((m) => {
     if (freeOnly && !m.isFree) return false;
     if (
@@ -70,6 +83,7 @@ export async function GET(request: NextRequest) {
       {
         updatedAt: modelsPricingData.updatedAt,
         source: modelsPricingData.source,
+        ...ATTRIBUTION,
         count: filteredModels.length,
         models: filteredModels,
       },
@@ -81,6 +95,7 @@ export async function GET(request: NextRequest) {
     {
       updatedAt: modelsPricingData.updatedAt,
       source: modelsPricingData.source,
+      ...ATTRIBUTION,
       modelsCount: filteredModels.length,
       freeTokensCount: filteredFree.length,
       models: filteredModels,
