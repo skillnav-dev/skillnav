@@ -35,7 +35,15 @@ const PROVIDER_META = {
   "z-ai": { label: "Zhipu", url: "https://open.bigmodel.cn/pricing" },
   moonshotai: { label: "Moonshot", url: "https://platform.moonshot.cn/docs/pricing/chat" },
   minimax: { label: "MiniMax", url: "https://platform.minimaxi.com/document/Price" },
+  "bytedance-seed": { label: "ByteDance Seed", url: "https://www.volcengine.com/product/ark" },
+  baidu: { label: "Baidu", url: "https://cloud.baidu.com/product/wenxinworkshop" },
+  tencent: { label: "Tencent", url: "https://cloud.tencent.com/product/hunyuan" },
+  stepfun: { label: "StepFun", url: "https://platform.stepfun.com/" },
+  xiaomi: { label: "Xiaomi", url: "https://mimo.mi.com/docs/en-US/news/previous-news/billing" },
 };
+
+// OpenRouter has listed some makers under more than one prefix.
+const PROVIDER_ALIASES = { "stepfun-ai": "stepfun" };
 
 const SKIP_SUFFIXES = [":extended", ":nitro", ":floor", ":online", ":beta", ":exacto"];
 const MAX_PER_PROVIDER = 10;
@@ -98,7 +106,8 @@ async function fetchModels() {
     if (!id.includes("/")) continue;
     if (SKIP_SUFFIXES.some((s) => id.endsWith(s))) continue;
 
-    const [providerSlug] = id.split("/");
+    const [rawPrefix] = id.split("/");
+    const providerSlug = PROVIDER_ALIASES[rawPrefix] ?? rawPrefix;
     const meta = PROVIDER_META[providerSlug];
     if (!meta) continue;
 

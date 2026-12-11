@@ -1,0 +1,206 @@
+import type { ModelProvider } from "./model-providers";
+
+/**
+ * Chinese model makers with a /models/providers/[slug] price page.
+ * `providerSlug` must match the OpenRouter prefix kept by scripts/sync-models.mjs.
+ */
+export const CN_MODEL_PROVIDERS: ModelProvider[] = [
+  {
+    slug: "deepseek",
+    kind: "maker",
+    providerSlug: "deepseek",
+    name: "DeepSeek（深度求索）",
+    shortName: "DeepSeek",
+    platform: "DeepSeek 开放平台",
+    intro:
+      "DeepSeek 以低价和开放权重出名，官方 API 按量计费、缓存命中价格很低，适合大批量调用和编程场景。",
+    fit: "调用量大、对单价敏感的团队；重复前缀多、能吃到缓存价的批处理和编程 Agent。",
+    notFit: "要多模态（看图、语音）或要官方常驻免费额度的人。",
+    officialPricingUrl: "https://api-docs.deepseek.com/quick_start/pricing",
+    consoleUrl: "https://platform.deepseek.com/",
+    freeTokenId: "deepseek-official",
+  },
+  {
+    slug: "qwen",
+    kind: "maker",
+    providerSlug: "qwen",
+    name: "通义千问（阿里云百炼）",
+    shortName: "通义千问",
+    platform: "阿里云百炼",
+    intro:
+      "通义千问是阿里的大模型系列，官方 API 在阿里云百炼开通，新开通的模型通常带免费试用额度，开源版本也能在各家平台调用。",
+    fit: "想先免费试再付费、需要从旗舰到小模型一整套选择，或已经在用阿里云的团队。",
+    notFit: "不想做实名认证、只想用一个海外账号调用全部模型的人。",
+    officialPricingUrl: "https://help.aliyun.com/zh/model-studio/models",
+    consoleUrl: "https://bailian.console.aliyun.com/",
+    freeTokenId: "aliyun-bailian",
+  },
+  {
+    slug: "zhipu",
+    kind: "maker",
+    providerSlug: "z-ai",
+    name: "智谱 GLM（BigModel）",
+    shortName: "智谱 GLM",
+    platform: "智谱 BigModel 开放平台",
+    intro:
+      "智谱的 GLM 系列覆盖旗舰到 Flash 轻量版，官方平台有长期免费的 Flash 模型，适合先免费试再按量付费。",
+    fit: "想要长期免费的轻量模型做原型，或在找编程套餐的国产替代的人。",
+    notFit: "只看综合榜最高分、预算不敏感的人，海外旗舰通常更强。",
+    officialPricingUrl: "https://open.bigmodel.cn/pricing",
+    consoleUrl: "https://open.bigmodel.cn/",
+    freeTokenId: "z-ai-zhipu-ai",
+  },
+  {
+    slug: "kimi",
+    kind: "maker",
+    providerSlug: "moonshotai",
+    name: "Kimi（月之暗面）",
+    shortName: "Kimi",
+    platform: "Moonshot AI 开放平台",
+    intro:
+      "Kimi 是月之暗面的大模型系列，长上下文和编程能力是主要卖点，官方 API 在 Moonshot 开放平台按量计费。",
+    fit: "要读长文档、做编程 Agent，并且希望用国产模型的人。",
+    notFit: "要最低单价的大批量调用，DeepSeek 和各家 Flash 版通常更便宜。",
+    officialPricingUrl: "https://platform.moonshot.cn/docs/pricing/chat",
+    consoleUrl: "https://platform.moonshot.cn/",
+  },
+  {
+    slug: "minimax",
+    kind: "maker",
+    providerSlug: "minimax",
+    name: "MiniMax",
+    shortName: "MiniMax",
+    platform: "MiniMax 开放平台",
+    intro:
+      "MiniMax 的 M 系列主打超长上下文和较低单价，官方 API 在 MiniMax 开放平台按量计费。",
+    fit: "要超长上下文、又在意单价的场景，比如长文档问答和代码库级分析。",
+    notFit: "要现成免费额度先试用的人，官方没有常驻免费层。",
+    officialPricingUrl: "https://platform.minimaxi.com/document/Price",
+    consoleUrl: "https://platform.minimaxi.com/",
+  },
+  {
+    slug: "doubao",
+    kind: "maker",
+    providerSlug: "bytedance-seed",
+    name: "豆包（字节跳动 Seed）",
+    shortName: "豆包",
+    platform: "火山方舟",
+    intro:
+      "豆包是字节跳动 Seed 团队的大模型系列，官方 API 在火山引擎的火山方舟开通，方舟上也托管 DeepSeek、Kimi 等第三方模型。",
+    fit: "要高并发、低单价的国内调用，或想在一个平台同时用豆包和多家托管模型的团队。",
+    notFit: "不想做实名认证、或只想用海外支付方式的人。",
+    officialPricingUrl: "https://www.volcengine.com/product/ark",
+    consoleUrl: "https://console.volcengine.com/ark",
+    freeTokenId: "volcengine-ark",
+  },
+  {
+    slug: "ernie",
+    kind: "maker",
+    providerSlug: "baidu",
+    name: "文心 ERNIE（百度千帆）",
+    shortName: "文心 ERNIE",
+    platform: "百度智能云千帆",
+    intro:
+      "文心 ERNIE 是百度的大模型系列，部分版本开放了权重，官方 API 在百度智能云千帆开通，千帆上也托管多家开源模型。",
+    fit: "已经在用百度智能云，或需要中文知识问答、想先用轻量免费模型试水的团队。",
+    notFit: "编程 Agent 场景，综合榜上编程分项通常不如头部国产模型。",
+    officialPricingUrl: "https://cloud.baidu.com/product/wenxinworkshop",
+    consoleUrl: "https://console.bce.baidu.com/qianfan/",
+    freeTokenId: "baidu-qianfan",
+  },
+  {
+    slug: "hunyuan",
+    kind: "maker",
+    providerSlug: "tencent",
+    name: "腾讯混元",
+    shortName: "腾讯混元",
+    platform: "腾讯云混元",
+    intro:
+      "混元是腾讯的大模型系列，官方 API 在腾讯云开通，混元 Lite 可以免费调用，部分版本开放了权重。",
+    fit: "已经在用腾讯云、或要接微信生态的团队；想先用免费的 Lite 版做原型的人。",
+    notFit: "只看综合榜分数选旗舰的人，混元的公开评测数据较少。",
+    officialPricingUrl: "https://cloud.tencent.com/product/hunyuan",
+    consoleUrl: "https://console.cloud.tencent.com/hunyuan",
+    freeTokenId: "tencent-hunyuan",
+  },
+  {
+    slug: "stepfun",
+    kind: "maker",
+    providerSlug: "stepfun",
+    name: "阶跃星辰 Step",
+    shortName: "阶跃星辰",
+    platform: "阶跃星辰开放平台",
+    intro:
+      "阶跃星辰的 Step 系列覆盖文本、多模态和推理模型，官方 API 在阶跃星辰开放平台按量计费。",
+    fit: "需要看图理解、多模态输入，又希望用国产模型的场景。",
+    notFit: "要大平台的配套服务（对象存储、数据库）一起开通的团队，云厂商平台更省事。",
+    officialPricingUrl: "https://platform.stepfun.com/",
+    consoleUrl: "https://platform.stepfun.com/",
+  },
+  {
+    slug: "mimo",
+    kind: "maker",
+    providerSlug: "xiaomi",
+    name: "小米 MiMo",
+    shortName: "小米 MiMo",
+    platform: "小米 MiMo 开放平台",
+    intro:
+      "MiMo 是小米的大模型系列，推理和编程是主要方向，部分版本开放了权重，官方 API 在小米 MiMo 开放平台按量计费。",
+    fit: "想试新一代国产推理和编程模型、并关注单价的人。",
+    notFit: "要成熟企业服务和长期稳定版本的团队，平台上线时间较短。",
+    officialPricingUrl: "https://mimo.mi.com/docs/en-US/news/previous-news/billing",
+    consoleUrl: "https://mimo.mi.com/",
+  },
+];
+
+/**
+ * Inference platforms that resell many makers' models. Their page lists the
+ * catalog models from `hostedProviders` instead of one maker's lineup.
+ */
+export const MODEL_HOSTS: ModelProvider[] = [
+  {
+    slug: "siliconflow",
+    kind: "host",
+    hostedProviders: ["deepseek", "qwen", "z-ai", "moonshotai", "minimax", "baidu", "tencent", "stepfun"],
+    openWeightsOnly: true,
+    name: "硅基流动（SiliconFlow）",
+    shortName: "硅基流动",
+    platform: "硅基流动 SiliconCloud",
+    intro:
+      "硅基流动是国内的推理平台，一个账号就能调用 DeepSeek、通义千问、GLM、Kimi 等开源模型，部分小模型长期免费，接口兼容 OpenAI。",
+    fit: "想用一个账号切换多家开源模型、或要长期免费的小模型做原型的开发者。",
+    notFit: "要用闭源旗舰（如 Claude、GPT）或某家厂商最新闭源版本的人，得去官方平台。",
+    officialPricingUrl: "https://siliconflow.cn/pricing",
+    consoleUrl: "https://cloud.siliconflow.cn/",
+    freeTokenId: "siliconflow",
+  },
+  {
+    slug: "openrouter",
+    kind: "host",
+    hostedProviders: [
+      "anthropic",
+      "openai",
+      "google",
+      "x-ai",
+      "deepseek",
+      "qwen",
+      "z-ai",
+      "moonshotai",
+      "minimax",
+      "bytedance-seed",
+      "xiaomi",
+      "mistralai",
+      "meta-llama",
+    ],
+    name: "OpenRouter",
+    shortName: "OpenRouter",
+    platform: "OpenRouter",
+    intro:
+      "OpenRouter 是海外的模型聚合平台，一个 Key 调用 Claude、GPT、Gemini 和主流国产模型，价格基本跟各家官方一致。本站的模型价格就来自 OpenRouter 公开 API。",
+    fit: "要同时用海外和国产模型、想一个账单管所有调用，或要 :free 免费模型做测试的人。",
+    notFit: "只能用人民币支付、或对数据出境有要求的团队，优先选国内平台。",
+    officialPricingUrl: "https://openrouter.ai/models",
+    consoleUrl: "https://openrouter.ai/",
+    freeTokenId: "openrouter",
+  },
+];

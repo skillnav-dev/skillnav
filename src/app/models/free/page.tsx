@@ -4,7 +4,7 @@ import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 import { BreadcrumbJsonLd, FAQJsonLd } from "@/components/shared/json-ld";
 import { FreeTierList } from "@/components/models/free-tier-list";
 import { getFreeTokenItems } from "@/data/free-tokens";
-import { CN_MODEL_PROVIDERS } from "@/data/model-providers";
+import { ALL_PROVIDER_PAGES } from "@/data/model-providers";
 import { siteConfig } from "@/lib/constants";
 
 export const revalidate = 86400;
@@ -66,7 +66,7 @@ export default function FreeTierPage() {
   const byId = new Map(items.map((item) => [item.id, item]));
   const picks = PICKS.map((p) => ({ ...p, item: byId.get(p.id) })).filter((p) => p.item);
   const providerPages: Record<string, string> = {};
-  for (const p of CN_MODEL_PROVIDERS) {
+  for (const p of ALL_PROVIDER_PAGES) {
     if (p.freeTokenId) providerPages[p.freeTokenId] = `/models/providers/${p.slug}`;
   }
   const domestic = items.filter((i) => i.region === "国内").length;
@@ -192,7 +192,7 @@ export default function FreeTierPage() {
               >
                 综合榜
               </Link>
-              {CN_MODEL_PROVIDERS.map((p) => (
+              {ALL_PROVIDER_PAGES.map((p) => (
                 <Link
                   key={p.slug}
                   href={`/models/providers/${p.slug}`}

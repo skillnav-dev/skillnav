@@ -4,13 +4,16 @@ import { notFound } from "next/navigation";
 import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { ProviderModelTable } from "@/components/models/provider-model-table";
-import { AffiliateBadge, OutboundLink } from "@/components/models/model-detail/outbound-link";
+import { ProviderAccess, ProviderFit } from "@/components/models/provider-access";
 import { USD_TO_RMB } from "@/components/models/leaderboard-format";
-import { catalogUpdatedAt, getModelsByProvider } from "@/data/model-catalog";
+import { catalogUpdatedAt } from "@/data/model-catalog";
 import {
+  ALL_PROVIDER_PAGES,
   CN_MODEL_PROVIDERS,
+  MODEL_HOSTS,
   getModelProvider,
   getProviderFreeTier,
+  getProviderPageModels,
 } from "@/data/model-providers";
 import { siteConfig } from "@/lib/constants";
 
@@ -22,16 +25,22 @@ export const revalidate = 86400;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return CN_MODEL_PROVIDERS.map((p) => ({ provider: p.slug }));
+  return ALL_PROVIDER_PAGES.map((p) => ({ provider: p.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { provider: slug } = await params;
   const provider = getModelProvider(slug);
   if (!provider) return {};
-  const count = getModelsByProvider(provider.providerSlug).length;
-  const title = `${provider.shortName} API 价格与免费额度（${count} 个模型）`;
-  const description = `${provider.name}全系列模型 API 输入输出单价、上下文窗口、综合评测分和免费额度对比，每日自动更新。`;
+  const count = getProviderPageModels(provider).length;
+  const title =
+    count > 0
+      ? `${provider.shortName} API 价格与免费额度（${count} 个模型）`
+      : `${provider.shortName} API 价格与免费额度`;
+  const description =
+    provider.kind === "host"
+      ? `${provider.name}上热门模型的 API 单价、上下文窗口、综合评测分和免费额度，适合谁、不适合谁，每日自动更新。`
+      : `${provider.name}全系列模型 API 输入输出单价、上下文窗口、综合评测分和免费额度对比，每日自动更新。`;
   const url = `${siteConfig.url}/models/providers/${provider.slug}`;
   return {
     title,
@@ -46,14 +55,16 @@ export default async function ProviderPage({ params }: PageProps) {
   const provider = getModelProvider(slug);
   if (!provider) notFound();
 
-  const models = getModelsByProvider(provider.providerSlug);
+  const isHost = provider.kind === "host";
+  const models = getProviderPageModels(provider);
   const priced = models.filter((m) => m.pricing && !m.pricing.isFree);
   const cheapest = [...priced].sort((a, b) => a.pricing!.prompt - b.pricing!.prompt)[0];
   const best = models
     .filter((m) => m.leaderboard?.rank)
     .sort((a, b) => a.leaderboard!.rank! - b.leaderboard!.rank!)[0];
   const freeTier = getProviderFreeTier(provider);
-  const others = CN_MODEL_PROVIDERS.filter((p) => p.slug !== provider.slug);
+  const otherMakers = CN_MODEL_PROVIDERS.filter((p) => p.slug !== provider.slug);
+  const otherHosts = MODEL_HOSTS.filter((p) => p.slug !== provider.slug);
 
   return (
     <>
@@ -78,81 +89,43 @@ export default async function ProviderPage({ params }: PageProps) {
           </h1>
           <p className="text-sm leading-relaxed text-muted-foreground">
             {provider.intro}
-            本页收录 {models.length} 个 {provider.shortName} 模型
+            {models.length > 0 && (isHost ? `本页列出平台上 ${models.length} 个热门模型` : `本页收录 ${models.length} 个 ${provider.shortName} 模型`)}
             {cheapest && `，最便宜的是 ${cheapest.name}`}
             {best && `，综合榜排名最高的是 ${best.name}（第 ${best.leaderboard!.rank} 名）`}。
           </p>
         </header>
 
         <div className="space-y-10">
-          <section className="space-y-3">
-            <h2 className="text-lg font-semibold text-foreground">怎么开通</h2>
-            <ul className="divide-y divide-border/40 rounded-lg border border-border/60 text-sm">
-              {freeTier && (
-                <li className="flex flex-wrap items-start justify-between gap-2 px-4 py-3">
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-1.5 text-foreground">
-                      {freeTier.provider}
-                      {freeTier.isAffiliate && <AffiliateBadge />}
-                      <span className="text-xs text-muted-foreground">{freeTier.quotaAmount}</span>
-                    </div>
-                    <p className="text-xs text-muted-foreground">{freeTier.quota}</p>
-                  </div>
-                  <OutboundLink
-                    href={freeTier.url}
-                    source="provider_page"
-                    provider={provider.slug}
-                    item={freeTier.id}
-                    isAffiliate={freeTier.isAffiliate}
-                  >
-                    去开通
-                  </OutboundLink>
-                </li>
-              )}
-              {!freeTier && (
-                <li className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
-                  <span className="text-foreground">{provider.platform}</span>
-                  <OutboundLink href={provider.consoleUrl} source="provider_page" provider={provider.slug} item="console">
-                    去开通
-                  </OutboundLink>
-                </li>
-              )}
-              <li className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
-                <span className="text-foreground">{provider.platform} 官方价格页</span>
-                <OutboundLink
-                  href={provider.officialPricingUrl}
-                  source="provider_page"
-                  provider={provider.slug}
-                  item="official_pricing"
-                >
-                  看官方价格
-                </OutboundLink>
-              </li>
-            </ul>
-            {freeTier?.isAffiliate && (
-              <p className="text-xs text-muted-foreground">
-                标「推广」的是推广链接，打开的是平台官方页面，你通过它开通我们可能拿到返佣，排名不受影响。
-                <Link href="/about/affiliate" className="pl-1 text-foreground underline-offset-4 hover:underline">
-                  推广链接说明
-                </Link>
-              </p>
-            )}
-          </section>
+          <ProviderFit provider={provider} />
+
+          <ProviderAccess provider={provider} freeTier={freeTier} />
 
           <section className="space-y-3">
-            <h2 className="text-lg font-semibold text-foreground">全部 {provider.shortName} 模型价格</h2>
-            <ProviderModelTable models={models} />
+            <h2 className="text-lg font-semibold text-foreground">
+              {isHost ? `${provider.shortName} 热门模型价格` : `全部 ${provider.shortName} 模型价格`}
+            </h2>
+            {models.length > 0 ? (
+              <ProviderModelTable models={models} />
+            ) : (
+              <p className="rounded-lg border border-dashed border-border/60 px-4 py-6 text-sm text-muted-foreground">
+                {provider.shortName} 的模型还没进每日价格同步，同步到之后会自动出现在这里。现在请先看官方价格页。
+              </p>
+            )}
             <p className="text-xs text-muted-foreground">
-              价格来自 OpenRouter 公开 API（美元，按 1 美元约 {USD_TO_RMB} 元折算），
+              {provider.slug === "openrouter"
+                ? "价格就是 OpenRouter 公开 API 的标价"
+                : "价格来自 OpenRouter 公开 API"}
+              （美元，按 1 美元约 {USD_TO_RMB} 元折算），
+              {isHost && provider.slug !== "openrouter" && "表中是同款开源模型的参考价，平台是否上架和实际价格以官方列表为准；"}
               {provider.platform} 官方人民币价格可能不同，以官方价格页为准。更新于{" "}
               <span className="font-mono tabular-nums">{catalogUpdatedAt.slice(0, 10)}</span>。
             </p>
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-base font-semibold text-foreground">其它国产模型价格</h2>
+            <h2 className="text-base font-semibold text-foreground">其它厂商和平台价格</h2>
             <div className="flex flex-wrap gap-2 text-sm">
-              {others.map((p) => (
+              {[...otherMakers, ...otherHosts].map((p) => (
                 <Link
                   key={p.slug}
                   href={`/models/providers/${p.slug}`}
