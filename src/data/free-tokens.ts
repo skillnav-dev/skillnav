@@ -15,6 +15,10 @@ export interface FreeTokenItem {
   url: string;
   baseUrl?: string;
   isAffiliate?: boolean;
+  /** Official (non-affiliate) page, kept when `url` is swapped for a referral link */
+  officialUrl?: string;
+  /** Where the row's data comes from (upstream list or our own check of the official page) */
+  dataSource?: string;
 }
 
 /**
@@ -305,14 +309,21 @@ export function getFreeTokenItems(): FreeTokenItem[] {
   const seen = new Set(upstream.map((item) => item.id));
 
   const merged = [
-    ...upstream,
-    ...EXTRA_FREE_TOKEN_ITEMS.filter((item) => !seen.has(item.id)),
+    ...upstream.map((item) => ({
+      ...item,
+      dataSource: syncedData.source ?? "mnfst/awesome-free-llm-apis",
+    })),
+    ...EXTRA_FREE_TOKEN_ITEMS.filter((item) => !seen.has(item.id)).map((item) => ({
+      ...item,
+      dataSource: "官方页面（SkillNav 核对）",
+    })),
   ].map((item) => {
+    const withOfficial = { ...item, officialUrl: item.url };
     const affiliateUrl = AFFILIATE_OVERRIDES[item.id];
     if (affiliateUrl) {
-      return { ...item, url: affiliateUrl, isAffiliate: true };
+      return { ...withOfficial, url: affiliateUrl, isAffiliate: true };
     }
-    return item;
+    return withOfficial;
   });
 
   merged.sort((a, b) => {

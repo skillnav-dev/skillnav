@@ -44,6 +44,10 @@ export default function ModelsPage() {
                 {p.shortName}
               </Link>
             ))}
+            <span aria-hidden>·</span>
+            <Link href="/models/free" className="text-foreground underline-offset-4 hover:underline">
+              免费 API 额度汇总
+            </Link>
           </nav>
         </div>
         <ModelsWorkbench
