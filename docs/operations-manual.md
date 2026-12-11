@@ -460,6 +460,8 @@ mkdir -p ~/.claude/skills/skillnav && curl -sL \
 [ ] 看 7.5 周记录是否自动追加了新行
 ```
 
+**定时复盘（Claude 定时任务，读仓库数据，在项目里发报告）**：每周一 10:00 周检（读 §7.5 新行 + `docs/ops-data/traffic-detail/` 最新一份 + 近 7 天工作流失败），每月 1 日 10:00 月度复盘（4 周趋势、热门页与点击、#52 路线图进度、下月 3 件事）。第一指标是 PV/访问（2026-12 基线 ≈1.02，基本是单页访问）。
+
 ### 7.5 流量基线
 
 > 来源：issue #53。后续每项对标功能都用这里的数字回答「带来多少流量和收入」。口径固定，不要中途改。
@@ -478,6 +480,8 @@ mkdir -p ~/.claude/skills/skillnav && curl -sL \
 | G点击 / G展示 | 同上 | 28 天合计，截止日比窗口早 3 天（GSC 数据延迟） |
 | sitemap URL | GSC Sitemaps API | Google 读到的 sitemap URL 数；脚本每次运行会重新提交 sitemap |
 | 百度推送 | 百度普通收录 API | 本次推送成功数 / 当日剩余额度；推 sitemap 里最新的 N 条 |
+
+**明细**：同一次运行还会写 `docs/ops-data/traffic-detail/<日期>.md`：7 天热门页面、来源域名、设备（Cloudflare，各 Top 15，含 PV/访问），出站点击按事件、服务商、来源页拆分，GSC 28 天热门页面和查询词。某项采不到会在该节写原因。
 
 Umami 继续作为日常看板，但它的 API 要付费套餐，所以脚本不读 Umami。所有 `*_outbound_click` 事件除了发 Umami，还会经 `POST /api/track/click` 写进 `outbound_clicks` 表（`src/lib/track.ts`）。
 

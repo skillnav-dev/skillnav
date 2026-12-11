@@ -1,7 +1,7 @@
 name: Traffic Baseline
 
 # Weekly traffic snapshot for docs/operations-manual.md §7.5 (issue #53).
-# Commits only the manual; pushes made with GITHUB_TOKEN do not trigger deploy.yml.
+# Commits only the manual and docs/ops-data/traffic-detail/; pushes made with GITHUB_TOKEN do not trigger deploy.yml.
 
 on:
   schedule:
@@ -38,15 +38,15 @@ jobs:
           GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
           BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
 
-      - name: Commit baseline row if any
+      - name: Commit baseline row and detail if any
         run: |
-          if git diff --quiet docs/operations-manual.md; then
-            echo "No new baseline row."
+          git add docs/operations-manual.md docs/ops-data/traffic-detail
+          if git diff --cached --quiet; then
+            echo "No new baseline data."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/operations-manual.md
           git commit -m "docs(config): traffic baseline $(date -u +%Y-%m-%d)"
           git push
 
