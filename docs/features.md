@@ -27,7 +27,7 @@
 | GUIDE-02 | 交互式深度指南 | shipped | 11 个独立 HTML 指南（AI 架构/MCP 实战/AI Coding 对比/Prompt 工坊/Agent 模式/RAG vs FT/LLM 选型/Token 计算器/安全护栏/向量数据库/Embedding 维度） |
 | GH-01 | GitHub 开源导航页 | shipped | AI Agent 生态项目导航 |
 | GROK-01 | Grok Bot 栏目 | shipped | `/grok-bot` 静态精选页（xAI 桌面 Agent）：速览、核心能力、上手步骤、落地场景、与 Skills/MCP 定位对比、教程、FAQ。数据在 `src/data/grok-bot.ts` |
-| HN-01 | HN 灵感站导航 | shipped | `/hackeragain` 外链导航页：按品类筛选（视频/书/论文/电影/游戏/地点/工具/产品/播客/维基/目录/评测/博客/代码库）+ 搜索，34 个站点，含 HackerTV、HackerBlogs、hnrepos、HackerPapers、HackerGames、HackerEverything、HackerShow、Hacker Living、HackTok、Y Recombinator、Still Working On It 等。数据在 `src/data/hackeragain-sites.ts`，条目按筛选按钮的品类顺序排列 |
+| HN-01 | HN 灵感站导航 | shipped | `/hackeragain` 外链导航页：按品类筛选（视频/书/论文/电影/游戏/地点/工具/产品/播客/维基/目录/评测/博客/代码库）+ 搜索，39 个站点，含 HackerTV、HackerBlogs、hnrepos、HackerPapers、HackerGames、HackerEverything、HackerShow、Hacker Living、HackTok、Y Recombinator、Still Working On It、School of HN、HackerFriction、HackerCinema、HN Atlas、HN Arcade 等。数据在 `src/data/hackeragain-sites.ts`，条目按筛选按钮的品类顺序排列 |
 | MOD-01 | 模型详情页 | shipped | `/models/[slug]`：价格表和综合榜合并成一份目录（`src/data/model-catalog.ts`），每个模型一页，含价格（美元+人民币折算）、上下文、分领域评测原始成绩、其它计费方式、调用入口、同厂商与排名相近模型、FAQ JSON-LD。数据随每日模型同步重建，进 sitemap |
 | MOD-02 | 国产厂商 API 价格页 + 推广链接说明 | shipped | `/models/providers/[provider]`（DeepSeek / 通义千问 / 智谱 GLM / Kimi / MiniMax，配置在 `src/data/model-providers.ts`），开通入口复用 `free-tokens.ts` 的推广链接，标「推广」并带 `rel="sponsored"`；外链点击上报 Umami `model_outbound_click`。`/about/affiliate` 说明推广链接规则 |
 | MOD-03 | 免费 API 额度专页 | shipped | `/models/free`：复用 `free-tokens.ts`（去掉只按量付费的条目），按国内 / 海外 / 全球分组，可按限制标签筛选；页首三家推荐、适合谁 / 不适合谁、FAQ JSON-LD；每条带核对日期、数据来源和官方页链接，「去领」走推广链接（标「推广」+ `rel="sponsored"`），点击上报 `model_outbound_click`（tab=free_page）。`/models` 和各厂商价格页有入口，进 sitemap |
