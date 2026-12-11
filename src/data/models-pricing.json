@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T15:39:38.496Z",
+  "updatedAt": "2026-12-11T16:48:54.498Z",
   "source": "openrouter",
   "count": 86,
   "models": [
@@ -581,8 +581,8 @@
       "provider": "DeepSeek",
       "providerSlug": "deepseek",
       "contextLength": 1048576,
-      "promptPerMillion": 0.12,
-      "completionPerMillion": 0.48,
+      "promptPerMillion": 0.09,
+      "completionPerMillion": 0.36,
       "isFree": false,
       "created": 1789021285,
       "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
@@ -711,8 +711,8 @@
       "provider": "DeepSeek",
       "providerSlug": "deepseek",
       "contextLength": 1048576,
-      "promptPerMillion": 0.1247,
-      "completionPerMillion": 4.4,
+      "promptPerMillion": 0.55,
+      "completionPerMillion": 2,
       "isFree": false,
       "created": 1786549364,
       "url": "https://openrouter.ai/deepseek/deepseek-v4-pro-0813",

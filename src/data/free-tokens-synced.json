@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-07T10:10:30.308Z",
+  "updatedAt": "2026-12-11T16:48:54.499Z",
   "upstreamLastUpdated": "2026-11-15",
   "source": "mnfst/awesome-free-llm-apis",
   "license": "CC0-1.0",
-  "count": 17,
+  "count": 18,
   "items": [
     {
       "id": "aion-labs",
@@ -207,6 +207,18 @@
       "url": "https://cloud.siliconflow.cn/account/ak",
       "baseUrl": "https://api.siliconflow.cn/v1",
       "modelCount": 1,
+      "source": "mnfst/awesome-free-llm-apis"
+    },
+    {
+      "id": "vaaya",
+      "provider": "Vaaya",
+      "models": "gpt-oss-120b:free / deepseek-v4-flash:free / gemma-4-26b-a4b-it:free 等 4 款",
+      "quota": "Permanent free tier, no credit card. 200,000 tokens/day and 30 RPM per account on open-weight models. Sign-up needs a GitHub account at least 90 days old.",
+      "region": "海外",
+      "lastVerified": "2026-11-15",
+      "url": "https://vaaya.ai/free-llm-api/key",
+      "baseUrl": "https://vaaya.ai/api/llm/v1",
+      "modelCount": 4,
       "source": "mnfst/awesome-free-llm-apis"
     }
   ]
