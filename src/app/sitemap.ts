@@ -13,6 +13,7 @@ import { TOPICS } from "@/data/topics";
 import { getModelCatalog } from "@/data/model-catalog";
 import { ALL_PROVIDER_PAGES } from "@/data/model-providers";
 import { ALTERNATIVE_TARGETS } from "@/data/model-alternatives";
+import { getMonthlySnapshots } from "@/data/monthly-rankings";
 import { BEST_JOBS } from "@/data/model-best-for";
 import { getComparePairs } from "@/data/model-compare";
 
@@ -84,6 +85,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    {
+      url: `${siteConfig.url}/models/monthly`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    ...getMonthlySnapshots().map((m) => ({
+      url: `${siteConfig.url}/models/monthly/${m.month}`,
+      lastModified: new Date(m.frozenAt),
+      changeFrequency: "yearly" as const,
+      priority: 0.7,
+    })),
     {
       url: `${siteConfig.url}/models/alternatives`,
       lastModified: new Date(),

@@ -1,0 +1,239 @@
+{
+  "month": "2026-12",
+  "frozenAt": "2026-12-11",
+  "leaderboardUpdatedAt": "2026-12-11T16:55:58.426Z",
+  "methodVersion": "2026.12-v1",
+  "rankedCount": 66,
+  "valueMinScore": 55,
+  "dataSources": [
+    {
+      "name": "Epoch AI · Capabilities & benchmarking",
+      "url": "https://epoch.ai/benchmarks",
+      "license": "CC BY 4.0"
+    },
+    {
+      "name": "LMArena · Leaderboard dataset",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "license": "CC BY 4.0"
+    },
+    {
+      "name": "OpenRouter · 模型价格",
+      "url": "https://openrouter.ai/models",
+      "license": "公开 API，仅展示价格"
+    }
+  ],
+  "overall": [
+    {
+      "key": "claudefable52",
+      "name": "Claude Fable 5.2",
+      "organization": "Anthropic",
+      "isChinese": false,
+      "isOpen": false,
+      "score": 83.1,
+      "rank": 1,
+      "blended": 16
+    },
+    {
+      "key": "gpt62astra",
+      "name": "GPT-6.2 Astra",
+      "organization": "OpenAI",
+      "isChinese": false,
+      "isOpen": false,
+      "score": 78.5,
+      "rank": 2,
+      "blended": 16
+    },
+    {
+      "key": "gemini4carbon",
+      "name": "Gemini 4 Carbon",
+      "organization": "Google DeepMind",
+      "isChinese": false,
+      "isOpen": false,
+      "score": 78.1,
+      "rank": 3,
+      "blended": 8
+    },
+    {
+      "key": "gemini4neon",
+      "name": "Gemini 4 Neon",
+      "organization": "Google DeepMind",
+      "isChinese": false,
+      "isOpen": false,
+      "score": 77.7,
+      "rank": 4,
+      "blended": 6
+    },
+    {
+      "key": "gpt62sol",
+      "name": "GPT-6.2 Sol",
+      "organization": "OpenAI",
+      "isChinese": false,
+      "isOpen": false,
+      "score": 76.1,
+      "rank": 5,
+      "blended": 4
+    },
+    {
+      "key": "claudeopus55",
+      "name": "Claude Opus 5.5",
+      "organization": "Anthropic",
+      "isChinese": false,
+      "isOpen": false,
+      "score": 74.1,
+      "rank": 6,
+      "blended": 8
+    },
+    {
+      "key": "gpt6astra",
+      "name": "GPT-6 Astra",
+      "organization": "OpenAI",
+      "isChinese": false,
+      "isOpen": false,
+      "score": 73.5,
+      "rank": 7,
+      "blended": 20
+    },
+    {
+      "key": "gemini4argon",
+      "name": "Gemini 4 Argon",
+      "organization": "Google DeepMind",
+      "isChinese": false,
+      "isOpen": false,
+      "score": 72.4,
+      "rank": 8,
+      "blended": 8
+    },
+    {
+      "key": "claudefable51",
+      "name": "Claude Fable 5.1",
+      "organization": "Anthropic",
+      "isChinese": false,
+      "isOpen": false,
+      "score": 72.3,
+      "rank": 9,
+      "blended": 20
+    },
+    {
+      "key": "gemini4hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "organization": "Google DeepMind",
+      "isChinese": false,
+      "isOpen": false,
+      "score": 71.6,
+      "rank": 10,
+      "blended": 3
+    }
+  ],
+  "value": [
+    {
+      "key": "deepseekv41flash1017",
+      "name": "DeepSeek V4.1 Flash 1017",
+      "organization": "DeepSeek",
+      "isChinese": true,
+      "isOpen": true,
+      "score": 60.7,
+      "rank": 21,
+      "blended": 0.0963,
+      "value": 630.6
+    },
+    {
+      "key": "claudehaiku55",
+      "name": "Claude Haiku 5.5",
+      "organization": "Anthropic",
+      "isChinese": false,
+      "isOpen": false,
+      "score": 56.6,
+      "rank": 29,
+      "blended": 0.2,
+      "value": 283
+    },
+    {
+      "key": "glm53",
+      "name": "GLM-5.3",
+      "organization": "Z.ai (Zhipu AI)",
+      "isChinese": true,
+      "isOpen": true,
+      "score": 56.1,
+      "rank": 31,
+      "blended": 0.4023,
+      "value": 139.5
+    },
+    {
+      "key": "gemini37flash",
+      "name": "Gemini 3.7 Flash",
+      "organization": "Google DeepMind",
+      "isChinese": false,
+      "isOpen": false,
+      "score": 59.9,
+      "rank": 23,
+      "blended": 1.5,
+      "value": 39.9
+    },
+    {
+      "key": "gemini38flash",
+      "name": "Gemini 3.8 Flash",
+      "organization": "Google DeepMind",
+      "isChinese": false,
+      "isOpen": false,
+      "score": 60,
+      "rank": 22,
+      "blended": 1.65,
+      "value": 36.4
+    },
+    {
+      "key": "gpt61terra",
+      "name": "GPT-6.1 Terra",
+      "organization": "OpenAI",
+      "isChinese": false,
+      "isOpen": false,
+      "score": 68.1,
+      "rank": 14,
+      "blended": 2,
+      "value": 34.1
+    },
+    {
+      "key": "qwen4max",
+      "name": "Qwen4-Max",
+      "organization": "Alibaba",
+      "isChinese": true,
+      "isOpen": false,
+      "score": 62.6,
+      "rank": 19,
+      "blended": 2.1375,
+      "value": 29.3
+    },
+    {
+      "key": "kimik31pro",
+      "name": "Kimi K3.1 Pro",
+      "organization": "Moonshot",
+      "isChinese": true,
+      "isOpen": true,
+      "score": 63.4,
+      "rank": 17,
+      "blended": 2.2148,
+      "value": 28.6
+    },
+    {
+      "key": "musespark12",
+      "name": "Muse Spark 1.2",
+      "organization": "Meta AI",
+      "isChinese": false,
+      "isOpen": false,
+      "score": 55.1,
+      "rank": 34,
+      "blended": 2,
+      "value": 27.6
+    },
+    {
+      "key": "gemini4hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "organization": "Google DeepMind",
+      "isChinese": false,
+      "isOpen": false,
+      "score": 71.6,
+      "rank": 10,
+      "blended": 3,
+      "value": 23.9
+    }
+  ]
+}
