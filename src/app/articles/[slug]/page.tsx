@@ -183,8 +183,8 @@ export default async function ArticlePage({ params }: PageProps) {
         <div className="mt-8">
           <ArticleContent slug={article.slug} />
         </div>
-        {/* Copyright attribution for translated articles */}
-        {article.sourceUrl && (
+        {/* Copyright attribution for translated articles only; editorial pieces are our own */}
+        {article.sourceUrl && article.contentTier !== "editorial" && (
           <div className="mt-10 rounded-md ring-1 ring-border/40 bg-muted/30 px-4 py-3 text-xs text-muted-foreground">
             本文编译自{" "}
             <a

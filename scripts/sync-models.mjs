@@ -1,0 +1,267 @@
+#!/usr/bin/env node
+/**
+ * Daily upstream sync for /models:
+ * 1. Model pricing & context window from OpenRouter public API → src/data/models-pricing.json
+ * 2. Permanent free LLM APIs from mnfst/awesome-free-llm-apis (CC0-1.0) → src/data/free-tokens-synced.json
+ *
+ * - Zero API key required.
+ * - Only writes files when content actually changes (avoids noisy git diffs).
+ * - Optional `--check-links` flag probes domestic/extra URLs in src/data/free-tokens.ts.
+ */
+
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(__dirname, "..");
+const MODELS_OUTPUT_PATH = join(ROOT, "src/data/models-pricing.json");
+const FREE_OUTPUT_PATH = join(ROOT, "src/data/free-tokens-synced.json");
+const FREE_TOKENS_TS_PATH = join(ROOT, "src/data/free-tokens.ts");
+
+const OPENROUTER_MODELS_URL = "https://openrouter.ai/api/v1/models";
+const FREE_APIS_UPSTREAM_URL =
+  "https://raw.githubusercontent.com/mnfst/awesome-free-llm-apis/main/data.json";
+
+const PROVIDER_META = {
+  openai: { label: "OpenAI", url: "https://platform.openai.com/docs/pricing" },
+  anthropic: { label: "Anthropic", url: "https://docs.anthropic.com/en/docs/about-claude/pricing" },
+  google: { label: "Google", url: "https://ai.google.dev/gemini-api/docs/pricing" },
+  deepseek: { label: "DeepSeek", url: "https://api-docs.deepseek.com/quick_start/pricing" },
+  qwen: { label: "Qwen", url: "https://help.aliyun.com/zh/model-studio/models" },
+  "x-ai": { label: "xAI", url: "https://docs.x.ai/docs/models" },
+  "meta-llama": { label: "Meta", url: "https://openrouter.ai/meta-llama" },
+  mistralai: { label: "Mistral", url: "https://mistral.ai/pricing" },
+  "z-ai": { label: "Zhipu", url: "https://open.bigmodel.cn/pricing" },
+  moonshotai: { label: "Moonshot", url: "https://platform.moonshot.cn/docs/pricing/chat" },
+  minimax: { label: "MiniMax", url: "https://platform.minimaxi.com/document/Price" },
+};
+
+const SKIP_SUFFIXES = [":extended", ":nitro", ":floor", ":online", ":beta", ":exacto"];
+const MAX_PER_PROVIDER = 10;
+
+function slugify(str) {
+  return String(str || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function toPerMillion(perTokenStr) {
+  const n = Number(perTokenStr);
+  if (!Number.isFinite(n) || n < 0) return null;
+  return Math.round(n * 1_000_000 * 10000) / 10000;
+}
+
+function cleanName(rawName) {
+  let name = String(rawName || "").trim();
+  const colonIdx = name.indexOf(":");
+  if (colonIdx > 0 && colonIdx < 24) {
+    name = name.slice(colonIdx + 1).trim();
+  }
+  return name;
+}
+
+function writeJsonIfChanged(filePath, keyToCompare, nextPayload) {
+  let prevStr = "";
+  if (existsSync(filePath)) {
+    try {
+      const prev = JSON.parse(readFileSync(filePath, "utf-8"));
+      prevStr = JSON.stringify(prev[keyToCompare] ?? null);
+    } catch {
+      prevStr = "";
+    }
+  }
+  const nextStr = JSON.stringify(nextPayload[keyToCompare] ?? null);
+  if (prevStr === nextStr) {
+    return false;
+  }
+  writeFileSync(filePath, JSON.stringify(nextPayload, null, 2) + "\n", "utf-8");
+  return true;
+}
+
+async function fetchModels() {
+  const res = await fetch(OPENROUTER_MODELS_URL, {
+    headers: { Accept: "application/json", "User-Agent": "skillnav-model-sync/1.0" },
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!res.ok) {
+    throw new Error(`OpenRouter API returned ${res.status}`);
+  }
+  const payload = await res.json();
+  const raw = Array.isArray(payload?.data) ? payload.data : [];
+
+  const byProvider = new Map();
+
+  for (const m of raw) {
+    const id = String(m.id || "");
+    if (!id.includes("/")) continue;
+    if (SKIP_SUFFIXES.some((s) => id.endsWith(s))) continue;
+
+    const [providerSlug] = id.split("/");
+    const meta = PROVIDER_META[providerSlug];
+    if (!meta) continue;
+
+    const promptPerMillion = toPerMillion(m.pricing?.prompt);
+    const completionPerMillion = toPerMillion(m.pricing?.completion);
+    if (promptPerMillion === null || completionPerMillion === null) continue;
+
+    const contextLength = Number(m.context_length) || 0;
+    if (contextLength <= 0) continue;
+
+    const isFree = promptPerMillion === 0 && completionPerMillion === 0;
+    if (/-\d{4}-\d{2}-\d{2}$/.test(id) && !isFree) continue;
+
+    const entry = {
+      id,
+      name: cleanName(m.name || id),
+      provider: meta.label,
+      providerSlug,
+      contextLength,
+      promptPerMillion,
+      completionPerMillion,
+      isFree,
+      created: Number(m.created) || 0,
+      url: `https://openrouter.ai/${id}`,
+      officialPricingUrl: meta.url,
+    };
+
+    if (!byProvider.has(providerSlug)) byProvider.set(providerSlug, []);
+    byProvider.get(providerSlug).push(entry);
+  }
+
+  const selected = [];
+  for (const slug of Object.keys(PROVIDER_META)) {
+    const list = byProvider.get(slug) || [];
+    list.sort((a, b) => b.created - a.created);
+    const paid = list.filter((x) => !x.isFree).slice(0, MAX_PER_PROVIDER - 2);
+    const free = list.filter((x) => x.isFree).slice(0, 2);
+    selected.push(...paid, ...free);
+  }
+
+  selected.sort((a, b) => b.created - a.created || a.id.localeCompare(b.id));
+  return selected;
+}
+
+async function fetchFreeTokenProviders() {
+  const res = await fetch(FREE_APIS_UPSTREAM_URL, {
+    headers: { Accept: "application/json", "User-Agent": "skillnav-model-sync/1.0" },
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!res.ok) {
+    throw new Error(`mnfst/awesome-free-llm-apis returned ${res.status}`);
+  }
+  const payload = await res.json();
+  const rawProviders = Array.isArray(payload?.providers) ? payload.providers : [];
+  const lastUpdated = String(payload?.lastUpdated || new Date().toISOString().slice(0, 10));
+
+  const items = rawProviders
+    .filter((p) => p?.name && p?.url)
+    .map((p) => {
+      const modelList = Array.isArray(p.models) ? p.models : [];
+      const topModelNames = modelList
+        .slice(0, 3)
+        .map((m) => String(m.name || m.id || "").split("/").pop())
+        .filter(Boolean);
+      const modelsSummary =
+        topModelNames.length > 0
+          ? `${topModelNames.join(" / ")}${modelList.length > 3 ? ` 等 ${modelList.length} 款` : ""}`
+          : "多款开源/托管模型";
+
+      const country = String(p.country || "").toUpperCase();
+      const region = country === "CN" ? "国内" : "海外";
+
+      return {
+        id: slugify(p.name),
+        provider: String(p.name).trim(),
+        models: modelsSummary,
+        quota: String(p.description || "").trim(),
+        region,
+        lastVerified: lastUpdated,
+        url: String(p.url).trim(),
+        baseUrl: p.baseUrl ? String(p.baseUrl).trim() : undefined,
+        modelCount: modelList.length,
+        source: "mnfst/awesome-free-llm-apis",
+      };
+    });
+
+  return { lastUpdated, items };
+}
+
+async function checkExtraLinks() {
+  if (!existsSync(FREE_TOKENS_TS_PATH)) return [];
+  const src = readFileSync(FREE_TOKENS_TS_PATH, "utf-8");
+  const urls = [...new Set([...src.matchAll(/url:\s*"(https?:\/\/[^"]+)"/g)].map((m) => m[1]))];
+  const broken = [];
+  for (const url of urls) {
+    try {
+      const res = await fetch(url, {
+        method: "GET",
+        redirect: "follow",
+        headers: { "User-Agent": "Mozilla/5.0 (compatible; skillnav-link-check/1.0)" },
+        signal: AbortSignal.timeout(15_000),
+      });
+      if (res.status === 404 || res.status === 410 || res.status >= 500) {
+        broken.push({ url, status: res.status });
+      }
+    } catch (err) {
+      broken.push({ url, status: err?.message || "fetch error" });
+    }
+  }
+  return broken;
+}
+
+async function main() {
+  const [models, freeData] = await Promise.all([
+    fetchModels(),
+    fetchFreeTokenProviders(),
+  ]);
+
+  if (models.length === 0) {
+    throw new Error("Fetched 0 models from OpenRouter — aborting.");
+  }
+  if (freeData.items.length === 0) {
+    throw new Error("Fetched 0 providers from mnfst/awesome-free-llm-apis — aborting.");
+  }
+
+  const modelsChanged = writeJsonIfChanged(MODELS_OUTPUT_PATH, "models", {
+    updatedAt: new Date().toISOString(),
+    source: "openrouter",
+    count: models.length,
+    models,
+  });
+  console.log(
+    modelsChanged
+      ? `[sync-models] Updated ${MODELS_OUTPUT_PATH} (${models.length} models).`
+      : `[sync-models] No model pricing changes (${models.length} models).`
+  );
+
+  const freeChanged = writeJsonIfChanged(FREE_OUTPUT_PATH, "items", {
+    updatedAt: new Date().toISOString(),
+    upstreamLastUpdated: freeData.lastUpdated,
+    source: "mnfst/awesome-free-llm-apis",
+    license: "CC0-1.0",
+    count: freeData.items.length,
+    items: freeData.items,
+  });
+  console.log(
+    freeChanged
+      ? `[sync-models] Updated ${FREE_OUTPUT_PATH} (${freeData.items.length} free providers).`
+      : `[sync-models] No free-token upstream changes (${freeData.items.length} providers).`
+  );
+
+  if (process.argv.includes("--check-links")) {
+    const broken = await checkExtraLinks();
+    if (broken.length > 0) {
+      console.error("[sync-models] Broken extra free-token links:", JSON.stringify(broken));
+      process.exitCode = 1;
+    } else {
+      console.log("[sync-models] All extra free-token links healthy.");
+    }
+  }
+}
+
+main().catch((err) => {
+  console.error("[sync-models] Error:", err);
+  process.exit(1);
+});

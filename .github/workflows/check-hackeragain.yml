@@ -1,0 +1,31 @@
+name: Check HackerAgain Links
+
+on:
+  schedule:
+    - cron: "0 2 * * 1" # UTC 02:00 Monday = CST 10:00 weekly
+  workflow_dispatch:
+
+concurrency:
+  group: check-hackeragain
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Probe /hackeragain links
+        run: node scripts/check-hackeragain-links.mjs
+
+      - name: Notify Slack on broken links
+        if: failure()
+        run: |
+          curl -sS -X POST -H 'Content-type: application/json' \
+            --data "{\"text\":\"⚠️ */hackeragain* 发现失效外链，请查看日志并更新状态\n<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Run>\"}" \
+            ${{ secrets.SLACK_WEBHOOK_URL }}

@@ -9,6 +9,9 @@ import {
 } from "@/lib/data";
 import { LEARN_CONCEPTS } from "@/data/learn";
 import { SERIES_META } from "@/data/series";
+import { TOPICS } from "@/data/topics";
+import { getModelCatalog } from "@/data/model-catalog";
+import { CN_MODEL_PROVIDERS } from "@/data/model-providers";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [skills, articles, mcpServers, weeklies] = await Promise.all([
@@ -43,6 +46,60 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: `${siteConfig.url}/models`,
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
+      url: `${siteConfig.url}/models/leaderboard`,
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
+      url: `${siteConfig.url}/models/free`,
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.8,
+    },
+    {
+      url: `${siteConfig.url}/models/coding-plans`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    ...CN_MODEL_PROVIDERS.map((p) => ({
+      url: `${siteConfig.url}/models/providers/${p.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "daily" as const,
+      priority: 0.8,
+    })),
+    ...getModelCatalog().map((m) => ({
+      url: `${siteConfig.url}/models/${m.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    })),
+    {
+      url: `${siteConfig.url}/agent`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${siteConfig.url}/topics`,
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    ...TOPICS.map((t) => ({
+      url: `${siteConfig.url}/topics/${t.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "daily" as const,
+      priority: 0.85,
+    })),
+    {
       url: `${siteConfig.url}/grok-bot`,
       changeFrequency: "weekly",
       priority: 0.7,
@@ -76,6 +133,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })),
     {
       url: `${siteConfig.url}/github`,
+      changeFrequency: "weekly",
+      priority: 0.6,
+    },
+    {
+      url: `${siteConfig.url}/hackeragain`,
       changeFrequency: "weekly",
       priority: 0.6,
     },
