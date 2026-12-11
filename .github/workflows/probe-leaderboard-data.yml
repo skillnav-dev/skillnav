@@ -1,0 +1,30 @@
+name: Probe leaderboard data (temporary)
+
+on:
+  push:
+    branches: [feat/models-leaderboard]
+    paths: [".github/workflows/probe-leaderboard-data.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Epoch AI benchmark zip
+        run: |
+          set -x
+          curl -sSL -o b.zip https://epoch.ai/data/benchmark_data.zip
+          ls -la b.zip
+          mkdir epoch && cd epoch && unzip -q ../b.zip && find . -type f | head -200
+          for f in $(find . -name '*.csv' | head -120); do echo "=== $f ($(wc -l < "$f") lines)"; head -c 1500 "$f" | head -4; echo; done
+      - name: LMArena via datasets-server
+        run: |
+          curl -sS "https://datasets-server.huggingface.co/splits?dataset=lmarena-ai/leaderboard-dataset" | head -c 3000; echo
+          for cfg in text webdev; do
+            echo "=== $cfg"
+            curl -sS "https://datasets-server.huggingface.co/size?dataset=lmarena-ai/leaderboard-dataset&config=$cfg" | head -c 800; echo
+            curl -sS "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai/leaderboard-dataset&config=$cfg&split=latest&offset=0&length=5" | head -c 3000; echo
+          done
