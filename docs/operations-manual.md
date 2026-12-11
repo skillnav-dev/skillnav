@@ -514,7 +514,10 @@ done
 
 ```
 [ ] 线上页面源码里有 cloud.umami.is/script.js 且 data-website-id 非空
-[ ] 上面 secrets 配好后，手动运行一次 Traffic Baseline workflow，日志里没有 ⚠️
+[ ] 本地预跑（不写文件、不提交 sitemap、不推百度）：
+    set -a; . ~/.config/sandbox-keys/keys.env; set +a
+    UMAMI_WEBSITE_ID=<站点 ID> node scripts/traffic-baseline.mjs --dry-run
+[ ] 合并后在 Actions 手动运行一次 Traffic Baseline，日志里没有 ⚠️
 [ ] 百度：站点管理添加并验证 https://skillnav.dev（推荐 CNAME，在 Cloudflare DNS 加一条）
 [ ] 手动记一次 GSC 已编入索引页数和百度索引量（下表）
 ```
