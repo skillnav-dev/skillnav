@@ -10,11 +10,11 @@
 
 import { createSign } from "node:crypto";
 
-const CF_GRAPHQL = "https://api.cloudflare.com/client/v4/graphql";
-const GSC_BASE = "https://www.googleapis.com/webmasters/v3";
+export const CF_GRAPHQL = "https://api.cloudflare.com/client/v4/graphql";
+export const GSC_BASE = "https://www.googleapis.com/webmasters/v3";
 const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
 
-async function getJson(url, init = {}) {
+export async function getJson(url, init = {}) {
   const res = await fetch(url, { ...init, signal: AbortSignal.timeout(30_000) });
   const text = await res.text();
   if (!res.ok) throw new Error(`${res.status} ${url.split("?")[0]}: ${text.slice(0, 200)}`);
@@ -84,7 +84,7 @@ function parseCredential(value) {
  *   (used because new service accounts cannot be added to Search Console since 2026-04)
  * - Service account key file { client_email, private_key }
  */
-async function googleAccessToken(credentialJson) {
+export async function googleAccessToken(credentialJson) {
   const cred = parseCredential(credentialJson);
   if (cred.refresh_token) {
     const body = new URLSearchParams({

@@ -18,10 +18,13 @@
  *   BAIDU_PUSH_TOKEN                      百度普通收录 API token
  *   BAIDU_PUSH_LIMIT                      default 10 (new sites get a small daily quota)
  *
- * Flags: --dry-run  print the row, do not write the file
+ * Also writes docs/ops-data/traffic-detail/<date>.md (top pages, referrers,
+ * click breakdown, GSC top pages/queries) for the scheduled ops review.
+ *
+ * Flags: --dry-run  print the row and detail, do not write files
  */
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -31,9 +34,11 @@ import {
   baiduPush,
   sitemapEntries,
 } from "./lib/traffic-sources.mjs";
+import { cloudflareTop, outboundClickDetail, gscTop, renderDetail } from "./lib/traffic-detail.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const MANUAL_PATH = join(ROOT, "docs/operations-manual.md");
+const DETAIL_DIR = join(ROOT, "docs/ops-data/traffic-detail");
 const END_MARKER = "<!-- traffic-weekly:end -->";
 const SITE = "https://skillnav.dev";
 const SITEMAP_URL = `${SITE}/sitemap.xml`;
@@ -142,6 +147,53 @@ if (!DRY_RUN) {
     writeFileSync(MANUAL_PATH, doc.replace(END_MARKER, `${line}\n${END_MARKER}`));
     console.log(`Appended row for ${runDate}.`);
   }
+}
+
+// ---------- Detail page for the ops review ----------
+
+/** Like attempt(), but returns { error } so the detail page can say why a section is empty. */
+async function detail(needed, fn) {
+  const missing = needed.filter((k) => !env[k]);
+  if (missing.length) return { error: `缺少 ${missing.join(", ")}` };
+  try {
+    return await fn();
+  } catch (err) {
+    return { error: String(err.message).slice(0, 200) };
+  }
+}
+
+const SUPA_ENV = ["NEXT_PUBLIC_SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"];
+const weekArgs = { ...cfArgs, startAt: endAt - 7 * DAY };
+const detailMd = renderDetail({
+  runDate,
+  window: `${ymd(endAt - 7 * DAY)} 至 ${ymd(endAt - DAY)}`,
+  pages: await detail(CF_ENV, () => cloudflareTop({ ...weekArgs, dimension: "requestPath" })),
+  referrers: await detail(CF_ENV, () => cloudflareTop({ ...weekArgs, dimension: "refererHost" })),
+  devices: await detail(CF_ENV, () => cloudflareTop({ ...weekArgs, dimension: "deviceType" })),
+  clicks: await detail(SUPA_ENV, () =>
+    outboundClickDetail({
+      supabaseUrl: env.NEXT_PUBLIC_SUPABASE_URL,
+      serviceKey: env.SUPABASE_SERVICE_ROLE_KEY,
+      startAt: endAt - 7 * DAY,
+      endAt,
+    }),
+  ),
+  gsc: await detail(GSC_ENV, () =>
+    gscTop({
+      credentialJson: env.GSC_OAUTH_JSON || env.GSC_SERVICE_ACCOUNT_JSON,
+      siteUrl: env.GSC_SITE_URL || `${SITE}/`,
+      startDate: ymd(endAt - 31 * DAY),
+      endDate: ymd(endAt - 4 * DAY),
+    }),
+  ),
+});
+
+if (DRY_RUN) {
+  console.log(`\n${detailMd}`);
+} else {
+  mkdirSync(DETAIL_DIR, { recursive: true });
+  writeFileSync(join(DETAIL_DIR, `${runDate}.md`), detailMd);
+  console.log(`Wrote docs/ops-data/traffic-detail/${runDate}.md`);
 }
 
 // Fail the job only when every source failed, so Slack flags a real outage.
