@@ -53,6 +53,10 @@ export default function ModelsPage() {
               编程套餐对比
             </Link>
             <span aria-hidden>·</span>
+            <Link href="/models/best" className="text-foreground underline-offset-4 hover:underline">
+              按任务选模型
+            </Link>
+            <span aria-hidden>·</span>
             <Link href="/models/compare" className="text-foreground underline-offset-4 hover:underline">
               热门模型对比
             </Link>

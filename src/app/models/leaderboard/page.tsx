@@ -40,12 +40,20 @@ export default function ModelsLeaderboardPage() {
               更新 <span className="font-mono tabular-nums">{data.updatedAt.slice(0, 10)}</span>
             </p>
           </div>
-          <Link
-            href="/models"
-            className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-          >
-            看全部模型价格 →
-          </Link>
+          <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            <Link
+              href="/models/best"
+              className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+            >
+              按任务选模型 →
+            </Link>
+            <Link
+              href="/models"
+              className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+            >
+              看全部模型价格 →
+            </Link>
+          </div>
         </div>
         <div className="space-y-10">
           <LeaderboardBoard data={data} detailSlugs={getLeaderboardSlugMap()} />

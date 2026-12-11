@@ -11,9 +11,9 @@
  * Modes:
  *   --audit       Report distribution only (no DB changes)
  *   --dry-run     Preview per-server changes
- *   --apply       Execute updates to DB
- *
- * Options:
+ *   --apply       Write tools_count backfill and hide junk rows. Never
+ *                 publishes: per ADR-009 rows are published only from the
+ *                 reviewed whitelist (scripts/catalog/*-whitelist.json)
  *   --limit N     Process only first N servers
  *
  * Examples:
@@ -42,11 +42,8 @@ const limitIdx = args.indexOf("--limit");
 const limitCount = limitIdx !== -1 ? parseInt(args[limitIdx + 1], 10) : 0;
 
 if (!auditMode && !dryRun && !applyMode) {
-  console.log("Usage: node scripts/govern-mcp-servers.mjs [--audit | --dry-run | --apply]");
-  console.log("  --audit    Report tier distribution (no DB writes)");
-  console.log("  --dry-run  Preview per-server changes");
-  console.log("  --apply    Execute updates to DB");
-  console.log("  --limit N  Process only first N servers");
+  console.log("Usage: node scripts/govern-mcp-servers.mjs [--audit | --dry-run | --apply] [--limit N]");
+  console.log("  See the header comment for what each mode does.");
   process.exit(1);
 }
 
@@ -110,6 +107,33 @@ function classify(server) {
 const PAGE_SIZE = 1000;
 const BATCH_SIZE = 100;
 
+// Apply one patch to many rows by slug, in chunks; returns the failed count.
+// UPDATE, not upsert: a partial-column upsert is checked as an INSERT first
+// and fails the NOT NULL check on `name` (issue #9).
+async function updateBySlugs(supabase, patch, slugs) {
+  let failed = 0;
+  for (let i = 0; i < slugs.length; i += BATCH_SIZE) {
+    const chunk = slugs.slice(i, i + BATCH_SIZE);
+    const { error } = await supabase.from("mcp_servers").update(patch).in("slug", chunk);
+    if (error) {
+      log.error(`Update ${JSON.stringify(patch)} failed: ${error.message}`);
+      failed += chunk.length;
+    }
+  }
+  return failed;
+}
+
+// Group rows by key so each group becomes one UPDATE ... WHERE slug IN (...).
+function groupSlugs(rows, keyFn) {
+  const groups = new Map();
+  for (const row of rows) {
+    const key = keyFn(row);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(row.slug);
+  }
+  return groups;
+}
+
 async function fetchAllDraftServers(supabase) {
   const allRows = [];
   let offset = 0;
@@ -167,13 +191,11 @@ async function main() {
     log.info(`Backfilling tools_count for ${toolsBackfillUpdates.length} servers...`);
 
     if (applyMode) {
-      for (let i = 0; i < toolsBackfillUpdates.length; i += BATCH_SIZE) {
-        const batch = toolsBackfillUpdates.slice(i, i + BATCH_SIZE);
-        const { error } = await supabase
-          .from("mcp_servers")
-          .upsert(batch, { onConflict: "slug", ignoreDuplicates: false });
-        if (error) throw new Error(`Backfill batch: ${error.message}`);
+      let failed = 0;
+      for (const [count, slugs] of groupSlugs(toolsBackfillUpdates, (u) => u.tools_count)) {
+        failed += await updateBySlugs(supabase, { tools_count: count }, slugs);
       }
+      if (failed > 0) throw new Error(`Backfill failed for ${failed} servers`);
       log.success(`Backfilled tools_count for ${toolsBackfillUpdates.length} servers`);
     } else {
       log.info(`[preview] Would backfill tools_count for ${toolsBackfillUpdates.length} servers`);
@@ -211,36 +233,32 @@ async function main() {
 
     updates.push({
       slug: s.slug,
+      fromStatus: s.status,
       status: result.status,
       quality_tier: result.qualityTier,
     });
 
     if (dryRun) {
       const tierLabel = result.status === "hidden" ? "HIDDEN" : result.qualityTier;
-      log.info(`  ${s.slug}: ${s.status}→${result.status} tier=${tierLabel} (${result.reason})`);
+      const action = result.status === "published" ? "candidate (not auto-published)" : "hidden";
+      log.info(`  ${s.slug}: ${s.status} → ${action} tier=${tierLabel} (${result.reason})`);
     }
   }
 
-  // ── Step 4: Apply updates ──────────────────────────────────────────
+  // ── Step 4: Hide junk (A/B are never auto-published, ADR-009) ──────
+  const hideUpdates = updates.filter((u) => u.status === "hidden" && u.fromStatus !== "hidden");
+  const publishCandidates = updates.filter((u) => u.status === "published").length;
 
-  if (applyMode && updates.length > 0) {
-    log.info(`Applying ${updates.length} updates...`);
+  if (applyMode) log.info(`Not publishing ${publishCandidates} A/B candidates (whitelist-only)`);
+  if (applyMode && hideUpdates.length > 0) {
+    log.info(`Hiding ${hideUpdates.length} servers...`);
+    const byTier = groupSlugs(hideUpdates, (u) => u.quality_tier);
     let errors = 0;
-
-    for (let i = 0; i < updates.length; i += BATCH_SIZE) {
-      const batch = updates.slice(i, i + BATCH_SIZE);
-      const { error } = await supabase
-        .from("mcp_servers")
-        .upsert(batch, { onConflict: "slug", ignoreDuplicates: false });
-      if (error) {
-        log.error(`Batch ${i / BATCH_SIZE + 1} failed: ${error.message}`);
-        errors += batch.length;
-        stats.errors += batch.length;
-      }
-      log.info(`  Progress: ${Math.min(i + BATCH_SIZE, updates.length)}/${updates.length}`);
+    for (const [tier, slugs] of byTier) {
+      errors += await updateBySlugs(supabase, { status: "hidden", quality_tier: tier }, slugs);
     }
-
-    log.success(`Applied ${updates.length - errors} updates`);
+    stats.errors += errors;
+    log.success(`Hid ${hideUpdates.length - errors} servers`);
   }
 
   // ── Summary ────────────────────────────────────────────────────────
@@ -250,8 +268,8 @@ async function main() {
     `\n${mode} MCP Governance Summary:`,
     `  Total servers: ${servers.length}`,
     `  S-tier (protected): ${stats.S}`,
-    `  A-tier (published): ${stats.A}`,
-    `  B-tier (published): ${stats.B}`,
+    `  A-tier (candidates, not auto-published): ${stats.A}`,
+    `  B-tier (candidates, not auto-published): ${stats.B}`,
     `  Hidden: ${stats.hidden}`,
     `  Skipped (already published): ${stats.skipped}`,
     `  Errors: ${stats.errors}`,

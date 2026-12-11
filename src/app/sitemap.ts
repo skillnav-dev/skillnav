@@ -11,6 +11,7 @@ import { SERIES_META } from "@/data/series";
 import { TOPICS } from "@/data/topics";
 import { getModelCatalog } from "@/data/model-catalog";
 import { CN_MODEL_PROVIDERS } from "@/data/model-providers";
+import { BEST_JOBS } from "@/data/model-best-for";
 import { getComparePairs } from "@/data/model-compare";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -63,6 +64,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 0.8,
     },
+    {
+      url: `${siteConfig.url}/models/best`,
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.8,
+    },
+    ...BEST_JOBS.map((j) => ({
+      url: `${siteConfig.url}/models/best/${j.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "daily" as const,
+      priority: 0.8,
+    })),
     {
       url: `${siteConfig.url}/models/coding-plans`,
       lastModified: new Date(),
