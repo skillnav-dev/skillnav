@@ -70,7 +70,7 @@ const ORG_BY_PROVIDER: Record<string, string> = {
 const CHINESE_PROVIDERS = new Set(["qwen", "z-ai", "deepseek", "moonshotai", "minimax", "xiaomi"]);
 
 // Slugs taken by static routes under /models.
-const RESERVED_SLUGS = new Set(["leaderboard", "providers"]);
+const RESERVED_SLUGS = new Set(["leaderboard", "providers", "compare", "best"]);
 
 export function modelSlug(input: string): string {
   const base = input.includes("/") ? input.split("/")[1] : input;

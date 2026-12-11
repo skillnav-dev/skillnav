@@ -35,6 +35,7 @@
 | MOD-03 | 免费 API 额度专页 | shipped | `/models/free`：复用 `free-tokens.ts`（去掉只按量付费的条目），按国内 / 海外 / 全球分组，可按限制标签筛选；页首三家推荐、适合谁 / 不适合谁、FAQ JSON-LD；每条带核对日期、数据来源和官方页链接，「去领」走推广链接（标「推广」+ `rel="sponsored"`），点击上报 `model_outbound_click`（tab=free_page）。`/models` 和各厂商价格页有入口，进 sitemap |
 | MOD-04 | AI 编程套餐对比页 | shipped | `/models/coding-plans`：Claude、ChatGPT（Codex）、Cursor/Grok Build、GitHub Copilot 与阿里云百炼、Kimi Code、火山方舟、智谱、MiniMax 的编程套餐，数据手工维护在 `src/data/coding-plans.ts`（每家带官方来源和核对日期，官网没写的标「官网未写明」）。页首按重度 / 轻度 / 只用国产给推荐，页尾变更记录；百炼和智谱接现有推广链接（标「推广」+ `rel="sponsored"`）。改价格时同步更新 `CODING_PLAN_CHANGES` |
 | MOD-05 | 按任务选模型页 | shipped | `/models/best` 总入口 + `/models/best/[job]` 15 个任务页（编程、编程性价比、国产编程、写作、网页开发、科研推理、办公、Agent、知识问答、长文本、最便宜、性价比、免费可用、国产、开源）。任务配置和编辑判断在 `src/data/model-best-for.ts`，排序在 `src/data/model-best-ranking.ts`，构建时按综合榜分项 / 单项评测 / 价格重排，结论句由当前排名生成（前两名差距不到 1 分写「没有明确第一」），单项评测或无专项评测的页标「数据不足，仅供参考」。每页前 5 名链到 `/models/[slug]`、适合谁 / 不适合谁、去试用（免费额度推广链接标「推广」+ `rel="sponsored"`）、分数来源和署名、FAQ JSON-LD。`/models` 和综合榜有入口，进 sitemap |
+| MOD-06 | 热门模型对比页 | shipped | `/models/compare` 列表 + `/models/compare/[a]-vs-[b]`：首批 38 对热门组合（海外旗舰互比、国产互比、国产 vs 海外），配置和人写结论在 `src/data/model-compare-pairs*.ts`。每页一句话结论、适合选谁、数据差别要点（按当日数据自动生成）、并排价格 / 上下文 / 五领域分 / 免费额度 / 国内可用性、两个「去试用」入口（推广标「推广」+ `rel="sponsored"`，上报 `model_outbound_click`，tab=model_compare）、FAQ JSON-LD。slug 按字母序，反序 URL 在 `next.config.ts` 301 到正序；模型掉出每日同步的组合自动下线。模型详情页有「常见对比」区块。对比组件在 `src/components/models/compare/`，可多模型复用。进 sitemap |
 
 ## 运营系统
 
