@@ -131,8 +131,11 @@ for (const w of warnings) console.warn(`⚠️  ${w}`);
 if (!DRY_RUN) {
   const doc = readFileSync(MANUAL_PATH, "utf8");
   if (!doc.includes(END_MARKER)) throw new Error(`Marker ${END_MARKER} not found in ${MANUAL_PATH}`);
-  if (doc.includes(`| ${runDate} |`)) {
-    console.log(`Row for ${runDate} already exists, not writing.`);
+  // A re-run on the same day (e.g. after adding a secret) replaces that day's row.
+  const sameDay = new RegExp(`^\\| ${runDate} \\|.*$`, "m");
+  if (sameDay.test(doc)) {
+    writeFileSync(MANUAL_PATH, doc.replace(sameDay, line));
+    console.log(`Replaced row for ${runDate}.`);
   } else {
     writeFileSync(MANUAL_PATH, doc.replace(END_MARKER, `${line}\n${END_MARKER}`));
     console.log(`Appended row for ${runDate}.`);
