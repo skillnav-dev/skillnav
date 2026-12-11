@@ -18,6 +18,16 @@ import { createFallback, defaultShouldRetryThisError } from "ai-fallback";
  */
 
 const PROVIDERS = {
+  xtem: {
+    name: "XTEM Relay",
+    baseUrl: "https://xtemapi.com/v1",
+    baseUrlEnv: "XTEM_BASE_URL",
+    model: "deepseek-v4.1-flash-1017",
+    modelEnv: "XTEM_MODEL",
+    apiKeyEnv: "XTEM_API_KEY",
+    type: "openai-compatible",
+    maxOutputTokens: 8192,
+  },
   deepseek: {
     name: "DeepSeek V3",
     baseUrl: "https://api.deepseek.com/v1",
@@ -91,7 +101,9 @@ function resolveProvider(name) {
   if (!apiKey) return null; // key not available
   const baseUrl =
     (provider.baseUrlEnv && process.env[provider.baseUrlEnv]) || provider.baseUrl;
-  return { ...provider, providerName: name, apiKey, baseUrl };
+  const model =
+    (provider.modelEnv && process.env[provider.modelEnv]) || provider.model;
+  return { ...provider, providerName: name, apiKey, baseUrl, model };
 }
 
 // JSON mode is only requested from OpenAI-compatible providers (same as before):

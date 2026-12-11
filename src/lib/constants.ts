@@ -16,6 +16,8 @@ export const siteConfig = {
 export const navItems = [
   { title: "Skills", href: "/skills" },
   { title: "MCP", href: "/mcp" },
+  { title: "模型", href: "/models" },
+  { title: "专题", href: "/topics" },
   { title: "Grok Bot", href: "/grok-bot" },
   { title: "热度", href: "/trending" },
   { title: "日报", href: "/daily" },
@@ -24,6 +26,7 @@ export const navItems = [
   { title: "资讯", href: "/articles" },
   { title: "论文", href: "/papers" },
   { title: "学习", href: "/learn" },
+  { title: "Agent", href: "/agent" },
   { title: "关于", href: "/about" },
 ] as const;
 
@@ -33,6 +36,8 @@ export const footerLinks = {
     links: [
       { title: "Skills 导航", href: "/skills" },
       { title: "MCP 导航", href: "/mcp" },
+      { title: "模型价格与免费额度", href: "/models" },
+      { title: "AI 专题中枢", href: "/topics" },
       { title: "Grok Bot", href: "/grok-bot" },
       { title: "日报", href: "/daily" },
       { title: "专栏", href: "/guides" },
@@ -40,6 +45,7 @@ export const footerLinks = {
       { title: "论文", href: "/papers" },
       { title: "学习中心", href: "/learn" },
       { title: "HN 灵感站", href: "/hackeragain" },
+      { title: "Agent 接入", href: "/agent" },
       { title: "公开 API", href: "/docs/api" },
     ],
   },

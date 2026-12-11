@@ -30,7 +30,10 @@ export interface HackerAgainSite {
   licenseNote?: string;
   complianceNote?: string;
   status?: "online" | "unverified";
+  clonePrompt?: string;
 }
+
+export const HACKERAGAIN_LAST_VERIFIED = "2026-12-03";
 
 export const HACKERAGAIN_CATEGORIES = [
   "全部",
@@ -80,6 +83,11 @@ export const hackerAgainSites: HackerAgainSite[] = [
     url: "https://hackertube.org",
     licenseNote: "若引用其开放数据，请遵循 ODC-By 并注明出处。",
     status: "online",
+    clonePrompt: `Build a minimalist "HackerTube" web app (Next.js App Router + Tailwind CSS) that curates top YouTube videos discussed on Hacker News.
+1. Data source: Query HN Algolia API (https://hn.algolia.com/api/v1/search?query=youtube.com/watch&tags=story&numericFilters=points>50). Extract YouTube video IDs, HN points, comment count, title, and HN discussion URL.
+2. Storage & sync: Write a daily Node script that fetches & deduplicates videos into a static JSON file (zero DB required for MVP).
+3. UI (Linear-style minimal): Search bar + sort tabs (Top / Latest / Most Discussed) + 3-column video thumbnail grid. Clicking a card opens an inline YouTube embed modal alongside a direct link to the HN discussion thread.
+4. Guardrails: No auth, no backend DB, responsive mobile layout, fast edge caching.`,
   },
   {
     slug: "hackertv",
@@ -90,6 +98,10 @@ export const hackerAgainSites: HackerAgainSite[] = [
     language: "en",
     url: "https://hackertv.org",
     status: "online",
+    clonePrompt: `Build a minimalist "HackerTV" continuous-play web app (Next.js + Tailwind CSS) that turns top Hacker News YouTube talks into themed live-feeling channels.
+1. Data source: Pull high-score YouTube stories from HN Algolia API (points > 80) and bucket them into 4–5 channels (Systems, AI, Startups, Classics, Science) via keyword rules.
+2. Playback experience: Full-viewport YouTube IFrame Player with auto-advance to the next video in the channel, a slim channel switcher bar, keyboard shortcuts (J/K next/prev, M mute), and a subtle link to the original HN discussion.
+3. Guardrails: Deterministic channel schedule based on current UTC timestamp so opening the page feels like tuning into a live broadcast. Zero auth, zero DB.`,
   },
   {
     slug: "showreel-hn",
@@ -120,6 +132,10 @@ export const hackerAgainSites: HackerAgainSite[] = [
     language: "en",
     url: "https://hackerbooks.org",
     status: "online",
+    clonePrompt: `Build a minimalist "HackerBooks" directory (Next.js + Tailwind CSS) ranking the most-recommended books on Hacker News.
+1. Data pipeline: Write a Node script querying HN Algolia API for "Ask HN" book threads and comment links pointing to amazon.com/dp/ or goodreads.com/book/show/. Count unique thread mentions per book and enrich title/author/cover via Open Library API.
+2. UI: Clean searchable table/grid with category filters (CS, Engineering, Startup, Sci-Fi), mention count badge, and expandable top 3 HN comment quotes explaining why developers recommend it.
+3. Guardrails: Static JSON output updated weekly via GitHub Actions, zero DB, clean outbound links.`,
   },
   {
     slug: "qiaomu-hacker-books",
@@ -293,7 +309,7 @@ export const hackerAgainSites: HackerAgainSite[] = [
     blurbZh: "HN 与黑客圈相关播客导航。",
     category: "播客",
     language: "en",
-    url: "https://hackerpodcasts.org",
+    url: "https://www.hackerpodcasts.org/",
     status: "online",
   },
   {
@@ -436,6 +452,10 @@ export const hackerAgainSites: HackerAgainSite[] = [
     language: "en",
     url: "https://hackerblogs.org",
     status: "online",
+    clonePrompt: `Build a minimalist "HackerBlogs" aggregator (Next.js + Tailwind CSS) showcasing independent engineering blogs frequently featured on Hacker News.
+1. Data pipeline: Query HN Algolia API for stories with points > 100 over the past 12 months, group by root domain, exclude big news/social domains (github, youtube, nytimes, medium), and keep personal/engineering blogs with >= 3 front-page hits. Auto-discover each blog's RSS/Atom feed URL.
+2. Features: Clean blog list sorted by total HN hits, latest 3 posts per blog, tag filter, and a one-click "Export OPML" button so users can import all feeds into any RSS reader.
+3. Guardrails: Static JSON synced daily via GitHub Actions, zero DB, ultra-fast load.`,
   },
   {
     slug: "hnrepos",
@@ -446,6 +466,10 @@ export const hackerAgainSites: HackerAgainSite[] = [
     language: "en",
     url: "https://hnrepos.com",
     status: "online",
+    clonePrompt: `Build a minimalist "hnrepos" explorer (Next.js + Tailwind CSS) indexing open-source GitHub repositories trending on Hacker News.
+1. Data pipeline: Daily Node script querying HN Algolia API (query=github.com, tags=story, points>50), parsing owner/repo URLs, and enriching with GitHub REST API (stars, language, description, license).
+2. UI: Dense, scannable table/card list with language & topic filters, sort by HN points / GitHub stars / newest, and side-by-side links to both the GitHub repo and the HN discussion thread.
+3. Guardrails: Store in static JSON updated daily via GitHub Actions, handle GitHub rate limits via GITHUB_TOKEN, zero auth.`,
   },
   {
     slug: "hackergit",

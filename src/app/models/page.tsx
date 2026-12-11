@@ -1,0 +1,66 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
+import {
+  ModelsWorkbench,
+  type ModelPricingItem,
+} from "@/components/models/models-workbench";
+import modelsPricingData from "@/data/models-pricing.json";
+import { getFreeTokenItems } from "@/data/free-tokens";
+import { getDetailSlugMap } from "@/data/model-catalog";
+import { CN_MODEL_PROVIDERS } from "@/data/model-providers";
+
+export const metadata: Metadata = {
+  title: "模型价格与免费额度",
+  description:
+    "主流大模型 API 输入输出单价、上下文窗口每日自动同步对比，以及常青免费 Token 额度入口汇总。",
+};
+
+export default function ModelsPage() {
+  const models = (modelsPricingData.models ?? []) as ModelPricingItem[];
+  const freeItems = getFreeTokenItems();
+
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "首页", href: "/" },
+          { name: "模型", href: "/models" },
+        ]}
+      />
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <div className="mb-6">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+            模型价格与免费额度
+          </h1>
+          <nav className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+            <span>国产模型 API 价格：</span>
+            {CN_MODEL_PROVIDERS.map((p) => (
+              <Link
+                key={p.slug}
+                href={`/models/providers/${p.slug}`}
+                className="text-foreground underline-offset-4 hover:underline"
+              >
+                {p.shortName}
+              </Link>
+            ))}
+            <span aria-hidden>·</span>
+            <Link href="/models/free" className="text-foreground underline-offset-4 hover:underline">
+              免费 API 额度汇总
+            </Link>
+            <span aria-hidden>·</span>
+            <Link href="/models/coding-plans" className="text-foreground underline-offset-4 hover:underline">
+              编程套餐对比
+            </Link>
+          </nav>
+        </div>
+        <ModelsWorkbench
+          models={models}
+          updatedAt={modelsPricingData.updatedAt}
+          freeItems={freeItems}
+          detailSlugs={getDetailSlugMap()}
+        />
+      </div>
+    </>
+  );
+}

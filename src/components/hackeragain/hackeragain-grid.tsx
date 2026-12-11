@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { HackerAgainCard } from "@/components/hackeragain/hackeragain-card";
 import {
   HACKERAGAIN_CATEGORIES,
+  HACKERAGAIN_LAST_VERIFIED,
   HACKERAGAIN_REFERENCE,
   hackerAgainSites,
   type HackerAgainCategoryFilter,
@@ -60,7 +61,10 @@ export function HackerAgainGrid() {
       </div>
 
       <p className="text-sm text-muted-foreground">
-        共 {filtered.length} 个站点
+        共 {filtered.length} 个站点 ·{" "}
+        <span className="font-mono text-xs tabular-nums">
+          最近核验 {HACKERAGAIN_LAST_VERIFIED}
+        </span>
       </p>
 
       {filtered.length > 0 ? (
