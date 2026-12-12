@@ -3,10 +3,12 @@ import Link from "next/link";
 import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 import { BreadcrumbJsonLd, FAQJsonLd } from "@/components/shared/json-ld";
 import { CostCalculator } from "@/components/tools/cost-calculator";
+import { OwnedProductCard } from "@/components/shared/owned-product-card";
 import type { CostModel } from "@/components/tools/cost-math";
 import { USD_TO_RMB } from "@/components/models/leaderboard-format";
 import { catalogUpdatedAt, getModelCatalog } from "@/data/model-catalog";
 import { getModelFreeTier, getModelTrialLink } from "@/data/model-compare";
+import { XTEM_RELAY, isOwnedProductLive } from "@/data/owned-products";
 import { siteConfig } from "@/lib/constants";
 
 export const revalidate = 86400;
@@ -100,6 +102,12 @@ export default function CostCalculatorPage() {
 
         <CostCalculator models={models} defaultSlugs={defaultPicks(models)} />
 
+        {isOwnedProductLive(XTEM_RELAY) && (
+          <div className="mt-8">
+            <OwnedProductCard product={XTEM_RELAY} source="cost_calculator" />
+          </div>
+        )}
+
         <section className="mt-10 space-y-3 text-sm text-muted-foreground">
           <h2 className="text-lg font-semibold text-foreground">常见问题</h2>
           {faq.map((f) => (
@@ -113,7 +121,7 @@ export default function CostCalculatorPage() {
             <Link href="/models/leaderboard" className="px-1 text-foreground underline-offset-4 hover:underline">
               综合榜
             </Link>
-            （Epoch AI、LMArena 数据，CC BY 4.0）。标「推广」的是推广链接，
+            （Epoch AI、LMArena 数据，CC BY 4.0）。标「广告」的是推广链接，
             <Link href="/about/affiliate" className="px-1 text-foreground underline-offset-4 hover:underline">
               推广链接说明
             </Link>

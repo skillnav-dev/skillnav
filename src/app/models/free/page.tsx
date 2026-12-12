@@ -3,7 +3,9 @@ import Link from "next/link";
 import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 import { BreadcrumbJsonLd, FAQJsonLd } from "@/components/shared/json-ld";
 import { FreeTierList } from "@/components/models/free-tier-list";
+import { OwnedProductCard } from "@/components/shared/owned-product-card";
 import { getFreeTokenItems } from "@/data/free-tokens";
+import { XTEM_RELAY, isOwnedProductLive } from "@/data/owned-products";
 import { ALL_PROVIDER_PAGES } from "@/data/model-providers";
 import { siteConfig } from "@/lib/constants";
 
@@ -140,13 +142,15 @@ export default function FreeTierPage() {
             <FreeTierList items={items} providerPages={providerPages} />
             {hasAffiliate && (
               <p className="text-xs text-muted-foreground">
-                标「推广」的是推广链接，打开的是平台官方页面，你通过它开通我们可能拿到返佣，排序不受影响。
+                标「广告」的是推广链接，打开的是平台官方页面，你通过它开通我们可能拿到返佣，排序不受影响。
                 <Link href="/about/affiliate" className="pl-1 text-foreground underline-offset-4 hover:underline">
                   推广链接说明
                 </Link>
               </p>
             )}
           </section>
+
+          {isOwnedProductLive(XTEM_RELAY) && <OwnedProductCard product={XTEM_RELAY} source="models_free" />}
 
           <section className="space-y-2">
             <h2 className="text-base font-semibold text-foreground">常见问题</h2>

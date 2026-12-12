@@ -139,7 +139,7 @@ export default function CodingPlansPage() {
               <CodingPlanCard key={p.id} product={p} />
             ))}
             <p className="text-xs text-muted-foreground">
-              标「推广」的是推广链接，打开的是平台官方页面，你通过它开通我们可能拿到返佣，排序和推荐不受影响。
+              标「广告」的是推广链接，打开的是平台官方页面，你通过它开通我们可能拿到返佣，排序和推荐不受影响。
               <Link href="/about/affiliate" className="pl-1 text-foreground underline-offset-4 hover:underline">
                 推广链接说明
               </Link>
