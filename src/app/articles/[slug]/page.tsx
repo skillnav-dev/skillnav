@@ -7,6 +7,7 @@ import { ArticleCard } from "@/components/articles/article-card";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { FallbackImage } from "@/components/shared/fallback-image";
 import { InlineNewsletterCta } from "@/components/shared/inline-newsletter-cta";
+import { FreeApiCta } from "@/components/shared/free-api-cta";
 import { ShareButtons } from "@/components/shared/share-buttons";
 import { GiscusComments } from "@/components/shared/giscus-comments";
 import { SkillCard } from "@/components/skills/skill-card";
@@ -199,7 +200,12 @@ export default async function ArticlePage({ params }: PageProps) {
             ，版权归原作者所有。
           </div>
         )}
-        <ArticleModelMentions title={`${article.titleZh ?? ""} | ${article.title}`} />
+        <ArticleModelMentions
+          title={`${article.titleZh ?? ""} | ${article.title}`}
+        />
+        <div className="mt-8">
+          <FreeApiCta source="article" />
+        </div>
         {/* Bottom share buttons */}
         <div className="mt-8 flex items-center justify-between border-t border-border/40 pt-6">
           <p className="text-sm text-muted-foreground">

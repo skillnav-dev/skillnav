@@ -86,6 +86,7 @@
 | SEO-07 | 每周流量基线自动采集 | shipped | `traffic-baseline.yml` 每周一拉 Cloudflare Web Analytics（访问/PV）、`outbound_clicks` 表（推广/非推广点击）、GSC（曝光页、提交 sitemap）并推送百度，写入运营手册 §7.5（issue #53） |
 | SEO-08 | 文章正文服务端渲染 | shipped | `/articles/[slug]` 正文由 `ArticleBody`（服务端组件）直接输出 HTML，爬虫和不跑 JS 的 AI 抓取器能读到全文；含公式或超过 8 万字的正文仍走客户端加载。robots 不再屏蔽 `/_next/`（Googlebot 渲染需要） |
 | SEO-09 | IndexNow 推送 | shipped | `indexnow.yml` 每天 UTC 03:30 把 sitemap 里近 3 天更新的 URL 和主要入口页推给 IndexNow（Bing / ChatGPT 搜索等），手动触发可选全量；key 文件在 `public/`。sitemap 补上 `/trending`、`/papers`、`/daily` 和日报详情 |
+| SEO-10 | 内容页免费 API 入口 | shipped | `FreeApiCta`（`src/components/shared/free-api-cta.tsx`）放在 MCP 详情侧栏和文章正文后：列出有推广链接的免费额度平台（标「推广」+ `rel="sponsored"`，上报 `model_outbound_click`，tab=mcp_detail / article），并链到 `/models/free`、综合榜和费用计算器。专题页推广链接补上 `rel="sponsored"` |
 
 ## 待开发
 
