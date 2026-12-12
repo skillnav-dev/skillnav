@@ -80,6 +80,9 @@ export async function generateMetadata({
     description,
     alternates: {
       canonical: `${siteConfig.url}/articles/${article.slug}`,
+      types: {
+        "text/markdown": `${siteConfig.url}/md/articles/${article.slug}`,
+      },
     },
     openGraph: {
       title,

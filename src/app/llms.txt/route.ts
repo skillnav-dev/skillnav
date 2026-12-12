@@ -20,25 +20,25 @@ SkillNav (skillnav.dev) is an editorially curated directory of AI agent tools, f
 
 ## Sections
 
-- [Skills](/skills): ${skillsCount} curated AI agent skills for Claude Code, Codex, and more
-- [Skills (English)](/en/skills): English version of the skills directory
-- [MCP Servers](/mcp): Hand-picked MCP (Model Context Protocol) servers
-- [MCP Servers (English)](/en/mcp): English version of the MCP directory
-- [Models & Free APIs](/models): Live LLM API pricing comparison and permanent free API tiers (JSON API: /api/models)
-- [Model Leaderboard](/models/leaderboard): Composite LLM ranking across coding, science, office, knowledge and human preference (scores from Epoch AI and LMArena, CC BY 4.0)
-- [Model Detail Pages](/models/{slug}): One page per model with price, context window and domain scores; plain Markdown mirror at /md/models/{slug}
-- [Provider Pricing](/models/providers/{provider}): API price pages for Chinese model makers and inference platforms (${providerSlugs})
-- [Best Model for a Task](/models/best): Rankings by job, e.g. coding, writing, agents, long context, cheapest (/models/best/{job})
-- [Model Comparisons](/models/compare): Hand-reviewed head-to-head pages (/models/compare/{a}-vs-{b})
-- [Free API Quotas](/models/free) and [AI Coding Plans](/models/coding-plans)
-- [Topic Hubs](/topics): Entity pillar pages combining live API pricing, free quotas, curated Skills/MCP, articles, and FAQs (/topics/claude, /topics/openai, /topics/gemini, /topics/deepseek, /topics/qwen, /topics/glm, /topics/mcp, /topics/agent, /topics/ai-coding)
-- [Agent Integration](/agent): One-line Agent Skill (/agent/skill.md), anonymous REST API, and RSS (/api/rss)
-- [Articles](/articles): AI agent news and analysis, compiled in Chinese
-- [GitHub Projects](/github): 50 curated open-source AI projects
-- [HN Sites Index](/hackeragain): Curated HN-inspired sites — videos, books, papers, movies, games, places, tools, podcasts, blogs, code repos (outbound links)
-- [Weekly Digest](/weekly): Weekly roundup of AI agent ecosystem
-- [Learning Center](/learn): Deep explainers on AI agent concepts (Agent, MCP, RAG, Tool Use, etc.)
-- [Guides](/guides): In-depth technical series on agentic engineering
+- [Skills](${siteConfig.url}/skills): ${skillsCount} curated AI agent skills for Claude Code, Codex, and more
+- [Skills (English)](${siteConfig.url}/en/skills): English version of the skills directory
+- [MCP Servers](${siteConfig.url}/mcp): Hand-picked MCP (Model Context Protocol) servers
+- [MCP Servers (English)](${siteConfig.url}/en/mcp): English version of the MCP directory
+- [Models & Free APIs](${siteConfig.url}/models): Live LLM API pricing comparison and permanent free API tiers (JSON API: /api/models)
+- [Model Leaderboard](${siteConfig.url}/models/leaderboard): Composite LLM ranking across coding, science, office, knowledge and human preference (scores from Epoch AI and LMArena, CC BY 4.0)
+- [Model Detail Pages](${siteConfig.url}/models/{slug}): One page per model with price, context window and domain scores; plain Markdown mirror at /md/models/{slug}
+- [Provider Pricing](${siteConfig.url}/models/providers/{provider}): API price pages for Chinese model makers and inference platforms (${providerSlugs})
+- [Best Model for a Task](${siteConfig.url}/models/best): Rankings by job, e.g. coding, writing, agents, long context, cheapest (/models/best/{job})
+- [Model Comparisons](${siteConfig.url}/models/compare): Hand-reviewed head-to-head pages (/models/compare/{a}-vs-{b})
+- [Free API Quotas](${siteConfig.url}/models/free) and [AI Coding Plans](${siteConfig.url}/models/coding-plans)
+- [Topic Hubs](${siteConfig.url}/topics): Entity pillar pages combining live API pricing, free quotas, curated Skills/MCP, articles, and FAQs (/topics/claude, /topics/openai, /topics/gemini, /topics/deepseek, /topics/qwen, /topics/glm, /topics/mcp, /topics/agent, /topics/ai-coding)
+- [Agent Integration](${siteConfig.url}/agent): One-line Agent Skill (/agent/skill.md), anonymous REST API, and RSS (/api/rss)
+- [Articles](${siteConfig.url}/articles): AI agent news and analysis, compiled in Chinese; plain Markdown mirror at /md/articles/{slug}
+- [GitHub Projects](${siteConfig.url}/github): 50 curated open-source AI projects
+- [HN Sites Index](${siteConfig.url}/hackeragain): Curated HN-inspired sites — videos, books, papers, movies, games, places, tools, podcasts, blogs, code repos (outbound links)
+- [Weekly Digest](${siteConfig.url}/weekly): Weekly roundup of AI agent ecosystem
+- [Learning Center](${siteConfig.url}/learn): Deep explainers on AI agent concepts (Agent, MCP, RAG, Tool Use, etc.)
+- [Guides](${siteConfig.url}/guides): In-depth technical series on agentic engineering
 
 ## Key Topics
 
@@ -61,7 +61,7 @@ SkillNav (skillnav.dev) is an editorially curated directory of AI agent tools, f
 - Skill detail (English): /en/skills/{slug}
 - MCP detail: /mcp/{slug}
 - MCP detail (English): /en/mcp/{slug}
-- Article detail: /articles/{slug}
+- Article detail: /articles/{slug} (Markdown: /md/articles/{slug})
 - Learning Center concept: /learn/what-is-{slug}
 - Guide series: /guides/{slug}
 - Model detail: /models/{slug} (Markdown: /md/models/{slug})
