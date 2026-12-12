@@ -208,6 +208,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     },
     {
+      url: `${siteConfig.url}/privacy`,
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
+    {
       url: `${siteConfig.url}/about`,
       changeFrequency: "monthly",
       priority: 0.5,

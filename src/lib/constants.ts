@@ -57,4 +57,12 @@ export const footerLinks = {
       { title: "Twitter", href: "https://x.com/skillnav_dev" },
     ],
   },
+  about: {
+    title: "关于",
+    links: [
+      { title: "关于我们", href: "/about" },
+      { title: "推广链接说明", href: "/about/affiliate" },
+      { title: "隐私政策", href: "/privacy" },
+    ],
+  },
 } as const;
