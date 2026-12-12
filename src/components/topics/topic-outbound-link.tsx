@@ -26,7 +26,7 @@ export function TopicOutboundLink({
     <a
       href={href}
       target="_blank"
-      rel="noopener noreferrer"
+      rel={isAffiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"}
       onClick={() =>
         trackEvent("topic_outbound_click", {
           topic,
