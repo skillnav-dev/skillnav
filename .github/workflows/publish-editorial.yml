@@ -1,0 +1,54 @@
+name: Publish Editorial
+
+# Upserts content/editorial/*.md into the articles table (scripts/publish-editorial.mjs).
+# Lets the scheduled ops tasks ship articles through a normal PR.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/editorial/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-editorial
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+
+      - name: Publish changed articles
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            files=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'content/editorial/*.md')
+            [ -z "$files" ] && { echo "No changed articles."; exit 0; }
+            node scripts/publish-editorial.mjs $files
+          else
+            node scripts/publish-editorial.mjs
+          fi
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+
+      - name: Notify Slack on failure
+        if: failure()
+        run: |
+          curl -sS -X POST -H 'Content-type: application/json' \
+            --data "{\"text\":\"❌ *Publish Editorial* failed\n<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Run>\"}" \
+            ${{ secrets.SLACK_WEBHOOK_URL }}
