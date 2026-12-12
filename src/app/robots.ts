@@ -7,7 +7,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin", "/api", "/_next/"],
+        // Keep /_next/ crawlable: Googlebot needs JS/CSS chunks to render pages
+        disallow: ["/admin", "/api"],
       },
       // AI crawlers: explicitly allowed with crawl-delay
       {
