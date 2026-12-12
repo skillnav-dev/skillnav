@@ -6,6 +6,7 @@ import {
   getSitemapArticles,
   getSitemapMcpServers,
   getSitemapWeeklies,
+  getSitemapDailies,
 } from "@/lib/data";
 import { LEARN_CONCEPTS } from "@/data/learn";
 import { SERIES_META } from "@/data/series";
@@ -18,11 +19,12 @@ import { BEST_JOBS } from "@/data/model-best-for";
 import { getComparePairs } from "@/data/model-compare";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [skills, articles, mcpServers, weeklies] = await Promise.all([
+  const [skills, articles, mcpServers, weeklies, dailies] = await Promise.all([
     getSitemapSkills(),
     getSitemapArticles(),
     getSitemapMcpServers(),
     getSitemapWeeklies(),
+    getSitemapDailies(),
   ]);
 
   const staticPages: MetadataRoute.Sitemap = [
@@ -167,6 +169,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.7,
     },
+    // Hubs that already get visits but were missing from the sitemap
+    ...["/trending", "/papers", "/daily"].map((path) => ({
+      url: `${siteConfig.url}${path}`,
+      changeFrequency: "daily" as const,
+      priority: 0.7,
+    })),
     {
       url: `${siteConfig.url}/learn`,
       changeFrequency: "weekly",
@@ -249,11 +257,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
+  const dailyPages: MetadataRoute.Sitemap = dailies.map((d) => ({
+    url: `${siteConfig.url}/daily/${d.date}`,
+    lastModified: new Date(d.date),
+    changeFrequency: "monthly",
+    priority: 0.5,
+  }));
+
   return [
     ...staticPages,
     ...skillPages,
     ...mcpPages,
     ...articlePages,
     ...weeklyPages,
+    ...dailyPages,
   ];
 }

@@ -38,3 +38,5 @@ export {
   getSitemapArticles,
   getSitemapWeeklies,
 } from "./articles";
+
+export { getSitemapDailies } from "./daily";

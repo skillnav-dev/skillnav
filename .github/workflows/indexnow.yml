@@ -1,0 +1,31 @@
+name: IndexNow Push
+
+# Daily IndexNow submission of fresh sitemap URLs (Bing / ChatGPT search discovery).
+# Runs after the daily model sync deploy (01:30 UTC).
+
+on:
+  schedule:
+    - cron: "30 3 * * *" # UTC 03:30 = CST 11:30
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Submit every sitemap URL"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Submit URLs
+        run: node scripts/indexnow-push.mjs ${{ inputs.all && '--all' || '' }}

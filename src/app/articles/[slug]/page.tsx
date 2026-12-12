@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 import { ArticleMeta } from "@/components/articles/article-meta";
-import { ArticleContent } from "@/components/articles/article-content";
+import { ArticleBody } from "@/components/articles/article-body";
 import { ArticleCard } from "@/components/articles/article-card";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { FallbackImage } from "@/components/shared/fallback-image";
@@ -182,7 +182,7 @@ export default async function ArticlePage({ params }: PageProps) {
           </div>
         )}
         <div className="mt-8">
-          <ArticleContent slug={article.slug} />
+          <ArticleBody slug={article.slug} />
         </div>
         {/* Copyright attribution for translated articles only; editorial pieces are our own */}
         {article.sourceUrl && article.contentTier !== "editorial" && (
