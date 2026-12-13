@@ -17,6 +17,7 @@ export const navItems = [
   { title: "Skills", href: "/skills" },
   { title: "MCP", href: "/mcp" },
   { title: "模型", href: "/models" },
+  { title: "工具", href: "/tools" },
   { title: "专题", href: "/topics" },
   { title: "Grok Bot", href: "/grok-bot" },
   { title: "热度", href: "/trending" },
@@ -38,6 +39,7 @@ export const footerLinks = {
       { title: "MCP 导航", href: "/mcp" },
       { title: "装机包", href: "/packs" },
       { title: "模型价格与免费额度", href: "/models" },
+      { title: "工具箱", href: "/tools" },
       { title: "AI 专题中枢", href: "/topics" },
       { title: "Grok Bot", href: "/grok-bot" },
       { title: "日报", href: "/daily" },
@@ -61,6 +63,7 @@ export const footerLinks = {
     title: "关于",
     links: [
       { title: "关于我们", href: "/about" },
+      { title: "作者作品", href: "/works" },
       { title: "推广链接说明", href: "/about/affiliate" },
       { title: "隐私政策", href: "/privacy" },
     ],
