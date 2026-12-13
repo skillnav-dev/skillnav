@@ -1,0 +1,71 @@
+name: Send Daily Email
+
+# Emails the newest approved daily brief to subscribers once (ADR-010).
+# Briefs are approved by hand in /admin/daily, so this checks every hour from
+# 08:17 to 22:17 Beijing time and sends whatever has been approved but not sent.
+# Until the Resend secrets exist, each run skips in a few seconds.
+
+on:
+  schedule:
+    - cron: "17 0-14 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Brief date (YYYY-MM-DD), default newest unsent"
+        required: false
+      dry_run:
+        description: "Dry run (build HTML, send nothing)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: send-daily-email
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      RESEND_SEGMENT_ID: ${{ secrets.RESEND_SEGMENT_ID }}
+      NEWSLETTER_FROM: ${{ secrets.NEWSLETTER_FROM }}
+    steps:
+      - name: Skip until email is set up
+        id: gate
+        run: |
+          if [ -z "$RESEND_API_KEY" ] || [ -z "$RESEND_SEGMENT_ID" ] || [ -z "$NEWSLETTER_FROM" ]; then
+            echo "Resend secrets not set, skipping."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.ready == 'true' || inputs.dry_run
+
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.ready == 'true' || inputs.dry_run
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - run: npm ci
+        if: steps.gate.outputs.ready == 'true' || inputs.dry_run
+
+      - name: Send daily brief email
+        if: steps.gate.outputs.ready == 'true' || inputs.dry_run
+        run: |
+          ARGS=""
+          if [ "${{ inputs.date }}" ]; then ARGS="$ARGS --date ${{ inputs.date }}"; fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          node scripts/send-daily-email.mjs $ARGS
+
+      - name: Notify Slack on failure
+        if: failure()
+        run: |
+          curl -sS -X POST -H 'Content-type: application/json' \
+            --data "{\"text\":\"❌ *Send Daily Email* failed\n<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Run>\"}" \
+            ${{ secrets.SLACK_WEBHOOK_URL }}

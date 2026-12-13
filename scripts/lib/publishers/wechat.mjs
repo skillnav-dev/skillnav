@@ -30,11 +30,16 @@ function escapeHtml(str) {
  * WeChat editor strips <style> tags so all styles must be inline.
  *
  * @param {string} markdown - The brief in Markdown format
- * @param {object} meta - { title, date, articleCount }
+ * @param {object} meta - { title, date, articleCount, footerHtml? }
  * @returns {string} Inline-styled HTML ready for WeChat
  */
 export function markdownToWechatHtml(markdown, meta = {}) {
-  const { title = "AI Daily Brief", date = "", articleCount = 0 } = meta;
+  const {
+    title = "AI Daily Brief",
+    date = "",
+    articleCount = 0,
+    footerHtml = null, // optional override, e.g. the email footer
+  } = meta;
 
   let html = markdown;
 
@@ -118,7 +123,7 @@ export function markdownToWechatHtml(markdown, meta = {}) {
 ${date ? `<p style="font-size:13px;color:#999;margin:6px 0">${escapeHtml(date)}${articleCount ? ` · ${articleCount} 篇精选` : ""}</p>` : ""}
 </div>`;
 
-  const footer = `<div style="text-align:center;margin-top:32px;padding-top:16px;border-top:1px solid #eee">
+  const footer = footerHtml ?? `<div style="text-align:center;margin-top:32px;padding-top:16px;border-top:1px solid #eee">
 <p style="font-size:13px;color:#999;margin:4px 0">由 SkillNav 自动生成 · skillnav.dev</p>
 <p style="font-size:13px;color:#2563eb;margin:4px 0">关注公众号，每日获取 AI 工具简报</p>
 <p style="font-size:12px;color:#666;margin:8px 0 4px">💻 在 Claude Code 中使用：<code style="background:#f5f5f5;padding:2px 6px;border-radius:3px;font-family:Menlo,Consolas,monospace;font-size:12px">/skillnav brief</code></p>

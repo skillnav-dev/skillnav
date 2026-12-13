@@ -594,9 +594,10 @@ GitHub Discussions embed:
 #### InlineNewsletterCta
 
 Compact newsletter signup card:
-- Layout: Card with email input + submit button
-- State: currently "coming soon" (Resend not integrated)
-- Placement: article detail page, after main content
+- Layout: Card with email input + submit button (`components/newsletter/subscribe-form.tsx`)
+- States: idle → sending → "确认邮件已发到 …" / inline error; hidden honeypot field
+- Placement: article detail, weekly detail, daily detail (after content); `source` prop feeds Umami events
+- Off until Resend env is set (API answers 503, form shows a RSS/X fallback line). ADR-010
 
 ---
 

@@ -9,6 +9,7 @@ import { siteConfig } from "@/lib/constants";
 import { createStaticClient } from "@/lib/supabase/static";
 import { getBriefCoverage } from "@/lib/daily-coverage";
 import { CoverageLine } from "@/components/daily/coverage-line";
+import { InlineNewsletterCta } from "@/components/shared/inline-newsletter-cta";
 
 export const revalidate = 300; // 5 min ISR
 
@@ -142,11 +143,19 @@ export default async function DailyDetailPage({ params }: PageProps) {
             <Rss className="size-3.5" />
             RSS
           </Link>
+          <span className="text-border">|</span>
+          <Link href="/newsletter" className="hover:text-primary">
+            邮件订阅
+          </Link>
         </div>
         {coverage && <CoverageLine coverage={coverage} />}
 
         <div className="mt-8">
           <ArticleContent content={brief.content_md} />
+        </div>
+
+        <div className="mt-10">
+          <InlineNewsletterCta source="daily_detail" />
         </div>
 
         {/* Prev / Next navigation */}

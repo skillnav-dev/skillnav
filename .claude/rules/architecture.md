@@ -19,6 +19,7 @@ src/
 │   ├── api/admin/daily/        # Admin API: PATCH update, POST approve, POST publish
 │   ├── api/admin/community/    # Community signal moderation: PATCH is_hidden
 │   ├── api/rss/daily/          # RSS feed for daily briefs
+│   ├── api/newsletter/         # Email subscribe (POST subscribe → confirm link → GET confirm), ADR-010
 │   ├── go/paper/[id]/          # Paper click tracking: 302 redirect to arXiv + Umami server-side event
 │   ├── layout.tsx              # Root layout (zh lang, fonts, Header/Footer)
 │   ├── globals.css             # Brand color variables (deep indigo theme)
@@ -60,6 +61,7 @@ scripts/
 ├── scrape-signals.mjs          # Newsletter layer: fetch 5 newsletters → JSON
 ├── generate-daily.mjs          # Daily brief generator (LLM editorial funnel)
 ├── publish-daily.mjs           # Multi-channel publisher (RSS auto, WeChat/X copy-ready)
+├── send-daily-email.mjs        # Email newest approved brief to subscribers via Resend Broadcast (ADR-010)
 ├── scrape-x-signals.mjs        # X/Twitter KOL collection → community_signals
 ├── scrape-hn-signals.mjs       # HN collection → community_signals
 ├── scrape-reddit-signals.mjs   # Reddit .json API → community_signals (no API key needed)

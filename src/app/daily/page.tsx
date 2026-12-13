@@ -6,6 +6,7 @@ import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { createStaticClient } from "@/lib/supabase/static";
 import { siteConfig } from "@/lib/constants";
 import { getBriefCoverage } from "@/lib/daily-coverage";
+import { SubscribeForm } from "@/components/newsletter/subscribe-form";
 
 export const revalidate = 300; // 5 min ISR
 
@@ -58,6 +59,13 @@ export default async function DailyPage() {
           title="日报"
           description="每日精选 AI 行业动态、工具推荐和论文导读"
         />
+
+        <div className="mt-6 rounded-xl bg-primary/5 p-5 ring-1 ring-gray-950/10 dark:ring-gray-50/10 sm:flex sm:items-center sm:gap-6">
+          <p className="mb-3 shrink-0 text-sm font-medium sm:mb-0">
+            每天一封，发到你的邮箱
+          </p>
+          <SubscribeForm source="daily_list" className="sm:flex-1" />
+        </div>
 
         {briefs.length === 0 ? (
           <div className="mt-16 flex flex-col items-center text-center">
