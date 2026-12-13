@@ -222,7 +222,7 @@ export default async function ArticlePage({ params }: PageProps) {
       </article>
       {/* Inline newsletter CTA */}
       <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-        <InlineNewsletterCta />
+        <InlineNewsletterCta source="article" />
       </div>
       {/* Related learn concepts */}
       {(() => {

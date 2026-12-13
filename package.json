@@ -19,7 +19,8 @@
     "translate": "node scripts/translate-batch.mjs",
     "generate:weekly": "node scripts/generate-weekly.mjs",
     "generate:daily": "node scripts/generate-daily.mjs",
-    "publish:daily": "node scripts/publish-daily.mjs"
+    "publish:daily": "node scripts/publish-daily.mjs",
+    "email:daily": "node scripts/send-daily-email.mjs"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.62",
