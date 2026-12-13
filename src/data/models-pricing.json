@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T15:49:39.372Z",
+  "updatedAt": "2026-12-13T14:44:13.303Z",
   "source": "openrouter",
   "count": 102,
   "models": [
@@ -61,8 +61,8 @@
       "provider": "Qwen",
       "providerSlug": "qwen",
       "contextLength": 1048576,
-      "promptPerMillion": 0.039,
-      "completionPerMillion": 0.29,
+      "promptPerMillion": 0.029,
+      "completionPerMillion": 0.175,
       "isFree": false,
       "created": 1796350868,
       "url": "https://openrouter.ai/qwen/qwen4-35b-a3b:tee",
@@ -477,8 +477,8 @@
       "provider": "MiniMax",
       "providerSlug": "minimax",
       "contextLength": 1048576,
-      "promptPerMillion": 0.075,
-      "completionPerMillion": 0.3,
+      "promptPerMillion": 0.15,
+      "completionPerMillion": 0.6,
       "isFree": false,
       "created": 1792379569,
       "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",

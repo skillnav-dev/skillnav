@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T15:50:51.551Z",
+  "updatedAt": "2026-12-13T14:46:26.455Z",
   "methodVersion": "2026.12-v1",
   "domains": [
     {
@@ -5840,13 +5840,13 @@
       ],
       "price": {
         "openrouterId": "z-ai/glm-5.2",
-        "prompt": 0.007,
-        "completion": 5.8,
-        "cacheRead": 0.006
+        "prompt": 0.62,
+        "completion": 2.42,
+        "cacheRead": 0.14
       },
       "rank": 44,
       "unrankedReason": null,
-      "valueIndex": 8.2
+      "valueIndex": 11.2
     },
     {
       "key": "kimik26",
