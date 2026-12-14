@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T14:46:26.455Z",
+  "updatedAt": "2026-12-14T16:00:02.994Z",
   "methodVersion": "2026.12-v1",
   "domains": [
     {
@@ -242,7 +242,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 77.5,
+          "score": 77.6,
           "evals": 2
         }
       },
@@ -318,7 +318,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1815.4927
+          "raw": 1816.7024
         }
       ],
       "price": {
@@ -329,7 +329,7 @@
       },
       "rank": 1,
       "unrankedReason": null,
-      "valueIndex": 1.2
+      "valueIndex": 0.7
     },
     {
       "key": "gpt62astra",
@@ -357,7 +357,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 63.1,
+          "score": 63.2,
           "evals": 2
         }
       },
@@ -413,7 +413,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1772.243
+          "raw": 1773.9987
         }
       ],
       "price": {
@@ -424,7 +424,7 @@
       },
       "rank": 2,
       "unrankedReason": null,
-      "valueIndex": 1.2
+      "valueIndex": 0.7
     },
     {
       "key": "gemini4carbon",
@@ -452,7 +452,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 84.6,
+          "score": 84.7,
           "evals": 2
         }
       },
@@ -524,7 +524,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1758.3278
+          "raw": 1759.1549
         }
       ],
       "price": {
@@ -535,7 +535,7 @@
       },
       "rank": 3,
       "unrankedReason": null,
-      "valueIndex": 2.3
+      "valueIndex": 1.4
     },
     {
       "key": "gemini4neon",
@@ -563,7 +563,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 81.7,
+          "score": 81.6,
           "evals": 2
         }
       },
@@ -627,7 +627,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1761.0128
+          "raw": 1757.0136
         }
       ],
       "price": {
@@ -638,7 +638,7 @@
       },
       "rank": 4,
       "unrankedReason": null,
-      "valueIndex": 3.1
+      "valueIndex": 1.8
     },
     {
       "key": "gpt62sol",
@@ -722,7 +722,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1752.618
+          "raw": 1753.9094
         }
       ],
       "price": {
@@ -733,7 +733,7 @@
       },
       "rank": 5,
       "unrankedReason": null,
-      "valueIndex": 4.5
+      "valueIndex": 2.6
     },
     {
       "key": "claudeopus55",
@@ -841,7 +841,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1817.3623
+          "raw": 1817.6679
         }
       ],
       "price": {
@@ -852,7 +852,7 @@
       },
       "rank": 6,
       "unrankedReason": null,
-      "valueIndex": 2.2
+      "valueIndex": 1.3
     },
     {
       "key": "gpt6astra",
@@ -968,7 +968,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1764.6781
+          "raw": 1765.2307
         }
       ],
       "price": {
@@ -979,7 +979,7 @@
       },
       "rank": 7,
       "unrankedReason": null,
-      "valueIndex": 0.9
+      "valueIndex": 0.5
     },
     {
       "key": "gemini4argon",
@@ -1095,7 +1095,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1684.8235
+          "raw": 1684.9622
         }
       ],
       "price": {
@@ -1106,7 +1106,7 @@
       },
       "rank": 8,
       "unrankedReason": null,
-      "valueIndex": 2.1
+      "valueIndex": 1.3
     },
     {
       "key": "claudefable51",
@@ -1210,7 +1210,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1742.4537
+          "raw": 1742.7705
         }
       ],
       "price": {
@@ -1221,7 +1221,7 @@
       },
       "rank": 9,
       "unrankedReason": null,
-      "valueIndex": 0.9
+      "valueIndex": 0.5
     },
     {
       "key": "gemini4hydrogen",
@@ -1309,7 +1309,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1700.4806
+          "raw": 1701.4999
         }
       ],
       "price": {
@@ -1320,7 +1320,7 @@
       },
       "rank": 10,
       "unrankedReason": null,
-      "valueIndex": 5.7
+      "valueIndex": 3.3
     },
     {
       "key": "gpt61sol",
@@ -1340,7 +1340,7 @@
           "evals": 7
         },
         "office": {
-          "score": 67.9,
+          "score": 68,
           "evals": 3
         },
         "knowledge": {
@@ -1428,7 +1428,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1748.2811
+          "raw": 1749.0959
         }
       ],
       "price": {
@@ -1439,7 +1439,7 @@
       },
       "rank": 11,
       "unrankedReason": null,
-      "valueIndex": 4.2
+      "valueIndex": 2.5
     },
     {
       "key": "claudesonnet55",
@@ -1543,7 +1543,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1771.6284
+          "raw": 1770.9895
         }
       ],
       "price": {
@@ -1554,7 +1554,7 @@
       },
       "rank": 12,
       "unrankedReason": null,
-      "valueIndex": 4.2
+      "valueIndex": 2.5
     },
     {
       "key": "claudeopus5",
@@ -1662,7 +1662,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1692.1918
+          "raw": 1692.0983
         }
       ],
       "price": {
@@ -1673,7 +1673,7 @@
       },
       "rank": 13,
       "unrankedReason": null,
-      "valueIndex": 1.6
+      "valueIndex": 1
     },
     {
       "key": "gpt61terra",
@@ -1765,7 +1765,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1692.1328
+          "raw": 1692.3076
         }
       ],
       "price": {
@@ -1776,7 +1776,7 @@
       },
       "rank": 14,
       "unrankedReason": null,
-      "valueIndex": 8.1
+      "valueIndex": 4.7
     },
     {
       "key": "gpt55pro",
@@ -1871,7 +1871,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 67.3,
+          "score": 67.2,
           "evals": 2
         }
       },
@@ -1947,7 +1947,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1625.7536
+          "raw": 1625.4488
         }
       ],
       "price": {
@@ -1958,7 +1958,7 @@
       },
       "rank": 15,
       "unrankedReason": null,
-      "valueIndex": 0.8
+      "valueIndex": 0.5
     },
     {
       "key": "musewonder",
@@ -1986,7 +1986,7 @@
           "evals": 0
         },
         "preference": {
-          "score": 70.1,
+          "score": 70,
           "evals": 2
         }
       },
@@ -2046,7 +2046,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1642.7571
+          "raw": 1642.0288
         }
       ],
       "price": {
@@ -2161,7 +2161,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1673.5404
+          "raw": 1673.3399
         }
       ],
       "price": {
@@ -2172,7 +2172,7 @@
       },
       "rank": 16,
       "unrankedReason": null,
-      "valueIndex": 3.8
+      "valueIndex": 2.2
     },
     {
       "key": "kimik31pro",
@@ -2268,18 +2268,18 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1681.3744
+          "raw": 1682.3333
         }
       ],
       "price": {
         "openrouterId": "moonshotai/kimi-k3.1-pro",
-        "prompt": 0.253,
+        "prompt": 0.21,
         "completion": 8.1,
         "cacheRead": 0.18
       },
       "rank": 17,
       "unrankedReason": null,
-      "valueIndex": 6.8
+      "valueIndex": 4
     },
     {
       "key": "gpt56sol",
@@ -2388,13 +2388,13 @@
       ],
       "price": {
         "openrouterId": "openai/gpt-5.6-sol",
-        "prompt": 5.5,
-        "completion": 33,
-        "cacheRead": 0.55
+        "prompt": 5,
+        "completion": 30,
+        "cacheRead": 0.5
       },
       "rank": 18,
       "unrankedReason": null,
-      "valueIndex": 1.2
+      "valueIndex": 0.8
     },
     {
       "key": "gpt54pro",
@@ -2537,7 +2537,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1740.9468
+          "raw": 1740.845
         }
       ],
       "price": {
@@ -2548,7 +2548,7 @@
       },
       "rank": 19,
       "unrankedReason": null,
-      "valueIndex": 6.9
+      "valueIndex": 4.1
     },
     {
       "key": "musespark13",
@@ -2640,7 +2640,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1651.6468
+          "raw": 1651.632
         }
       ],
       "price": {
@@ -2762,7 +2762,7 @@
       },
       "rank": 20,
       "unrankedReason": null,
-      "valueIndex": 1.3
+      "valueIndex": 0.8
     },
     {
       "key": "deepseekv41flash1017",
@@ -2790,7 +2790,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 62.8,
+          "score": 62.7,
           "evals": 1
         }
       },
@@ -2846,18 +2846,18 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1657.3596
+          "raw": 1655.876
         }
       ],
       "price": {
         "openrouterId": "deepseek/deepseek-v4.1-flash-1017",
-        "prompt": 0.15,
-        "completion": 0.6,
-        "cacheRead": 0.003
+        "prompt": 0.026,
+        "completion": 0.26,
+        "cacheRead": 0.0013
       },
       "rank": 21,
       "unrankedReason": null,
-      "valueIndex": 54.8
+      "valueIndex": 100
     },
     {
       "key": "gemini38flash",
@@ -2973,7 +2973,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1584.1219
+          "raw": 1584.7659
         }
       ],
       "price": {
@@ -2984,7 +2984,7 @@
       },
       "rank": 22,
       "unrankedReason": null,
-      "valueIndex": 8.6
+      "valueIndex": 5.1
     },
     {
       "key": "gemini37flash",
@@ -3088,7 +3088,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1588.9591
+          "raw": 1589.1813
         }
       ],
       "price": {
@@ -3099,7 +3099,7 @@
       },
       "rank": 23,
       "unrankedReason": null,
-      "valueIndex": 9.5
+      "valueIndex": 5.6
     },
     {
       "key": "gpt56terra",
@@ -3206,7 +3206,7 @@
       },
       "rank": 24,
       "unrankedReason": null,
-      "valueIndex": 3.1
+      "valueIndex": 1.8
     },
     {
       "key": "mimov26pro",
@@ -3266,7 +3266,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1626.4725
+          "raw": 1626.2979
         }
       ],
       "price": {
@@ -3381,7 +3381,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1555.6108
+          "raw": 1555.9568
         }
       ],
       "price": {
@@ -3392,7 +3392,7 @@
       },
       "rank": 25,
       "unrankedReason": null,
-      "valueIndex": 1.4
+      "valueIndex": 0.8
     },
     {
       "key": "museember",
@@ -3401,7 +3401,7 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-11-09",
-      "score": 58.7,
+      "score": 58.6,
       "domains": {
         "coding": {
           "score": 57.8,
@@ -3456,7 +3456,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1581.9825
+          "raw": 1581.4418
         }
       ],
       "price": {
@@ -3579,7 +3579,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1640.1595
+          "raw": 1640.1437
         }
       ],
       "price": {
@@ -3590,7 +3590,7 @@
       },
       "rank": 26,
       "unrankedReason": null,
-      "valueIndex": 4.6
+      "valueIndex": 2.7
     },
     {
       "key": "kimik3",
@@ -3698,7 +3698,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1659.7635
+          "raw": 1659.8026
         }
       ],
       "price": {
@@ -3709,7 +3709,7 @@
       },
       "rank": 27,
       "unrankedReason": null,
-      "valueIndex": 4.6
+      "valueIndex": 2.7
     },
     {
       "key": "grok46",
@@ -3813,7 +3813,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1618.4284
+          "raw": 1618.6008
         }
       ],
       "price": {
@@ -3824,7 +3824,7 @@
       },
       "rank": 28,
       "unrankedReason": null,
-      "valueIndex": 4.6
+      "valueIndex": 2.7
     },
     {
       "key": "qwen38max",
@@ -3916,7 +3916,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1670.6943
+          "raw": 1671.0963
         }
       ],
       "price": null,
@@ -3990,7 +3990,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1541.2562
+          "raw": 1541.4426
         }
       ],
       "price": {
@@ -4109,7 +4109,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1594.7468
+          "raw": 1595.067
         }
       ],
       "price": {
@@ -4120,94 +4120,7 @@
       },
       "rank": 29,
       "unrankedReason": null,
-      "valueIndex": 67.1
-    },
-    {
-      "key": "qwen38max0902",
-      "name": "Qwen3.8 Max (0902)",
-      "organization": "Alibaba",
-      "isChinese": true,
-      "isOpen": false,
-      "releaseDate": "2026-09-01",
-      "score": 56.6,
-      "domains": {
-        "coding": {
-          "score": 56.4,
-          "evals": 4
-        },
-        "science": {
-          "score": 54.6,
-          "evals": 4
-        },
-        "office": {
-          "score": 56.8,
-          "evals": 0
-        },
-        "knowledge": {
-          "score": 56.1,
-          "evals": 2
-        },
-        "preference": {
-          "score": 61.2,
-          "evals": 1
-        }
-      },
-      "coverage": 11,
-      "evals": [
-        {
-          "id": "scicode",
-          "raw": 0.5208
-        },
-        {
-          "id": "mirrorcode",
-          "raw": 0.4778
-        },
-        {
-          "id": "frontierswe",
-          "raw": 0.1781
-        },
-        {
-          "id": "ale-bench",
-          "raw": 1679.12
-        },
-        {
-          "id": "frontiermath-1-3",
-          "raw": 0.6561
-        },
-        {
-          "id": "frontiermath-4",
-          "raw": 0.3415
-        },
-        {
-          "id": "critpt",
-          "raw": 0.1771
-        },
-        {
-          "id": "chess-puzzles",
-          "raw": 0.37
-        },
-        {
-          "id": "simpleqa-verified",
-          "raw": 0.473
-        },
-        {
-          "id": "gpqa-diamond",
-          "raw": 0.923
-        },
-        {
-          "id": "arena-webdev",
-          "raw": 1669.5034
-        }
-      ],
-      "price": {
-        "openrouterId": "qwen/qwen3.8-max-0902",
-        "prompt": 2,
-        "completion": 6,
-        "cacheRead": 0.25
-      },
-      "rank": null,
-      "unrankedReason": "专业办公评测不足 1 项",
-      "valueIndex": null
+      "valueIndex": 39.4
     },
     {
       "key": "museember11",
@@ -4267,12 +4180,99 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1645.5429
+          "raw": 1646.1795
         }
       ],
       "price": null,
       "rank": null,
       "unrankedReason": "编程评测不足 2 项；专业办公评测不足 1 项；没有公开 API 价格或开放权重",
+      "valueIndex": null
+    },
+    {
+      "key": "qwen38max0902",
+      "name": "Qwen3.8 Max (0902)",
+      "organization": "Alibaba",
+      "isChinese": true,
+      "isOpen": false,
+      "releaseDate": "2026-09-01",
+      "score": 56.5,
+      "domains": {
+        "coding": {
+          "score": 56.4,
+          "evals": 4
+        },
+        "science": {
+          "score": 54.6,
+          "evals": 4
+        },
+        "office": {
+          "score": 56.7,
+          "evals": 0
+        },
+        "knowledge": {
+          "score": 56.1,
+          "evals": 2
+        },
+        "preference": {
+          "score": 61.1,
+          "evals": 1
+        }
+      },
+      "coverage": 11,
+      "evals": [
+        {
+          "id": "scicode",
+          "raw": 0.5208
+        },
+        {
+          "id": "mirrorcode",
+          "raw": 0.4778
+        },
+        {
+          "id": "frontierswe",
+          "raw": 0.1781
+        },
+        {
+          "id": "ale-bench",
+          "raw": 1679.12
+        },
+        {
+          "id": "frontiermath-1-3",
+          "raw": 0.6561
+        },
+        {
+          "id": "frontiermath-4",
+          "raw": 0.3415
+        },
+        {
+          "id": "critpt",
+          "raw": 0.1771
+        },
+        {
+          "id": "chess-puzzles",
+          "raw": 0.37
+        },
+        {
+          "id": "simpleqa-verified",
+          "raw": 0.473
+        },
+        {
+          "id": "gpqa-diamond",
+          "raw": 0.923
+        },
+        {
+          "id": "arena-webdev",
+          "raw": 1668.3127
+        }
+      ],
+      "price": {
+        "openrouterId": "qwen/qwen3.8-max-0902",
+        "prompt": 2,
+        "completion": 6,
+        "cacheRead": 0.25
+      },
+      "rank": null,
+      "unrankedReason": "专业办公评测不足 1 项",
       "valueIndex": null
     },
     {
@@ -4369,7 +4369,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1398.6363
+          "raw": 1399.0193
         }
       ],
       "price": {
@@ -4380,7 +4380,7 @@
       },
       "rank": 30,
       "unrankedReason": null,
-      "valueIndex": 2.4
+      "valueIndex": 1.4
     },
     {
       "key": "glm53",
@@ -4480,7 +4480,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1621.8724
+          "raw": 1621.5112
         }
       ],
       "price": {
@@ -4491,7 +4491,7 @@
       },
       "rank": 31,
       "unrankedReason": null,
-      "valueIndex": 33.1
+      "valueIndex": 19.4
     },
     {
       "key": "claudeopus47",
@@ -4591,7 +4591,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1557.6926
+          "raw": 1557.7665
         }
       ],
       "price": {
@@ -4602,7 +4602,7 @@
       },
       "rank": 32,
       "unrankedReason": null,
-      "valueIndex": 1.3
+      "valueIndex": 0.8
     },
     {
       "key": "claudesonnet5",
@@ -4698,7 +4698,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1540.131
+          "raw": 1540.3046
         }
       ],
       "price": {
@@ -4709,7 +4709,7 @@
       },
       "rank": 33,
       "unrankedReason": null,
-      "valueIndex": 3.3
+      "valueIndex": 1.9
     },
     {
       "key": "musespark12",
@@ -4777,7 +4777,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1533.6901
+          "raw": 1533.7732
         }
       ],
       "price": {
@@ -4788,7 +4788,7 @@
       },
       "rank": 34,
       "unrankedReason": null,
-      "valueIndex": 6.5
+      "valueIndex": 3.8
     },
     {
       "key": "deepseekv41flash",
@@ -4893,13 +4893,13 @@
       ],
       "price": {
         "openrouterId": "deepseek/deepseek-v4.1-flash",
-        "prompt": 0.14,
-        "completion": 0.42,
-        "cacheRead": 0.0042
+        "prompt": 0.05,
+        "completion": 0.48,
+        "cacheRead": 0.018
       },
       "rank": 35,
       "unrankedReason": null,
-      "valueIndex": 61.7
+      "valueIndex": 48.4
     },
     {
       "key": "grok45",
@@ -4995,7 +4995,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1552.4013
+          "raw": 1552.9272
         }
       ],
       "price": {
@@ -5006,7 +5006,7 @@
       },
       "rank": 36,
       "unrankedReason": null,
-      "valueIndex": 4.3
+      "valueIndex": 2.5
     },
     {
       "key": "musesparkopen",
@@ -5034,7 +5034,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 51.4,
+          "score": 51.5,
           "evals": 1
         }
       },
@@ -5078,7 +5078,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1523.4707
+          "raw": 1524.3933
         }
       ],
       "price": {
@@ -5089,7 +5089,7 @@
       },
       "rank": 37,
       "unrankedReason": null,
-      "valueIndex": 6.4
+      "valueIndex": 3.8
     },
     {
       "key": "gpt56luna",
@@ -5200,7 +5200,7 @@
       },
       "rank": 38,
       "unrankedReason": null,
-      "valueIndex": 28
+      "valueIndex": 16.5
     },
     {
       "key": "deepseekv4pro0813",
@@ -5296,7 +5296,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1581.4798
+          "raw": 1581.6473
         }
       ],
       "price": {
@@ -5307,7 +5307,7 @@
       },
       "rank": 39,
       "unrankedReason": null,
-      "valueIndex": 13.8
+      "valueIndex": 8.1
     },
     {
       "key": "gemini36flash",
@@ -5403,7 +5403,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1537.7994
+          "raw": 1537.6414
         }
       ],
       "price": {
@@ -5414,7 +5414,7 @@
       },
       "rank": 40,
       "unrankedReason": null,
-      "valueIndex": 8.3
+      "valueIndex": 4.9
     },
     {
       "key": "gpt6luna",
@@ -5442,7 +5442,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 42.9,
+          "score": 43,
           "evals": 2
         }
       },
@@ -5514,7 +5514,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1577.7266
+          "raw": 1578.9208
         }
       ],
       "price": {
@@ -5525,7 +5525,7 @@
       },
       "rank": 41,
       "unrankedReason": null,
-      "valueIndex": 61.3
+      "valueIndex": 36
     },
     {
       "key": "claudeopus46",
@@ -5621,7 +5621,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1546.2953
+          "raw": 1546.6692
         }
       ],
       "price": {
@@ -5632,7 +5632,7 @@
       },
       "rank": 42,
       "unrankedReason": null,
-      "valueIndex": 1.2
+      "valueIndex": 0.7
     },
     {
       "key": "gemini35flash",
@@ -5724,7 +5724,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1500.0964
+          "raw": 1499.9102
         }
       ],
       "price": {
@@ -5735,7 +5735,7 @@
       },
       "rank": 43,
       "unrankedReason": null,
-      "valueIndex": 3.6
+      "valueIndex": 2.1
     },
     {
       "key": "glm52",
@@ -5835,7 +5835,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1607.721
+          "raw": 1607.8424
         }
       ],
       "price": {
@@ -5846,7 +5846,7 @@
       },
       "rank": 44,
       "unrankedReason": null,
-      "valueIndex": 11.2
+      "valueIndex": 6.6
     },
     {
       "key": "kimik26",
@@ -5930,7 +5930,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1508.8003
+          "raw": 1508.868
         }
       ],
       "price": {
@@ -5941,7 +5941,7 @@
       },
       "rank": 45,
       "unrankedReason": null,
-      "valueIndex": 8.7
+      "valueIndex": 5.1
     },
     {
       "key": "gpt52",
@@ -6033,7 +6033,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1419.0373
+          "raw": 1419.2027
         }
       ],
       "price": {
@@ -6044,7 +6044,7 @@
       },
       "rank": 46,
       "unrankedReason": null,
-      "valueIndex": 2.4
+      "valueIndex": 1.4
     },
     {
       "key": "glm53flash",
@@ -6072,7 +6072,7 @@
           "evals": 1
         },
         "preference": {
-          "score": 57.7,
+          "score": 57.8,
           "evals": 2
         }
       },
@@ -6136,7 +6136,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1612.0123
+          "raw": 1613.4048
         }
       ],
       "price": {
@@ -6147,7 +6147,7 @@
       },
       "rank": 47,
       "unrankedReason": null,
-      "valueIndex": 100
+      "valueIndex": 58.7
     },
     {
       "key": "mistrallarge4preview",
@@ -6333,7 +6333,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1521.9135
+          "raw": 1522.1649
         }
       ],
       "price": {
@@ -6344,7 +6344,7 @@
       },
       "rank": 49,
       "unrankedReason": null,
-      "valueIndex": 1.9
+      "valueIndex": 1.1
     },
     {
       "key": "claudeopus45",
@@ -6432,7 +6432,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1493.701
+          "raw": 1493.6207
         }
       ],
       "price": {
@@ -6443,7 +6443,7 @@
       },
       "rank": 50,
       "unrankedReason": null,
-      "valueIndex": 1.1
+      "valueIndex": 0.6
     },
     {
       "key": "deepseekv4pro",
@@ -6531,18 +6531,18 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1448.6446
+          "raw": 1448.8521
         }
       ],
       "price": {
         "openrouterId": "deepseek/deepseek-v4-pro",
-        "prompt": 0.89,
-        "completion": 1.5069,
+        "prompt": 0.774,
+        "completion": 1.5863,
         "cacheRead": 0.2
       },
       "rank": 51,
       "unrankedReason": null,
-      "valueIndex": 10.3
+      "valueIndex": 6.5
     },
     {
       "key": "kimik27code",
@@ -6622,7 +6622,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1474.8096
+          "raw": 1474.8972
         }
       ],
       "price": {
@@ -6633,7 +6633,7 @@
       },
       "rank": 52,
       "unrankedReason": null,
-      "valueIndex": 7.9
+      "valueIndex": 4.6
     },
     {
       "key": "gpt51",
@@ -6709,7 +6709,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1397.2451
+          "raw": 1397.4029
         }
       ],
       "price": {
@@ -6720,7 +6720,7 @@
       },
       "rank": 53,
       "unrankedReason": null,
-      "valueIndex": 3
+      "valueIndex": 1.8
     },
     {
       "key": "glm51",
@@ -6800,18 +6800,18 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1508.4468
+          "raw": 1508.5311
         }
       ],
       "price": {
         "openrouterId": "z-ai/glm-5.1",
-        "prompt": 0.9394,
-        "completion": 2.9524,
-        "cacheRead": 0.1745
+        "prompt": 1.4,
+        "completion": 4.4,
+        "cacheRead": 0.26
       },
       "rank": 54,
       "unrankedReason": null,
-      "valueIndex": 7.1
+      "valueIndex": 2.8
     },
     {
       "key": "kimik25",
@@ -6879,7 +6879,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1436.3233
+          "raw": 1436.5698
         }
       ],
       "price": {
@@ -6890,7 +6890,7 @@
       },
       "rank": 55,
       "unrankedReason": null,
-      "valueIndex": 9.8
+      "valueIndex": 5.7
     },
     {
       "key": "gpt5",
@@ -6982,7 +6982,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1417.4935
+          "raw": 1417.6489
         }
       ],
       "price": {
@@ -6993,7 +6993,7 @@
       },
       "rank": 56,
       "unrankedReason": null,
-      "valueIndex": 2.8
+      "valueIndex": 1.6
     },
     {
       "key": "minimaxm3",
@@ -7073,7 +7073,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1483.9118
+          "raw": 1484.2481
         }
       ],
       "price": {
@@ -7084,7 +7084,7 @@
       },
       "rank": 57,
       "unrankedReason": null,
-      "valueIndex": 18.1
+      "valueIndex": 10.7
     },
     {
       "key": "inkling",
@@ -7180,7 +7180,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1414.32
+          "raw": 1414.3748
         }
       ],
       "price": {
@@ -7191,7 +7191,7 @@
       },
       "rank": 58,
       "unrankedReason": null,
-      "valueIndex": 4.4
+      "valueIndex": 2.6
     },
     {
       "key": "qwen36plus",
@@ -7267,7 +7267,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1461.9027
+          "raw": 1462.2098
         }
       ],
       "price": {
@@ -7278,7 +7278,7 @@
       },
       "rank": 59,
       "unrankedReason": null,
-      "valueIndex": 12.7
+      "valueIndex": 7.5
     },
     {
       "key": "claudesonnet45",
@@ -7373,7 +7373,7 @@
       },
       "rank": 60,
       "unrankedReason": null,
-      "valueIndex": 1.5
+      "valueIndex": 0.9
     },
     {
       "key": "glm47",
@@ -7445,18 +7445,18 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1435.6764
+          "raw": 1435.8833
         }
       ],
       "price": {
         "openrouterId": "z-ai/glm-4.7",
-        "prompt": 0.4,
-        "completion": 1.75,
-        "cacheRead": 0.08
+        "prompt": 0.6,
+        "completion": 2.2,
+        "cacheRead": 0.11
       },
       "rank": 61,
       "unrankedReason": null,
-      "valueIndex": 11.8
+      "valueIndex": 5.1
     },
     {
       "key": "gemini35flashlite",
@@ -7540,7 +7540,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1433.5484
+          "raw": 1433.6357
         }
       ],
       "price": {
@@ -7551,7 +7551,7 @@
       },
       "rank": 62,
       "unrankedReason": null,
-      "valueIndex": 9.5
+      "valueIndex": 5.6
     },
     {
       "key": "nemotron3ultra",
@@ -7622,7 +7622,7 @@
       },
       "rank": 63,
       "unrankedReason": null,
-      "valueIndex": 14.6
+      "valueIndex": 8.6
     },
     {
       "key": "claudehaiku45",
@@ -7697,7 +7697,7 @@
       },
       "rank": 64,
       "unrankedReason": null,
-      "valueIndex": 3.4
+      "valueIndex": 2
     },
     {
       "key": "gpt5mini",
@@ -7792,7 +7792,7 @@
       },
       "rank": 65,
       "unrankedReason": null,
-      "valueIndex": 6.9
+      "valueIndex": 4.1
     },
     {
       "key": "gptoss120b",
@@ -7867,7 +7867,7 @@
       },
       "rank": 66,
       "unrankedReason": null,
-      "valueIndex": 18.9
+      "valueIndex": 11.1
     }
   ]
 }
