@@ -1,4 +1,5 @@
 import syncedData from "./free-tokens-synced.json";
+import { AFFILIATE_OVERRIDES } from "./affiliate-programs";
 
 export interface FreeTokenItem {
   id: string;
@@ -22,18 +23,11 @@ export interface FreeTokenItem {
 }
 
 /**
- * Affiliate / referral URL overrides by provider `id`.
- * Daily upstream sync updates `free-tokens-synced.json` without ever overwriting these.
- * Example:
- *   siliconflow: "https://cloud.siliconflow.cn/i/YOUR_CODE",
- *   "aliyun-bailian": "https://...",
+ * Referral URLs by provider `id` now live in `affiliate-programs.ts` (one
+ * registry with status and terms). Re-exported here so existing imports keep
+ * working. The daily upstream sync never touches that file.
  */
-export const AFFILIATE_OVERRIDES: Record<string, string> = {
-  siliconflow: "https://cloud.siliconflow.cn/i/cpZlRoZv",
-  "z-ai-zhipu-ai":
-    "https://www.bigmodel.cn/invite?icode=ZJjyZVA6Im2s0tGsooIiMrC%2Fk7jQAKmT1mpEiZXXnFw%3D",
-  "aliyun-bailian": "https://www.aliyun.com/minisite/goods?userCode=n8tlbu7p",
-};
+export { AFFILIATE_OVERRIDES };
 
 interface ZhLocalization {
   provider?: string;

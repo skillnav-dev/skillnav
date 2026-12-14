@@ -186,7 +186,7 @@ export default async function TopicDetailPage({
                               <span>{item.provider}</span>
                               {item.isAffiliate && (
                                 <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-normal text-amber-600 dark:text-amber-400">
-                                  推广
+                                  广告
                                 </span>
                               )}
                             </div>

@@ -81,6 +81,8 @@ export const DOMESTIC_CODING_PLANS: CodingPlanProduct[] = [
     summary: "原价 40 元起，额度在 Claude Code、Cursor 等多个编程工具之间共用。",
     cnPayment: "人民币标价",
     officialUrl: "https://docs.volcengine.com/docs/ark/coding-plan-personal-faq?lang=zh",
+    // Lights up only once affiliate-programs.ts has a live link for this id
+    affiliateId: "volcengine-ark",
     sourceUrl: "https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh",
     checkedAt: CHECKED,
     note: "价格取自官方活动页写明的原价，2.5 折活动已于 2026-11-08 结束；可用模型以控制台为准。",

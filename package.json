@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "check:admin-guards": "node scripts/check-admin-guards.mjs",
+    "check:affiliate": "node scripts/check-affiliate.mjs",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",

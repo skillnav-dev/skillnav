@@ -63,7 +63,7 @@ export default function PrivacyPage() {
               Giscus（基于 GitHub Discussions）：部分页面底部的评论区。只有你主动用 GitHub 账号登录并评论时，GitHub 才会处理你的账号信息，适用 GitHub 的隐私政策。
             </li>
             <li>
-              推广链接：部分模型平台链接是推广链接（页面上标有「推广」），点击后进入平台官网，之后的注册和购买由该平台按其隐私政策处理。详见
+              推广链接：部分模型平台链接是推广链接（页面上标有「广告」），点击后进入平台官网，之后的注册和购买由该平台按其隐私政策处理。详见
               <Link href="/about/affiliate" className="px-1 text-foreground underline-offset-4 hover:underline">
                 推广链接说明
               </Link>

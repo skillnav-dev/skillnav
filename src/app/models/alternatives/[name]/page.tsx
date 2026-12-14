@@ -137,7 +137,7 @@ export default async function AlternativePage({ params }: PageProps) {
                 <Link href="/models/coding-plans" className="px-1 text-foreground underline-offset-4 hover:underline">
                   编程套餐对比
                 </Link>
-                。标「推广」的是推广链接，排序不受影响，
+                。标「广告」的是推广链接，排序不受影响，
                 <Link href="/about/affiliate" className="pl-1 text-foreground underline-offset-4 hover:underline">
                   推广链接说明
                 </Link>

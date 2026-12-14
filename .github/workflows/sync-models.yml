@@ -29,6 +29,12 @@ jobs:
       - name: Sync model pricing & check free-token links
         run: node scripts/sync-models.mjs --check-links
 
+      # Referral links and their free-token rows (an upstream sync can drop a
+      # row and silently hide its link). Reported only; never blocks the sync.
+      - name: Check affiliate links
+        continue-on-error: true
+        run: node scripts/check-affiliate.mjs
+
       # Leaderboard is built from third-party evals plus the OpenRouter price
       # list. A failure here must not block the pricing sync above.
       - name: Sync model leaderboard

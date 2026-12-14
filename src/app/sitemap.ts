@@ -218,6 +218,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.5,
     },
     {
+      url: `${siteConfig.url}/about/affiliate`,
+      changeFrequency: "monthly",
+      priority: 0.3,
+    },
+    {
+      url: `${siteConfig.url}/en/about/affiliate`,
+      changeFrequency: "monthly",
+      priority: 0.2,
+    },
+    {
       url: `${siteConfig.url}/packs`,
       changeFrequency: "weekly",
       priority: 0.7,
