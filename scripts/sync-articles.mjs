@@ -764,7 +764,18 @@ async function main() {
         .select("source_url")
         .in("source_url", urls);
       const existingUrls = new Set(existing?.map((a) => a.source_url) || []);
-      newItems = items.filter((i) => !existingUrls.has(i.link));
+      // Same title under a new URL (feeds re-list posts with tracking or moved
+      // URLs) collides on the unique slug and fails the run after a wasted
+      // translation, so treat an existing slug as an existing article too.
+      const slugs = items.map((i) => generateSlug(i.title || "untitled"));
+      const { data: sameSlug } = await supabase
+        .from("articles")
+        .select("slug")
+        .in("slug", slugs);
+      const existingSlugs = new Set(sameSlug?.map((a) => a.slug) || []);
+      newItems = items.filter(
+        (i) => !existingUrls.has(i.link) && !existingSlugs.has(generateSlug(i.title || "untitled"))
+      );
       const skipped = items.length - newItems.length;
       totalSkipped += skipped;
       if (skipped > 0) {
