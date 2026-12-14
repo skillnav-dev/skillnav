@@ -8,6 +8,7 @@ import {
   JsonLd,
 } from "@/components/shared/json-ld";
 import { TopicOutboundLink } from "@/components/topics/topic-outbound-link";
+import { FreeApiCta } from "@/components/shared/free-api-cta";
 import { TOPICS, getTopicConfig } from "@/data/topics";
 import { getTopicDetail } from "@/lib/data/topics";
 import { siteConfig } from "@/lib/constants";
@@ -415,6 +416,13 @@ export default async function TopicDetailPage({
             </div>
           </section>
         )}
+
+        {/* Block 4.5: Free API entry. Topic pages are the top landing pages
+            but every visit was a single page view with no path onward. */}
+        <FreeApiCta
+          source="topic_detail"
+          description="这几家国内平台注册就送额度，OpenAI 兼容接口，国内直连；也可以先看综合榜和费用计算器再选。"
+        />
 
         {/* Block 5: Visible FAQ (Matches FAQJsonLd for GEO) */}
         <section className="space-y-3 border-t border-border/60 pt-8">
