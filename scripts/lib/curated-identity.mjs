@@ -74,3 +74,19 @@ export function curatedRefresh(row) {
   if (row.description) patch.description = row.description;
   return patch;
 }
+
+// Discovery records contain seed defaults, never authoritative updates.
+// Separate sources because their sets of PostgREST columns differ.
+export function planSkillWrites(rows, existingSlugs) {
+  const inserts = new Map();
+  const refresh = [];
+  for (const row of rows) {
+    if (existingSlugs.has(row.slug)) {
+      if (row.source === "curated") refresh.push(row);
+      continue;
+    }
+    if (!inserts.has(row.source)) inserts.set(row.source, []);
+    inserts.get(row.source).push({ ...row, status: "draft" });
+  }
+  return { inserts, refresh };
+}

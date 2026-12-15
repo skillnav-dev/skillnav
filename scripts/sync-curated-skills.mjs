@@ -18,7 +18,7 @@
  *   node scripts/sync-curated-skills.mjs --evaluate               # Run LLM evaluation on new skills
  */
 
-import { normalizeCuratedSkillUrl, hasLegacySlug, dedupeSkills, curatedRefresh } from "./lib/curated-identity.mjs";
+import { normalizeCuratedSkillUrl, hasLegacySlug, dedupeSkills, curatedRefresh, planSkillWrites } from "./lib/curated-identity.mjs";
 import dotenv from "dotenv";
 dotenv.config({ path: ".env.local" });
 dotenv.config();
@@ -333,14 +333,14 @@ async function syncAdapter(adapter, { limit, skipExisting, existingSlugs, increm
 
 // ─── Sync awesome-list sources ──────────────────────────────────────
 
-async function syncAwesomeList({ limit, incremental, existingSlugs, existingUrls }) {
+async function syncAwesomeList({ limit, existingSlugs, existingUrls }) {
   log.info(`\n${"=".repeat(60)}`);
   log.info("Syncing: awesome-list sources");
 
   let entries = await fetchAwesomeSkills();
 
-  // Incremental: filter out already-known skills
-  if (incremental && existingSlugs && existingUrls) {
+  // Discovery feeds only seed new rows: filter out already-known skills
+  if (existingSlugs && existingUrls) {
     const before = entries.length;
     entries = entries.filter((e) => {
       const slug = makeDiscoverySlug(e.githubUrl, e.name);
@@ -349,7 +349,7 @@ async function syncAwesomeList({ limit, incremental, existingSlugs, existingUrls
       if (normUrl && existingUrls.has(normUrl)) return false;
       return true;
     });
-    log.info(`Incremental: ${before} -> ${entries.length} new entries`);
+    log.info(`Discovery: ${before} -> ${entries.length} new entries`);
   }
 
   if (limit !== Infinity) {
@@ -388,14 +388,14 @@ async function syncAwesomeList({ limit, incremental, existingSlugs, existingUrls
 
 // ─── Sync skills.sh source ──────────────────────────────────────────
 
-async function syncSkillsSh({ limit, incremental, existingSlugs, existingUrls }) {
+async function syncSkillsSh({ limit, existingSlugs, existingUrls }) {
   log.info(`\n${"=".repeat(60)}`);
   log.info("Syncing: skills.sh source");
 
   let entries = await fetchSkillsShSkills();
 
-  // Incremental: filter out already-known skills
-  if (incremental && existingSlugs && existingUrls) {
+  // Discovery feeds only seed new rows: filter out already-known skills
+  if (existingSlugs && existingUrls) {
     const before = entries.length;
     entries = entries.filter((e) => {
       const slug = makeDiscoverySlug(e.githubUrl, e.name);
@@ -406,7 +406,7 @@ async function syncSkillsSh({ limit, incremental, existingSlugs, existingUrls })
       }
       return true;
     });
-    log.info(`Incremental: ${before} -> ${entries.length} new entries`);
+    log.info(`Discovery: ${before} -> ${entries.length} new entries`);
   }
 
   if (limit !== Infinity) {
@@ -758,34 +758,25 @@ async function main() {
   const BATCH_SIZE = 100;
   let upserted = 0;
 
-  // Keep rows with different column sets in separate requests. PostgREST
-  // can otherwise fill missing fields with null on a mixed batch.
-  const pending = [];
-  const discovery = [];
-  for (const row of dedupedSkills) {
-    if (row.source !== "curated") {
-      discovery.push(row);
-    } else if (!existingSlugs.has(row.slug)) {
-      pending.push({ ...row, status: "draft" });
+  const { inserts, refresh } = planSkillWrites(dedupedSkills, existingSlugs);
+  for (const row of refresh) {
+    const { error, count } = await supabase.from("skills")
+      .update(curatedRefresh(row), { count: "exact" })
+      .eq("slug", row.slug).eq("source", "curated").eq("github_url", row.github_url);
+    if (error || count !== 1) {
+      totalErrors++;
+      log.warn(`Skipped ${row.slug}: ${error?.message ?? "source mismatch"}`);
     } else {
-      const { error, count } = await supabase.from("skills")
-        .update(curatedRefresh(row), { count: "exact" })
-        .eq("slug", row.slug).eq("source", "curated").eq("github_url", row.github_url);
-      if (error || count !== 1) {
-        totalErrors++;
-        log.warn(`Skipped ${row.slug}: ${error?.message ?? "source mismatch"}`);
-      } else {
-        upserted++;
-      }
+      upserted++;
     }
   }
 
-  for (const group of [pending, discovery]) {
+  for (const group of inserts.values()) {
     for (let i = 0; i < group.length; i += BATCH_SIZE) {
       const batch = group.slice(i, i + BATCH_SIZE);
       const { error, count } = await supabase.from("skills").upsert(batch, {
         onConflict: "slug",
-        ignoreDuplicates: group === pending,
+        ignoreDuplicates: true, // Another run may have inserted this slug since the read.
         count: "exact",
       });
       if (error) {

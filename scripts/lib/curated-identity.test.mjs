@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizeCuratedSkillUrl as key, hasLegacySlug, dedupeSkills, curatedRefresh } from "./curated-identity.mjs";
+import { normalizeCuratedSkillUrl as key, hasLegacySlug, dedupeSkills, curatedRefresh, planSkillWrites } from "./curated-identity.mjs";
 import { normalizeGithubUrl } from "./sources/awesome-skills.mjs";
 import { findAdapter } from "./curated-adapters.mjs";
 
@@ -48,4 +48,23 @@ test("refresh cannot publish or reset editorial and popularity fields", () => {
     security_score: "unscanned", category: "misc", description_zh: null,
   });
   assert.deepEqual(update, { content: "new text", last_synced_at: "now" });
+});
+
+test("full sync never demotes existing discoveries or mixes insert defaults", () => {
+  const old = row("old");
+  const sources = ["awesome-list", "skills-sh"];
+  const all = [old, ...sources.flatMap(source => [
+    { source, slug: "old-" + source, status: "draft", stars: 0 },
+    { source, slug: "new-" + source, status: "published" },
+  ]), row("new")];
+  const { refresh, inserts } = planSkillWrites(all,
+    new Set([old.slug, "old-awesome-list", "old-skills-sh"]));
+  assert.deepEqual(refresh, [old]);
+  assert.equal(inserts.size, 3);
+  for (const [source, batch] of inserts) {
+    assert.equal(batch.length, 1);
+    assert.equal(batch[0].source, source);
+    assert.equal(batch[0].status, "draft");
+    assert.ok(!batch[0].slug.includes("old"));
+  }
 });
