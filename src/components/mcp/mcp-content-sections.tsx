@@ -1,10 +1,38 @@
 import { CopyButton } from "@/components/shared/copy-button";
 import { McpInstallTabs } from "@/components/mcp/mcp-install-tabs";
-import { deriveServerSpec } from "@/lib/install-spec";
+import { deriveServerSpec, type ServerSpec } from "@/lib/install-spec";
 import type { McpServer } from "@/data/types";
 
 interface McpContentProps {
   server: McpServer;
+}
+
+/** Anchor id of the 「如何使用」 install section; the FAQ links here. */
+export const MCP_INSTALL_SECTION_ID = "install";
+
+interface McpInstallGuide {
+  spec: ServerSpec | null;
+  answer: string;
+}
+
+export function getMcpInstallGuide(server: McpServer): McpInstallGuide | null {
+  const name = server.nameZh ?? server.name;
+  const spec = deriveServerSpec(server);
+  if (spec) {
+    return {
+      spec,
+      answer: `在「如何使用 ${name}」中选择客户端，再复制对应的配置或命令。`,
+    };
+  }
+  if (!server.installCommand && !server.installConfig) return null;
+  const parts = [
+    server.installCommand ? "命令" : null,
+    server.installConfig ? "配置示例" : null,
+  ].filter(Boolean);
+  return {
+    spec: null,
+    answer: `请参考「如何使用 ${name}」中的${parts.join("和")}，按所用客户端的 MCP 配置要求设置。`,
+  };
 }
 
 export function McpWhatIs({ server }: McpContentProps) {
@@ -26,16 +54,19 @@ export function McpWhatIs({ server }: McpContentProps) {
 }
 
 export function McpHowToUse({ server }: McpContentProps) {
-  const spec = deriveServerSpec(server);
-  if (!spec && !server.installCommand && !server.installConfig) return null;
+  const guide = getMcpInstallGuide(server);
+  if (!guide) return null;
 
   return (
-    <section className="rounded-xl ring-1 ring-border/40 bg-card p-6 shadow-sm">
+    <section
+      id={MCP_INSTALL_SECTION_ID}
+      className="scroll-mt-24 rounded-xl ring-1 ring-border/40 bg-card p-6 shadow-sm"
+    >
       <h2 className="mb-3 text-lg font-semibold">
         如何使用 {server.nameZh ?? server.name}
       </h2>
-      {spec ? (
-        <McpInstallTabs slug={server.slug} spec={spec} />
+      {guide.spec ? (
+        <McpInstallTabs slug={server.slug} spec={guide.spec} />
       ) : (
         <McpRawInstall server={server} />
       )}
