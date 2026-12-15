@@ -19,6 +19,7 @@
  */
 
 import { normalizeCuratedSkillUrl, hasLegacySlug, dedupeSkills, curatedRefresh, planSkillWrites } from "./lib/curated-identity.mjs";
+import { skillDescription } from "./lib/skill-description.mjs";
 import dotenv from "dotenv";
 dotenv.config({ path: ".env.local" });
 dotenv.config();
@@ -64,6 +65,8 @@ function parseSkillMd(content) {
       fields[key] = value;
     }
   }
+
+  fields.description = skillDescription(yamlStr, fields.description);
 
   // Extract tags
   const tagsMatch = yamlStr.match(/tags:\s*\[(.*?)\]/);
