@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { parseSkillSource } from "@/lib/skill-install";
+import type { Skill } from "@/data/types";
 import { siteConfig } from "@/lib/constants";
 import { HeroSection } from "@/components/home/hero-section";
 import { StatsBar } from "@/components/home/stats-bar";
@@ -20,9 +22,27 @@ export const metadata: Metadata = {
   },
 };
 
+// Keep the first ranked skill per repository ahead of its siblings.
+// Cap the candidate window so the home page never fetches the whole catalog.
+function mixSources(candidates: Skill[], limit: number) {
+  const seen = new Set<string>();
+  const first: Skill[] = [];
+  const rest: Skill[] = [];
+  for (const skill of candidates) {
+    const repo = parseSkillSource(skill.githubUrl)?.repo.toLowerCase();
+    if (repo && seen.has(repo)) {
+      rest.push(skill);
+    } else {
+      first.push(skill);
+      if (repo) seen.add(repo);
+    }
+  }
+  return first.concat(rest).slice(0, limit);
+}
+
 export default async function Home() {
   const [skills, mcpServers] = await Promise.all([
-    getFeaturedSkills(10),
+    getFeaturedSkills(30),
     getFeaturedMcpServers(10),
   ]);
 
@@ -40,7 +60,7 @@ export default async function Home() {
       </section>
       <ModelsHub />
       <EditorialHighlights />
-      <FeaturedTools skills={skills} mcpServers={mcpServers} />
+      <FeaturedTools skills={mixSources(skills, 10)} mcpServers={mcpServers} />
       <LatestArticles />
       <NewsletterCta />
     </>

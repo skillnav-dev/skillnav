@@ -93,7 +93,8 @@ export function FeaturedTools({ skills, mcpServers }: FeaturedToolsProps) {
               <div className="flex shrink-0 items-center gap-3 text-xs text-muted-foreground">
                 {skill.stars > 0 && (
                   <span className="flex items-center gap-1">
-                    <Star className="size-3" />
+                    <span>仓库</span>
+                    <Star className="size-3" aria-label="Stars" />
                     {formatNumber(skill.stars)}
                   </span>
                 )}
