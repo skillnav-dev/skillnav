@@ -193,8 +193,8 @@ export const mcpServers: MCPServer[] = [
     descriptionZh: "搜索和分析 Sentry 错误报告，辅助调试。",
     category: "开发工具",
     author: "Sentry",
-    githubUrl: "https://github.com/getsentry/sentry-mcp",
-    installCommand: "npx -y @sentry/mcp-server-sentry",
+    githubUrl: "https://github.com/getsentry/toolkit",
+    installCommand: "claude mcp add --transport http sentry https://mcp.sentry.dev/mcp",
     stars: 400,
   },
   {
