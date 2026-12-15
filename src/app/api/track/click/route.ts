@@ -30,12 +30,15 @@ export async function POST(request: NextRequest) {
     return done;
   }
 
+  if (!body || typeof body !== "object") return done;
   const event = str(body.event, 64);
-  if (!event || !EVENT_RE.test(event) || !event.endsWith("_outbound_click")) {
+  const copy = event === "skill_install_copy" || event === "mcp_install_copy";
+  if (!event || !EVENT_RE.test(event) || (!copy && !event.endsWith("_outbound_click"))) {
     return done;
   }
 
-  const row = {
+  // Store only the kind of copy, never the command or source page.
+  const row = copy ? { event } : {
     event,
     tab: str(body.tab, 64),
     provider: str(body.provider, 128),

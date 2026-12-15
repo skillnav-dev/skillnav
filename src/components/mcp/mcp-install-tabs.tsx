@@ -33,7 +33,9 @@ export function McpInstallTabs({ slug, spec }: McpInstallTabsProps) {
     Object.values(spec.env).some((v) => v === ENV_PLACEHOLDER);
 
   const track = (client: string, action: string) =>
-    trackEvent("install-copy", { type: "mcp", slug, client, action });
+    trackEvent(action === "deeplink" ? "install-open" : "install-copy", {
+      type: "mcp", slug, client, action,
+    });
 
   return (
     <Tabs defaultValue={clients[0]?.id} className="gap-3">
