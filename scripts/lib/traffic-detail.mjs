@@ -41,14 +41,33 @@ export async function cloudflareTop({ apiToken, accountId, host, startAt, endAt,
 /** All outbound clicks in the window, aggregated by provider and by source path. */
 export async function outboundClickDetail({ supabaseUrl, serviceKey, startAt, endAt }) {
   const params = new URLSearchParams({
-    select: "event,tab,provider,is_affiliate,path",
+    select: "id,event,provider,is_affiliate,path",
+    order: "id.asc",
     created_at: `gte.${new Date(startAt).toISOString()}`,
-    limit: "5000",
+    limit: "500",
   });
   params.append("created_at", `lt.${new Date(endAt).toISOString()}`);
-  const rows = await getJson(`${supabaseUrl}/rest/v1/outbound_clicks?${params}`, {
-    headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` },
-  });
+  // Use a stable cursor even when the server caps pages below the requested limit.
+  const rows = [];
+  let skillCopies = 0;
+  let mcpCopies = 0;
+  for (;;) {
+    const batch = await getJson(`${supabaseUrl}/rest/v1/outbound_clicks?${params}`, {
+      headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` },
+    });
+    if (!Array.isArray(batch)) throw new Error("Invalid click data");
+    if (!batch.length) break;
+    for (const row of batch) {
+      if (row.event === "skill_install_copy") skillCopies++;
+      else if (row.event === "mcp_install_copy") mcpCopies++;
+      else if (row.event?.endsWith("_outbound_click")) rows.push(row);
+    }
+    const last = batch.at(-1).id;
+    if (!Number.isSafeInteger(last) || params.get("id") === `gt.${last}`) {
+      throw new Error("Invalid click cursor");
+    }
+    params.set("id", `gt.${last}`);
+  }
   const tally = (keyOf) => {
     const map = new Map();
     for (const r of rows) {
@@ -61,6 +80,7 @@ export async function outboundClickDetail({ supabaseUrl, serviceKey, startAt, en
     return [...map.values()].sort((a, b) => b.total - a.total).slice(0, TOP_N);
   };
   return {
+    skillCopies, mcpCopies,
     total: rows.length,
     byEvent: tally((r) => r.event),
     byProvider: tally((r) => r.provider || "—"),
@@ -121,6 +141,8 @@ export function renderDetail({ runDate, window, pages, referrers, devices, click
     section("设备（Cloudflare，7 天）", devices, cf),
     section("出站点击（outbound_clicks，7 天）", clicks, (c) =>
       `合计 ${c.total}\n\n### 按事件\n\n${clk(c.byEvent)}\n### 按服务商\n\n${clk(c.byProvider)}\n### 按来源页\n\n${clk(c.byPath)}`),
+    section("安装内容复制（7 天）", clicks, (c) =>
+      `Skill ${c.skillCopies} 次 · MCP ${c.mcpCopies} 次。按复制成功事件计数，未去重，不代表安装成功。启用采集前的数据未补录。\n`),
     section("搜索（GSC，28 天）", gsc, (g) =>
       `### 页面\n\n${gscT(g.pages)}\n### 查询词\n\n${gscT(g.queries)}`),
   ].join("\n");

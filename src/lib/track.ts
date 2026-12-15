@@ -17,7 +17,11 @@ export function trackEvent(event: string, data?: UmamiData): void {
   } catch {
     // Analytics must never break the UI
   }
-  if (event.endsWith("_outbound_click")) recordOutboundClick(event, data);
+  if (event.endsWith("_outbound_click")) {
+    recordAction(event, data);
+  } else if (event === "install-copy" && (data?.type === "skill" || data?.type === "mcp")) {
+    recordAction(data.type === "skill" ? "skill_install_copy" : "mcp_install_copy");
+  }
 }
 
 /**
@@ -25,12 +29,12 @@ export function trackEvent(event: string, data?: UmamiData): void {
  * Umami Cloud API that would let scripts read them needs a paid plan.
  * sendBeacon survives the page navigating away to the target site.
  */
-function recordOutboundClick(event: string, data?: UmamiData): void {
+function recordAction(event: string, data?: UmamiData): void {
   try {
     const payload = JSON.stringify({
       ...data,
       event,
-      path: window.location.pathname,
+      path: event.endsWith("_outbound_click") ? window.location.pathname : undefined,
     });
     navigator.sendBeacon?.(
       "/api/track/click",
