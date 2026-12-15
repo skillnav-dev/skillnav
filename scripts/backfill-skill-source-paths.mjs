@@ -46,6 +46,7 @@ async function listSkillFolders(owner, repo) {
   const meta = await githubFetch(`/repos/${owner}/${repo}`);
   const branch = meta.default_branch;
   const tree = await githubFetch(`/repos/${owner}/${repo}/git/trees/${branch}?recursive=1`);
+  if (tree.truncated) throw new Error("Incomplete GitHub tree");
   const folders = (tree.tree || [])
     .filter((n) => n.type === "blob" && /(^|\/)SKILL\.md$/i.test(n.path))
     .map((n) => n.path.replace(/\/?SKILL\.md$/i, ""))
@@ -69,18 +70,33 @@ async function main() {
   validateEnv(["NEXT_PUBLIC_SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "GITHUB_TOKEN"]);
   const supabase = createAdminClient();
 
-  const { data: skills, error } = await supabase
+  const { data: skills, error, count } = await supabase
     .from("skills")
-    .select("slug, name, github_url")
+    .select("slug, name, github_url", { count: "exact" })
     .eq("status", "published")
     .order("slug", { ascending: true });
   if (error) throw new Error(`Fetch skills: ${error.message}`);
+
+  if (count !== skills.length) throw new Error("Incomplete published skill inventory");
+  // Include both existing destinations and proposals in this run. Never pick a
+  // winner by row order when two public URLs would point to the same folder.
+  const owners = new Map();
+  function claim(url, slug) {
+    const key = url.replace(/[?#].*$/, "").replace(/\/+$/, "");
+    if (!owners.has(key)) owners.set(key, new Set());
+    owners.get(key).add(slug);
+    return owners.get(key);
+  }
+  const proposals = [];
 
   // Group bare-repo rows by repo so each repo tree is fetched once
   const byRepo = new Map();
   for (const row of skills) {
     const r = bareRepo(row.github_url);
-    if (!r) continue;
+    if (!r) {
+      if (row.github_url) claim(row.github_url, row.slug);
+      continue;
+    }
     const key = `${r.owner}/${r.repo}`;
     if (!byRepo.has(key)) byRepo.set(key, { ...r, rows: [] });
     byRepo.get(key).rows.push(row);
@@ -111,20 +127,35 @@ async function main() {
         continue;
       }
       const url = `https://github.com/${key}/tree/${listing.branch}/${folder}`;
-      lines.push(`| ${row.slug} | → ${url} |`);
-      if (APPLY) {
-        const { error: upErr } = await supabase.from("skills").update({ github_url: url }).eq("slug", row.slug);
-        if (upErr) {
-          log.error(`${row.slug}: ${upErr.message}`);
-          errors++;
-          continue;
-        }
-      }
-      updated++;
+      proposals.push({ row, url, slugs: claim(url, row.slug) });
     }
   }
 
-  lines.push("", `${APPLY ? "Updated" : "Would update"}: **${updated}**, errors: ${errors}`);
+  let conflicts = 0;
+  for (const { row, url, slugs } of proposals) {
+    if (slugs.size > 1) {
+      conflicts++;
+      lines.push(`| ${row.slug} | ⚠ skipped: ${url} shared by ${[...slugs].join(", ")} |`);
+      continue;
+    }
+    if (APPLY) {
+      const { error: upErr, count: changed } = await supabase
+        .from("skills")
+        .update({ github_url: url }, { count: "exact" })
+        .eq("slug", row.slug)
+        .eq("status", "published")
+        .eq("github_url", row.github_url);
+      if (upErr || changed !== 1) {
+        log.error(`${row.slug}: ${upErr?.message ?? "source changed; rerun dry run"}`);
+        errors++;
+        continue;
+      }
+    }
+    lines.push(`| ${row.slug} | → ${url} |`);
+    updated++;
+  }
+
+  lines.push("", `${APPLY ? "Updated" : "Would update"}: **${updated}**, conflicting rows skipped: ${conflicts}, errors: ${errors}`);
   const md = lines.join("\n");
   console.log(md);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + "\n");
