@@ -169,20 +169,23 @@ export default async function TopicDetailPage({
                   </Link>
                 </div>
                 <div className="overflow-x-auto rounded-lg border border-border/60">
-                  <table className="w-full border-collapse text-left text-sm">
+                  <table className="w-full border-collapse text-left text-sm max-sm:block">
                     <thead>
-                      <tr className="border-b border-border/60 bg-muted/30 text-xs text-muted-foreground">
+                      <tr className="border-b border-border/60 bg-muted/30 text-xs text-muted-foreground max-sm:hidden">
                         <th className="px-4 py-2 font-medium">平台</th>
                         <th className="px-3 py-2 font-medium">额度</th>
                         <th className="px-3 py-2 font-medium">说明与限制</th>
                         <th className="px-4 py-2 text-right font-medium">入口</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-border/40">
+                    <tbody className="divide-y divide-border/40 max-sm:block">
                       {freeTokens.map((item) => (
-                        <tr key={item.id} className="hover:bg-muted/20">
-                          <td className="whitespace-nowrap px-4 py-2.5 font-medium text-foreground">
-                            <div className="flex items-center gap-1.5">
+                        <tr
+                          key={item.id}
+                          className="hover:bg-muted/20 max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto] max-sm:items-center max-sm:gap-x-3 max-sm:gap-y-1.5 max-sm:px-4 max-sm:py-3"
+                        >
+                          <td className="whitespace-nowrap px-4 py-2.5 font-medium text-foreground max-sm:col-start-1 max-sm:row-start-1 max-sm:min-w-0 max-sm:whitespace-normal max-sm:p-0">
+                            <div className="flex items-center gap-1.5 max-sm:flex-wrap">
                               <span>{item.provider}</span>
                               {item.isAffiliate && (
                                 <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-normal text-amber-600 dark:text-amber-400">
@@ -191,22 +194,22 @@ export default async function TopicDetailPage({
                               )}
                             </div>
                           </td>
-                          <td className="whitespace-nowrap px-3 py-2.5">
+                          <td className="whitespace-nowrap px-3 py-2.5 max-sm:col-span-2 max-sm:min-w-0 max-sm:whitespace-normal max-sm:p-0">
                             <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
                               {item.quotaAmount}
                             </span>
                           </td>
-                          <td className="px-3 py-2.5 text-xs text-muted-foreground">
+                          <td className="px-3 py-2.5 text-xs text-muted-foreground max-sm:col-span-2 max-sm:min-w-0 max-sm:p-0">
                             {item.quota}
                           </td>
-                          <td className="whitespace-nowrap px-4 py-2.5 text-right">
+                          <td className="whitespace-nowrap px-4 py-2.5 text-right max-sm:col-start-2 max-sm:row-start-1 max-sm:p-0">
                             <TopicOutboundLink
                               href={item.url}
                               topic={config.slug}
                               kind="free_token"
                               target={item.id}
                               isAffiliate={Boolean(item.isAffiliate)}
-                              className="inline-flex items-center gap-1 text-xs font-medium text-foreground/80 hover:text-foreground"
+                              className="inline-flex items-center gap-1 text-xs font-medium text-foreground/80 hover:text-foreground max-sm:-mr-2 max-sm:min-h-9 max-sm:px-2"
                             >
                               去领
                               <ExternalLink className="size-3" />
@@ -234,9 +237,9 @@ export default async function TopicDetailPage({
                   </Link>
                 </div>
                 <div className="overflow-x-auto rounded-lg border border-border/60">
-                  <table className="w-full border-collapse text-left text-sm">
+                  <table className="w-full border-collapse text-left text-sm max-sm:block">
                     <thead>
-                      <tr className="border-b border-border/60 bg-muted/30 text-xs text-muted-foreground">
+                      <tr className="border-b border-border/60 bg-muted/30 text-xs text-muted-foreground max-sm:hidden">
                         <th className="px-4 py-2 font-medium">模型</th>
                         <th className="px-3 py-2 font-medium">上下文</th>
                         <th className="px-3 py-2 font-medium">输入 / 1M</th>
@@ -244,33 +247,45 @@ export default async function TopicDetailPage({
                         <th className="px-4 py-2 text-right font-medium">定价页</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-border/40">
+                    <tbody className="divide-y divide-border/40 max-sm:block">
                       {models.map((m) => (
-                        <tr key={m.id} className="hover:bg-muted/20">
-                          <td className="px-4 py-2.5">
+                        <tr
+                          key={m.id}
+                          className="hover:bg-muted/20 max-sm:grid max-sm:grid-cols-3 max-sm:items-center max-sm:gap-x-3 max-sm:gap-y-2 max-sm:px-4 max-sm:py-3"
+                        >
+                          <td className="px-4 py-2.5 max-sm:col-span-2 max-sm:row-start-1 max-sm:min-w-0 max-sm:p-0">
                             <div className="font-medium text-foreground">
                               {m.name}
                             </div>
-                            <div className="font-mono text-xs text-muted-foreground">
+                            <div className="font-mono text-xs text-muted-foreground max-sm:break-all">
                               {m.id}
                             </div>
                           </td>
-                          <td className="whitespace-nowrap px-3 py-2.5 font-mono text-xs tabular-nums text-muted-foreground">
+                          <td
+                            data-label="上下文"
+                            className="whitespace-nowrap px-3 py-2.5 font-mono text-xs tabular-nums text-muted-foreground max-sm:min-w-0 max-sm:p-0 max-sm:before:block max-sm:before:font-sans max-sm:before:text-[11px] max-sm:before:text-muted-foreground max-sm:before:content-[attr(data-label)]"
+                          >
                             {formatContext(m.contextLength)}
                           </td>
-                          <td className="whitespace-nowrap px-3 py-2.5 font-mono text-xs tabular-nums">
+                          <td
+                            data-label="输入 / 1M"
+                            className="whitespace-nowrap px-3 py-2.5 font-mono text-xs tabular-nums max-sm:min-w-0 max-sm:p-0 max-sm:before:block max-sm:before:font-sans max-sm:before:text-[11px] max-sm:before:text-muted-foreground max-sm:before:content-[attr(data-label)]"
+                          >
                             {formatUsd(m.promptPerMillion)}
                           </td>
-                          <td className="whitespace-nowrap px-3 py-2.5 font-mono text-xs tabular-nums">
+                          <td
+                            data-label="输出 / 1M"
+                            className="whitespace-nowrap px-3 py-2.5 font-mono text-xs tabular-nums max-sm:min-w-0 max-sm:p-0 max-sm:before:block max-sm:before:font-sans max-sm:before:text-[11px] max-sm:before:text-muted-foreground max-sm:before:content-[attr(data-label)]"
+                          >
                             {formatUsd(m.completionPerMillion)}
                           </td>
-                          <td className="whitespace-nowrap px-4 py-2.5 text-right">
+                          <td className="whitespace-nowrap px-4 py-2.5 text-right max-sm:col-start-3 max-sm:row-start-1 max-sm:p-0">
                             <TopicOutboundLink
                               href={m.officialPricingUrl}
                               topic={config.slug}
                               kind="model"
                               target={m.id}
-                              className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
+                              className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground max-sm:-mr-2 max-sm:min-h-9 max-sm:px-2"
                             >
                               官网
                               <ExternalLink className="size-3" />
