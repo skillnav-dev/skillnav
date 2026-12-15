@@ -18,7 +18,10 @@ export async function POST(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   const done = new Response(null, { status: 204 });
-  if (!url || !key) return done;
+  if (!url || !key) {
+    console.error("[outbound_clicks] missing configuration");
+    return done;
+  }
 
   let body: Record<string, unknown>;
   try {
@@ -42,7 +45,7 @@ export async function POST(request: NextRequest) {
   };
 
   try {
-    await fetch(`${url}/rest/v1/outbound_clicks`, {
+    const result = await fetch(`${url}/rest/v1/outbound_clicks`, {
       method: "POST",
       headers: {
         apikey: key,
@@ -52,8 +55,12 @@ export async function POST(request: NextRequest) {
       },
       body: JSON.stringify(row),
     });
+    if (!result.ok) {
+      console.error("[outbound_clicks] insert rejected", result.status);
+    }
   } catch {
-    // Analytics must never fail the request
+    // Never log request data, credentials, or the upstream response body.
+    console.error("[outbound_clicks] insert unavailable");
   }
   return done;
 }
