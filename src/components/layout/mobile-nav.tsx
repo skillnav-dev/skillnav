@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
@@ -17,16 +17,34 @@ export function MobileNav() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
+  // 窗口拉宽到 xl（桌面导航出现、菜单按钮隐藏）时自动收起，避免焦点落回隐藏按钮
+  useEffect(() => {
+    const mql = window.matchMedia("(min-width: 80rem)");
+    const onChange = (e: MediaQueryListEvent) => {
+      if (e.matches) setOpen(false);
+    };
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
+  }, []);
+
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="md:hidden">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="xl:hidden"
+        >
           <Menu className="size-5" />
           <span className="sr-only">打开菜单</span>
         </Button>
       </SheetTrigger>
-      <SheetContent side="right" className="w-72">
-        <SheetTitle className="px-4">
+      <SheetContent
+        side="right"
+        className="w-72"
+        aria-describedby={undefined}
+      >
+        <SheetTitle className="shrink-0 px-4">
           <Link
             href="/"
             className="text-lg font-bold text-primary"
@@ -35,21 +53,29 @@ export function MobileNav() {
             {siteConfig.name}
           </Link>
         </SheetTitle>
-        <nav className="flex flex-col gap-1 px-4 pt-4">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                pathname === item.href || pathname.startsWith(item.href + "/")
-                  ? "bg-accent text-accent-foreground"
-                  : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
-              }`}
-              onClick={() => setOpen(false)}
-            >
-              {item.title}
-            </Link>
-          ))}
+        <nav
+          aria-label="主导航"
+          className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-contain px-4 pt-4 pb-6"
+        >
+          {navItems.map((item) => {
+            const active =
+              pathname === item.href || pathname.startsWith(item.href + "/");
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`shrink-0 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                  active
+                    ? "bg-accent text-accent-foreground"
+                    : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                }`}
+                onClick={() => setOpen(false)}
+              >
+                {item.title}
+              </Link>
+            );
+          })}
         </nav>
       </SheetContent>
     </Sheet>

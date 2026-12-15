@@ -302,12 +302,12 @@ export default async function TopicDetailPage({
                     全部 Skills →
                   </Link>
                 </div>
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {skills.map((s) => (
                     <Link
                       key={s.slug}
                       href={`/skills/${s.slug}`}
-                      className="rounded-lg border border-border/60 p-3.5 transition-colors hover:border-foreground/30 hover:bg-muted/20"
+                      className="min-w-0 rounded-lg border border-border/60 p-3.5 [overflow-wrap:anywhere] transition-colors hover:border-foreground/30 hover:bg-muted/20"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-sm font-medium text-foreground">
@@ -344,12 +344,12 @@ export default async function TopicDetailPage({
                     全部 MCP →
                   </Link>
                 </div>
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {mcpServers.map((m) => (
                     <Link
                       key={m.slug}
                       href={`/mcp/${m.slug}`}
-                      className="rounded-lg border border-border/60 p-3.5 transition-colors hover:border-foreground/30 hover:bg-muted/20"
+                      className="min-w-0 rounded-lg border border-border/60 p-3.5 [overflow-wrap:anywhere] transition-colors hover:border-foreground/30 hover:bg-muted/20"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-sm font-medium text-foreground">
