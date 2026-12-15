@@ -18,6 +18,7 @@
  *   node scripts/sync-curated-skills.mjs --evaluate               # Run LLM evaluation on new skills
  */
 
+import { normalizeCuratedSkillUrl, hasLegacySlug, dedupeSkills, curatedRefresh } from "./lib/curated-identity.mjs";
 import dotenv from "dotenv";
 dotenv.config({ path: ".env.local" });
 dotenv.config();
@@ -165,7 +166,7 @@ function makeDiscoverySlug(githubUrl, name) {
 
 // ─── Sync a single curated adapter ──────────────────────────────────
 
-async function syncAdapter(adapter, { limit, skipExisting, existingSlugs, incremental, existingUrls }) {
+async function syncAdapter(adapter, { limit, skipExisting, existingSlugs, incremental, existingCuratedUrls, existingSlugRepos }) {
   const repoLabel = `${adapter.owner}/${adapter.repo}`;
   log.info(`\n${"=".repeat(60)}`);
   log.info(`Syncing: ${repoLabel} (platform: ${adapter.platform.join(", ")})`);
@@ -178,6 +179,8 @@ async function syncAdapter(adapter, { limit, skipExisting, existingSlugs, increm
       ),
     { label: `tree:${repoLabel}` }
   );
+
+  if (tree.truncated) throw new Error("Incomplete repository tree");
 
   // Find SKILL.md paths via adapter
   let paths = adapter.findSkillPaths(tree.tree);
@@ -199,20 +202,20 @@ async function syncAdapter(adapter, { limit, skipExisting, existingSlugs, increm
     }
   }
 
-  // Incremental: skip by both slug and github_url
-  if (incremental && existingSlugs && existingUrls) {
+  // Existing rows: incremental skips known slugs; both modes skip new slugs whose
+  // skill folder (or legacy anthropic-<name> slug) already exists, so no duplicate row.
+  if (existingSlugs && existingCuratedUrls) {
     const before = paths.length;
     paths = paths.filter((p) => {
       const slug = adapter.makeSlug(p);
-      if (existingSlugs.has(slug)) return false;
-      const url = normalizeGithubUrl(
-        `https://github.com/${repoLabel}/tree/${adapter.ref}/${p.replace("/SKILL.md", "")}`
-      );
-      if (url && existingUrls.has(url)) return false;
+      if (existingSlugs.has(slug)) return !incremental;
+      const url = normalizeCuratedSkillUrl(`https://github.com/${repoLabel}/tree/${adapter.ref}/${p}`);
+      if (url && existingCuratedUrls.has(url)) return false;
+      if (hasLegacySlug(adapter, slug, existingSlugRepos)) return false;
       return true;
     });
     if (before !== paths.length) {
-      log.info(`Incremental: skipped ${before - paths.length}, ${paths.length} new`);
+      log.info(`Existing: skipped ${before - paths.length}, ${paths.length} remaining`);
     }
   }
 
@@ -535,20 +538,23 @@ function extractOwnerFromUrl(githubUrl) {
 
 /**
  * Fetch existing skills from DB for deduplication.
- * Returns { slugs: Set<string>, urls: Set<string> }
+ * Keep discovery repositories separate from per-folder curated identities.
  */
 async function fetchExistingSkills(supabase) {
   log.info("Fetching existing skills for deduplication...");
 
   const allSlugs = new Set();
   const allUrls = new Set();
+  const curatedUrls = new Set();
+  const slugRepos = new Map();
   let from = 0;
   const PAGE_SIZE = 1000;
 
   while (true) {
     const { data, error } = await supabase
       .from("skills")
-      .select("slug, github_url")
+      .select("slug, github_url, repo_source")
+      .order("slug", { ascending: true })
       .range(from, from + PAGE_SIZE - 1);
 
     if (error) throw error;
@@ -556,18 +562,25 @@ async function fetchExistingSkills(supabase) {
 
     for (const row of data) {
       allSlugs.add(row.slug);
+      const repos = new Set();
+      if (row.repo_source) repos.add(row.repo_source.toLowerCase());
       if (row.github_url) {
         const normalized = normalizeGithubUrl(row.github_url);
-        if (normalized) allUrls.add(normalized);
+        if (normalized) {
+          allUrls.add(normalized);
+          repos.add(normalized.replace("https://github.com/", ""));
+        }
+        const curated = normalizeCuratedSkillUrl(row.github_url);
+        if (curated) curatedUrls.add(curated);
       }
+      slugRepos.set(row.slug, repos);
     }
 
-    if (data.length < PAGE_SIZE) break;
-    from += PAGE_SIZE;
+    from += data.length;
   }
 
   log.info(`Found ${allSlugs.size} existing slugs, ${allUrls.size} existing URLs`);
-  return { slugs: allSlugs, urls: allUrls };
+  return { slugs: allSlugs, urls: allUrls, curatedUrls, slugRepos };
 }
 
 // ─── Main ────────────────────────────────────────────────────────────
@@ -615,15 +628,23 @@ async function main() {
   // Pre-fetch existing skills for dedup (needed for skip-existing, incremental, or non-dry-run)
   let existingSlugs = null;
   let existingUrls = null;
+  let existingCuratedUrls = null;
+  let existingSlugRepos = null;
 
-  if ((skipExisting || incremental) && supabase) {
+  // Live runs always load existing rows so full sync does not create duplicate
+  // curated rows (e.g. anthropic--foo beside legacy anthropic-foo).
+  if (supabase) {
     const existing = await fetchExistingSkills(supabase);
     existingSlugs = existing.slugs;
     existingUrls = existing.urls;
-  } else if (skipExisting && !supabase) {
+    existingCuratedUrls = existing.curatedUrls;
+    existingSlugRepos = existing.slugRepos;
+  } else if (skipExisting) {
     // dry-run with skip-existing: fetch slugs only for curated compatibility
     existingSlugs = new Set();
     existingUrls = new Set();
+    existingCuratedUrls = new Set();
+    existingSlugRepos = new Map();
   }
 
   // ── Run sources ──────────────────────────────────────────────────
@@ -644,7 +665,8 @@ async function main() {
           skipExisting,
           existingSlugs,
           incremental,
-          existingUrls,
+          existingCuratedUrls,
+          existingSlugRepos,
         });
         allSkills.push(...skills);
         totalErrors += errors;
@@ -695,18 +717,14 @@ async function main() {
     for (const s of allSkills.slice(0, 15)) {
       log.info(`  ${s.slug}: ${s.name} [${s.category}] (${s.source}) ${s.github_url || ""}`);
     }
-    log.info(`[DRY RUN] Would upsert ${allSkills.length} skills`);
+    const preview = dedupeSkills(allSkills, normalizeGithubUrl, log);
+    log.info(`[DRY RUN] ${preview.length} distinct candidates before database checks`);
     log.done();
     return;
   }
 
   if (allSkills.length === 0) {
     log.info("No skills to upsert");
-
-    // Update last_synced_at for existing skills if not incremental
-    if (!incremental && supabase) {
-      await updateLastSyncedAt(supabase);
-    }
 
     log.done();
     return;
@@ -728,31 +746,7 @@ async function main() {
 
   // ── Deduplicate ──────────────────────────────────────────────────
 
-  // Deduplicate by slug (primary) and github_url (secondary)
-  const slugMap = new Map();
-  const urlMap = new Map();
-  const dedupedSkills = [];
-
-  for (const skill of allSkills) {
-    // Check slug dedup
-    if (slugMap.has(skill.slug)) {
-      log.warn(`Duplicate slug: ${skill.slug} (keeping first)`);
-      continue;
-    }
-
-    // Check github_url dedup
-    if (skill.github_url) {
-      const normUrl = normalizeGithubUrl(skill.github_url);
-      if (normUrl && urlMap.has(normUrl)) {
-        log.warn(`Duplicate github_url: ${skill.github_url} (slug: ${skill.slug}, keeping first)`);
-        continue;
-      }
-      if (normUrl) urlMap.set(normUrl, true);
-    }
-
-    slugMap.set(skill.slug, true);
-    dedupedSkills.push(skill);
-  }
+  const dedupedSkills = dedupeSkills(allSkills, normalizeGithubUrl, log);
 
   const dupeCount = allSkills.length - dedupedSkills.length;
   if (dupeCount > 0) {
@@ -764,24 +758,43 @@ async function main() {
   const BATCH_SIZE = 100;
   let upserted = 0;
 
-  for (let i = 0; i < dedupedSkills.length; i += BATCH_SIZE) {
-    const batch = dedupedSkills.slice(i, i + BATCH_SIZE);
-    const { error } = await supabase
-      .from("skills")
-      .upsert(batch, { onConflict: "slug" });
-
-    if (error) {
-      log.error(`Batch ${Math.floor(i / BATCH_SIZE) + 1} error: ${error.message}`);
+  // Keep rows with different column sets in separate requests. PostgREST
+  // can otherwise fill missing fields with null on a mixed batch.
+  const pending = [];
+  const discovery = [];
+  for (const row of dedupedSkills) {
+    if (row.source !== "curated") {
+      discovery.push(row);
+    } else if (!existingSlugs.has(row.slug)) {
+      pending.push({ ...row, status: "draft" });
     } else {
-      upserted += batch.length;
-      log.info(`Upsert batch ${Math.floor(i / BATCH_SIZE) + 1}: +${batch.length} (total: ${upserted})`);
+      const { error, count } = await supabase.from("skills")
+        .update(curatedRefresh(row), { count: "exact" })
+        .eq("slug", row.slug).eq("source", "curated").eq("github_url", row.github_url);
+      if (error || count !== 1) {
+        totalErrors++;
+        log.warn(`Skipped ${row.slug}: ${error?.message ?? "source mismatch"}`);
+      } else {
+        upserted++;
+      }
     }
   }
 
-  // ── Update last_synced_at for existing skills ────────────────────
-
-  if (!incremental && supabase) {
-    await updateLastSyncedAt(supabase);
+  for (const group of [pending, discovery]) {
+    for (let i = 0; i < group.length; i += BATCH_SIZE) {
+      const batch = group.slice(i, i + BATCH_SIZE);
+      const { error, count } = await supabase.from("skills").upsert(batch, {
+        onConflict: "slug",
+        ignoreDuplicates: group === pending,
+        count: "exact",
+      });
+      if (error) {
+        totalErrors += batch.length;
+        log.error(`Batch upsert failed: ${error.message}`);
+      } else {
+        upserted += count ?? batch.length;
+      }
+    }
   }
 
   // ── Summary ──────────────────────────────────────────────────────
@@ -829,23 +842,6 @@ async function main() {
   log.done();
 
   if (totalErrors > allSkills.length * 0.2) process.exit(1);
-}
-
-/**
- * Update last_synced_at timestamp for all existing skills.
- */
-async function updateLastSyncedAt(supabase) {
-  log.info("Updating last_synced_at for existing skills...");
-  const { error } = await supabase
-    .from("skills")
-    .update({ last_synced_at: new Date().toISOString() })
-    .not("slug", "is", null);
-
-  if (error) {
-    log.warn(`Failed to update last_synced_at: ${error.message}`);
-  } else {
-    log.info("Updated last_synced_at for all existing skills");
-  }
 }
 
 main().catch((e) => {
