@@ -175,13 +175,15 @@ export function extract(html, { maxChars = LIMITS.maxChars } = {}) {
   ).replace(/^(?:by\s+|作者[:：]?\s*)/i, "") || null;
   const date = normalizeDate(
     meta("article:published_time", "datePublished", "date", "pubdate", "publishdate", "dc.date", "parsely-pub-date")
-      || ld.datePublished || $("article time[datetime],time[datetime]").first().attr("datetime") || textOf("time") || textOf(".entryFooter a").replace(/(\d+)(?:st|nd|rd|th) /i, "$1 "),
+      || ld.datePublished || $("article time[datetime],time[datetime]").first().attr("datetime") || $(".date[data-date]").first().attr("data-date") || textOf("time") || textOf(".entryFooter a").replace(/(\d+)(?:st|nd|rd|th) /i, "$1 "),
   );
 
-  $("script,style,noscript,template,nav,header,footer,aside,form,iframe,svg,button,figure figcaption,.entryFooter,.mobile-date-eyebrow,.comments,#comments").remove();
-  const root = ["article", "main", '[role="main"]', ".entryPage", ".post-content", ".entry-content", ".article-content", "body"]
+  $("script,style,noscript,template,nav,header,footer,aside,form,iframe,svg,button,figure figcaption,.entryFooter,.mobile-date-eyebrow,.navigation,.footer,.date[data-date],.markdown-links,[hidden],.comments,#comments").remove();
+  const root = ["article", "main", '[role="main"]', ".entryPage", ".post-content", ".entry-content", ".article-content", "div.body", "body"]
     .map(sel => $(sel).first()).find(el => el.length && clean(el.text(), 50)) || $.root();
-  const paragraphs = root.find("p,li,h2,h3,blockquote,pre").map((_, el) => clean($(el).text(), 5000)).get().filter(Boolean);
+  const blocks = "p,li,h2,h3,blockquote,pre";
+  const paragraphs = root.find(blocks).filter((_, el) => !$(el).parentsUntil(root, blocks).length)
+    .map((_, el) => clean($(el).text(), 5000)).get().filter(Boolean);
   const excerpt = clean(paragraphs.length ? paragraphs.join("\n") : root.text(), maxChars);
   return { title, author, date, excerpt };
 }

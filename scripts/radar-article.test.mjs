@@ -151,3 +151,12 @@ test("byline names beginning in By are preserved; sidebar is excluded", async ()
   assert.equal(r.author, "Byron");
   assert.equal(r.excerpt, "Text");
 });
+
+test("legacy div layout excludes navigation, timestamps and nested duplicates", async () => {
+  const html = '<div class="navigation"><li>archive</li></div><div class="body">' +
+    '<p class="date" data-date="2026-12-12">written on December 12</p>' +
+    '<blockquote><p>Evidence</p></blockquote><p hidden>Hidden</p></div><div class="footer">Footer</div>';
+  const r = await readArticle("x", { ...offline, html });
+  assert.equal(r.excerpt, "Evidence");
+  assert.equal(r.date, "2026-12-12T00:00:00.000Z");
+});
