@@ -559,17 +559,31 @@ export async function getSitemapArticles(): Promise<
   const { createStaticClient } = await import("@/lib/supabase/static");
   const supabase = createStaticClient();
 
-  const { data, error } = (await supabase
-    .from("articles")
-    .select("slug, published_at")
-    .eq("status", "published")) as {
-    data: { slug: string; published_at: string }[] | null;
-    error: unknown;
-  };
+  // Page by primary key so the API row cap cannot truncate the sitemap.
+  const entries: { slug: string; updatedAt: string }[] = [];
+  let cursor: string | undefined;
+  for (;;) {
+    let query = supabase
+      .from("articles")
+      .select("id, slug, published_at, created_at")
+      .eq("status", "published")
+      .order("id", { ascending: true })
+      .limit(500);
+    if (cursor) query = query.gt("id", cursor);
 
-  if (error) throw error;
-  return (data ?? []).map((r) => ({
-    slug: r.slug,
-    updatedAt: r.published_at,
-  }));
+    const { data, error } = (await query) as {
+      data: Pick<ArticleRow, "id" | "slug" | "published_at" | "created_at">[] | null;
+      error: unknown;
+    };
+    if (error) throw error;
+    if (!data?.length) return entries;
+
+    for (const article of data) {
+      entries.push({
+        slug: article.slug,
+        updatedAt: article.published_at ?? article.created_at,
+      });
+    }
+    cursor = data[data.length - 1].id;
+  }
 }
