@@ -5,6 +5,7 @@ import { Terminal } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/track";
 import { buildSkillInstallTabs, parseSkillSource } from "@/lib/skill-install";
+import { isDeadSourceUrl } from "@/lib/skill-source";
 import { CopyButton } from "@/components/shared/copy-button";
 
 interface SkillInstallTabsProps {
@@ -98,7 +99,9 @@ export function SkillInstallTabs({
       )}
       {!activeCommand && (
         <p className="mb-4 text-sm text-muted-foreground">
-          暂无可用的安装命令，请前往源仓库查看安装说明。
+          {isDeadSourceUrl(githubUrl)
+            ? "原始来源已失效，暂不提供安装命令。"
+            : "暂无可用的安装命令，请前往源仓库查看安装说明。"}
         </p>
       )}
 

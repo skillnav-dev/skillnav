@@ -13,9 +13,34 @@ const DEAD_SOURCE_PATTERNS = [
   "clawhub.com/skills/",
 ];
 
+/**
+ * Skills removed from openai/codex on main (upstream commit 1813127). Only the
+ * exact `main` tree/blob paths are dead; leave pinned refs unchanged.
+ */
+const REMOVED_CODEX_SKILL_PATH =
+  /^\/([^/]+)\/([^/]+)\/(?:tree|blob)\/main\/\.codex\/skills\/(?:babysit-pr|test-tui)(?:\/SKILL\.md)?\/?$/;
+
+function isRemovedCodexSkillUrl(url: string): boolean {
+  try {
+    const { hostname, pathname } = new URL(url);
+    if (hostname !== "github.com") return false;
+    const match = REMOVED_CODEX_SKILL_PATH.exec(pathname);
+    return (
+      !!match &&
+      match[1].toLowerCase() === "openai" &&
+      match[2].toLowerCase() === "codex"
+    );
+  } catch {
+    return false;
+  }
+}
+
 export function isDeadSourceUrl(url?: string | null): boolean {
   if (!url) return false;
-  return DEAD_SOURCE_PATTERNS.some((pattern) => url.includes(pattern));
+  return (
+    DEAD_SOURCE_PATTERNS.some((pattern) => url.includes(pattern)) ||
+    isRemovedCodexSkillUrl(url)
+  );
 }
 
 /** Return the URL only when it still resolves, otherwise undefined. */
