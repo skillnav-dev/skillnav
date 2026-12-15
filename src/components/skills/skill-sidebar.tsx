@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { SecurityBadge } from "@/components/shared/security-badge";
+import { FreeApiCta } from "@/components/shared/free-api-cta";
 import { PlatformBadge } from "@/components/skills/platform-badge";
 import { formatNumber } from "@/lib/utils";
 import { liveSourceUrl } from "@/lib/skill-source";
@@ -208,6 +209,12 @@ export function SkillSidebar({ skill }: SkillSidebarProps) {
           </div>
         </div>
       )}
+
+      <FreeApiCta
+        source="skill_detail"
+        title="Skill 要配一个好模型"
+        description="不少国产模型平台提供可接入 Claude Code 等工具的兼容接口，用来跑 Skills 更便宜。这几家注册就送额度。"
+      />
 
       <CuratedBadgeCard type="skills" slug={skill.slug} />
     </aside>
