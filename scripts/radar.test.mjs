@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, rmSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { canonical, submit } from "./radar-inbox.mjs";
+import { canonical, submit, receive, reviewCards } from "./radar-inbox.mjs";
 import { probe } from "./radar-probe.mjs";
 
 function temp(t) {
@@ -73,4 +73,47 @@ test("explicit event retains two independent sources and editorial feedback", t 
   assert.equal(a.feedback, "采用");
   assert.equal(b.duplicate, false);
   assert.equal(readdirSync(join(dir, "review")).length, 2);
+});
+
+test("private or ignored links cannot start extraction", async t => {
+  const dir = temp(t);
+  let calls = 0;
+  const extract = () => { calls++; throw Error("unexpected fetch"); };
+  for (const note of ["只收藏", "仅收藏", "不发布", "私密"]) {
+    const receipt = await receive("https://example.org/x 热点 " + note, dir,
+      () => assert.fail("unexpected lookup"), extract);
+    assert.equal(receipt.url, undefined);
+  }
+  assert.deepEqual(reviewCards(dir), []);
+  await receive("https://example.org/x 反馈=忽略", dir, undefined, extract);
+  await assert.rejects(receive("https://example.org/?access_token=a", dir, undefined, extract));
+  assert.equal(calls, 0);
+});
+
+test("offline fallback retries once, preserves evidence and concurrent feedback", async t => {
+  const root = temp(t);
+  const url = "https://example.org/post";
+  const fail = await receive(url + " 热点", root, undefined, async () => { throw Error(); });
+  assert.ok(fail.warning);
+  let calls = 0;
+  const extract = async () => {
+    calls++;
+    submit(url + " 反馈=采用", root);
+    return { title: "正文", excerpt: "实测", notes: ["污染"], feedback: "忽略" };
+  };
+  await receive(url + " 反馈=稍后看", root, undefined, extract);
+  const result = await receive(url, root, () => [{url, title: "旧标题"}], extract);
+  assert.equal(calls, 1);
+  assert.equal(result.feedback, "采用");
+  assert.equal(result.title, "正文");
+  assert.equal(result.priority, "优先核实");
+  assert.deepEqual(result.notes, ["热点", "反馈=稍后看", "反馈=采用"]);
+  assert.equal(reviewCards(root).length, 1);
+});
+
+test("bad snapshot rows and older signed URLs stay out of review", t => {
+  const url = "https://example.org/report";
+  const card = submit(url, temp(t), () => [{url:"?"},{url,title:"Report"}]);
+  assert.equal(card.title, "Report");
+  assert.throws(() => canonical(url + "?X-Amz-Signature=example"));
 });

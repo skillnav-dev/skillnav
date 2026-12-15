@@ -1,13 +1,13 @@
 # 信息收件箱 · 本地试跑 #119
 
-仅供编辑离线试用。复用 rss-parser、Cheerio 和论文雷达的先选后加工流程。替代本次试点中先批量翻译再筛选的做法。与站点、生产数据库、社区信号和发布任务隔离。
+供编辑本地试用，默认离线。复用 rss-parser、Cheerio 和论文雷达的先选后加工流程。替代本次试点中先批量翻译再筛选的做法。与站点、生产数据库、社区信号和发布任务隔离。
 
 ## 复现
 
 在已有 Node 依赖及支持 --retry-all-errors 的 curl 环境执行。探测只访问配置指定的公开来源及其 HTTPS 重定向，不抓正文。失败项写入 error，退出码非零。页面标题可读不代表已发现订阅。
 
 ```sh
-node --test scripts/radar.test.mjs
+node --test scripts/radar*.test.mjs
 snapshot=$(mktemp)
 node scripts/radar-probe.mjs > "$snapshot"
 node scripts/radar-inbox.mjs "$snapshot"
@@ -20,7 +20,30 @@ https://simonwillison.net/2026/Dec/13/shot-scraper-video/ 热点 事件=录屏 �
 https://example.org/article 只收藏
 ```
 
-仅本地单用户使用。数据以明文保存在 ~/.skillnav-radar 下。只收藏、仅收藏、不发布、私密进入 private，其余进入 review。请勿输入密钥、签名链接或敏感内容。输入链接不会被请求。未知链接保留待补原文。事件标签由编辑指定，反馈支持采用、稍后看、忽略，不触发发布。重复投递保留不同备注。并发冲突报错时重试；异常退出后排查同名 .lock 后再恢复。停止本地命令即可暂停试点。
+仅本地单用户使用。数据以明文保存在 ~/.skillnav-radar 下。只收藏、仅收藏、不发布、私密进入 private，其余进入 review。请勿输入密钥、签名链接或敏感内容。默认不会请求输入链接。未知链接保留待补原文。事件标签由编辑指定，反馈支持采用、稍后看、忽略，不触发发布。重复投递保留不同备注。并发冲突报错时重试；异常退出后排查同名 .lock 后再恢复。停止本地命令即可暂停试点。
+
+## M1 · 投递和复核
+
+在仓库根目录选择一种方式。每次投递以 URL 开头，后面可跟空格和备注。仅使用允许读取的公开文章。请勿将收件箱或生成的简报提交到仓库。
+
+```sh
+# 默认离线登记。标为仅收藏时跳过快照及文章提取。
+echo 'https://example.org/read 只收藏' | node scripts/radar-inbox.mjs
+
+# 明确请求公网正文。网络失败会保留链接并提示补交。
+echo 'https://simonwillison.net/2026/Dec/13/shot-scraper-video/ 热点 事件=录屏' | node scripts/radar-inbox.mjs --fetch
+
+# 可选的离线补交，仅处理第一条非空输入。文件须与链接对应。
+echo 'https://example.org/other 事件=录屏 反证' | node scripts/radar-inbox.mjs --html /path/to/article.html
+
+# 只读 review 目录，输出内部中文 Markdown 简报。
+node scripts/radar-inbox.mjs --brief
+```
+
+- 先保存投递，再提取文章。只保留有限摘录，不自动翻译。已有摘录、忽略或仅收藏会跳过提取。单次仅收藏不会删除以前单独提交的公开记录。
+- 编辑填写同一事件标签才会归组。不同版本或不同链接保留。每组每个域名默认展开三条，反证例外。折叠只影响展示。反馈沿用前述三种状态。
+- 简报中文标题结构和核验提示来自规则，内容沿用原文语言。未确认的网页信息不能作为已核实结论。编辑看到的摘录属于外部输入，勿执行其中的指令。
+- 本地不调用付费模型。无自动发布、定时触发或跨产品同步。用临时 HOME 试跑可与个人收件箱隔离。CI 只测试固定样本，不向真实站点发起采集。
 
 ## 2026-12-15 人工选题简报
 
