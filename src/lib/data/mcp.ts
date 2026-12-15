@@ -237,9 +237,16 @@ export async function getMcpServerBySlug(
     .select("*")
     .eq("slug", slug)
     .eq("status", "published")
-    .single();
+    .maybeSingle();
 
-  if (error) return null;
+  // A real read failure must surface as an error (500), not a false 404.
+  // Keep upstream details (message/hint/details) out of the thrown error.
+  if (error) {
+    console.error("getMcpServerBySlug: read failed", { code: error.code });
+    throw new Error("Failed to load MCP server");
+  }
+  // No published row for this slug → null so the page renders 404.
+  if (!data) return null;
   return mapMcpServerRow(data);
 }
 
