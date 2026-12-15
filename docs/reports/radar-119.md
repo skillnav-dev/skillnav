@@ -61,3 +61,51 @@ https://example.org/article 只收藏
 | articulatedrobotics.xyz | feed | 1 | 2024-03-26 | 0 |
 | automaticaddison.com | feed | 3 | 2026-11-25 | 1 |
 | www.weeklyrobotics.com | feed | 10 | 2026-12-14 | 5 |
+
+## 编辑初筛 · 全部 41 条
+
+按来源查看全部标题和链接，优先能提出具体工具操作或评测问题的条目。仅为本轮人工判断，不等同于全文核实或算法准确率。6 条进入选题复核，10 条待补证，25 条暂不选。相同产品的版本条目保留为佐证；两篇 Evals 先关联再判断是否重复。
+
+| 日期 | 原始链接 | 处理理由 |
+|---|---|---|
+| 2026-11-25 | https://www.anthropic.com/research/migrating-api-to-rust | 待补证 · 核实原始材料或关联版本 |
+| 2026-12-14 | https://simonwillison.net/2026/Dec/14/refactoring-tables/ | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-12-14 | https://simonwillison.net/2026/Dec/14/sarah-drasner/ | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-12-14 | https://simonwillison.net/2026/Dec/14/sqlite-utils/ | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-12-13 | https://simonwillison.net/2026/Dec/13/shot-scraper-video/ | 复核 · 安装路径录像 |
+| 2026-12-13 | https://simonwillison.net/2026/Dec/13/astra-is-a-beast/ | 待补证 · 核实原始材料或关联版本 |
+| 2026-12-12 | https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/ | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-12-12 | https://simonwillison.net/2026/Dec/12/datasette-auth-atproto/ | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-12-11 | https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/ | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-12-11 | https://simonwillison.net/2026/Dec/11/gpt-63-astra/ | 待补证 · 核实原始材料或关联版本 |
+| 2026-12-11 | https://simonwillison.net/2026/Dec/11/datasette-graphql/ | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-12-11 | https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/ | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-12-10 | https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/ | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-12-10 | https://simonwillison.net/2026/Dec/10/sqlite-utils/ | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-12-10 | https://simonwillison.net/2026/Dec/10/claude-model-4/ | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-12-10 | https://simonwillison.net/2026/Dec/10/donate/ | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-12-09 | https://simonwillison.net/2026/Dec/9/running-local-llms/ | 复核 · 本地模型接入 |
+| 2026-12-09 | https://simonwillison.net/2026/Dec/9/datasette-llama-server-mac/ | 待补证 · 核实原始材料或关联版本 |
+| 2026-12-09 | https://simonwillison.net/2026/Dec/9/datasette-llama-server/ | 待补证 · 核实原始材料或关联版本 |
+| 2026-12-09 | https://simonwillison.net/2026/Dec/9/datasette/ | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-12-09 | https://simonwillison.net/2026/Dec/9/dbshare-town/ | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-12-08 | https://simonwillison.net/2026/Dec/8/the-datasette-json-api/ | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-12-08 | https://simonwillison.net/2026/Dec/8/earshot/ | 待补证 · 核实原始材料或关联版本 |
+| 2026-12-08 | https://simonwillison.net/2026/Dec/8/anthropic/ | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-12-08 | https://simonwillison.net/2026/Dec/8/datasette/ | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-12-07 | https://simonwillison.net/2026/Dec/7/llm/ | 复核 · CLI 配置复现 |
+| 2026-12-07 | https://simonwillison.net/2026/Dec/7/transcribe-2/ | 待补证 · 核实原始材料或关联版本 |
+| 2026-12-07 | https://simonwillison.net/2026/Dec/7/datasette-llm-2/ | 待补证 · 核实原始材料或关联版本 |
+| 2026-12-07 | https://simonwillison.net/2026/Dec/7/llm-ui-smells/ | 复核 · 生成界面缺陷 |
+| 2026-12-07 | https://simonwillison.net/2026/Dec/7/datasette-release-notes/ | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-12-06 | https://simonwillison.net/2026/Dec/6/datasette-apps/ | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-12-10 | https://www.dbreunig.com/2026/12/10/the-revenge-of-the-slow-pace-layers-ai-progress.html | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-12-02 | https://www.dbreunig.com/2026/12/02/silicon-valley-embraces-the-franchise-player.html | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-11-27 | https://www.dbreunig.com/2026/11/27/proactivity-can-read-as-sabotage.html | 待补证 · 核实原始材料或关联版本 |
+| 2026-11-24 | https://www.dbreunig.com/2026/11/24/using-ai-without-losing-your-humanity.html | 待补证 · 核实原始材料或关联版本 |
+| 2026-12-12 | https://eugeneyan.com/speaking/neurips-2026 | 复核 · 评测边界 |
+| 2026-11-22 | https://eugeneyan.com/writing/public-evals | 复核 · 评测案例 |
+| 2026-12-13 | https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/ | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-12-12 | https://lucumr.pocoo.org/2026/12/12/debugging-routers/ | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-11-28 | https://lucumr.pocoo.org/2026/11/28/bob/ | 暂不选 · 标题不足以提出本轮工具实测问题 |
+| 2026-11-25 | https://lucumr.pocoo.org/2026/11/25/poisoning/ | 暂不选 · 标题不足以提出本轮工具实测问题 |
