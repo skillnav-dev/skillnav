@@ -1,7 +1,10 @@
 import type { McpServer } from "@/data/types";
 import { McpTroubleshooting } from "@/components/mcp/mcp-troubleshooting";
 import { getTroubleshootingItems } from "@/data/mcp-troubleshooting";
-import { deriveServerSpec } from "@/lib/install-spec";
+import {
+  getMcpInstallGuide,
+  MCP_INSTALL_SECTION_ID,
+} from "@/components/mcp/mcp-content-sections";
 
 interface McpFaqProps {
   server: McpServer;
@@ -9,7 +12,8 @@ interface McpFaqProps {
 
 export function McpFaq({ server }: McpFaqProps) {
   const displayName = server.nameZh ?? server.name;
-  const troubleshooting = getTroubleshootingItems(deriveServerSpec(server));
+  const installGuide = getMcpInstallGuide(server);
+  const troubleshooting = getTroubleshootingItems(installGuide?.spec ?? null);
 
   return (
     <section className="rounded-xl ring-1 ring-border/40 bg-card p-6 shadow-sm">
@@ -23,14 +27,17 @@ export function McpFaq({ server }: McpFaqProps) {
               `${server.name} 是一个 MCP Server。`}
           </p>
         </div>
-        {server.installCommand && (
+        {installGuide && (
           <div>
             <h3 className="text-sm font-semibold">如何安装 {displayName}？</h3>
             <p className="mt-1 text-sm text-foreground/85">
-              运行命令：
-              <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">
-                {server.installCommand}
-              </code>
+              {installGuide.answer}
+              <a
+                href={`#${MCP_INSTALL_SECTION_ID}`}
+                className="ml-1 text-primary hover:underline"
+              >
+                跳到安装说明
+              </a>
             </p>
           </div>
         )}

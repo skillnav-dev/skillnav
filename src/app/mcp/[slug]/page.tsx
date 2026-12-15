@@ -14,6 +14,7 @@ import {
   McpWhatIs,
   McpHowToUse,
   McpToolsList,
+  getMcpInstallGuide,
 } from "@/components/mcp/mcp-content-sections";
 import { McpDetailSidebar } from "@/components/mcp/mcp-detail-sidebar";
 import { McpFaq } from "@/components/mcp/mcp-faq";
@@ -29,7 +30,6 @@ import {
   getSkills,
 } from "@/lib/data";
 import { fetchReadme } from "@/lib/github-readme";
-import { deriveServerSpec } from "@/lib/install-spec";
 import {
   getTroubleshootingItems,
   troubleshootingAnswerText,
@@ -104,7 +104,8 @@ export default async function McpDetailPage({ params }: PageProps) {
   ]);
   const related = allInCategory.filter((s) => s.id !== server.id).slice(0, 3);
   const relatedSkills = allSkills.slice(0, 3);
-  const troubleshooting = getTroubleshootingItems(deriveServerSpec(server));
+  const installGuide = getMcpInstallGuide(server);
+  const troubleshooting = getTroubleshootingItems(installGuide?.spec ?? null);
 
   return (
     <>
@@ -136,11 +137,11 @@ export default async function McpDetailPage({ params }: PageProps) {
               server.description ??
               `${server.name} 是一个 MCP Server。`,
           },
-          ...(server.installCommand
+          ...(installGuide
             ? [
                 {
                   question: `如何安装 ${server.nameZh ?? server.name}？`,
-                  answer: `运行命令：${server.installCommand}`,
+                  answer: installGuide.answer,
                 },
               ]
             : []),
