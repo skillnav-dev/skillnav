@@ -157,6 +157,7 @@ export default async function EnSkillDetailPage({ params }: PageProps) {
               githubUrl={skill.githubUrl}
               platform={skill.platform}
               skillName={skill.name}
+              locale="en"
             />
             {/* English content (original SKILL.md) */}
             <SkillContent content={skill.content} contentZh={undefined} />

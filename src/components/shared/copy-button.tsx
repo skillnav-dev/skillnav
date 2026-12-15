@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 interface CopyButtonProps {
   text: string;
   label?: string;
+  locale?: "zh" | "en";
   className?: string;
   /** Called after a successful copy (e.g. for analytics). */
   onCopy?: () => void;
@@ -26,7 +27,7 @@ export function CopyButton(props: CopyButtonProps) {
   return <CopyAction key={props.text} {...props} />;
 }
 
-function CopyAction({ text, label = "复制", className, onCopy }: CopyButtonProps) {
+function CopyAction({ text, locale = "zh", label = locale === "en" ? "Copy" : "复制", className, onCopy }: CopyButtonProps) {
   const [status, setStatus] = useState<CopyStatus>("idle");
   const requestIdRef = useRef(0);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -67,9 +68,9 @@ function CopyAction({ text, label = "复制", className, onCopy }: CopyButtonPro
 
   const announcement =
     status === "copied"
-      ? SUCCESS_MESSAGE
+      ? locale === "en" ? "Copied to clipboard" : SUCCESS_MESSAGE
       : status === "failed"
-        ? FAILURE_ANNOUNCE
+        ? locale === "en" ? "Copy failed. Select the text and copy it manually." : FAILURE_ANNOUNCE
         : "";
 
   return (
@@ -95,7 +96,7 @@ function CopyAction({ text, label = "复制", className, onCopy }: CopyButtonPro
             aria-hidden="true"
             className="pointer-events-none absolute right-0 top-full z-10 mt-1 whitespace-nowrap rounded-md border bg-popover px-2 py-1 text-xs font-normal text-destructive shadow-sm"
           >
-            {FAILURE_VISIBLE}
+            {locale === "en" ? "Copy failed. Copy manually." : FAILURE_VISIBLE}
           </span>
         )}
       </button>
