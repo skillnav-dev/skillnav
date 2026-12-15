@@ -71,6 +71,15 @@ export function mapSkillRow(row: SkillRow): Skill {
  * Map Supabase mcp_servers row (snake_case) to app McpServer (camelCase).
  */
 export function mapMcpServerRow(row: McpServerRow): McpServer {
+  // Compatibility for the original manual Sentry seed, pending data cleanup.
+  // Preserve any explicit config, package, or replacement command.
+  const legacySentry =
+    row.slug === "sentry" &&
+    row.source === "manual" &&
+    row.github_url === "https://github.com/getsentry/sentry-mcp" &&
+    row.install_command === "npx -y @sentry/mcp-server-sentry" &&
+    !row.npm_package &&
+    !row.install_config;
   return {
     id: row.id,
     slug: row.slug,
@@ -84,8 +93,10 @@ export function mapMcpServerRow(row: McpServerRow): McpServer {
     tags: row.tags,
     githubUrl: row.github_url ?? undefined,
     npmPackage: row.npm_package ?? undefined,
-    installCommand: row.install_command ?? undefined,
-    installConfig: row.install_config ?? undefined,
+    installCommand: legacySentry ? undefined : row.install_command ?? undefined,
+    installConfig: legacySentry
+      ? { url: "https://mcp.sentry.dev/mcp" }
+      : row.install_config ?? undefined,
     toolsCount: row.tools_count,
     tools: row.tools ?? undefined,
     version: row.version ?? undefined,

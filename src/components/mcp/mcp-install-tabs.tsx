@@ -49,6 +49,15 @@ export function McpInstallTabs({ slug, spec }: McpInstallTabsProps) {
         </TabsList>
       </div>
 
+      {spec.kind === "http" && spec.url === "https://mcp.sentry.dev/mcp" && (
+        <p className="text-sm text-muted-foreground">
+          首次连接时，请在浏览器中登录 Sentry 并通过 OAuth 授权。详见
+          <a className="underline" href="https://mcp.sentry.dev/">
+            Sentry 官方连接说明
+          </a>。
+        </p>
+      )}
+
       {supportsRunnerSwitch(spec) && (
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <span>运行方式</span>
