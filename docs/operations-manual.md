@@ -472,6 +472,8 @@ mkdir -p ~/.claude/skills/skillnav && curl -sL \
 
 ### 7.5 流量基线
 
+分类周报的指标、测试排除和上线检查见[流量周报](traffic-quality.md)。本表保留原始基线口径。
+
 > 来源：issue #53。后续每项对标功能都用这里的数字回答「带来多少流量和收入」。口径固定，不要中途改。
 
 **自动采集**：`.github/workflows/traffic-baseline.yml` 每周一 CST 09:00 运行 `scripts/traffic-baseline.mjs`，往下面「周记录」表追加一行并提交（GITHUB_TOKEN 推送不会触发部署）。也可在 Actions 页手动运行；本地预览用 `node scripts/traffic-baseline.mjs --dry-run`。缺哪个 secret，那几列就是「—」，其余照常。

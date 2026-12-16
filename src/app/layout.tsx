@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Script from "next/script";
+import { SiteAnalytics } from "@/components/site-analytics";
 import { inter, jetBrainsMono, notoSerifSC, fraunces } from "@/lib/fonts";
 import { siteConfig } from "@/lib/constants";
 import { Providers } from "@/components/providers";
@@ -59,24 +59,7 @@ export default function RootLayout({
           </div>
           <Toaster richColors position="top-center" />
         </Providers>
-        {/* Umami analytics — only loads when env var is set */}
-        {process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID && (
-          <Script
-            src="https://cloud.umami.is/script.js"
-            data-website-id={process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
-            strategy="afterInteractive"
-          />
-        )}
-        {/* Cloudflare Web Analytics — free visits/PV API for the traffic baseline */}
-        {process.env.NEXT_PUBLIC_CF_BEACON_TOKEN && (
-          <Script
-            src="https://static.cloudflareinsights.com/beacon.min.js"
-            data-cf-beacon={JSON.stringify({
-              token: process.env.NEXT_PUBLIC_CF_BEACON_TOKEN,
-            })}
-            strategy="afterInteractive"
-          />
-        )}
+        <SiteAnalytics />
       </body>
     </html>
   );

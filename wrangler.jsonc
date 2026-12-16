@@ -1,7 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "skillnav",
-  "main": ".open-next/worker.js",
+  "main": "worker.mjs",
+  "analytics_engine_datasets": [{ "binding": "TRAFFIC", "dataset": "skillnav_traffic_v1" }],
   "compatibility_date": "2025-05-05",
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
