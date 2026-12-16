@@ -1,8 +1,34 @@
 {
-  "updatedAt": "2026-12-15T20:38:09.503Z",
+  "updatedAt": "2026-12-16T12:41:01.241Z",
   "source": "openrouter",
   "count": 103,
   "models": [
+    {
+      "id": "google/lyria-4",
+      "name": "Lyria 4",
+      "provider": "Google",
+      "providerSlug": "google",
+      "contextLength": 1048576,
+      "promptPerMillion": 0,
+      "completionPerMillion": 0,
+      "isFree": true,
+      "created": 1797376078,
+      "url": "https://openrouter.ai/google/lyria-4",
+      "officialPricingUrl": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    {
+      "id": "qwen/qwen3.8-flash-next",
+      "name": "Qwen3.8 Flash Next",
+      "provider": "Qwen",
+      "providerSlug": "qwen",
+      "contextLength": 262144,
+      "promptPerMillion": 0.15,
+      "completionPerMillion": 0.5,
+      "isFree": false,
+      "created": 1797366751,
+      "url": "https://openrouter.ai/qwen/qwen3.8-flash-next",
+      "officialPricingUrl": "https://help.aliyun.com/zh/model-studio/models"
+    },
     {
       "id": "deepseek/deepseek-v4.1-flash-1214",
       "name": "DeepSeek V4.1 Flash 1214",
@@ -503,8 +529,8 @@
       "provider": "MiniMax",
       "providerSlug": "minimax",
       "contextLength": 1048576,
-      "promptPerMillion": 0.075,
-      "completionPerMillion": 0.3,
+      "promptPerMillion": 0.15,
+      "completionPerMillion": 0.6,
       "isFree": false,
       "created": 1792379569,
       "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
@@ -516,8 +542,8 @@
       "provider": "DeepSeek",
       "providerSlug": "deepseek",
       "contextLength": 1048576,
-      "promptPerMillion": 0.036,
-      "completionPerMillion": 0.5,
+      "promptPerMillion": 0.045,
+      "completionPerMillion": 0.25,
       "isFree": false,
       "created": 1792225624,
       "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
@@ -768,19 +794,6 @@
       "isFree": false,
       "created": 1788469704,
       "url": "https://openrouter.ai/qwen/qwen3.8-max-0902:batch",
-      "officialPricingUrl": "https://help.aliyun.com/zh/model-studio/models"
-    },
-    {
-      "id": "qwen/qwen3.8-flash",
-      "name": "Qwen3.8 Flash",
-      "provider": "Qwen",
-      "providerSlug": "qwen",
-      "contextLength": 1000000,
-      "promptPerMillion": 0.15,
-      "completionPerMillion": 0.47,
-      "isFree": false,
-      "created": 1787773060,
-      "url": "https://openrouter.ai/qwen/qwen3.8-flash",
       "officialPricingUrl": "https://help.aliyun.com/zh/model-studio/models"
     },
     {
@@ -1106,19 +1119,6 @@
       "isFree": true,
       "created": 1775227989,
       "url": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
-      "officialPricingUrl": "https://ai.google.dev/gemini-api/docs/pricing"
-    },
-    {
-      "id": "google/gemma-4-31b-it:free",
-      "name": "Gemma 4 31B (free)",
-      "provider": "Google",
-      "providerSlug": "google",
-      "contextLength": 262144,
-      "promptPerMillion": 0,
-      "completionPerMillion": 0,
-      "isFree": true,
-      "created": 1775148486,
-      "url": "https://openrouter.ai/google/gemma-4-31b-it:free",
       "officialPricingUrl": "https://ai.google.dev/gemini-api/docs/pricing"
     },
     {

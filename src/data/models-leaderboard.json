@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T20:38:25.895Z",
+  "updatedAt": "2026-12-16T12:42:17.285Z",
   "methodVersion": "2026.12-v1",
   "domains": [
     {
@@ -52,7 +52,7 @@
       "domain": "coding",
       "org": "Artificial Analysis",
       "url": "https://artificialanalysis.ai/evaluations/scicode",
-      "models": 58
+      "models": 59
     },
     {
       "id": "frontiercode",
@@ -68,7 +68,7 @@
       "domain": "coding",
       "org": "Epoch AI",
       "url": "https://epoch.ai/benchmarks",
-      "models": 43
+      "models": 44
     },
     {
       "id": "weirdml-v3",
@@ -84,7 +84,7 @@
       "domain": "coding",
       "org": "Proximal Labs",
       "url": "https://www.frontierswe.com/",
-      "models": 25
+      "models": 26
     },
     {
       "id": "ale-bench",
@@ -92,7 +92,7 @@
       "domain": "coding",
       "org": "Sakana AI",
       "url": "https://epoch.ai/benchmarks",
-      "models": 66
+      "models": 67
     },
     {
       "id": "frontiermath-1-3",
@@ -116,7 +116,7 @@
       "domain": "science",
       "org": "Artificial Analysis",
       "url": "https://epoch.ai/benchmarks",
-      "models": 60
+      "models": 61
     },
     {
       "id": "chess-puzzles",
@@ -132,7 +132,7 @@
       "domain": "science",
       "org": "Epoch AI",
       "url": "https://epoch.ai/benchmarks",
-      "models": 63
+      "models": 62
     },
     {
       "id": "proofbench",
@@ -204,7 +204,7 @@
       "domain": "preference",
       "org": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "models": 63
+      "models": 64
     },
     {
       "id": "arena-webdev",
@@ -223,30 +223,30 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-12-11",
-      "score": 86.4,
+      "score": 87,
       "domains": {
         "coding": {
-          "score": 86.3,
+          "score": 86.8,
           "evals": 0
         },
         "science": {
-          "score": 92,
+          "score": 92.1,
           "evals": 4
         },
         "office": {
-          "score": 82.6,
+          "score": 82.7,
           "evals": 2
         },
         "knowledge": {
-          "score": 81.3,
+          "score": 81.5,
           "evals": 2
         },
         "preference": {
-          "score": 90.8,
-          "evals": 1
+          "score": 94.2,
+          "evals": 2
         }
       },
-      "coverage": 9,
+      "coverage": 10,
       "evals": [
         {
           "id": "frontiermath-1-3",
@@ -281,8 +281,12 @@
           "raw": 0.9653
         },
         {
+          "id": "arena-text",
+          "raw": 1545.99
+        },
+        {
           "id": "arena-webdev",
-          "raw": 1951.28
+          "raw": 1948.993
         }
       ],
       "price": {
@@ -302,7 +306,7 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-11-09",
-      "score": 82.3,
+      "score": 82.4,
       "domains": {
         "coding": {
           "score": 84.9,
@@ -317,11 +321,11 @@
           "evals": 4
         },
         "knowledge": {
-          "score": 84.2,
+          "score": 84.3,
           "evals": 2
         },
         "preference": {
-          "score": 76.5,
+          "score": 77,
           "evals": 2
         }
       },
@@ -393,11 +397,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1477.2239
+          "raw": 1481.0837
         },
         {
           "id": "arena-webdev",
-          "raw": 1816.7024
+          "raw": 1816.6789
         }
       ],
       "price": {
@@ -408,7 +412,7 @@
       },
       "rank": 1,
       "unrankedReason": null,
-      "valueIndex": 1.2
+      "valueIndex": 0.8
     },
     {
       "key": "gpt62astra",
@@ -417,10 +421,10 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-11-17",
-      "score": 77.8,
+      "score": 77.6,
       "domains": {
         "coding": {
-          "score": 80.1,
+          "score": 80,
           "evals": 2
         },
         "science": {
@@ -428,15 +432,15 @@
           "evals": 5
         },
         "office": {
-          "score": 72.7,
+          "score": 72.6,
           "evals": 2
         },
         "knowledge": {
-          "score": 80,
+          "score": 79.9,
           "evals": 2
         },
         "preference": {
-          "score": 62.4,
+          "score": 61.3,
           "evals": 2
         }
       },
@@ -488,11 +492,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1413.3299
+          "raw": 1406.1743
         },
         {
           "id": "arena-webdev",
-          "raw": 1773.9987
+          "raw": 1776.314
         }
       ],
       "price": {
@@ -503,7 +507,7 @@
       },
       "rank": 2,
       "unrankedReason": null,
-      "valueIndex": 1.2
+      "valueIndex": 0.8
     },
     {
       "key": "gemini4carbon",
@@ -512,7 +516,7 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-11-10",
-      "score": 77.6,
+      "score": 77.5,
       "domains": {
         "coding": {
           "score": 76.5,
@@ -531,7 +535,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 83.4,
+          "score": 82.9,
           "evals": 2
         }
       },
@@ -599,11 +603,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1538.8734
+          "raw": 1538.3913
         },
         {
           "id": "arena-webdev",
-          "raw": 1759.1549
+          "raw": 1758.36
         }
       ],
       "price": {
@@ -614,7 +618,7 @@
       },
       "rank": 3,
       "unrankedReason": null,
-      "valueIndex": 2.3
+      "valueIndex": 1.5
     },
     {
       "key": "gemini4neon",
@@ -623,7 +627,7 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-11-18",
-      "score": 77.1,
+      "score": 77,
       "domains": {
         "coding": {
           "score": 75,
@@ -642,7 +646,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 80.4,
+          "score": 79.9,
           "evals": 2
         }
       },
@@ -702,11 +706,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1522.8897
+          "raw": 1521.3396
         },
         {
           "id": "arena-webdev",
-          "raw": 1757.0136
+          "raw": 1758.3505
         }
       ],
       "price": {
@@ -717,7 +721,7 @@
       },
       "rank": 4,
       "unrankedReason": null,
-      "valueIndex": 3.1
+      "valueIndex": 2
     },
     {
       "key": "gpt62sol",
@@ -726,7 +730,7 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-11-17",
-      "score": 75.3,
+      "score": 75.4,
       "domains": {
         "coding": {
           "score": 79.8,
@@ -741,11 +745,11 @@
           "evals": 2
         },
         "knowledge": {
-          "score": 74.9,
+          "score": 75,
           "evals": 2
         },
         "preference": {
-          "score": 61,
+          "score": 61.3,
           "evals": 2
         }
       },
@@ -797,11 +801,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1413.6613
+          "raw": 1414.6912
         },
         {
           "id": "arena-webdev",
-          "raw": 1753.9094
+          "raw": 1755.1153
         }
       ],
       "price": {
@@ -812,7 +816,7 @@
       },
       "rank": 5,
       "unrankedReason": null,
-      "valueIndex": 4.5
+      "valueIndex": 3
     },
     {
       "key": "claudeopus55",
@@ -821,7 +825,7 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-09-22",
-      "score": 73.5,
+      "score": 73.4,
       "domains": {
         "coding": {
           "score": 75.2,
@@ -836,11 +840,11 @@
           "evals": 4
         },
         "knowledge": {
-          "score": 66,
+          "score": 65.9,
           "evals": 2
         },
         "preference": {
-          "score": 79.9,
+          "score": 79.1,
           "evals": 2
         }
       },
@@ -916,11 +920,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1514.1183
+          "raw": 1511.2367
         },
         {
           "id": "arena-webdev",
-          "raw": 1817.6679
+          "raw": 1817.5562
         }
       ],
       "price": {
@@ -931,7 +935,7 @@
       },
       "rank": 6,
       "unrankedReason": null,
-      "valueIndex": 2.2
+      "valueIndex": 1.5
     },
     {
       "key": "gpt6astra",
@@ -940,7 +944,7 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-09-03",
-      "score": 72.9,
+      "score": 73,
       "domains": {
         "coding": {
           "score": 73.1,
@@ -951,7 +955,7 @@
           "evals": 7
         },
         "office": {
-          "score": 69.6,
+          "score": 69.7,
           "evals": 4
         },
         "knowledge": {
@@ -959,7 +963,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 65.3,
+          "score": 65.7,
           "evals": 2
         }
       },
@@ -1043,11 +1047,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1441.0866
+          "raw": 1443.5535
         },
         {
           "id": "arena-webdev",
-          "raw": 1765.2307
+          "raw": 1765.6768
         }
       ],
       "price": {
@@ -1058,7 +1062,7 @@
       },
       "rank": 7,
       "unrankedReason": null,
-      "valueIndex": 0.9
+      "valueIndex": 0.6
     },
     {
       "key": "gemini4argon",
@@ -1067,7 +1071,7 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-10-13",
-      "score": 71.9,
+      "score": 72,
       "domains": {
         "coding": {
           "score": 69,
@@ -1086,7 +1090,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 77,
+          "score": 77.2,
           "evals": 2
         }
       },
@@ -1170,11 +1174,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1527.6707
+          "raw": 1530.9224
         },
         {
           "id": "arena-webdev",
-          "raw": 1684.9622
+          "raw": 1683.5698
         }
       ],
       "price": {
@@ -1185,7 +1189,7 @@
       },
       "rank": 8,
       "unrankedReason": null,
-      "valueIndex": 2.1
+      "valueIndex": 1.4
     },
     {
       "key": "claudefable51",
@@ -1194,7 +1198,7 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-09-01",
-      "score": 71.8,
+      "score": 71.7,
       "domains": {
         "coding": {
           "score": 72.9,
@@ -1209,11 +1213,11 @@
           "evals": 4
         },
         "knowledge": {
-          "score": 72.2,
+          "score": 72.1,
           "evals": 1
         },
         "preference": {
-          "score": 76.3,
+          "score": 75.7,
           "evals": 2
         }
       },
@@ -1285,11 +1289,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1511.7703
+          "raw": 1509.9355
         },
         {
           "id": "arena-webdev",
-          "raw": 1742.7705
+          "raw": 1743.0036
         }
       ],
       "price": {
@@ -1300,7 +1304,7 @@
       },
       "rank": 9,
       "unrankedReason": null,
-      "valueIndex": 0.9
+      "valueIndex": 0.6
     },
     {
       "key": "gemini4hydrogen",
@@ -1309,10 +1313,10 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-11-12",
-      "score": 71.2,
+      "score": 71.3,
       "domains": {
         "coding": {
-          "score": 68.6,
+          "score": 68.7,
           "evals": 2
         },
         "science": {
@@ -1328,7 +1332,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 72.9,
+          "score": 73.4,
           "evals": 2
         }
       },
@@ -1384,11 +1388,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1502.1451
+          "raw": 1506.8316
         },
         {
           "id": "arena-webdev",
-          "raw": 1701.4999
+          "raw": 1700.5375
         }
       ],
       "price": {
@@ -1399,7 +1403,7 @@
       },
       "rank": 10,
       "unrankedReason": null,
-      "valueIndex": 5.6
+      "valueIndex": 3.8
     },
     {
       "key": "gpt61sol",
@@ -1411,7 +1415,7 @@
       "score": 71,
       "domains": {
         "coding": {
-          "score": 70.5,
+          "score": 70.4,
           "evals": 5
         },
         "science": {
@@ -1427,7 +1431,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 64.8,
+          "score": 64.9,
           "evals": 2
         }
       },
@@ -1503,11 +1507,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1445.7343
+          "raw": 1446.189
         },
         {
           "id": "arena-webdev",
-          "raw": 1749.0959
+          "raw": 1749.9137
         }
       ],
       "price": {
@@ -1518,7 +1522,7 @@
       },
       "rank": 11,
       "unrankedReason": null,
-      "valueIndex": 4.2
+      "valueIndex": 2.8
     },
     {
       "key": "claudesonnet55",
@@ -1546,7 +1550,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 69.5,
+          "score": 69.4,
           "evals": 2
         }
       },
@@ -1618,11 +1622,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1469.3611
+          "raw": 1469.3247
         },
         {
           "id": "arena-webdev",
-          "raw": 1770.9895
+          "raw": 1770.9427
         }
       ],
       "price": {
@@ -1633,7 +1637,7 @@
       },
       "rank": 12,
       "unrankedReason": null,
-      "valueIndex": 4.2
+      "valueIndex": 2.8
     },
     {
       "key": "claudeopus5",
@@ -1642,7 +1646,7 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-07-24",
-      "score": 67.8,
+      "score": 67.7,
       "domains": {
         "coding": {
           "score": 68.9,
@@ -1661,7 +1665,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 72.1,
+          "score": 71.8,
           "evals": 2
         }
       },
@@ -1737,11 +1741,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1506.1795
+          "raw": 1506.2522
         },
         {
           "id": "arena-webdev",
-          "raw": 1692.0983
+          "raw": 1691.9844
         }
       ],
       "price": {
@@ -1752,7 +1756,7 @@
       },
       "rank": 13,
       "unrankedReason": null,
-      "valueIndex": 1.6
+      "valueIndex": 1.1
     },
     {
       "key": "gpt61terra",
@@ -1780,7 +1784,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 58.2,
+          "score": 57.9,
           "evals": 2
         }
       },
@@ -1840,11 +1844,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1426.0174
+          "raw": 1424.2455
         },
         {
           "id": "arena-webdev",
-          "raw": 1692.3076
+          "raw": 1692.4253
         }
       ],
       "price": {
@@ -1855,7 +1859,7 @@
       },
       "rank": 14,
       "unrankedReason": null,
-      "valueIndex": 8
+      "valueIndex": 5.4
     },
     {
       "key": "gpt55pro",
@@ -1934,7 +1938,7 @@
       "score": 65.6,
       "domains": {
         "coding": {
-          "score": 67.2,
+          "score": 67.1,
           "evals": 5
         },
         "science": {
@@ -1946,11 +1950,11 @@
           "evals": 3
         },
         "knowledge": {
-          "score": 60.2,
+          "score": 60.1,
           "evals": 2
         },
         "preference": {
-          "score": 66.5,
+          "score": 66.2,
           "evals": 2
         }
       },
@@ -2022,11 +2026,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1491.7552
+          "raw": 1491.602
         },
         {
           "id": "arena-webdev",
-          "raw": 1625.4488
+          "raw": 1625.2522
         }
       ],
       "price": {
@@ -2037,7 +2041,7 @@
       },
       "rank": 15,
       "unrankedReason": null,
-      "valueIndex": 0.8
+      "valueIndex": 0.5
     },
     {
       "key": "musewonder",
@@ -2065,7 +2069,7 @@
           "evals": 0
         },
         "preference": {
-          "score": 69.2,
+          "score": 69.1,
           "evals": 2
         }
       },
@@ -2125,11 +2129,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1503.662
+          "raw": 1504.5439
         },
         {
           "id": "arena-webdev",
-          "raw": 1642.0288
+          "raw": 1642.1559
         }
       ],
       "price": {
@@ -2168,7 +2172,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 59.9,
+          "score": 59.8,
           "evals": 1
         }
       },
@@ -2244,7 +2248,7 @@
         },
         {
           "id": "arena-text",
-          "raw": 1457.4046
+          "raw": 1457.5208
         }
       ],
       "price": {
@@ -2255,7 +2259,7 @@
       },
       "rank": 16,
       "unrankedReason": null,
-      "valueIndex": 1.3
+      "valueIndex": 0.9
     },
     {
       "key": "gpt6sol",
@@ -2264,7 +2268,7 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-09-22",
-      "score": 63.6,
+      "score": 63.7,
       "domains": {
         "coding": {
           "score": 65.8,
@@ -2283,7 +2287,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 51.4,
+          "score": 51.7,
           "evals": 2
         }
       },
@@ -2355,11 +2359,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1397.9343
+          "raw": 1399.0643
         },
         {
           "id": "arena-webdev",
-          "raw": 1673.3399
+          "raw": 1673.3367
         }
       ],
       "price": {
@@ -2370,7 +2374,7 @@
       },
       "rank": 17,
       "unrankedReason": null,
-      "valueIndex": 3.8
+      "valueIndex": 2.5
     },
     {
       "key": "kimik31pro",
@@ -2398,7 +2402,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 62.1,
+          "score": 62.2,
           "evals": 2
         }
       },
@@ -2462,11 +2466,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1458.9341
+          "raw": 1459.8168
         },
         {
           "id": "arena-webdev",
-          "raw": 1682.3333
+          "raw": 1683.2896
         }
       ],
       "price": {
@@ -2477,7 +2481,7 @@
       },
       "rank": 18,
       "unrankedReason": null,
-      "valueIndex": 6.9
+      "valueIndex": 4.6
     },
     {
       "key": "gpt54pro",
@@ -2576,7 +2580,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 67.5,
+          "score": 67.4,
           "evals": 1
         }
       },
@@ -2620,7 +2624,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1740.845
+          "raw": 1739.1787
         }
       ],
       "price": {
@@ -2631,7 +2635,7 @@
       },
       "rank": 19,
       "unrankedReason": null,
-      "valueIndex": 6.9
+      "valueIndex": 4.6
     },
     {
       "key": "musespark13",
@@ -2659,7 +2663,7 @@
           "evals": 0
         },
         "preference": {
-          "score": 66.4,
+          "score": 66,
           "evals": 2
         }
       },
@@ -2719,11 +2723,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1492.9022
+          "raw": 1492.2143
         },
         {
           "id": "arena-webdev",
-          "raw": 1651.632
+          "raw": 1651.4749
         }
       ],
       "price": {
@@ -2762,7 +2766,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 62.2,
+          "score": 62.1,
           "evals": 1
         }
       },
@@ -2834,7 +2838,7 @@
         },
         {
           "id": "arena-text",
-          "raw": 1470.9785
+          "raw": 1471.177
         }
       ],
       "price": {
@@ -2845,7 +2849,7 @@
       },
       "rank": 20,
       "unrankedReason": null,
-      "valueIndex": 1.3
+      "valueIndex": 0.9
     },
     {
       "key": "deepseekv41flash1017",
@@ -2929,18 +2933,133 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1655.876
+          "raw": 1656.2348
         }
       ],
       "price": {
         "openrouterId": "deepseek/deepseek-v4.1-flash-1017",
-        "prompt": 0.036,
-        "completion": 0.5,
-        "cacheRead": 0.01
+        "prompt": 0.045,
+        "completion": 0.25,
+        "cacheRead": 0.0025
       },
       "rank": 21,
       "unrankedReason": null,
-      "valueIndex": 94.4
+      "valueIndex": 100
+    },
+    {
+      "key": "gemini37flash",
+      "name": "Gemini 3.7 Flash",
+      "organization": "Google DeepMind",
+      "isChinese": false,
+      "isOpen": false,
+      "releaseDate": "2026-08-13",
+      "score": 59.6,
+      "domains": {
+        "coding": {
+          "score": 56.1,
+          "evals": 5
+        },
+        "science": {
+          "score": 58.8,
+          "evals": 7
+        },
+        "office": {
+          "score": 60.7,
+          "evals": 2
+        },
+        "knowledge": {
+          "score": 66.4,
+          "evals": 2
+        },
+        "preference": {
+          "score": 62.8,
+          "evals": 2
+        }
+      },
+      "coverage": 18,
+      "evals": [
+        {
+          "id": "scicode",
+          "raw": 0.5984
+        },
+        {
+          "id": "frontiercode",
+          "raw": 0.4359
+        },
+        {
+          "id": "mirrorcode",
+          "raw": 0.4111
+        },
+        {
+          "id": "frontierswe",
+          "raw": 0.2026
+        },
+        {
+          "id": "ale-bench",
+          "raw": 904.3
+        },
+        {
+          "id": "frontiermath-1-3",
+          "raw": 0.7158
+        },
+        {
+          "id": "frontiermath-4",
+          "raw": 0.3659
+        },
+        {
+          "id": "critpt",
+          "raw": 0.1429
+        },
+        {
+          "id": "chess-puzzles",
+          "raw": 0.66
+        },
+        {
+          "id": "mystery-game",
+          "raw": 0.37
+        },
+        {
+          "id": "proofbench",
+          "raw": 0.58
+        },
+        {
+          "id": "arc-agi-2",
+          "raw": 0.8458
+        },
+        {
+          "id": "apex-agents",
+          "raw": 0.678
+        },
+        {
+          "id": "rli",
+          "raw": 0.05
+        },
+        {
+          "id": "simpleqa-verified",
+          "raw": 0.692
+        },
+        {
+          "id": "gpqa-diamond",
+          "raw": 0.9482
+        },
+        {
+          "id": "arena-text",
+          "raw": 1489.7028
+        },
+        {
+          "id": "arena-webdev",
+          "raw": 1589.3922
+        }
+      ],
+      "price": {
+        "openrouterId": "google/gemini-3.7-flash",
+        "prompt": 0.75,
+        "completion": 3.75,
+        "cacheRead": 0.075
+      },
+      "rank": 22,
+      "unrankedReason": null,
+      "valueIndex": 6.3
     },
     {
       "key": "gemini38flash",
@@ -2949,10 +3068,10 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-09-02",
-      "score": 59.7,
+      "score": 59.6,
       "domains": {
         "coding": {
-          "score": 56.2,
+          "score": 56.1,
           "evals": 6
         },
         "science": {
@@ -2968,7 +3087,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 64.8,
+          "score": 64.3,
           "evals": 2
         }
       },
@@ -3052,11 +3171,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1500.8803
+          "raw": 1499.4505
         },
         {
           "id": "arena-webdev",
-          "raw": 1584.7659
+          "raw": 1584.4944
         }
       ],
       "price": {
@@ -3065,124 +3184,9 @@
         "completion": 4.125,
         "cacheRead": 0.0825
       },
-      "rank": 22,
-      "unrankedReason": null,
-      "valueIndex": 8.6
-    },
-    {
-      "key": "gemini37flash",
-      "name": "Gemini 3.7 Flash",
-      "organization": "Google DeepMind",
-      "isChinese": false,
-      "isOpen": false,
-      "releaseDate": "2026-08-13",
-      "score": 59.6,
-      "domains": {
-        "coding": {
-          "score": 56.1,
-          "evals": 5
-        },
-        "science": {
-          "score": 58.8,
-          "evals": 7
-        },
-        "office": {
-          "score": 60.7,
-          "evals": 2
-        },
-        "knowledge": {
-          "score": 66.4,
-          "evals": 2
-        },
-        "preference": {
-          "score": 62.9,
-          "evals": 2
-        }
-      },
-      "coverage": 18,
-      "evals": [
-        {
-          "id": "scicode",
-          "raw": 0.5984
-        },
-        {
-          "id": "frontiercode",
-          "raw": 0.4359
-        },
-        {
-          "id": "mirrorcode",
-          "raw": 0.4111
-        },
-        {
-          "id": "frontierswe",
-          "raw": 0.2026
-        },
-        {
-          "id": "ale-bench",
-          "raw": 904.3
-        },
-        {
-          "id": "frontiermath-1-3",
-          "raw": 0.7158
-        },
-        {
-          "id": "frontiermath-4",
-          "raw": 0.3659
-        },
-        {
-          "id": "critpt",
-          "raw": 0.1429
-        },
-        {
-          "id": "chess-puzzles",
-          "raw": 0.66
-        },
-        {
-          "id": "mystery-game",
-          "raw": 0.37
-        },
-        {
-          "id": "proofbench",
-          "raw": 0.58
-        },
-        {
-          "id": "arc-agi-2",
-          "raw": 0.8458
-        },
-        {
-          "id": "apex-agents",
-          "raw": 0.678
-        },
-        {
-          "id": "rli",
-          "raw": 0.05
-        },
-        {
-          "id": "simpleqa-verified",
-          "raw": 0.692
-        },
-        {
-          "id": "gpqa-diamond",
-          "raw": 0.9482
-        },
-        {
-          "id": "arena-text",
-          "raw": 1489.14
-        },
-        {
-          "id": "arena-webdev",
-          "raw": 1589.1813
-        }
-      ],
-      "price": {
-        "openrouterId": "google/gemini-3.7-flash",
-        "prompt": 0.75,
-        "completion": 3.75,
-        "cacheRead": 0.075
-      },
       "rank": 23,
       "unrankedReason": null,
-      "valueIndex": 9.4
+      "valueIndex": 5.8
     },
     {
       "key": "gpt56terra",
@@ -3198,7 +3202,7 @@
           "evals": 4
         },
         "science": {
-          "score": 61.5,
+          "score": 61.4,
           "evals": 7
         },
         "office": {
@@ -3210,7 +3214,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 55.5,
+          "score": 55.4,
           "evals": 1
         }
       },
@@ -3278,7 +3282,7 @@
         },
         {
           "id": "arena-text",
-          "raw": 1448.9217
+          "raw": 1449.0615
         }
       ],
       "price": {
@@ -3289,7 +3293,7 @@
       },
       "rank": 24,
       "unrankedReason": null,
-      "valueIndex": 3.1
+      "valueIndex": 2.1
     },
     {
       "key": "mimov26pro",
@@ -3305,7 +3309,7 @@
           "evals": 2
         },
         "science": {
-          "score": 60.5,
+          "score": 60.4,
           "evals": 2
         },
         "office": {
@@ -3317,7 +3321,7 @@
           "evals": 0
         },
         "preference": {
-          "score": 64.6,
+          "score": 64.2,
           "evals": 2
         }
       },
@@ -3345,11 +3349,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1492.8697
+          "raw": 1491.945
         },
         {
           "id": "arena-webdev",
-          "raw": 1626.2979
+          "raw": 1626.0416
         }
       ],
       "price": {
@@ -3360,6 +3364,85 @@
       },
       "rank": null,
       "unrankedReason": "知识问答评测不足 1 项",
+      "valueIndex": null
+    },
+    {
+      "key": "museember",
+      "name": "Muse Ember",
+      "organization": "Meta AI",
+      "isChinese": false,
+      "isOpen": false,
+      "releaseDate": "2026-11-09",
+      "score": 58.3,
+      "domains": {
+        "coding": {
+          "score": 57.2,
+          "evals": 1
+        },
+        "science": {
+          "score": 55,
+          "evals": 4
+        },
+        "office": {
+          "score": 64,
+          "evals": 2
+        },
+        "knowledge": {
+          "score": 58.3,
+          "evals": 0
+        },
+        "preference": {
+          "score": 58,
+          "evals": 2
+        }
+      },
+      "coverage": 9,
+      "evals": [
+        {
+          "id": "mirrorcode",
+          "raw": 0.4
+        },
+        {
+          "id": "frontiermath-1-3",
+          "raw": 0.7263
+        },
+        {
+          "id": "frontiermath-4",
+          "raw": 0.439
+        },
+        {
+          "id": "chess-puzzles",
+          "raw": 0.43
+        },
+        {
+          "id": "mystery-game",
+          "raw": 0.28
+        },
+        {
+          "id": "apex-agents",
+          "raw": 0.643
+        },
+        {
+          "id": "gdp-pdf",
+          "raw": 0.492
+        },
+        {
+          "id": "arena-text",
+          "raw": 1466.3215
+        },
+        {
+          "id": "arena-webdev",
+          "raw": 1581.5075
+        }
+      ],
+      "price": {
+        "openrouterId": "meta/muse-ember",
+        "prompt": 0.1,
+        "completion": 0.5,
+        "cacheRead": 0.004
+      },
+      "rank": null,
+      "unrankedReason": "编程评测不足 2 项；知识问答评测不足 1 项",
       "valueIndex": null
     },
     {
@@ -3388,7 +3471,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 56.3,
+          "score": 56.2,
           "evals": 2
         }
       },
@@ -3460,11 +3543,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1461.5212
+          "raw": 1461.5422
         },
         {
           "id": "arena-webdev",
-          "raw": 1555.9568
+          "raw": 1555.9124
         }
       ],
       "price": {
@@ -3475,7 +3558,7 @@
       },
       "rank": 25,
       "unrankedReason": null,
-      "valueIndex": 1.4
+      "valueIndex": 0.9
     },
     {
       "key": "grok47",
@@ -3484,7 +3567,7 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-09-21",
-      "score": 58,
+      "score": 57.9,
       "domains": {
         "coding": {
           "score": 60,
@@ -3503,7 +3586,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 48.9,
+          "score": 48.8,
           "evals": 2
         }
       },
@@ -3583,11 +3666,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1400.5535
+          "raw": 1399.3418
         },
         {
           "id": "arena-webdev",
-          "raw": 1640.1437
+          "raw": 1640.7518
         }
       ],
       "price": {
@@ -3598,82 +3681,7 @@
       },
       "rank": 26,
       "unrankedReason": null,
-      "valueIndex": 4.6
-    },
-    {
-      "key": "museember",
-      "name": "Muse Ember",
-      "organization": "Meta AI",
-      "isChinese": false,
-      "isOpen": false,
-      "releaseDate": "2026-11-09",
-      "score": 58,
-      "domains": {
-        "coding": {
-          "score": 57.1,
-          "evals": 1
-        },
-        "science": {
-          "score": 55,
-          "evals": 4
-        },
-        "office": {
-          "score": 63.9,
-          "evals": 2
-        },
-        "knowledge": {
-          "score": 58,
-          "evals": 0
-        },
-        "preference": {
-          "score": 56.5,
-          "evals": 1
-        }
-      },
-      "coverage": 8,
-      "evals": [
-        {
-          "id": "mirrorcode",
-          "raw": 0.4
-        },
-        {
-          "id": "frontiermath-1-3",
-          "raw": 0.7263
-        },
-        {
-          "id": "frontiermath-4",
-          "raw": 0.439
-        },
-        {
-          "id": "chess-puzzles",
-          "raw": 0.43
-        },
-        {
-          "id": "mystery-game",
-          "raw": 0.28
-        },
-        {
-          "id": "apex-agents",
-          "raw": 0.643
-        },
-        {
-          "id": "gdp-pdf",
-          "raw": 0.492
-        },
-        {
-          "id": "arena-webdev",
-          "raw": 1581.4418
-        }
-      ],
-      "price": {
-        "openrouterId": "meta/muse-ember",
-        "prompt": 0.1,
-        "completion": 0.5,
-        "cacheRead": 0.004
-      },
-      "rank": null,
-      "unrankedReason": "编程评测不足 2 项；知识问答评测不足 1 项",
-      "valueIndex": null
+      "valueIndex": 3.1
     },
     {
       "key": "grok46",
@@ -3701,7 +3709,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 53.2,
+          "score": 53.1,
           "evals": 2
         }
       },
@@ -3773,11 +3781,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1430.1018
+          "raw": 1429.8355
         },
         {
           "id": "arena-webdev",
-          "raw": 1618.6008
+          "raw": 1618.498
         }
       ],
       "price": {
@@ -3788,7 +3796,7 @@
       },
       "rank": 27,
       "unrankedReason": null,
-      "valueIndex": 4.6
+      "valueIndex": 3.1
     },
     {
       "key": "kimik3",
@@ -3800,7 +3808,7 @@
       "score": 57.7,
       "domains": {
         "coding": {
-          "score": 59.1,
+          "score": 59,
           "evals": 5
         },
         "science": {
@@ -3816,7 +3824,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 62.3,
+          "score": 62.2,
           "evals": 2
         }
       },
@@ -3892,11 +3900,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1474.7761
+          "raw": 1475.0884
         },
         {
           "id": "arena-webdev",
-          "raw": 1659.8026
+          "raw": 1660.1382
         }
       ],
       "price": {
@@ -3907,7 +3915,7 @@
       },
       "rank": 28,
       "unrankedReason": null,
-      "valueIndex": 3.3
+      "valueIndex": 2.2
     },
     {
       "key": "qwen38max",
@@ -3995,11 +4003,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1484.9138
+          "raw": 1486.0431
         },
         {
           "id": "arena-webdev",
-          "raw": 1671.0963
+          "raw": 1670.9027
         }
       ],
       "price": null,
@@ -4033,7 +4041,7 @@
           "evals": 1
         },
         "preference": {
-          "score": 58.8,
+          "score": 58.6,
           "evals": 2
         }
       },
@@ -4069,11 +4077,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1479.1801
+          "raw": 1479.2188
         },
         {
           "id": "arena-webdev",
-          "raw": 1541.4426
+          "raw": 1541.1207
         }
       ],
       "price": {
@@ -4112,7 +4120,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 46,
+          "score": 46.3,
           "evals": 2
         }
       },
@@ -4188,11 +4196,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1397.83
+          "raw": 1398.8883
         },
         {
           "id": "arena-webdev",
-          "raw": 1595.067
+          "raw": 1594.8224
         }
       ],
       "price": {
@@ -4203,59 +4211,75 @@
       },
       "rank": 29,
       "unrankedReason": null,
-      "valueIndex": 67
+      "valueIndex": 44.9
     },
     {
-      "key": "museember11",
-      "name": "Muse Ember 1.1",
-      "organization": "Meta AI",
-      "isChinese": false,
+      "key": "qwen38max0902",
+      "name": "Qwen3.8 Max (0902)",
+      "organization": "Alibaba",
+      "isChinese": true,
       "isOpen": false,
-      "releaseDate": "2026-12-08",
-      "score": 56.1,
+      "releaseDate": "2026-09-01",
+      "score": 56,
       "domains": {
         "coding": {
-          "score": 56.1,
-          "evals": 0
+          "score": 55.8,
+          "evals": 4
         },
         "science": {
-          "score": 58.2,
+          "score": 54.2,
           "evals": 4
         },
         "office": {
-          "score": 56.1,
+          "score": 56.2,
           "evals": 0
         },
         "knowledge": {
-          "score": 50.9,
+          "score": 55.7,
           "evals": 2
         },
         "preference": {
-          "score": 59.1,
+          "score": 60.4,
           "evals": 1
         }
       },
-      "coverage": 7,
+      "coverage": 11,
       "evals": [
         {
+          "id": "scicode",
+          "raw": 0.5208
+        },
+        {
+          "id": "mirrorcode",
+          "raw": 0.4778
+        },
+        {
+          "id": "frontierswe",
+          "raw": 0.1781
+        },
+        {
+          "id": "ale-bench",
+          "raw": 1679.12
+        },
+        {
           "id": "frontiermath-1-3",
-          "raw": 0.8
+          "raw": 0.6561
         },
         {
           "id": "frontiermath-4",
-          "raw": 0.6585
+          "raw": 0.3415
+        },
+        {
+          "id": "critpt",
+          "raw": 0.1771
         },
         {
           "id": "chess-puzzles",
-          "raw": 0.47
-        },
-        {
-          "id": "mystery-game",
-          "raw": 0.33
+          "raw": 0.37
         },
         {
           "id": "simpleqa-verified",
-          "raw": 0.296
+          "raw": 0.473
         },
         {
           "id": "gpqa-diamond",
@@ -4263,12 +4287,17 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1646.1795
+          "raw": 1668.0335
         }
       ],
-      "price": null,
+      "price": {
+        "openrouterId": "qwen/qwen3.8-max-0902",
+        "prompt": 2,
+        "completion": 6,
+        "cacheRead": 0.25
+      },
       "rank": null,
-      "unrankedReason": "编程评测不足 2 项；专业办公评测不足 1 项；没有公开 API 价格或开放权重",
+      "unrankedReason": "专业办公评测不足 1 项",
       "valueIndex": null
     },
     {
@@ -4278,7 +4307,7 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-03-05",
-      "score": 56,
+      "score": 55.9,
       "domains": {
         "coding": {
           "score": 55.7,
@@ -4289,7 +4318,7 @@
           "evals": 7
         },
         "office": {
-          "score": 56.8,
+          "score": 56.7,
           "evals": 2
         },
         "knowledge": {
@@ -4297,7 +4326,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 51.3,
+          "score": 51.2,
           "evals": 2
         }
       },
@@ -4361,11 +4390,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1468.8334
+          "raw": 1468.7597
         },
         {
           "id": "arena-webdev",
-          "raw": 1399.0193
+          "raw": 1398.942
         }
       ],
       "price": {
@@ -4376,118 +4405,7 @@
       },
       "rank": 30,
       "unrankedReason": null,
-      "valueIndex": 2.4
-    },
-    {
-      "key": "claudeopus47",
-      "name": "Claude Opus 4.7",
-      "organization": "Anthropic",
-      "isChinese": false,
-      "isOpen": false,
-      "releaseDate": "2026-04-16",
-      "score": 55.8,
-      "domains": {
-        "coding": {
-          "score": 55.2,
-          "evals": 4
-        },
-        "science": {
-          "score": 54,
-          "evals": 7
-        },
-        "office": {
-          "score": 57.3,
-          "evals": 2
-        },
-        "knowledge": {
-          "score": 54.2,
-          "evals": 2
-        },
-        "preference": {
-          "score": 60.5,
-          "evals": 2
-        }
-      },
-      "coverage": 17,
-      "evals": [
-        {
-          "id": "scicode",
-          "raw": 0.5451
-        },
-        {
-          "id": "frontiercode",
-          "raw": 0.3854
-        },
-        {
-          "id": "mirrorcode",
-          "raw": 0.4333
-        },
-        {
-          "id": "ale-bench",
-          "raw": 1323.05
-        },
-        {
-          "id": "frontiermath-1-3",
-          "raw": 0.7018
-        },
-        {
-          "id": "frontiermath-4",
-          "raw": 0.3171
-        },
-        {
-          "id": "critpt",
-          "raw": 0.12
-        },
-        {
-          "id": "chess-puzzles",
-          "raw": 0.41
-        },
-        {
-          "id": "mystery-game",
-          "raw": 0.28
-        },
-        {
-          "id": "proofbench",
-          "raw": 0.54
-        },
-        {
-          "id": "arc-agi-2",
-          "raw": 0.7583
-        },
-        {
-          "id": "apex-agents",
-          "raw": 0.492
-        },
-        {
-          "id": "vending-bench-2",
-          "raw": 10936.7633
-        },
-        {
-          "id": "simpleqa-verified",
-          "raw": 0.517
-        },
-        {
-          "id": "gpqa-diamond",
-          "raw": 0.9015
-        },
-        {
-          "id": "arena-text",
-          "raw": 1489.8288
-        },
-        {
-          "id": "arena-webdev",
-          "raw": 1557.7665
-        }
-      ],
-      "price": {
-        "openrouterId": "anthropic/claude-opus-4.7",
-        "prompt": 5,
-        "completion": 25,
-        "cacheRead": 0.5
-      },
-      "rank": 31,
-      "unrankedReason": null,
-      "valueIndex": 1.3
+      "valueIndex": 1.6
     },
     {
       "key": "glm53",
@@ -4515,7 +4433,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 60.2,
+          "score": 60.1,
           "evals": 2
         }
       },
@@ -4583,11 +4501,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1474.5716
+          "raw": 1475.234
         },
         {
           "id": "arena-webdev",
-          "raw": 1621.5112
+          "raw": 1621.691
         }
       ],
       "price": {
@@ -4596,9 +4514,120 @@
         "completion": 1.4,
         "cacheRead": 0.0689
       },
+      "rank": 31,
+      "unrankedReason": null,
+      "valueIndex": 22.1
+    },
+    {
+      "key": "claudeopus47",
+      "name": "Claude Opus 4.7",
+      "organization": "Anthropic",
+      "isChinese": false,
+      "isOpen": false,
+      "releaseDate": "2026-04-16",
+      "score": 55.7,
+      "domains": {
+        "coding": {
+          "score": 55.2,
+          "evals": 4
+        },
+        "science": {
+          "score": 54,
+          "evals": 7
+        },
+        "office": {
+          "score": 57.3,
+          "evals": 2
+        },
+        "knowledge": {
+          "score": 54.2,
+          "evals": 2
+        },
+        "preference": {
+          "score": 60.3,
+          "evals": 2
+        }
+      },
+      "coverage": 17,
+      "evals": [
+        {
+          "id": "scicode",
+          "raw": 0.5451
+        },
+        {
+          "id": "frontiercode",
+          "raw": 0.3854
+        },
+        {
+          "id": "mirrorcode",
+          "raw": 0.4333
+        },
+        {
+          "id": "ale-bench",
+          "raw": 1323.05
+        },
+        {
+          "id": "frontiermath-1-3",
+          "raw": 0.7018
+        },
+        {
+          "id": "frontiermath-4",
+          "raw": 0.3171
+        },
+        {
+          "id": "critpt",
+          "raw": 0.12
+        },
+        {
+          "id": "chess-puzzles",
+          "raw": 0.41
+        },
+        {
+          "id": "mystery-game",
+          "raw": 0.28
+        },
+        {
+          "id": "proofbench",
+          "raw": 0.54
+        },
+        {
+          "id": "arc-agi-2",
+          "raw": 0.7583
+        },
+        {
+          "id": "apex-agents",
+          "raw": 0.492
+        },
+        {
+          "id": "vending-bench-2",
+          "raw": 10936.7633
+        },
+        {
+          "id": "simpleqa-verified",
+          "raw": 0.517
+        },
+        {
+          "id": "gpqa-diamond",
+          "raw": 0.9015
+        },
+        {
+          "id": "arena-text",
+          "raw": 1489.774
+        },
+        {
+          "id": "arena-webdev",
+          "raw": 1557.5568
+        }
+      ],
+      "price": {
+        "openrouterId": "anthropic/claude-opus-4.7",
+        "prompt": 5,
+        "completion": 25,
+        "cacheRead": 0.5
+      },
       "rank": 32,
       "unrankedReason": null,
-      "valueIndex": 33
+      "valueIndex": 0.9
     },
     {
       "key": "claudesonnet5",
@@ -4690,11 +4719,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1441.6716
+          "raw": 1441.9118
         },
         {
           "id": "arena-webdev",
-          "raw": 1540.3046
+          "raw": 1540.3686
         }
       ],
       "price": {
@@ -4705,7 +4734,7 @@
       },
       "rank": 33,
       "unrankedReason": null,
-      "valueIndex": 3.3
+      "valueIndex": 2.2
     },
     {
       "key": "musespark12",
@@ -4717,7 +4746,7 @@
       "score": 54.9,
       "domains": {
         "coding": {
-          "score": 54.9,
+          "score": 54.8,
           "evals": 2
         },
         "science": {
@@ -4769,11 +4798,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1483.5168
+          "raw": 1484.6191
         },
         {
           "id": "arena-webdev",
-          "raw": 1533.7732
+          "raw": 1533.7528
         }
       ],
       "price": {
@@ -4784,7 +4813,7 @@
       },
       "rank": 34,
       "unrankedReason": null,
-      "valueIndex": 6.5
+      "valueIndex": 4.4
     },
     {
       "key": "grok45",
@@ -4812,7 +4841,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 52.7,
+          "score": 52.6,
           "evals": 2
         }
       },
@@ -4876,11 +4905,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1447.8715
+          "raw": 1447.6808
         },
         {
           "id": "arena-webdev",
-          "raw": 1552.9272
+          "raw": 1552.9449
         }
       ],
       "price": {
@@ -4891,7 +4920,7 @@
       },
       "rank": 35,
       "unrankedReason": null,
-      "valueIndex": 4.3
+      "valueIndex": 2.9
     },
     {
       "key": "deepseekv41flash",
@@ -4900,10 +4929,10 @@
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2026-09-09",
-      "score": 54.4,
+      "score": 54,
       "domains": {
         "coding": {
-          "score": 54.5,
+          "score": 54.4,
           "evals": 5
         },
         "science": {
@@ -4911,19 +4940,19 @@
           "evals": 7
         },
         "office": {
-          "score": 54.5,
+          "score": 54.3,
           "evals": 2
         },
         "knowledge": {
-          "score": 51.2,
+          "score": 51,
           "evals": 2
         },
         "preference": {
-          "score": 56.8,
-          "evals": 1
+          "score": 53.9,
+          "evals": 0
         }
       },
-      "coverage": 17,
+      "coverage": 16,
       "evals": [
         {
           "id": "scicode",
@@ -4988,10 +5017,6 @@
         {
           "id": "gpqa-diamond",
           "raw": 0.8984
-        },
-        {
-          "id": "arena-text",
-          "raw": 1462.7857
         }
       ],
       "price": {
@@ -5002,7 +5027,7 @@
       },
       "rank": 36,
       "unrankedReason": null,
-      "valueIndex": 82.1
+      "valueIndex": 54.6
     },
     {
       "key": "musesparkopen",
@@ -5030,7 +5055,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 51.1,
+          "score": 51,
           "evals": 1
         }
       },
@@ -5074,7 +5099,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1524.3933
+          "raw": 1523.7619
         }
       ],
       "price": {
@@ -5085,7 +5110,7 @@
       },
       "rank": 37,
       "unrankedReason": null,
-      "valueIndex": 6.4
+      "valueIndex": 4.3
     },
     {
       "key": "gpt56luna",
@@ -5097,7 +5122,7 @@
       "score": 53,
       "domains": {
         "coding": {
-          "score": 53.7,
+          "score": 53.6,
           "evals": 5
         },
         "science": {
@@ -5185,7 +5210,7 @@
         },
         {
           "id": "arena-text",
-          "raw": 1430.8642
+          "raw": 1431.1032
         }
       ],
       "price": {
@@ -5196,7 +5221,7 @@
       },
       "rank": 38,
       "unrankedReason": null,
-      "valueIndex": 28
+      "valueIndex": 18.8
     },
     {
       "key": "deepseekv4pro0813",
@@ -5288,22 +5313,22 @@
         },
         {
           "id": "arena-text",
-          "raw": 1444.5607
+          "raw": 1444.7232
         },
         {
           "id": "arena-webdev",
-          "raw": 1581.6473
+          "raw": 1581.7772
         }
       ],
       "price": {
         "openrouterId": "deepseek/deepseek-v4-pro-0813",
-        "prompt": 0.55,
-        "completion": 2,
-        "cacheRead": 0.3
+        "prompt": 0.66,
+        "completion": 1.98,
+        "cacheRead": 0.022
       },
       "rank": 39,
       "unrankedReason": null,
-      "valueIndex": 13.8
+      "valueIndex": 8.5
     },
     {
       "key": "gemini36flash",
@@ -5315,7 +5340,7 @@
       "score": 52.4,
       "domains": {
         "coding": {
-          "score": 48.6,
+          "score": 48.5,
           "evals": 4
         },
         "science": {
@@ -5331,7 +5356,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 56.9,
+          "score": 56.7,
           "evals": 2
         }
       },
@@ -5395,11 +5420,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1479.2971
+          "raw": 1479.1754
         },
         {
           "id": "arena-webdev",
-          "raw": 1537.6414
+          "raw": 1537.7493
         }
       ],
       "price": {
@@ -5410,7 +5435,7 @@
       },
       "rank": 40,
       "unrankedReason": null,
-      "valueIndex": 8.3
+      "valueIndex": 5.6
     },
     {
       "key": "gpt6luna",
@@ -5422,7 +5447,7 @@
       "score": 51.6,
       "domains": {
         "coding": {
-          "score": 54.7,
+          "score": 54.6,
           "evals": 5
         },
         "science": {
@@ -5430,7 +5455,7 @@
           "evals": 7
         },
         "office": {
-          "score": 50.6,
+          "score": 50.5,
           "evals": 1
         },
         "knowledge": {
@@ -5438,7 +5463,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 42.7,
+          "score": 42.6,
           "evals": 2
         }
       },
@@ -5506,11 +5531,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1390.5797
+          "raw": 1389.012
         },
         {
           "id": "arena-webdev",
-          "raw": 1578.9208
+          "raw": 1579.851
         }
       ],
       "price": {
@@ -5521,7 +5546,7 @@
       },
       "rank": 41,
       "unrankedReason": null,
-      "valueIndex": 61.3
+      "valueIndex": 41.1
     },
     {
       "key": "claudeopus46",
@@ -5530,10 +5555,10 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-02-05",
-      "score": 51.5,
+      "score": 51.4,
       "domains": {
         "coding": {
-          "score": 48.5,
+          "score": 48.4,
           "evals": 3
         },
         "science": {
@@ -5549,7 +5574,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 60.7,
+          "score": 60.4,
           "evals": 2
         }
       },
@@ -5613,11 +5638,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1501.5275
+          "raw": 1501.5141
         },
         {
           "id": "arena-webdev",
-          "raw": 1546.6692
+          "raw": 1546.329
         }
       ],
       "price": {
@@ -5628,7 +5653,7 @@
       },
       "rank": 42,
       "unrankedReason": null,
-      "valueIndex": 1.2
+      "valueIndex": 0.8
     },
     {
       "key": "gemini35flash",
@@ -5656,7 +5681,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 55.7,
+          "score": 55.5,
           "evals": 2
         }
       },
@@ -5716,11 +5741,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1482.8095
+          "raw": 1482.8376
         },
         {
           "id": "arena-webdev",
-          "raw": 1499.9102
+          "raw": 1499.9585
         }
       ],
       "price": {
@@ -5731,7 +5756,7 @@
       },
       "rank": 43,
       "unrankedReason": null,
-      "valueIndex": 3.6
+      "valueIndex": 2.4
     },
     {
       "key": "glm52",
@@ -5743,7 +5768,7 @@
       "score": 50.4,
       "domains": {
         "coding": {
-          "score": 48.6,
+          "score": 48.5,
           "evals": 4
         },
         "science": {
@@ -5759,7 +5784,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 57.1,
+          "score": 57,
           "evals": 2
         }
       },
@@ -5827,11 +5852,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1469.5035
+          "raw": 1469.4744
         },
         {
           "id": "arena-webdev",
-          "raw": 1607.8424
+          "raw": 1607.9403
         }
       ],
       "price": {
@@ -5842,7 +5867,7 @@
       },
       "rank": 44,
       "unrankedReason": null,
-      "valueIndex": 11.2
+      "valueIndex": 7.5
     },
     {
       "key": "kimik26",
@@ -5862,7 +5887,7 @@
           "evals": 6
         },
         "office": {
-          "score": 54.2,
+          "score": 54.1,
           "evals": 1
         },
         "knowledge": {
@@ -5922,11 +5947,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1455.5167
+          "raw": 1455.7608
         },
         {
           "id": "arena-webdev",
-          "raw": 1508.868
+          "raw": 1509.0062
         }
       ],
       "price": {
@@ -5937,7 +5962,7 @@
       },
       "rank": 45,
       "unrankedReason": null,
-      "valueIndex": 8.7
+      "valueIndex": 5.9
     },
     {
       "key": "gpt52",
@@ -5965,7 +5990,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 40.6,
+          "score": 40.7,
           "evals": 2
         }
       },
@@ -6025,11 +6050,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1416.3012
+          "raw": 1416.3674
         },
         {
           "id": "arena-webdev",
-          "raw": 1419.2027
+          "raw": 1419.202
         }
       ],
       "price": {
@@ -6040,7 +6065,7 @@
       },
       "rank": 46,
       "unrankedReason": null,
-      "valueIndex": 2.4
+      "valueIndex": 1.6
     },
     {
       "key": "glm53flash",
@@ -6049,7 +6074,7 @@
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2026-08-20",
-      "score": 48.6,
+      "score": 48.5,
       "domains": {
         "coding": {
           "score": 45.7,
@@ -6068,7 +6093,7 @@
           "evals": 1
         },
         "preference": {
-          "score": 57.2,
+          "score": 56.7,
           "evals": 2
         }
       },
@@ -6128,11 +6153,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1471.7398
+          "raw": 1470.06
         },
         {
           "id": "arena-webdev",
-          "raw": 1613.4048
+          "raw": 1612.6622
         }
       ],
       "price": {
@@ -6143,7 +6168,7 @@
       },
       "rank": 47,
       "unrankedReason": null,
-      "valueIndex": 100
+      "valueIndex": 66.9
     },
     {
       "key": "mistrallarge4preview",
@@ -6325,11 +6350,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1457.7216
+          "raw": 1458.0929
         },
         {
           "id": "arena-webdev",
-          "raw": 1522.1649
+          "raw": 1522.0741
         }
       ],
       "price": {
@@ -6340,7 +6365,7 @@
       },
       "rank": 49,
       "unrankedReason": null,
-      "valueIndex": 1.9
+      "valueIndex": 1.2
     },
     {
       "key": "claudeopus45",
@@ -6368,7 +6393,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 48.2,
+          "score": 48.1,
           "evals": 2
         }
       },
@@ -6424,11 +6449,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1450.7861
+          "raw": 1450.7576
         },
         {
           "id": "arena-webdev",
-          "raw": 1493.6207
+          "raw": 1493.6548
         }
       ],
       "price": {
@@ -6439,7 +6464,7 @@
       },
       "rank": 50,
       "unrankedReason": null,
-      "valueIndex": 1.1
+      "valueIndex": 0.7
     },
     {
       "key": "deepseekv4pro",
@@ -6451,7 +6476,7 @@
       "score": 45.5,
       "domains": {
         "coding": {
-          "score": 43.2,
+          "score": 43.1,
           "evals": 3
         },
         "science": {
@@ -6523,22 +6548,22 @@
         },
         {
           "id": "arena-text",
-          "raw": 1451.3484
+          "raw": 1451.7269
         },
         {
           "id": "arena-webdev",
-          "raw": 1448.8521
+          "raw": 1448.7616
         }
       ],
       "price": {
         "openrouterId": "deepseek/deepseek-v4-pro",
-        "prompt": 0.715,
-        "completion": 1.5369,
-        "cacheRead": 0.21
+        "prompt": 0.8882,
+        "completion": 1.5082,
+        "cacheRead": 0.2
       },
       "rank": 51,
       "unrankedReason": null,
-      "valueIndex": 11.7
+      "valueIndex": 7
     },
     {
       "key": "kimik27code",
@@ -6558,7 +6583,7 @@
           "evals": 4
         },
         "office": {
-          "score": 49,
+          "score": 48.9,
           "evals": 2
         },
         "knowledge": {
@@ -6618,7 +6643,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1474.8972
+          "raw": 1474.4721
         }
       ],
       "price": {
@@ -6629,7 +6654,7 @@
       },
       "rank": 52,
       "unrankedReason": null,
-      "valueIndex": 7.9
+      "valueIndex": 5.3
     },
     {
       "key": "gpt51",
@@ -6657,7 +6682,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 42.6,
+          "score": 42.5,
           "evals": 2
         }
       },
@@ -6701,11 +6726,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1442.4721
+          "raw": 1442.5249
         },
         {
           "id": "arena-webdev",
-          "raw": 1397.4029
+          "raw": 1397.3889
         }
       ],
       "price": {
@@ -6716,7 +6741,7 @@
       },
       "rank": 53,
       "unrankedReason": null,
-      "valueIndex": 3
+      "valueIndex": 2
     },
     {
       "key": "glm51",
@@ -6725,7 +6750,7 @@
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2026-04-07",
-      "score": 43.4,
+      "score": 43.3,
       "domains": {
         "coding": {
           "score": 39.4,
@@ -6744,7 +6769,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 49.9,
+          "score": 49.8,
           "evals": 2
         }
       },
@@ -6792,22 +6817,22 @@
         },
         {
           "id": "arena-text",
-          "raw": 1462.2809
+          "raw": 1462.4183
         },
         {
           "id": "arena-webdev",
-          "raw": 1508.5311
+          "raw": 1508.547
         }
       ],
       "price": {
         "openrouterId": "z-ai/glm-5.1",
-        "prompt": 0.9394,
-        "completion": 2.9524,
-        "cacheRead": 0.1745
+        "prompt": 1.4,
+        "completion": 4.4,
+        "cacheRead": 0.26
       },
       "rank": 54,
       "unrankedReason": null,
-      "valueIndex": 7.1
+      "valueIndex": 3.2
     },
     {
       "key": "kimik25",
@@ -6835,7 +6860,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 43.6,
+          "score": 43.5,
           "evals": 2
         }
       },
@@ -6871,11 +6896,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1444.7025
+          "raw": 1444.5717
         },
         {
           "id": "arena-webdev",
-          "raw": 1436.5698
+          "raw": 1436.3476
         }
       ],
       "price": {
@@ -6886,7 +6911,7 @@
       },
       "rank": 55,
       "unrankedReason": null,
-      "valueIndex": 9.8
+      "valueIndex": 6.5
     },
     {
       "key": "gpt5",
@@ -6898,7 +6923,7 @@
       "score": 40.6,
       "domains": {
         "coding": {
-          "score": 38.2,
+          "score": 38.1,
           "evals": 3
         },
         "science": {
@@ -6906,7 +6931,7 @@
           "evals": 7
         },
         "office": {
-          "score": 40.5,
+          "score": 40.4,
           "evals": 1
         },
         "knowledge": {
@@ -6974,11 +6999,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1406.3897
+          "raw": 1406.4577
         },
         {
           "id": "arena-webdev",
-          "raw": 1417.6489
+          "raw": 1417.6255
         }
       ],
       "price": {
@@ -6989,7 +7014,7 @@
       },
       "rank": 56,
       "unrankedReason": null,
-      "valueIndex": 2.8
+      "valueIndex": 1.9
     },
     {
       "key": "minimaxm3",
@@ -7001,7 +7026,7 @@
       "score": 40.2,
       "domains": {
         "coding": {
-          "score": 37,
+          "score": 36.9,
           "evals": 3
         },
         "science": {
@@ -7017,7 +7042,7 @@
           "evals": 1
         },
         "preference": {
-          "score": 42,
+          "score": 41.7,
           "evals": 2
         }
       },
@@ -7065,11 +7090,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1426.2467
+          "raw": 1424.5764
         },
         {
           "id": "arena-webdev",
-          "raw": 1484.2481
+          "raw": 1484.3756
         }
       ],
       "price": {
@@ -7080,7 +7105,7 @@
       },
       "rank": 57,
       "unrankedReason": null,
-      "valueIndex": 18.2
+      "valueIndex": 12.2
     },
     {
       "key": "inkling",
@@ -7092,7 +7117,7 @@
       "score": 39.8,
       "domains": {
         "coding": {
-          "score": 38.5,
+          "score": 38.4,
           "evals": 5
         },
         "science": {
@@ -7108,7 +7133,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 42.2,
+          "score": 42,
           "evals": 2
         }
       },
@@ -7172,11 +7197,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1443.9952
+          "raw": 1442.7742
         },
         {
           "id": "arena-webdev",
-          "raw": 1414.3748
+          "raw": 1414.3073
         }
       ],
       "price": {
@@ -7187,7 +7212,7 @@
       },
       "rank": 58,
       "unrankedReason": null,
-      "valueIndex": 4.4
+      "valueIndex": 2.9
     },
     {
       "key": "qwen36plus",
@@ -7259,11 +7284,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1436.1251
+          "raw": 1436.2993
         },
         {
           "id": "arena-webdev",
-          "raw": 1462.2098
+          "raw": 1462.3344
         }
       ],
       "price": {
@@ -7274,7 +7299,7 @@
       },
       "rank": 59,
       "unrankedReason": null,
-      "valueIndex": 12.8
+      "valueIndex": 8.6
     },
     {
       "key": "claudesonnet45",
@@ -7369,7 +7394,7 @@
       },
       "rank": 60,
       "unrankedReason": null,
-      "valueIndex": 1.5
+      "valueIndex": 1
     },
     {
       "key": "glm47",
@@ -7437,11 +7462,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1435.3939
+          "raw": 1435.6342
         },
         {
           "id": "arena-webdev",
-          "raw": 1435.8833
+          "raw": 1435.7086
         }
       ],
       "price": {
@@ -7452,7 +7477,7 @@
       },
       "rank": 61,
       "unrankedReason": null,
-      "valueIndex": 11.9
+      "valueIndex": 8
     },
     {
       "key": "gemini35flashlite",
@@ -7532,11 +7557,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1434.9667
+          "raw": 1434.8325
         },
         {
           "id": "arena-webdev",
-          "raw": 1433.6357
+          "raw": 1434.7331
         }
       ],
       "price": {
@@ -7547,7 +7572,7 @@
       },
       "rank": 62,
       "unrankedReason": null,
-      "valueIndex": 9.6
+      "valueIndex": 6.4
     },
     {
       "key": "nemotron3ultra",
@@ -7567,7 +7592,7 @@
           "evals": 3
         },
         "office": {
-          "score": 32,
+          "score": 31.9,
           "evals": 1
         },
         "knowledge": {
@@ -7618,7 +7643,7 @@
       },
       "rank": 63,
       "unrankedReason": null,
-      "valueIndex": 8.3
+      "valueIndex": 5.6
     },
     {
       "key": "claudehaiku45",
@@ -7630,7 +7655,7 @@
       "score": 28.6,
       "domains": {
         "coding": {
-          "score": 30.8,
+          "score": 30.9,
           "evals": 2
         },
         "science": {
@@ -7693,7 +7718,7 @@
       },
       "rank": 64,
       "unrankedReason": null,
-      "valueIndex": 3.4
+      "valueIndex": 2.3
     },
     {
       "key": "gpt5mini",
@@ -7705,7 +7730,7 @@
       "score": 20.6,
       "domains": {
         "coding": {
-          "score": 26.7,
+          "score": 26.8,
           "evals": 2
         },
         "science": {
@@ -7713,7 +7738,7 @@
           "evals": 7
         },
         "office": {
-          "score": -1.4,
+          "score": -1.3,
           "evals": 1
         },
         "knowledge": {
@@ -7721,7 +7746,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 16.1,
+          "score": 16.3,
           "evals": 1
         }
       },
@@ -7777,7 +7802,7 @@
         },
         {
           "id": "arena-text",
-          "raw": 1373.5623
+          "raw": 1373.539
         }
       ],
       "price": {
@@ -7788,7 +7813,7 @@
       },
       "rank": 65,
       "unrankedReason": null,
-      "valueIndex": 7.1
+      "valueIndex": 4.8
     },
     {
       "key": "gptoss120b",
@@ -7797,7 +7822,7 @@
       "isChinese": false,
       "isOpen": true,
       "releaseDate": "2025-08-05",
-      "score": 13.1,
+      "score": 13.2,
       "domains": {
         "coding": {
           "score": 20.7,
@@ -7812,11 +7837,11 @@
           "evals": 2
         },
         "knowledge": {
-          "score": 16.7,
+          "score": 16.8,
           "evals": 1
         },
         "preference": {
-          "score": 11.2,
+          "score": 11.6,
           "evals": 1
         }
       },
@@ -7852,7 +7877,7 @@
         },
         {
           "id": "arena-text",
-          "raw": 1365.4182
+          "raw": 1365.4943
         }
       ],
       "price": {
@@ -7863,7 +7888,7 @@
       },
       "rank": 66,
       "unrankedReason": null,
-      "valueIndex": 19.8
+      "valueIndex": 13.4
     }
   ]
 }
