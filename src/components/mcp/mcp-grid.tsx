@@ -1,10 +1,11 @@
 import { MCPCard } from "@/components/mcp/mcp-card";
-import { getMcpServersWithCount } from "@/lib/data";
+import type { getMcpServersWithCount } from "@/lib/data";
 import { MCP_PAGE_SIZE } from "@/lib/mcp-search-params";
 import { SearchX } from "lucide-react";
 import Link from "next/link";
 
 interface MCPGridProps {
+  result: Awaited<ReturnType<typeof getMcpServersWithCount>>;
   q: string;
   category: string;
   sort: string;
@@ -12,17 +13,8 @@ interface MCPGridProps {
   page: number;
 }
 
-export async function MCPGrid({ q, category, sort, tier, page }: MCPGridProps) {
-  const offset = (page - 1) * MCP_PAGE_SIZE;
-  const { servers, total } = await getMcpServersWithCount({
-    limit: MCP_PAGE_SIZE,
-    offset,
-    category,
-    search: q,
-    sort,
-    tier,
-  });
-
+export function MCPGrid({ result, q, category, sort, tier, page }: MCPGridProps) {
+  const { servers, total } = result;
   const totalPages = Math.ceil(total / MCP_PAGE_SIZE);
 
   if (servers.length === 0) {

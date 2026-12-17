@@ -1,5 +1,5 @@
 import {
-  createSearchParamsCache,
+  createLoader,
   parseAsString,
   parseAsInteger,
 } from "nuqs/server";
@@ -13,6 +13,6 @@ export const skillsSearchParams = {
   page: parseAsInteger.withDefault(1),
 };
 
-export const skillsParamsCache = createSearchParamsCache(skillsSearchParams);
+export const loadSkillsParams = createLoader(skillsSearchParams);
 
 export const PAGE_SIZE = 24;

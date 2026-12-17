@@ -208,6 +208,10 @@ export async function getMcpServersWithCount(options?: {
   }
 
   const { data, count, error } = await query;
+  // PostgREST returns 416 when a formerly valid page is past the last row.
+  if (error?.code === "PGRST103" && (options?.offset ?? 0) > 0 && options?.limit) {
+    return { servers: [], total: 0 };
+  }
   if (error) throw error;
   return {
     servers: (data ?? []).map(mapMcpServerRow),

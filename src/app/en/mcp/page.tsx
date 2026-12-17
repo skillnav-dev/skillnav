@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { SectionHeader } from "@/components/shared/section-header";
@@ -27,11 +28,12 @@ type PageProps = {
 };
 
 export default async function EnMCPPage({ searchParams }: PageProps) {
-  const { q, category, sort, tier, page } =
+  const { q, category, sort, tier, page: rawPage } =
     await mcpParamsCache.parse(searchParams);
+  const page = Math.max(1, rawPage);
   const offset = (page - 1) * MCP_PAGE_SIZE;
 
-  const [categories, { total }] = await Promise.all([
+  const [categories, result] = await Promise.all([
     getMcpCategories(),
     getMcpServersWithCount({
       limit: MCP_PAGE_SIZE,
@@ -42,6 +44,14 @@ export default async function EnMCPPage({ searchParams }: PageProps) {
       tier,
     }),
   ]);
+
+  if (page > 1 && !result.servers.length) {
+    const filters = new URLSearchParams();
+    for (const [key, value] of Object.entries({ q, category, sort, tier })) {
+      if (value) filters.set(key, value);
+    }
+    redirect(filters.size ? `/en/mcp?${filters}` : "/en/mcp");
+  }
 
   return (
     <>
@@ -58,10 +68,11 @@ export default async function EnMCPPage({ searchParams }: PageProps) {
           description="Curated Model Context Protocol servers — connect AI agents to external tools and data sources"
         />
         <div className="mt-6">
-          <MCPToolbar categories={categories} totalCount={total} />
+          <MCPToolbar categories={categories} totalCount={result.total} />
         </div>
         <Suspense fallback={<MCPGridSkeleton />}>
           <MCPGrid
+            result={result}
             q={q}
             category={category}
             sort={sort}

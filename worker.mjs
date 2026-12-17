@@ -1,3 +1,4 @@
+import { previewAsset } from "./src/lib/preview-asset.mjs";
 import app from "./.open-next/worker.js";
 import { trafficEvent, isInternal } from "./src/lib/traffic.mjs";
 export * from "./.open-next/worker.js";
@@ -5,7 +6,15 @@ export * from "./.open-next/worker.js";
 const worker = {
   ...app,
   async fetch(request, env, ctx) {
+    const preview = previewAsset(request, env.ASSETS);
+    if (preview) return preview;
     const path = new URL(request.url).pathname;
+    // Relative links in imported READMEs can point to nested paths with no
+    // corresponding app route. Avoid booting the SSR renderer for those files.
+    if (["GET", "HEAD"].includes(request.method) &&
+        /^\/(skills|mcp)\/(?:[^/]+\/)+[^/]+\.md$/i.test(path)) {
+      return new Response(null, { status: 404 });
+    }
     const signal = path === "/api/traffic/engaged";
     const internal = request.headers.get("x-skillnav-internal") === "1";
     if (path === "/api/track/click" && isInternal(request.headers)) {
