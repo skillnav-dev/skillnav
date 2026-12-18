@@ -67,6 +67,7 @@ export function buildSkillInstallTabs(
   githubUrl?: string,
   installCommand?: string,
 ): SkillInstallTab[] {
+  if (isDeadSourceUrl(githubUrl)) return [];
   const source = parseSkillSource(githubUrl);
   if (source) {
     const skillFlag = source.folder ? ` --skill ${source.folder}` : "";

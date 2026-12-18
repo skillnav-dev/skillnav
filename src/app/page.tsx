@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { parseSkillSource } from "@/lib/skill-install";
+import { isDeadSourceUrl } from "@/lib/skill-source";
 import type { Skill } from "@/data/types";
 import { siteConfig } from "@/lib/constants";
 import { HeroSection } from "@/components/home/hero-section";
@@ -29,6 +30,7 @@ function mixSources(candidates: Skill[], limit: number) {
   const first: Skill[] = [];
   const rest: Skill[] = [];
   for (const skill of candidates) {
+    if (isDeadSourceUrl(skill.githubUrl)) continue;
     const repo = parseSkillSource(skill.githubUrl)?.repo.toLowerCase();
     if (repo && seen.has(repo)) {
       rest.push(skill);
