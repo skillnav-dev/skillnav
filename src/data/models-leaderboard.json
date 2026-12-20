@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T06:42:29.377Z",
+  "updatedAt": "2026-12-20T06:48:43.005Z",
   "methodVersion": "2026.12-v1",
   "domains": [
     {
@@ -68,7 +68,7 @@
       "domain": "coding",
       "org": "Epoch AI",
       "url": "https://epoch.ai/benchmarks",
-      "models": 42
+      "models": 44
     },
     {
       "id": "weirdml-v3",
@@ -84,7 +84,7 @@
       "domain": "coding",
       "org": "Proximal Labs",
       "url": "https://www.frontierswe.com/",
-      "models": 24
+      "models": 25
     },
     {
       "id": "ale-bench",
@@ -100,7 +100,7 @@
       "domain": "science",
       "org": "Epoch AI",
       "url": "https://epoch.ai/benchmarks",
-      "models": 65
+      "models": 66
     },
     {
       "id": "frontiermath-4",
@@ -108,7 +108,7 @@
       "domain": "science",
       "org": "Epoch AI",
       "url": "https://epoch.ai/benchmarks",
-      "models": 63
+      "models": 64
     },
     {
       "id": "critpt",
@@ -132,7 +132,7 @@
       "domain": "science",
       "org": "Epoch AI",
       "url": "https://epoch.ai/benchmarks",
-      "models": 63
+      "models": 64
     },
     {
       "id": "proofbench",
@@ -164,7 +164,7 @@
       "domain": "office",
       "org": "Andon Labs",
       "url": "https://epoch.ai/benchmarks",
-      "models": 50
+      "models": 49
     },
     {
       "id": "gdp-pdf",
@@ -172,7 +172,7 @@
       "domain": "office",
       "org": "Surge AI",
       "url": "https://surgehq.ai/benchmarks/gdp-pdf",
-      "models": 22
+      "models": 23
     },
     {
       "id": "rli",
@@ -196,7 +196,7 @@
       "domain": "knowledge",
       "org": "Epoch AI",
       "url": "https://epoch.ai/benchmarks",
-      "models": 69
+      "models": 70
     },
     {
       "id": "arena-text",
@@ -325,7 +325,7 @@
           "evals": 6
         },
         "office": {
-          "score": 76.9,
+          "score": 77,
           "evals": 4
         },
         "knowledge": {
@@ -429,7 +429,7 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-11-10",
-      "score": 77.3,
+      "score": 77.4,
       "domains": {
         "coding": {
           "score": 76,
@@ -540,7 +540,7 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-11-17",
-      "score": 77.3,
+      "score": 77.4,
       "domains": {
         "coding": {
           "score": 79.3,
@@ -638,7 +638,7 @@
       "score": 76.9,
       "domains": {
         "coding": {
-          "score": 74.5,
+          "score": 74.6,
           "evals": 3
         },
         "science": {
@@ -840,7 +840,7 @@
       "score": 73.3,
       "domains": {
         "coding": {
-          "score": 74.8,
+          "score": 74.9,
           "evals": 5
         },
         "science": {
@@ -1086,7 +1086,7 @@
       "score": 71.9,
       "domains": {
         "coding": {
-          "score": 68.7,
+          "score": 68.8,
           "evals": 6
         },
         "science": {
@@ -1328,7 +1328,7 @@
       "score": 71,
       "domains": {
         "coding": {
-          "score": 68.2,
+          "score": 68.3,
           "evals": 2
         },
         "science": {
@@ -1428,7 +1428,7 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-09-29",
-      "score": 70.8,
+      "score": 70.9,
       "domains": {
         "coding": {
           "score": 70.1,
@@ -1681,7 +1681,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 71.7,
+          "score": 71.8,
           "evals": 2
         }
       },
@@ -1784,7 +1784,7 @@
       "score": 67.4,
       "domains": {
         "coding": {
-          "score": 69.6,
+          "score": 69.7,
           "evals": 4
         },
         "science": {
@@ -1951,10 +1951,10 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-10-12",
-      "score": 65.4,
+      "score": 65.5,
       "domains": {
         "coding": {
-          "score": 63.6,
+          "score": 63.7,
           "evals": 4
         },
         "science": {
@@ -2061,7 +2061,7 @@
           "evals": 5
         },
         "science": {
-          "score": 67.2,
+          "score": 67.3,
           "evals": 6
         },
         "office": {
@@ -2596,7 +2596,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 67.2,
+          "score": 67.3,
           "evals": 1
         }
       },
@@ -2954,13 +2954,13 @@
       ],
       "price": {
         "openrouterId": "deepseek/deepseek-v4.1-flash-1017",
-        "prompt": 0.1,
-        "completion": 0.4,
-        "cacheRead": 0.002
+        "prompt": 0.098,
+        "completion": 0.294,
+        "cacheRead": 0.0029
       },
       "rank": 21,
       "unrankedReason": null,
-      "valueIndex": 55.1
+      "valueIndex": 65.5
     },
     {
       "key": "gemini37flash",
@@ -2988,7 +2988,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 62.7,
+          "score": 62.8,
           "evals": 2
         }
       },
@@ -3078,75 +3078,13 @@
       "valueIndex": 6.3
     },
     {
-      "key": "tencenthy4",
-      "name": "Tencent Hy4",
-      "organization": "Tencent",
-      "isChinese": true,
-      "isOpen": true,
-      "releaseDate": "2026-11-04",
-      "score": 59.6,
-      "domains": {
-        "coding": {
-          "score": 59.6,
-          "evals": 0
-        },
-        "science": {
-          "score": 60.1,
-          "evals": 4
-        },
-        "office": {
-          "score": 59.6,
-          "evals": 0
-        },
-        "knowledge": {
-          "score": 59.2,
-          "evals": 2
-        },
-        "preference": {
-          "score": 59.6,
-          "evals": 0
-        }
-      },
-      "coverage": 6,
-      "evals": [
-        {
-          "id": "frontiermath-1-3",
-          "raw": 0.8316
-        },
-        {
-          "id": "frontiermath-4",
-          "raw": 0.6341
-        },
-        {
-          "id": "chess-puzzles",
-          "raw": 0.48
-        },
-        {
-          "id": "mystery-game",
-          "raw": 0.38
-        },
-        {
-          "id": "simpleqa-verified",
-          "raw": 0.613
-        },
-        {
-          "id": "gpqa-diamond",
-          "raw": 0.9129
-        }
-      ],
-      "price": null,
-      "rank": null,
-      "unrankedReason": "编程评测不足 2 项；专业办公评测不足 1 项；评测机构少于 2 家",
-      "valueIndex": null
-    },
-    {
       "key": "gemini38flash",
       "name": "Gemini 3.8 Flash",
       "organization": "Google DeepMind",
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-09-02",
-      "score": 59.5,
+      "score": 59.6,
       "domains": {
         "coding": {
           "score": 56,
@@ -3165,7 +3103,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 64.1,
+          "score": 64.2,
           "evals": 2
         }
       },
@@ -3276,7 +3214,7 @@
       "score": 59.1,
       "domains": {
         "coding": {
-          "score": 59.4,
+          "score": 59.5,
           "evals": 4
         },
         "science": {
@@ -3374,6 +3312,72 @@
       "valueIndex": 2.1
     },
     {
+      "key": "tencenthy4",
+      "name": "Tencent Hy4",
+      "organization": "Tencent",
+      "isChinese": true,
+      "isOpen": true,
+      "releaseDate": "2026-11-04",
+      "score": 59,
+      "domains": {
+        "coding": {
+          "score": 58.7,
+          "evals": 1
+        },
+        "science": {
+          "score": 60,
+          "evals": 4
+        },
+        "office": {
+          "score": 58.9,
+          "evals": 0
+        },
+        "knowledge": {
+          "score": 59,
+          "evals": 2
+        },
+        "preference": {
+          "score": 58.9,
+          "evals": 0
+        }
+      },
+      "coverage": 7,
+      "evals": [
+        {
+          "id": "mirrorcode",
+          "raw": 0.4667
+        },
+        {
+          "id": "frontiermath-1-3",
+          "raw": 0.8316
+        },
+        {
+          "id": "frontiermath-4",
+          "raw": 0.6341
+        },
+        {
+          "id": "chess-puzzles",
+          "raw": 0.48
+        },
+        {
+          "id": "mystery-game",
+          "raw": 0.38
+        },
+        {
+          "id": "simpleqa-verified",
+          "raw": 0.613
+        },
+        {
+          "id": "gpqa-diamond",
+          "raw": 0.9129
+        }
+      ],
+      "price": null,
+      "rank": null,
+      "unrankedReason": "编程评测不足 2 项；专业办公评测不足 1 项；评测机构少于 2 家",
+      "valueIndex": null
+    },
+    {
       "key": "mimov26pro",
       "name": "MiMo-V2.6 Pro",
       "organization": "Xiaomi Corp",
@@ -3399,7 +3403,7 @@
           "evals": 0
         },
         "preference": {
-          "score": 64,
+          "score": 64.1,
           "evals": 2
         }
       },
@@ -3988,6 +3992,104 @@
       "valueIndex": 2.2
     },
     {
+      "key": "qwen38max",
+      "name": "Qwen 3.8 Max",
+      "organization": "Alibaba",
+      "isChinese": true,
+      "isOpen": false,
+      "releaseDate": "2026-08-02",
+      "score": 57.5,
+      "domains": {
+        "coding": {
+          "score": 55.7,
+          "evals": 3
+        },
+        "science": {
+          "score": 57,
+          "evals": 6
+        },
+        "office": {
+          "score": 58.7,
+          "evals": 2
+        },
+        "knowledge": {
+          "score": 56.3,
+          "evals": 2
+        },
+        "preference": {
+          "score": 64.4,
+          "evals": 2
+        }
+      },
+      "coverage": 15,
+      "evals": [
+        {
+          "id": "scicode",
+          "raw": 0.5324
+        },
+        {
+          "id": "mirrorcode",
+          "raw": 0.5222
+        },
+        {
+          "id": "frontierswe",
+          "raw": 0.1581
+        },
+        {
+          "id": "frontiermath-1-3",
+          "raw": 0.7474
+        },
+        {
+          "id": "frontiermath-4",
+          "raw": 0.4634
+        },
+        {
+          "id": "critpt",
+          "raw": 0.2
+        },
+        {
+          "id": "chess-puzzles",
+          "raw": 0.46
+        },
+        {
+          "id": "mystery-game",
+          "raw": 0.38
+        },
+        {
+          "id": "proofbench",
+          "raw": 0.58
+        },
+        {
+          "id": "apex-agents",
+          "raw": 0.633
+        },
+        {
+          "id": "gdp-pdf",
+          "raw": 0.428
+        },
+        {
+          "id": "simpleqa-verified",
+          "raw": 0.458
+        },
+        {
+          "id": "gpqa-diamond",
+          "raw": 0.9268
+        },
+        {
+          "id": "arena-text",
+          "raw": 1486.3038
+        },
+        {
+          "id": "arena-webdev",
+          "raw": 1671.1661
+        }
+      ],
+      "price": null,
+      "rank": null,
+      "unrankedReason": "没有公开 API 价格或开放权重",
+      "valueIndex": null
+    },
+    {
       "key": "glm54",
       "name": "GLM-5.4",
       "organization": "Z.ai (Zhipu AI)",
@@ -4063,85 +4165,6 @@
       "valueIndex": null
     },
     {
-      "key": "musespark11",
-      "name": "Muse Spark 1.1",
-      "organization": "Meta AI",
-      "isChinese": false,
-      "isOpen": false,
-      "releaseDate": "2026-07-09",
-      "score": 57.4,
-      "domains": {
-        "coding": {
-          "score": 60.8,
-          "evals": 1
-        },
-        "science": {
-          "score": 53.1,
-          "evals": 3
-        },
-        "office": {
-          "score": 52.1,
-          "evals": 2
-        },
-        "knowledge": {
-          "score": 60,
-          "evals": 1
-        },
-        "preference": {
-          "score": 58.6,
-          "evals": 2
-        }
-      },
-      "coverage": 9,
-      "evals": [
-        {
-          "id": "scicode",
-          "raw": 0.588
-        },
-        {
-          "id": "critpt",
-          "raw": 0.1514
-        },
-        {
-          "id": "chess-puzzles",
-          "raw": 0.34
-        },
-        {
-          "id": "proofbench",
-          "raw": 0.39
-        },
-        {
-          "id": "apex-agents",
-          "raw": 0.318
-        },
-        {
-          "id": "vending-bench-2",
-          "raw": 6520.475
-        },
-        {
-          "id": "simpleqa-verified",
-          "raw": 0.5779
-        },
-        {
-          "id": "arena-text",
-          "raw": 1479.4394
-        },
-        {
-          "id": "arena-webdev",
-          "raw": 1541.241
-        }
-      ],
-      "price": {
-        "openrouterId": "meta/muse-spark-1.1",
-        "prompt": 1.25,
-        "completion": 4.25,
-        "cacheRead": 0.15
-      },
-      "rank": null,
-      "unrankedReason": "编程评测不足 2 项",
-      "valueIndex": null
-    },
-    {
       "key": "claudehaiku55",
       "name": "Claude Haiku 5.5",
       "organization": "Anthropic",
@@ -4163,7 +4186,7 @@
           "evals": 2
         },
         "knowledge": {
-          "score": 46.1,
+          "score": 46.2,
           "evals": 2
         },
         "preference": {
@@ -4596,7 +4619,7 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-06-30",
-      "score": 55.3,
+      "score": 55.4,
       "domains": {
         "coding": {
           "score": 57.6,
@@ -4607,7 +4630,7 @@
           "evals": 6
         },
         "office": {
-          "score": 57,
+          "score": 57.1,
           "evals": 2
         },
         "knowledge": {
@@ -4785,7 +4808,7 @@
       "score": 54.3,
       "domains": {
         "coding": {
-          "score": 54.6,
+          "score": 54.7,
           "evals": 4
         },
         "science": {
@@ -4793,7 +4816,7 @@
           "evals": 6
         },
         "office": {
-          "score": 56.1,
+          "score": 56.2,
           "evals": 2
         },
         "knowledge": {
@@ -5193,7 +5216,7 @@
       "score": 52.9,
       "domains": {
         "coding": {
-          "score": 51.5,
+          "score": 51.6,
           "evals": 4
         },
         "science": {
@@ -5300,7 +5323,7 @@
       "score": 52.4,
       "domains": {
         "coding": {
-          "score": 48.5,
+          "score": 48.6,
           "evals": 4
         },
         "science": {
@@ -6045,7 +6068,7 @@
           "evals": 7
         },
         "office": {
-          "score": 52.5,
+          "score": 52.6,
           "evals": 1
         },
         "knowledge": {
@@ -6246,7 +6269,7 @@
           "evals": 5
         },
         "office": {
-          "score": 51.7,
+          "score": 51.8,
           "evals": 2
         },
         "knowledge": {
@@ -6721,7 +6744,7 @@
           "evals": 4
         },
         "office": {
-          "score": 49.4,
+          "score": 49.5,
           "evals": 2
         },
         "knowledge": {
@@ -6820,7 +6843,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 43.5,
+          "score": 43.6,
           "evals": 2
         }
       },
@@ -6865,13 +6888,13 @@
       ],
       "price": {
         "openrouterId": "moonshotai/kimi-k2.5",
-        "prompt": 0.5,
-        "completion": 2.5,
-        "cacheRead": 0.15
+        "prompt": 0.6,
+        "completion": 3,
+        "cacheRead": null
       },
       "rank": 55,
       "unrankedReason": null,
-      "valueIndex": 6.6
+      "valueIndex": 5.5
     },
     {
       "key": "gpt5",
@@ -6880,7 +6903,7 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2025-08-07",
-      "score": 40.6,
+      "score": 40.7,
       "domains": {
         "coding": {
           "score": 38.2,
@@ -6990,7 +7013,7 @@
           "evals": 3
         },
         "science": {
-          "score": 36,
+          "score": 36.1,
           "evals": 4
         },
         "office": {
