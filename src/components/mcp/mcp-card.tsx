@@ -11,9 +11,11 @@ import type { McpServer } from "@/data/types";
 
 interface MCPCardProps {
   server: McpServer;
+  /** Route prefix of the detail link; Chinese by default. */
+  basePath?: "/mcp" | "/en/mcp";
 }
 
-export function MCPCard({ server }: MCPCardProps) {
+export function MCPCard({ server, basePath = "/mcp" }: MCPCardProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -31,7 +33,7 @@ export function MCPCard({ server }: MCPCardProps) {
             <div className="flex items-center gap-2">
               <h3 className="text-base font-semibold">
                 <Link
-                  href={`/mcp/${server.slug}`}
+                  href={`${basePath}/${server.slug}`}
                   className="transition-colors after:absolute after:inset-0 group-hover:text-primary"
                 >
                   {server.nameZh ?? server.name}

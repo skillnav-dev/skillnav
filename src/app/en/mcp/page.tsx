@@ -81,6 +81,7 @@ export default async function EnMCPPage({ searchParams }: PageProps) {
             sort={sort}
             tier={tier}
             page={page}
+            basePath="/en/mcp"
           />
         </Suspense>
       </div>

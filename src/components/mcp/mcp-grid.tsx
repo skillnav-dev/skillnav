@@ -11,9 +11,19 @@ interface MCPGridProps {
   sort: string;
   tier: string;
   page: number;
+  /** Route prefix of the card detail links; Chinese by default. */
+  basePath?: "/mcp" | "/en/mcp";
 }
 
-export function MCPGrid({ result, q, category, sort, tier, page }: MCPGridProps) {
+export function MCPGrid({
+  result,
+  q,
+  category,
+  sort,
+  tier,
+  page,
+  basePath = "/mcp",
+}: MCPGridProps) {
   const { servers, total } = result;
   const totalPages = Math.ceil(total / MCP_PAGE_SIZE);
 
@@ -33,7 +43,7 @@ export function MCPGrid({ result, q, category, sort, tier, page }: MCPGridProps)
     <div className="mt-6 space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {servers.map((server) => (
-          <MCPCard key={server.slug} server={server} />
+          <MCPCard key={server.slug} server={server} basePath={basePath} />
         ))}
       </div>
       {/* Pagination */}
