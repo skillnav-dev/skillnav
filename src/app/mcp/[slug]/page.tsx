@@ -31,6 +31,7 @@ import {
 } from "@/lib/data";
 import { fetchReadme } from "@/lib/github-readme";
 import { relatedMcpQuery, selectRelatedMcp } from "@/lib/related-mcp.mjs";
+import { relatedSkillsQuery, selectRelatedSkills } from "@/lib/related-skills.mjs";
 import {
   getTroubleshootingItems,
   troubleshootingAnswerText,
@@ -94,16 +95,15 @@ export default async function McpDetailPage({ params }: PageProps) {
 
   // Parallel fetch: related servers + README + related skills
   const relatedQuery = relatedMcpQuery(server);
-  const [relatedCandidates, readme, allSkills, permissions] = await Promise.all([
+  const skillsQuery = relatedSkillsQuery(server);
+  const [relatedCandidates, readme, skillCandidates, permissions] = await Promise.all([
     relatedQuery ? getMcpServers(relatedQuery) : Promise.resolve([]),
     server.githubUrl ? fetchReadme(server.githubUrl) : Promise.resolve(null),
-    server.category
-      ? getSkills({ category: server.category, limit: 4 })
-      : Promise.resolve([]),
+    skillsQuery ? getSkills(skillsQuery) : Promise.resolve([]),
     getReviewedPermissions("mcp", server.slug),
   ]);
   const related = selectRelatedMcp(server, relatedCandidates);
-  const relatedSkills = allSkills.slice(0, 3);
+  const relatedSkills = selectRelatedSkills(server, skillCandidates);
   const installGuide = getMcpInstallGuide(server);
   const troubleshooting = getTroubleshootingItems(installGuide?.spec ?? null);
 

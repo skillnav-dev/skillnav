@@ -20,6 +20,8 @@ export async function getSkills(options?: {
   limit?: number;
   offset?: number;
   category?: string;
+  /** Exact slugs to load; unpublished ones are left out. */
+  slugs?: string[];
   source?: string;
   search?: string;
   tab?: string;
@@ -30,6 +32,10 @@ export async function getSkills(options?: {
     let results = [...mockSkills];
     if (options?.category) {
       results = results.filter((s) => s.category === options.category);
+    }
+    if (options?.slugs) {
+      const slugs = options.slugs;
+      results = results.filter((s) => slugs.includes(s.slug));
     }
     if (options?.search) {
       const q = options.search.toLowerCase();
@@ -60,6 +66,7 @@ export async function getSkills(options?: {
   query = onlyPublished(query);
 
   if (options?.category) query = query.eq("category", options.category);
+  if (options?.slugs) query = query.in("slug", options.slugs);
   if (options?.source) query = query.eq("source", options.source);
   if (options?.tab === "featured") {
     query = query.eq("is_featured", true).in("quality_tier", ["A", "B"]);
