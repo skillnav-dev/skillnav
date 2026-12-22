@@ -43,6 +43,25 @@ export function isDeadSourceUrl(url?: string | null): boolean {
   );
 }
 
+/** Branch names treated as "latest"; the real default is not known offline. */
+const DEFAULT_REFS = new Set(["main", "master", "HEAD"]);
+
+const GITHUB_REF_PATH =
+  /^\/[^/]+\/[^/]+\/(?:tree|blob|commit|releases\/tag)\/([^/]+)/;
+
+/** True when a GitHub URL points at a tag, commit or non-default branch. */
+export function isPinnedSourceUrl(url?: string | null): boolean {
+  if (!url) return false;
+  try {
+    const { hostname, pathname } = new URL(url);
+    if (hostname !== "github.com") return false;
+    const ref = GITHUB_REF_PATH.exec(pathname)?.[1];
+    return !!ref && !DEFAULT_REFS.has(ref);
+  } catch {
+    return false;
+  }
+}
+
 /** Return the URL only when it still resolves, otherwise undefined. */
 export function liveSourceUrl(url?: string | null): string | undefined {
   return url && !isDeadSourceUrl(url) ? url : undefined;

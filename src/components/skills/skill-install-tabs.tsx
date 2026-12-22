@@ -5,7 +5,7 @@ import { Terminal } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/track";
 import { buildSkillInstallTabs, parseSkillSource } from "@/lib/skill-install";
-import { isDeadSourceUrl } from "@/lib/skill-source";
+import { isDeadSourceUrl, isPinnedSourceUrl } from "@/lib/skill-source";
 import { CopyButton } from "@/components/shared/copy-button";
 
 interface SkillInstallTabsProps {
@@ -30,6 +30,9 @@ const COPY = {
     copyTo: "复制到",
     end: "。",
     deadSource: "原始来源已失效，暂不提供安装命令。",
+    pinnedSource:
+      "此 Skill 指向仓库的特定版本，一键命令无法保证装到该版本，因此不提供。请打开源链接，手动安装该版本。",
+    viewSource: "查看该版本源码",
     noCommand: "暂无可用的安装命令，请前往源仓库查看安装说明。",
     requiredEnv: "必需环境变量",
     requiredBins: "必需命令行工具",
@@ -46,6 +49,9 @@ const COPY = {
     end: ".",
     deadSource:
       "The original source is no longer available, so no install command is provided.",
+    pinnedSource:
+      "This skill points to a specific version of its repository. A one-line command cannot be guaranteed to install that version, so none is provided. Open the source link and install that version manually.",
+    viewSource: "View source at this version",
     noCommand:
       "No install command is available. Please check the source repository for installation instructions.",
     requiredEnv: "Required environment variables",
@@ -64,6 +70,8 @@ export function SkillInstallTabs({
   const t = COPY[locale];
   const tabs = buildSkillInstallTabs(githubUrl, installCommand);
   const source = parseSkillSource(githubUrl);
+  const isDead = isDeadSourceUrl(githubUrl);
+  const isPinned = !isDead && isPinnedSourceUrl(githubUrl);
   const folder = source?.folder ?? skillName ?? "skill-name";
   const [activeTab, setActiveTab] = useState(tabs[0]?.id ?? "");
 
@@ -147,9 +155,20 @@ export function SkillInstallTabs({
       )}
       {!activeCommand && (
         <p className="mb-4 text-sm text-muted-foreground">
-          {isDeadSourceUrl(githubUrl)
-            ? t.deadSource
-            : t.noCommand}
+          {isDead ? t.deadSource : isPinned ? t.pinnedSource : t.noCommand}
+          {isPinned && (
+            <>
+              {" "}
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:underline"
+              >
+                {t.viewSource}
+              </a>
+            </>
+          )}
         </p>
       )}
 
