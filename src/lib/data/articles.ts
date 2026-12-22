@@ -267,6 +267,10 @@ export async function getPapersWithCount(options?: {
   }
 
   const { data, count, error } = await query;
+  // PostgREST returns 416 when a formerly valid page is past the last row.
+  if (error?.code === "PGRST103" && (options?.offset ?? 0) > 0 && options?.limit) {
+    return { articles: [], total: 0 };
+  }
   if (error) throw error;
   return {
     articles: (data ?? []).map(mapArticleRow),

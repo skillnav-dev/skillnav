@@ -1,14 +1,16 @@
+import { redirect } from "next/navigation";
 import type { Metadata } from "next";
-import { Suspense } from "react";
+import { createLoader, parseAsInteger } from "nuqs/server";
 import { SectionHeader } from "@/components/shared/section-header";
 import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { siteConfig } from "@/lib/constants";
 import { ArticleCard } from "@/components/articles/article-card";
-import { ArticlesSkeleton } from "@/components/articles/articles-skeleton";
 import { ArticlesPagination } from "@/components/articles/articles-pagination";
+import type { Article } from "@/data/types";
 import { getPapersWithCount } from "@/lib/data/articles";
 
 const PAGE_SIZE = 12;
+const loadPapersParams = createLoader({ page: parseAsInteger.withDefault(1) });
 
 export const metadata: Metadata = {
   title: "论文",
@@ -26,15 +28,13 @@ export const metadata: Metadata = {
 
 export const revalidate = 300; // ISR: 5 min
 
-async function PapersList({ page }: { page: number }) {
-  const validPage = Math.max(1, page);
-  const offset = (validPage - 1) * PAGE_SIZE;
+interface PapersListProps {
+  articles: Article[];
+  total: number;
+  page: number;
+}
 
-  const { articles, total } = await getPapersWithCount({
-    limit: PAGE_SIZE,
-    offset,
-  });
-
+function PapersList({ articles, total, page }: PapersListProps) {
   const totalPages = Math.ceil(total / PAGE_SIZE);
 
   if (articles.length === 0) {
@@ -55,7 +55,7 @@ async function PapersList({ page }: { page: number }) {
       {totalPages > 1 && (
         <div className="mt-8">
           <ArticlesPagination
-            currentPage={validPage}
+            currentPage={page}
             totalPages={totalPages}
             buildPageUrl={(p) => (p > 1 ? `/papers?page=${p}` : "/papers")}
           />
@@ -70,8 +70,19 @@ interface PageProps {
 }
 
 export default async function PapersPage({ searchParams }: PageProps) {
-  const params = await searchParams;
-  const page = Number(params.page) || 1;
+  const params = await loadPapersParams(searchParams);
+  const page = Math.max(1, params.page);
+  const offset = (page - 1) * PAGE_SIZE;
+
+  // Beyond safe integers the row range is no longer exact, so never query it.
+  if (!Number.isSafeInteger(offset + PAGE_SIZE - 1)) redirect("/papers");
+
+  // Fetch before streaming starts, so a stale page gets a real HTTP redirect.
+  const { articles, total } = await getPapersWithCount({
+    limit: PAGE_SIZE,
+    offset,
+  });
+  if (page > 1 && !articles.length) redirect("/papers");
 
   return (
     <>
@@ -87,9 +98,7 @@ export default async function PapersPage({ searchParams }: PageProps) {
           title="论文"
           description="AI 前沿论文中文翻译与导读，覆盖智能体、多模态、具身智能等方向"
         />
-        <Suspense key={`papers-${page}`} fallback={<ArticlesSkeleton />}>
-          <PapersList page={page} />
-        </Suspense>
+        <PapersList articles={articles} total={total} page={page} />
       </div>
     </>
   );
