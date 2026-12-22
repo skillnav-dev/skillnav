@@ -1,8 +1,47 @@
 {
-  "updatedAt": "2026-12-21T07:34:55.775Z",
+  "updatedAt": "2026-12-22T07:43:42.442Z",
   "source": "openrouter",
   "count": 104,
   "models": [
+    {
+      "id": "openai/gpt-6.2-cyber",
+      "name": "GPT-6.2 Cyber",
+      "provider": "OpenAI",
+      "providerSlug": "openai",
+      "contextLength": 1050000,
+      "promptPerMillion": 40,
+      "completionPerMillion": 200,
+      "isFree": false,
+      "created": 1797888342,
+      "url": "https://openrouter.ai/openai/gpt-6.2-cyber",
+      "officialPricingUrl": "https://platform.openai.com/docs/pricing"
+    },
+    {
+      "id": "anthropic/claude-opus-5.6",
+      "name": "Claude Opus 5.6",
+      "provider": "Anthropic",
+      "providerSlug": "anthropic",
+      "contextLength": 1000000,
+      "promptPerMillion": 4,
+      "completionPerMillion": 20,
+      "isFree": false,
+      "created": 1797877359,
+      "url": "https://openrouter.ai/anthropic/claude-opus-5.6",
+      "officialPricingUrl": "https://docs.anthropic.com/en/docs/about-claude/pricing"
+    },
+    {
+      "id": "anthropic/claude-sonnet-5.6",
+      "name": "Claude Sonnet 5.6",
+      "provider": "Anthropic",
+      "providerSlug": "anthropic",
+      "contextLength": 1000000,
+      "promptPerMillion": 2,
+      "completionPerMillion": 10,
+      "isFree": false,
+      "created": 1797877358,
+      "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6",
+      "officialPricingUrl": "https://docs.anthropic.com/en/docs/about-claude/pricing"
+    },
     {
       "id": "google/gemini-helium",
       "name": "Gemini Helium",
@@ -75,7 +114,7 @@
       "providerSlug": "deepseek",
       "contextLength": 1048576,
       "promptPerMillion": 0.034,
-      "completionPerMillion": 0.6,
+      "completionPerMillion": 0.46,
       "isFree": false,
       "created": 1797250980,
       "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
@@ -88,7 +127,7 @@
       "providerSlug": "deepseek",
       "contextLength": 1048576,
       "promptPerMillion": 0.045,
-      "completionPerMillion": 0.191,
+      "completionPerMillion": 0.171,
       "isFree": false,
       "created": 1797250980,
       "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214:batch",
@@ -342,19 +381,6 @@
       "officialPricingUrl": "https://platform.openai.com/docs/pricing"
     },
     {
-      "id": "openai/gpt-6.2-sol-pro:batch",
-      "name": "GPT-6.2 Sol Pro (batch)",
-      "provider": "OpenAI",
-      "providerSlug": "openai",
-      "contextLength": 1050000,
-      "promptPerMillion": 1,
-      "completionPerMillion": 5,
-      "isFree": false,
-      "created": 1794938409,
-      "url": "https://openrouter.ai/openai/gpt-6.2-sol-pro:batch",
-      "officialPricingUrl": "https://platform.openai.com/docs/pricing"
-    },
-    {
       "id": "tencent/hy4-flash",
       "name": "Hy4 flash",
       "provider": "Tencent",
@@ -542,8 +568,8 @@
       "provider": "Moonshot",
       "providerSlug": "moonshotai",
       "contextLength": 1048576,
-      "promptPerMillion": 0.207,
-      "completionPerMillion": 8.1,
+      "promptPerMillion": 0.2298,
+      "completionPerMillion": 8.991,
       "isFree": false,
       "created": 1792778188,
       "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
@@ -560,6 +586,19 @@
       "isFree": false,
       "created": 1792778188,
       "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro:batch",
+      "officialPricingUrl": "https://platform.moonshot.cn/docs/pricing/chat"
+    },
+    {
+      "id": "moonshotai/kimi-k3.1-pro:tee",
+      "name": "Kimi K3.1 Pro (TEE)",
+      "provider": "Moonshot",
+      "providerSlug": "moonshotai",
+      "contextLength": 1048576,
+      "promptPerMillion": 4,
+      "completionPerMillion": 20,
+      "isFree": false,
+      "created": 1792778188,
+      "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro:tee",
       "officialPricingUrl": "https://platform.moonshot.cn/docs/pricing/chat"
     },
     {
@@ -628,19 +667,6 @@
       "officialPricingUrl": "https://docs.anthropic.com/en/docs/about-claude/pricing"
     },
     {
-      "id": "anthropic/claude-haiku-5.5:batch",
-      "name": "Claude Haiku 5.5 (batch)",
-      "provider": "Anthropic",
-      "providerSlug": "anthropic",
-      "contextLength": 1000000,
-      "promptPerMillion": 0.05,
-      "completionPerMillion": 0.25,
-      "isFree": false,
-      "created": 1791397883,
-      "url": "https://openrouter.ai/anthropic/claude-haiku-5.5:batch",
-      "officialPricingUrl": "https://docs.anthropic.com/en/docs/about-claude/pricing"
-    },
-    {
       "id": "mistralai/mistral-large-4-0",
       "name": "Mistral Large 4",
       "provider": "Mistral",
@@ -652,19 +678,6 @@
       "created": 1791294122,
       "url": "https://openrouter.ai/mistralai/mistral-large-4-0",
       "officialPricingUrl": "https://mistral.ai/pricing"
-    },
-    {
-      "id": "anthropic/claude-sonnet-5.5",
-      "name": "Claude Sonnet 5.5",
-      "provider": "Anthropic",
-      "providerSlug": "anthropic",
-      "contextLength": 1000000,
-      "promptPerMillion": 2,
-      "completionPerMillion": 10,
-      "isFree": false,
-      "created": 1790618686,
-      "url": "https://openrouter.ai/anthropic/claude-sonnet-5.5",
-      "officialPricingUrl": "https://docs.anthropic.com/en/docs/about-claude/pricing"
     },
     {
       "id": "z-ai/glm-5.3-prime",
@@ -841,8 +854,8 @@
       "provider": "Zhipu",
       "providerSlug": "z-ai",
       "contextLength": 1048576,
-      "promptPerMillion": 0.042,
-      "completionPerMillion": 0.184,
+      "promptPerMillion": 0.11,
+      "completionPerMillion": 0.6,
       "isFree": false,
       "created": 1787752741,
       "url": "https://openrouter.ai/z-ai/glm-5.3-flash",
@@ -1250,19 +1263,6 @@
       "created": 1770908502,
       "url": "https://openrouter.ai/minimax/minimax-m2.5",
       "officialPricingUrl": "https://platform.minimaxi.com/document/Price"
-    },
-    {
-      "id": "moonshotai/kimi-k2.5",
-      "name": "Kimi K2.5",
-      "provider": "Moonshot",
-      "providerSlug": "moonshotai",
-      "contextLength": 262144,
-      "promptPerMillion": 0.6,
-      "completionPerMillion": 3,
-      "isFree": false,
-      "created": 1769487076,
-      "url": "https://openrouter.ai/moonshotai/kimi-k2.5",
-      "officialPricingUrl": "https://platform.moonshot.cn/docs/pricing/chat"
     },
     {
       "id": "meta-llama/llama-guard-4-12b",
