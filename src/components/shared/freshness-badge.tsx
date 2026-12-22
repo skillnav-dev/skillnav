@@ -4,11 +4,24 @@ import { cn } from "@/lib/utils";
 
 type FreshnessStatus = "fresh" | "active" | "stale" | "archived";
 
+const LABELS = {
+  zh: { trending: "热门", new: "新", stale: "停更", archived: "归档" },
+  // Same wording as the English MCP detail page.
+  en: {
+    trending: "Trending",
+    new: "New",
+    stale: "Slow Updates",
+    archived: "Archived",
+  },
+};
+
 interface FreshnessBadgeProps {
   freshness?: FreshnessStatus;
   isTrending?: boolean;
   discoveredAt?: string;
   className?: string;
+  /** Label language; Chinese by default. */
+  locale?: "zh" | "en";
 }
 
 /**
@@ -21,7 +34,10 @@ export function FreshnessBadge({
   isTrending,
   discoveredAt,
   className,
+  locale = "zh",
 }: FreshnessBadgeProps) {
+  const labels = LABELS[locale];
+
   // Priority 1: Trending (orange/amber)
   if (isTrending) {
     return (
@@ -33,7 +49,7 @@ export function FreshnessBadge({
         )}
       >
         <Flame className="size-3" />
-        热门
+        {labels.trending}
       </Badge>
     );
   }
@@ -52,7 +68,8 @@ export function FreshnessBadge({
             className,
           )}
         >
-          <Sparkles className="size-3" />新
+          <Sparkles className="size-3" />
+          {labels.new}
         </Badge>
       );
     }
@@ -69,7 +86,7 @@ export function FreshnessBadge({
         )}
       >
         <AlertTriangle className="size-3" />
-        停更
+        {labels.stale}
       </Badge>
     );
   }
@@ -85,7 +102,7 @@ export function FreshnessBadge({
         )}
       >
         <Archive className="size-3" />
-        归档
+        {labels.archived}
       </Badge>
     );
   }
