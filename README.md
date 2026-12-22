@@ -41,7 +41,7 @@ npm run test:catalog
 
 **前置条件**：Node.js 22（与部署流水线一致），已按 `package-lock.json` 装好依赖。测试本身不联网，不需要 `.env` 或任何密钥，也不用先启动站点。
 
-**范围**：命令逐个列出以下四份文件，不使用通配符，各平台 shell 行为一致。新增、改名或删除文件时，同步修改 `package.json` 和下表。
+**范围**：命令逐个列出以下五份文件，不使用通配符，各平台 shell 行为一致。新增、改名或删除文件时，同步修改 `package.json` 和下表。
 
 | 文件（`scripts/`） | 页面 | 验证内容 |
 |------|------|------|
@@ -49,6 +49,7 @@ npm run test:catalog
 | `catalog-pagination.test.mjs` | `/skills` `/mcp` `/articles` | 页码边界、翻页链接保留筛选、改筛选回第 1 页 |
 | `papers-pagination.test.mjs` | `/papers` | 页码边界、空列表、查询错误处理 |
 | `oversized-pagination.test.mjs` | `/skills` `/mcp` `/articles` `/en/mcp` | 超大页码不发查询，直接回到保留筛选的第 1 页 |
+| `en-mcp-pagination.test.mjs` | `/en/mcp` | 翻页链接保留英文路径和筛选、改筛选回第 1 页、合法深链直接显示对应行 |
 
 **反例**：以下是测试固定下来的异常输入和预期结果。
 
@@ -65,7 +66,8 @@ npm run test:catalog
 **未覆盖**：
 
 - 框架路由、Supabase 客户端和叶子组件是替身。真实数据库的筛选与排序结果、HTTP 状态码、浏览器交互、样式和 Cloudflare CPU 限制都不在范围内。
-- `/en/mcp` 只测超大和过期页码，不测筛选栏和翻页链接；后台列表分页未测。
+- 筛选栏的 URL 状态（nuqs）也是替身：只验证参数怎么改，不验证浏览器地址栏的实际更新和路径保持。
+- `/en/mcp` 不测 `page=0`、`abc` 等无效页码，也不测卡片详情链接的语言；后台列表分页未测。
 - 测试只转译源码，不检查类型。类型检查、lint 和构建仍需单独运行。
 - 部署流水线目前不运行此命令，需要手动执行。
 - `scripts/` 下其他测试不在此命令内。`scripts/pagination-smoke.mjs` 需要先启动本地 OpenNext 预览，也要单独运行。
