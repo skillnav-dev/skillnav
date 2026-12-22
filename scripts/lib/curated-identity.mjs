@@ -8,7 +8,7 @@ export function normalizeCuratedSkillUrl(url) {
   if (!url) return null;
   try {
     const u = new URL(url);
-    if (u.hostname !== "github.com") return null;
+    if (u.hostname !== "github.com" && u.hostname !== "www.github.com") return null;
     const parts = u.pathname.split("/").filter(Boolean);
     if (parts.length < 2) return null;
     let rest = parts.slice(2);
@@ -30,6 +30,50 @@ export function hasLegacySlug(adapter, slug, existingSlugRepos) {
   if (!slug.startsWith("anthropic--")) return false;
   const legacy = `anthropic-${slug.slice("anthropic--".length)}`;
   return existingSlugRepos.get(legacy)?.has("anthropics/skills") === true;
+}
+
+/**
+ * Index existing rows for dedup. Discovery repositories (urls) stay separate
+ * from per-folder curated identities (curatedUrls).
+ */
+export function indexExistingSkills(rows, normalizeGithubUrl) {
+  const slugs = new Set();
+  const urls = new Set();
+  const curatedUrls = new Set();
+  const slugRepos = new Map();
+  for (const row of rows) {
+    slugs.add(row.slug);
+    const repos = new Set();
+    if (row.repo_source) repos.add(row.repo_source.toLowerCase());
+    if (row.github_url) {
+      const normalized = normalizeGithubUrl(row.github_url);
+      if (normalized) {
+        urls.add(normalized);
+        repos.add(normalized.replace("https://github.com/", ""));
+      }
+      const curated = normalizeCuratedSkillUrl(row.github_url);
+      if (curated) curatedUrls.add(curated);
+    }
+    slugRepos.set(row.slug, repos);
+  }
+  return { slugs, urls, curatedUrls, slugRepos };
+}
+
+/**
+ * Drop SKILL.md paths that already have a row. Incremental skips known slugs;
+ * both modes skip new slugs whose skill folder (or legacy anthropic-<name>
+ * slug) already exists, so no duplicate row is created.
+ */
+export function selectCuratedPaths(adapter, paths, existing, incremental) {
+  return paths.filter((p) => {
+    const slug = adapter.makeSlug(p);
+    if (existing.slugs.has(slug)) return !incremental;
+    const url = normalizeCuratedSkillUrl(
+      `https://github.com/${adapter.owner}/${adapter.repo}/tree/${adapter.ref}/${p}`
+    );
+    if (url && existing.curatedUrls.has(url)) return false;
+    return !hasLegacySlug(adapter, slug, existing.slugRepos);
+  });
 }
 
 export function dedupeSkills(allSkills, normalizeGithubUrl, log) {
@@ -89,4 +133,29 @@ export function planSkillWrites(rows, existingSlugs) {
     inserts.get(row.source).push({ ...row, status: "draft" });
   }
   return { inserts, refresh };
+}
+
+/**
+ * Compare planned writes with a snapshot of existing rows; writes nothing.
+ * mismatched rows are ones the live update would refuse (source or URL differs).
+ */
+export function compareWithExisting(rows, existingRows) {
+  const bySlug = new Map(existingRows.map((row) => [row.slug, row]));
+  const { inserts, refresh } = planSkillWrites(rows, bySlug);
+  const report = {
+    inserts: [...inserts.values()].flat().map(({ slug, source, status }) => ({ slug, source, status })),
+    refresh: [],
+    mismatched: [],
+  };
+  for (const row of refresh) {
+    const old = bySlug.get(row.slug);
+    if (old.source !== "curated" || old.github_url !== row.github_url) {
+      report.mismatched.push({ slug: row.slug, status: old.status, github_url: old.github_url });
+      continue;
+    }
+    const patch = curatedRefresh(row);
+    const fields = Object.keys(patch).filter((k) => k !== "last_synced_at" && patch[k] !== old[k]);
+    report.refresh.push({ slug: row.slug, status: old.status, fields });
+  }
+  return report;
 }

@@ -8,6 +8,9 @@
  * Usage:
  *   node scripts/sync-curated-skills.mjs                         # Sync all sources
  *   node scripts/sync-curated-skills.mjs --dry-run                # Preview only
+ *   node scripts/sync-curated-skills.mjs --dry-run --existing-file rows.json
+ *       # Compare with an exported JSON array of rows (no database access). Columns:
+ *       # slug, source, status, github_url, repo_source, description, content
  *   node scripts/sync-curated-skills.mjs --repo anthropics/skills # Single curated repo
  *   node scripts/sync-curated-skills.mjs --limit 10               # Limit items per source
  *   node scripts/sync-curated-skills.mjs --skip-existing          # Skip if slug exists
@@ -18,7 +21,8 @@
  *   node scripts/sync-curated-skills.mjs --evaluate               # Run LLM evaluation on new skills
  */
 
-import { normalizeCuratedSkillUrl, hasLegacySlug, dedupeSkills, curatedRefresh, planSkillWrites } from "./lib/curated-identity.mjs";
+import { readFileSync } from "node:fs";
+import { indexExistingSkills, selectCuratedPaths, dedupeSkills, curatedRefresh, planSkillWrites, compareWithExisting } from "./lib/curated-identity.mjs";
 import dotenv from "dotenv";
 dotenv.config({ path: ".env.local" });
 dotenv.config();
@@ -202,18 +206,15 @@ async function syncAdapter(adapter, { limit, skipExisting, existingSlugs, increm
     }
   }
 
-  // Existing rows: incremental skips known slugs; both modes skip new slugs whose
-  // skill folder (or legacy anthropic-<name> slug) already exists, so no duplicate row.
+  // Skip folders that already have a row
   if (existingSlugs && existingCuratedUrls) {
     const before = paths.length;
-    paths = paths.filter((p) => {
-      const slug = adapter.makeSlug(p);
-      if (existingSlugs.has(slug)) return !incremental;
-      const url = normalizeCuratedSkillUrl(`https://github.com/${repoLabel}/tree/${adapter.ref}/${p}`);
-      if (url && existingCuratedUrls.has(url)) return false;
-      if (hasLegacySlug(adapter, slug, existingSlugRepos)) return false;
-      return true;
-    });
+    paths = selectCuratedPaths(
+      adapter,
+      paths,
+      { slugs: existingSlugs, curatedUrls: existingCuratedUrls, slugRepos: existingSlugRepos },
+      incremental
+    );
     if (before !== paths.length) {
       log.info(`Existing: skipped ${before - paths.length}, ${paths.length} remaining`);
     }
@@ -538,15 +539,11 @@ function extractOwnerFromUrl(githubUrl) {
 
 /**
  * Fetch existing skills from DB for deduplication.
- * Keep discovery repositories separate from per-folder curated identities.
  */
 async function fetchExistingSkills(supabase) {
   log.info("Fetching existing skills for deduplication...");
 
-  const allSlugs = new Set();
-  const allUrls = new Set();
-  const curatedUrls = new Set();
-  const slugRepos = new Map();
+  const rows = [];
   let from = 0;
   const PAGE_SIZE = 1000;
 
@@ -560,27 +557,24 @@ async function fetchExistingSkills(supabase) {
     if (error) throw error;
     if (!data || data.length === 0) break;
 
-    for (const row of data) {
-      allSlugs.add(row.slug);
-      const repos = new Set();
-      if (row.repo_source) repos.add(row.repo_source.toLowerCase());
-      if (row.github_url) {
-        const normalized = normalizeGithubUrl(row.github_url);
-        if (normalized) {
-          allUrls.add(normalized);
-          repos.add(normalized.replace("https://github.com/", ""));
-        }
-        const curated = normalizeCuratedSkillUrl(row.github_url);
-        if (curated) curatedUrls.add(curated);
-      }
-      slugRepos.set(row.slug, repos);
-    }
-
+    rows.push(...data);
     from += data.length;
   }
 
-  log.info(`Found ${allSlugs.size} existing slugs, ${allUrls.size} existing URLs`);
-  return { slugs: allSlugs, urls: allUrls, curatedUrls, slugRepos };
+  const existing = indexExistingSkills(rows, normalizeGithubUrl);
+  log.info(`Found ${existing.slugs.size} existing slugs, ${existing.urls.size} existing URLs`);
+  return existing;
+}
+
+/** Print what a live run would write, compared with a snapshot of existing rows. */
+function reportComparison(rows, existingRows) {
+  const { inserts, refresh, mismatched } = compareWithExisting(rows, existingRows);
+  log.info(`[DRY RUN] New rows: ${inserts.length}, refreshed: ${refresh.length}, refused (source/URL differs): ${mismatched.length}`);
+  for (const r of inserts) log.info(`  + ${r.slug} (${r.source}, ${r.status})`);
+  for (const r of refresh) {
+    if (r.fields.length) log.info(`  ~ ${r.slug} (stays ${r.status}): ${r.fields.join(", ")}`);
+  }
+  for (const r of mismatched) log.warn(`  ! ${r.slug} (${r.status}): ${r.github_url}`);
 }
 
 // ─── Main ────────────────────────────────────────────────────────────
@@ -597,6 +591,17 @@ async function main() {
   const limit = limitIdx !== -1 ? Number(args[limitIdx + 1]) : Infinity;
   const sourceIdx = args.indexOf("--source");
   const sourceFilter = sourceIdx !== -1 ? args[sourceIdx + 1] : null;
+
+  const existingFileIdx = args.indexOf("--existing-file");
+  let existingRows = null;
+  if (existingFileIdx !== -1) {
+    if (!dryRun) {
+      log.error("--existing-file only works with --dry-run");
+      process.exit(1);
+    }
+    existingRows = JSON.parse(readFileSync(args[existingFileIdx + 1], "utf8"));
+    if (!Array.isArray(existingRows)) throw new Error("--existing-file must contain a JSON array of rows");
+  }
 
   // Validate --source flag
   if (sourceFilter && !VALID_SOURCES.includes(sourceFilter)) {
@@ -633,8 +638,10 @@ async function main() {
 
   // Live runs always load existing rows so full sync does not create duplicate
   // curated rows (e.g. anthropic--foo beside legacy anthropic-foo).
-  if (supabase) {
-    const existing = await fetchExistingSkills(supabase);
+  if (supabase || existingRows) {
+    const existing = supabase
+      ? await fetchExistingSkills(supabase)
+      : indexExistingSkills(existingRows, normalizeGithubUrl);
     existingSlugs = existing.slugs;
     existingUrls = existing.urls;
     existingCuratedUrls = existing.curatedUrls;
@@ -718,7 +725,11 @@ async function main() {
       log.info(`  ${s.slug}: ${s.name} [${s.category}] (${s.source}) ${s.github_url || ""}`);
     }
     const preview = dedupeSkills(allSkills, normalizeGithubUrl, log);
-    log.info(`[DRY RUN] ${preview.length} distinct candidates before database checks`);
+    if (existingRows) {
+      reportComparison(preview, existingRows);
+    } else {
+      log.info(`[DRY RUN] ${preview.length} distinct candidates before database checks`);
+    }
     log.done();
     return;
   }

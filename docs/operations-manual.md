@@ -195,6 +195,7 @@ $B screenshot --clip 0,8240,1080,608 wechat-header.png
 **命令**:
 ```bash
 node scripts/sync-curated-skills.mjs --incremental --evaluate  # 增量同步 + LLM 评估
+node scripts/sync-curated-skills.mjs --dry-run --existing-file rows.json  # 全量写入前，与导出的已有数据比较（不连库）
 node scripts/govern-skills.mjs --audit                          # 质量审计（仅报告）
 node scripts/govern-skills.mjs --apply                          # 应用治理规则
 ```
