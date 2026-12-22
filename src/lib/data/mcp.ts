@@ -47,6 +47,7 @@ function filterStatic(
   servers: McpServer[],
   options?: {
     category?: string;
+    githubRepos?: string[];
     search?: string;
     sort?: string;
     tier?: string;
@@ -61,6 +62,12 @@ function filterStatic(
   }
   if (options?.category) {
     results = results.filter((s) => s.category === options.category);
+  }
+  if (options?.githubRepos) {
+    const repos = options.githubRepos;
+    results = results.filter((s) =>
+      repos.some((repo) => s.githubUrl?.toLowerCase().includes(`/${repo}`)),
+    );
   }
   if (options?.search) {
     const q = options.search.toLowerCase();
@@ -96,6 +103,8 @@ export async function getMcpServers(options?: {
   limit?: number;
   offset?: number;
   category?: string;
+  /** Trusted lowercase "owner/repo" values; loose URL match on any of them. */
+  githubRepos?: string[];
   search?: string;
   sort?: string;
   tier?: string;
@@ -118,6 +127,13 @@ export async function getMcpServers(options?: {
     .order(sortField, { ascending: false });
 
   if (options?.category) query = query.eq("category", options.category);
+  if (options?.githubRepos) {
+    query = query.or(
+      options.githubRepos
+        .map((repo) => `github_url.ilike.%/${repo}%`)
+        .join(","),
+    );
+  }
   if (options?.tier) query = query.eq("quality_tier", options.tier);
   if (options?.search) {
     query = query.or(

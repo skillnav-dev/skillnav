@@ -18,6 +18,7 @@ import {
 } from "@/components/shared/json-ld";
 import { siteConfig } from "@/lib/constants";
 import { getMcpServerBySlug, getMcpServers, getAllMcpSlugs } from "@/lib/data";
+import { relatedMcpQuery, selectRelatedMcp } from "@/lib/related-mcp.mjs";
 import { formatNumber } from "@/lib/utils";
 
 interface PageProps {
@@ -87,11 +88,12 @@ export default async function EnMcpDetailPage({ params }: PageProps) {
   const server = await getMcpServerBySlug(slug);
   if (!server) notFound();
 
-  // Fetch related servers in the same category
-  const allInCategory = server.category
-    ? await getMcpServers({ category: server.category, limit: 4 })
+  // Fetch related servers
+  const relatedQuery = relatedMcpQuery(server);
+  const relatedCandidates = relatedQuery
+    ? await getMcpServers(relatedQuery)
     : [];
-  const related = allInCategory.filter((s) => s.id !== server.id).slice(0, 3);
+  const related = selectRelatedMcp(server, relatedCandidates);
 
   return (
     <>
