@@ -9,19 +9,68 @@ import { createInterface } from "node:readline";
 
 const sources = JSON.parse(readFileSync(new URL("../config/radar.json", import.meta.url)));
 
+const SENSITIVE_KEY = /token|signature|api[_-]?key|secret|password|credential|^sig$|^auth$|^key$/i;
+const keysOf = query => [...new URLSearchParams(query).keys()];
+
+// Only key=value pairs count, so a plain heading anchor such as #token-budget stays valid.
+function fragmentKeys(hash) {
+  return hash.slice(1).split(/[?&;#]/).filter(part => /=./.test(part)).flatMap(keysOf);
+}
+
 export function canonical(raw) {
   const url = new URL(raw);
   if (!/^https?:$/.test(url.protocol) || url.username || url.password)
     throw Error("unsupported link");
-  if ([...url.searchParams.keys()].some(
-    key => /token|signature|api[_-]?key|secret|password|credential|^sig$|^auth$|^key$/i.test(key)
-  )) throw Error("sensitive link");
+  if ([...url.searchParams.keys(), ...fragmentKeys(url.hash)].some(key => SENSITIVE_KEY.test(key)))
+    throw Error("sensitive link");
   const source = sources.find(s => s.alias === url.hostname);
   if (source && /^\/blog(?:\/|$)/.test(url.pathname))
     url.hostname = new URL("https://" + source.home).hostname;
-  for (const name of [...url.searchParams.keys()])
-    if (/^(utm_.*|fbclid|gclid)$/i.test(name)) url.searchParams.delete(name);
+  // Filter the raw query: searchParams.delete() would re-encode the remaining values.
+  const parts = url.search.slice(1).split("&");
+  const kept = parts.filter(part => !keysOf(part).some(name => /^(utm_.*|fbclid|gclid)$/i.test(name)));
+  if (kept.length < parts.length) url.search = kept.join("&");
+  // Anchors point into one page. Hash routes (#/x, #!/x) identify different pages.
+  if (!/^#!?\//.test(url.hash)) url.hash = "";
   return url.href;
+}
+
+const NEGATION = "无|没有|没发现|没找到|未发现|未找到|未见|不是|并非|不算|不存在|不成立";
+const NEGATED_BEFORE = new RegExp(`(?:${NEGATION})$`);
+const NEGATED_AFTER = new RegExp(`^(?:暂|尚)?(?:${NEGATION})[，,。；;]?$`);
+
+// Single reader for editor notes, shared with the brief. Counterevidence needs a
+// standalone marker; any other wording is a mention for the editor to resolve.
+export function readNote(note) {
+  const found = { event: "", feedback: "", counter: false, mention: false, invalid: [] };
+  const words = [];
+  for (const token of note.split(/\s+/)) {
+    if (/^事件=[\p{L}\p{N}_.-]{1,80}$/u.test(token)) found.event = token.slice(3);
+    else if (/^反馈=(采用|稍后看|忽略)$/.test(token)) found.feedback = token.slice(3);
+    else {
+      const tag = /^(事件|反馈)([=＝:：])/.exec(token);
+      if (tag) found.invalid.push(tag[1]);
+      if (tag?.[2] !== "=") words.push(token);
+    }
+  }
+  words.forEach((word, i) => {
+    if (!word.includes("反证")) return;
+    const marked = /^反证[，,。；;、！!]?$/.test(word) &&
+      !NEGATED_BEFORE.test(words[i - 1] ?? "") && !NEGATED_AFTER.test(words[i + 1] ?? "");
+    found[marked ? "counter" : "mention"] = true;
+  });
+  return found;
+}
+
+function warningsFor(read, card) {
+  const list = [];
+  if (read.invalid.includes("事件"))
+    list.push("事件标签未生效，请写成 事件=名称，仅限文字、数字、点、下划线和连字符，最多 80 字");
+  if (read.invalid.includes("反馈")) list.push("反馈未生效，仅支持 反馈=采用、反馈=稍后看、反馈=忽略");
+  if (read.mention && !read.counter) list.push("备注提到反证但未标记，确为反证时请单独写 反证");
+  if (read.counter && card.feedback === "忽略")
+    list.push("该链接仍为忽略，简报只提示反证数量，恢复展示请补交 反馈=稍后看");
+  return list.join("；");
 }
 
 export function submit(line, root, lookup = () => [], article) {
@@ -44,6 +93,7 @@ export function submit(line, root, lookup = () => [], article) {
 function save(file, privateOnly, url, note, lookup, article) {
   let card = { url, notes: [], created: new Date().toISOString() };
   let duplicate = false;
+  let warning = "";
   try {
     card = JSON.parse(readFileSync(file, "utf8"));
     duplicate = true;
@@ -51,10 +101,10 @@ function save(file, privateOnly, url, note, lookup, article) {
   if (note && !card.notes.includes(note)) card.notes.push(note);
   if (!privateOnly) {
     // Explicit grouping only. Independent counterevidence keeps its own URL.
-    for (const token of note.split(" ")) {
-      if (/^事件=[\p{L}\p{N}_-]{1,80}$/u.test(token)) card.event = token.slice(3);
-      if (/^反馈=(采用|稍后看|忽略)$/.test(token)) card.feedback = token.slice(3);
-    }
+    const read = readNote(note);
+    if (read.event) card.event = read.event;
+    if (read.feedback) card.feedback = read.feedback;
+    warning = warningsFor(read, card);
     const match = lookup().find(row => {
       try { return canonical(row.url) === url; }
       catch { return false; }
@@ -71,7 +121,8 @@ function save(file, privateOnly, url, note, lookup, article) {
   }
   writeFileSync(file + ".tmp", JSON.stringify(card, null, 2), { mode: 0o600 });
   renameSync(file + ".tmp", file);
-  return privateOnly ? { state: "仅本地收藏", duplicate } : { ...card, duplicate };
+  if (privateOnly) return { state: "仅本地收藏", duplicate };
+  return { ...card, duplicate, ...(warning && { warning }) };
 }
 
 // Save first so an unavailable source cannot discard the editor's note.
@@ -85,9 +136,13 @@ export async function receive(line, root, lookup, extract) {
     article = await extract(receipt.url);
     if (!article?.excerpt?.trim()) throw Error("empty article");
   } catch {
-    return { ...receipt, warning: "正文不可用，已保留链接，可补交本地 HTML" };
+    const warning = [receipt.warning, "正文不可用，已保留链接，可补交本地 HTML"].filter(Boolean).join("；");
+    return { ...receipt, warning };
   }
-  return { ...submit(receipt.url, root, undefined, article), duplicate: receipt.duplicate };
+  return {
+    ...submit(receipt.url, root, undefined, article), duplicate: receipt.duplicate,
+    ...(receipt.warning && { warning: receipt.warning }),
+  };
 }
 
 export function reviewCards(root) {

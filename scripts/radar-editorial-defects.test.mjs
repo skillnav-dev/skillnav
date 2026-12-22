@@ -1,6 +1,6 @@
 // Defect reproductions for the PR 120 editorial review. Synthetic fixtures, built-in modules only.
 // Each test asserts the DESIRED behaviour, so all are expected to FAIL on e9aea652.
-// Do not merge as is: the CI glob scripts/radar*.test.mjs would pick this file up.
+// Keep these as regression tests alongside the fixes.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
