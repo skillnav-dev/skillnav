@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { SectionHeader } from "@/components/shared/section-header";
@@ -51,7 +52,7 @@ export default async function ArticlesPage({ searchParams }: PageProps) {
     await articlesParamsCache.parse(searchParams);
 
   // Parallel fetch: categories + sources + count for toolbar
-  const [categories, sources, { total }] = await Promise.all([
+  const [categories, sources, { articles, total }] = await Promise.all([
     getArticleCategories(),
     getArticleSources(),
     getArticlesWithCount({
@@ -64,6 +65,17 @@ export default async function ArticlesPage({ searchParams }: PageProps) {
       excludeSource: "arxiv",
     }),
   ]);
+
+  if (page > 1 && !articles.length) {
+    const filters = new URLSearchParams();
+    for (const [key, value] of Object.entries({ q, category, source, sort })) {
+      // "latest" is the default sort, so page links omit it too.
+      if (value && !(key === "sort" && value === "latest")) {
+        filters.set(key, value);
+      }
+    }
+    redirect(filters.size ? `/articles?${filters}` : "/articles");
+  }
 
   return (
     <>
