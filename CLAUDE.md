@@ -35,6 +35,7 @@ npm run dev        # Local dev
 npm run build      # Production build
 npm run lint       # Linter
 npm run check:admin-guards  # Every admin server action / API must check auth
+npm run test:catalog  # Offline search/pagination regressions (scope and limits: README)
 ```
 
 ## Development Conventions
