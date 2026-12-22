@@ -6,6 +6,7 @@ import {
   type BriefSection,
 } from "@/lib/parse-brief";
 import { getTrendingTools } from "@/lib/get-trending-tools";
+import { storedSkillInstallCommand } from "@/lib/skill-install";
 import { SKILL_VERSION } from "@/lib/constants";
 import { LEARN_CONCEPTS } from "@/data/learn";
 
@@ -285,7 +286,7 @@ async function handleSearch(
     supabase
       .from("skills")
       .select(
-        "slug, name, name_zh, description_zh, category, editor_comment_zh, stars, install_command",
+        "slug, name, name_zh, description_zh, category, editor_comment_zh, stars, install_command, github_url",
       )
       .eq("status", "published")
       .or(
@@ -314,6 +315,7 @@ async function handleSearch(
     stars: number;
     install_command: string | null;
   };
+  type SkillRow = ToolRow & { github_url: string | null };
   type ArticleRow = {
     slug: string;
     title: string;
@@ -335,7 +337,7 @@ async function handleSearch(
     url: `https://skillnav.dev/mcp/${r.slug}`,
   }));
 
-  const skillResults = ((skillRes.data as unknown as ToolRow[]) ?? []).map(
+  const skillResults = ((skillRes.data as unknown as SkillRow[]) ?? []).map(
     (r) => ({
       result_type: "skill" as const,
       name: r.name,
@@ -343,7 +345,10 @@ async function handleSearch(
       description_zh: r.description_zh,
       editor_comment_zh: r.editor_comment_zh,
       stars: r.stars,
-      install_command: r.install_command,
+      install_command: storedSkillInstallCommand(
+        r.github_url,
+        r.install_command,
+      ),
       url: `https://skillnav.dev/skills/${r.slug}`,
     }),
   );
