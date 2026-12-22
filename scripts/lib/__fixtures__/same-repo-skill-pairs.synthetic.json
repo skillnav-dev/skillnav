@@ -1,0 +1,171 @@
+{
+  "_comment": "SYNTHETIC data for offline tests (#108). Every name is invented (demo-*). These are not production rows and not any of the 17 candidate pairs.",
+  "cases": [
+    {
+      "id": "legacy-bare-repo-url",
+      "why": "Shape written by the retired sync: github_url is the repo root, only source_url holds the folder",
+      "legacy": {
+        "slug": "anthropic-demo-alpha",
+        "github_url": "https://github.com/anthropics/skills",
+        "source_url": "https://github.com/anthropics/skills/tree/main/skills/demo-alpha"
+      },
+      "canonical": {
+        "slug": "anthropic--demo-alpha",
+        "github_url": "https://github.com/anthropics/skills/tree/main/skills/demo-alpha",
+        "source_url": "https://github.com/anthropics/skills/tree/main/skills/demo-alpha"
+      },
+      "verdict": "same-folder",
+      "githubUrlAloneMatches": false,
+      "legacyGuard": true
+    },
+    {
+      "id": "blob-and-tree-urls",
+      "why": "A SKILL.md blob URL and a folder tree URL are the same folder",
+      "legacy": {
+        "slug": "anthropic-demo-beta",
+        "github_url": "https://github.com/Anthropics/Skills/blob/main/skills/demo-beta/SKILL.md",
+        "source_url": null
+      },
+      "canonical": {
+        "slug": "anthropic--demo-beta",
+        "github_url": "https://github.com/anthropics/skills/tree/main/skills/demo-beta",
+        "source_url": null
+      },
+      "verdict": "same-folder",
+      "githubUrlAloneMatches": true,
+      "legacyGuard": true
+    },
+    {
+      "id": "ref-differs",
+      "why": "The identity key drops the ref, so a ref difference must be surfaced separately",
+      "legacy": {
+        "slug": "anthropic-demo-gamma",
+        "github_url": "https://github.com/anthropics/skills/tree/release/skills/demo-gamma",
+        "source_url": null
+      },
+      "canonical": {
+        "slug": "anthropic--demo-gamma",
+        "github_url": "https://github.com/anthropics/skills/tree/main/skills/demo-gamma",
+        "source_url": null
+      },
+      "verdict": "same-folder-ref-differs",
+      "githubUrlAloneMatches": true,
+      "legacyGuard": true
+    },
+    {
+      "id": "same-leaf-different-folder",
+      "why": "Both slugs keep only the last folder name, so a matching name does not prove a matching path",
+      "legacy": {
+        "slug": "anthropic-demo-delta",
+        "github_url": "https://github.com/anthropics/skills",
+        "source_url": "https://github.com/anthropics/skills/tree/main/skills/group-a/demo-delta"
+      },
+      "canonical": {
+        "slug": "anthropic--demo-delta",
+        "github_url": "https://github.com/anthropics/skills/tree/main/skills/group-b/demo-delta",
+        "source_url": null
+      },
+      "verdict": "different-folder",
+      "githubUrlAloneMatches": false,
+      "legacyGuard": true
+    },
+    {
+      "id": "no-folder-evidence",
+      "why": "Same repo and same name, but the legacy row has no folder anywhere",
+      "legacy": {
+        "slug": "anthropic-demo-epsilon",
+        "github_url": "https://github.com/anthropics/skills",
+        "source_url": null
+      },
+      "canonical": {
+        "slug": "anthropic--demo-epsilon",
+        "github_url": "https://github.com/anthropics/skills/tree/main/skills/demo-epsilon",
+        "source_url": null
+      },
+      "verdict": "unknown-path",
+      "githubUrlAloneMatches": false,
+      "legacyGuard": true
+    },
+    {
+      "id": "row-contradicts-itself",
+      "why": "github_url and source_url of one row name different folders",
+      "legacy": {
+        "slug": "anthropic-demo-zeta",
+        "github_url": "https://github.com/anthropics/skills/tree/main/skills/demo-zeta",
+        "source_url": "https://github.com/anthropics/skills/tree/main/skills/demo-other"
+      },
+      "canonical": {
+        "slug": "anthropic--demo-zeta",
+        "github_url": "https://github.com/anthropics/skills/tree/main/skills/demo-zeta",
+        "source_url": null
+      },
+      "verdict": "unknown-path",
+      "githubUrlAloneMatches": true,
+      "legacyGuard": true
+    },
+    {
+      "id": "folder-case-differs",
+      "why": "Git paths are case-sensitive; never merge on a case-insensitive match",
+      "legacy": {
+        "slug": "anthropic-demo-eta",
+        "github_url": "https://github.com/anthropics/skills/tree/main/skills/Demo-Eta",
+        "source_url": null
+      },
+      "canonical": {
+        "slug": "anthropic--demo-eta",
+        "github_url": "https://github.com/anthropics/skills/tree/main/skills/demo-eta",
+        "source_url": null
+      },
+      "verdict": "different-folder",
+      "githubUrlAloneMatches": false,
+      "legacyGuard": true
+    },
+    {
+      "id": "ref-with-slash",
+      "why": "A branch name containing a slash cannot be split from the path by URL alone; it must not be merged",
+      "legacy": {
+        "slug": "anthropic-demo-theta",
+        "github_url": "https://github.com/anthropics/skills/tree/feature/x/skills/demo-theta",
+        "source_url": null
+      },
+      "canonical": {
+        "slug": "anthropic--demo-theta",
+        "github_url": "https://github.com/anthropics/skills/tree/main/skills/demo-theta",
+        "source_url": null
+      },
+      "verdict": "different-folder",
+      "githubUrlAloneMatches": false,
+      "legacyGuard": true
+    },
+    {
+      "id": "other-repo",
+      "why": "The slug pattern matches but the legacy row belongs to another repo",
+      "legacy": {
+        "slug": "anthropic-demo-iota",
+        "github_url": "https://github.com/example-org/skills/tree/main/skills/demo-iota",
+        "source_url": null
+      },
+      "canonical": {
+        "slug": "anthropic--demo-iota",
+        "github_url": "https://github.com/anthropics/skills/tree/main/skills/demo-iota",
+        "source_url": null
+      },
+      "verdict": "not-same-repo",
+      "githubUrlAloneMatches": false,
+      "legacyGuard": false
+    },
+    {
+      "id": "legacy-only",
+      "why": "No canonical row exists; hiding or redirecting the legacy row would lose the only entry",
+      "legacy": {
+        "slug": "anthropic-demo-kappa",
+        "github_url": "https://github.com/anthropics/skills",
+        "source_url": "https://github.com/anthropics/skills/tree/main/skills/demo-kappa"
+      },
+      "canonical": null,
+      "verdict": "legacy-only",
+      "githubUrlAloneMatches": false,
+      "legacyGuard": true
+    }
+  ]
+}
