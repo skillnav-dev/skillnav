@@ -1,5 +1,6 @@
 import type { McpServer } from "@/data/types";
 import type { MCPServer as StaticMCPServer } from "@/data/mcp-servers";
+import type { McpServerRow } from "@/lib/supabase/types";
 
 const isSupabaseConfigured = () =>
   !!process.env.NEXT_PUBLIC_SUPABASE_URL &&
@@ -130,7 +131,11 @@ export async function getMcpServers(options?: {
   }
 
   const { data, error } = await query;
-  if (error) throw error;
+  // Detail pages await this read: never rethrow the raw PostgREST error.
+  if (error) {
+    console.error("getMcpServers: read failed", { code: error.code });
+    throw new Error("Failed to load MCP servers");
+  }
   return (data ?? []).map(mapMcpServerRow);
 }
 
@@ -216,6 +221,25 @@ export async function getMcpServersWithCount(options?: {
 }
 
 /**
+ * Check that a response body is the requested published row. Only the identity
+ * fields are verified; the other columns rely on the database schema.
+ */
+function isPublishedMcpRow(row: unknown, slug: string): row is McpServerRow {
+  return (
+    typeof row === "object" &&
+    row !== null &&
+    "id" in row &&
+    typeof row.id === "string" &&
+    "slug" in row &&
+    row.slug === slug &&
+    "name" in row &&
+    typeof row.name === "string" &&
+    "status" in row &&
+    row.status === "published"
+  );
+}
+
+/**
  * Get a single published MCP server by slug.
  * Draft / hidden rows return null so their detail pages 404 (ADR-009).
  */
@@ -237,17 +261,26 @@ export async function getMcpServerBySlug(
     .select("*")
     .eq("slug", slug)
     .eq("status", "published")
-    .maybeSingle();
+    .single();
 
-  // A real read failure must surface as an error (500), not a false 404.
+  // Only an explicit "0 rows" answer means missing → null so the page 404s.
+  // slug is UNIQUE, so PGRST116 cannot mean "multiple rows" here.
+  // maybeSingle() would also turn an empty upstream 404 into null.
+  if (error?.code === "PGRST116") return null;
+
+  // Anything else that is not the requested row is a read failure (500),
+  // including postgrest-js reporting an empty 404 as data=null, error=null.
   // Keep upstream details (message/hint/details) out of the thrown error.
-  if (error) {
-    console.error("getMcpServerBySlug: read failed", { code: error.code });
+  // The hand-written Database type makes `data` infer as never, so widen it to
+  // unknown and narrow with a runtime check instead of trusting the client type.
+  const row: unknown = data;
+  if (error || !isPublishedMcpRow(row, slug)) {
+    console.error("getMcpServerBySlug: read failed", {
+      code: error ? error.code : "INVALID_RESPONSE",
+    });
     throw new Error("Failed to load MCP server");
   }
-  // No published row for this slug → null so the page renders 404.
-  if (!data) return null;
-  return mapMcpServerRow(data);
+  return mapMcpServerRow(row);
 }
 
 /**

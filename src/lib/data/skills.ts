@@ -75,7 +75,11 @@ export async function getSkills(options?: {
   }
 
   const { data, error } = await query;
-  if (error) throw error;
+  // Detail pages await this read: never rethrow the raw PostgREST error.
+  if (error) {
+    console.error("getSkills: read failed", { code: error.code });
+    throw new Error("Failed to load skills");
+  }
   return (data ?? []).map(mapSkillRow);
 }
 
