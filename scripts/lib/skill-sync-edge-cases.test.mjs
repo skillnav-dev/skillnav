@@ -179,7 +179,8 @@ test("[control] two accepted folders with one name collapse to the first, with a
 test("[existing] a new same-name folder does not block refresh of the stored one",
   gap("dedupe runs before the source URL is compared with the stored row"), () => {
     const stored = { slug: core.slug, source: "curated", github_url: core.github_url };
-    const kept = dedupeSkills([team, core], normalizeGithubUrl, { warn() {} });
+    const kept = dedupeSkills([team, core], normalizeGithubUrl, { warn() {} },
+      new Map([[stored.slug, stored.github_url]]));
     const { refresh } = planSkillWrites(kept, new Set([stored.slug]));
     // Same filters as the UPDATE in sync-curated-skills.mjs.
     const matched = refresh.filter((r) =>

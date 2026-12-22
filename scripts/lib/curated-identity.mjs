@@ -32,13 +32,32 @@ export function hasLegacySlug(adapter, slug, existingSlugRepos) {
   return existingSlugRepos.get(legacy)?.has("anthropics/skills") === true;
 }
 
-export function dedupeSkills(allSkills, normalizeGithubUrl, log) {
+/**
+ * Keep one candidate per slug: the one from the stored curated URL if present,
+ * otherwise the first. This only picks a candidate; the caller's UPDATE must
+ * still compare the source URL.
+ * Invariants: docs/troubleshooting/2026-12-22-skill-sync-truncation-and-slug-conflict.md
+ *
+ * @param {Map<string, string>} [curatedUrlBySlug] github_url of stored curated rows
+ */
+export function dedupeSkills(allSkills, normalizeGithubUrl, log, curatedUrlBySlug = new Map()) {
   // Deduplicate by slug (primary) and github_url (secondary)
   const slugMap = new Map();
   const urlMap = new Map();
   const dedupedSkills = [];
 
+  const matchesStored = (skill) =>
+    skill.source === "curated" &&
+    Boolean(skill.github_url) &&
+    curatedUrlBySlug.get(skill.slug) === skill.github_url;
+  const storedMatches = new Set(allSkills.filter(matchesStored).map((skill) => skill.slug));
+
   for (const skill of allSkills) {
+    if (storedMatches.has(skill.slug) && !matchesStored(skill)) {
+      log.warn(`Duplicate slug: ${skill.slug} (keeping stored source, dropping ${skill.github_url})`);
+      continue;
+    }
+
     // Check slug dedup
     if (slugMap.has(skill.slug)) {
       log.warn(`Duplicate slug: ${skill.slug} (keeping first)`);

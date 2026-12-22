@@ -115,12 +115,17 @@ function parseSkillMd(content) {
   }
 
   const rawBody = content.slice(fmMatch[0].length).trim();
-  const body =
-    rawBody.length > 50000
-      ? rawBody.slice(0, 50000) + "\n\n<!-- truncated -->"
-      : rawBody;
 
-  return { ...fields, body };
+  return { ...fields, body: truncateBody(rawBody) };
+}
+
+// Invariants: docs/troubleshooting/2026-12-22-skill-sync-truncation-and-slug-conflict.md
+function truncateBody(body) {
+  const limit = 50000;
+  if (body.length <= limit) return body;
+  // Ending on a high surrogate would split a character, so drop it whole.
+  const splitsPair = /[\uD800-\uDBFF]/.test(body[limit - 1]);
+  return body.slice(0, splitsPair ? limit - 1 : limit) + "\n\n<!-- truncated -->";
 }
 
 function parseMarkdownOnly(content) {
@@ -136,7 +141,7 @@ function parseMarkdownOnly(content) {
     ? descMatch[1].replace(/\*\*/g, "").trim()
     : "";
 
-  return { name, description, body: afterHeading };
+  return { name, description, body: truncateBody(afterHeading) };
 }
 
 // ─── Slug generation ─────────────────────────────────────────────────
@@ -550,13 +555,14 @@ async function fetchExistingSkills(supabase) {
   const allUrls = new Set();
   const curatedUrls = new Set();
   const slugRepos = new Map();
+  const curatedUrlBySlug = new Map();
   let from = 0;
   const PAGE_SIZE = 1000;
 
   while (true) {
     const { data, error } = await supabase
       .from("skills")
-      .select("slug, github_url, repo_source")
+      .select("slug, github_url, repo_source, source")
       .order("slug", { ascending: true })
       .range(from, from + PAGE_SIZE - 1);
 
@@ -575,6 +581,8 @@ async function fetchExistingSkills(supabase) {
         }
         const curated = normalizeCuratedSkillUrl(row.github_url);
         if (curated) curatedUrls.add(curated);
+        // Raw URL: the refresh UPDATE compares it exactly.
+        if (row.source === "curated") curatedUrlBySlug.set(row.slug, row.github_url);
       }
       slugRepos.set(row.slug, repos);
     }
@@ -583,7 +591,7 @@ async function fetchExistingSkills(supabase) {
   }
 
   log.info(`Found ${allSlugs.size} existing slugs, ${allUrls.size} existing URLs`);
-  return { slugs: allSlugs, urls: allUrls, curatedUrls, slugRepos };
+  return { slugs: allSlugs, urls: allUrls, curatedUrls, slugRepos, curatedUrlBySlug };
 }
 
 // ─── Main ────────────────────────────────────────────────────────────
@@ -633,6 +641,7 @@ async function main() {
   let existingUrls = null;
   let existingCuratedUrls = null;
   let existingSlugRepos = null;
+  let curatedUrlBySlug = new Map();
 
   // Live runs always load existing rows so full sync does not create duplicate
   // curated rows (e.g. anthropic--foo beside legacy anthropic-foo).
@@ -642,6 +651,7 @@ async function main() {
     existingUrls = existing.urls;
     existingCuratedUrls = existing.curatedUrls;
     existingSlugRepos = existing.slugRepos;
+    curatedUrlBySlug = existing.curatedUrlBySlug;
   } else if (skipExisting) {
     // dry-run with skip-existing: fetch slugs only for curated compatibility
     existingSlugs = new Set();
@@ -749,7 +759,7 @@ async function main() {
 
   // ── Deduplicate ──────────────────────────────────────────────────
 
-  const dedupedSkills = dedupeSkills(allSkills, normalizeGithubUrl, log);
+  const dedupedSkills = dedupeSkills(allSkills, normalizeGithubUrl, log, curatedUrlBySlug);
 
   const dupeCount = allSkills.length - dedupedSkills.length;
   if (dupeCount > 0) {
