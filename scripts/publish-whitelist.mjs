@@ -5,6 +5,8 @@
  *
  * Every row whose github_url points at a whitelisted repo becomes published,
  * except slugs listed under "exclude" in the whitelist file (duplicates, junk).
+ * Hidden skills are never republished: they are listed in the report, and an
+ * editor has to set them back to draft (or publish them) in the admin.
  * Rows missing Chinese copy are reported and, unless --allow-missing-zh is
  * passed, left unpublished so they can be backfilled first. Skills need
  * name_zh + description_zh; MCP servers only description_zh (their names are
@@ -32,6 +34,7 @@ import { appendFileSync, readFileSync } from "node:fs";
 import { createAdminClient } from "./lib/supabase-admin.mjs";
 import { createLogger } from "./lib/logger.mjs";
 import { validateEnv } from "./lib/validate-env.mjs";
+import { planRepoRows, publishBatch } from "./lib/whitelist-publish.mjs";
 
 const log = createLogger("whitelist");
 
@@ -96,7 +99,6 @@ async function main() {
   const list = JSON.parse(readFileSync(listFile, "utf8"));
   const whitelist = new Set(list.repos.map((r) => r.toLowerCase()));
   const excluded = new Set(list.exclude ?? []);
-  const hasZh = (r) => Boolean(r.description_zh && (table === "mcp_servers" || r.name_zh));
   log.info(`Mode: ${applyMode ? "APPLY" : "DRY RUN"} | ${table} | ${whitelist.size} repos from ${listFile}`);
 
   const rows = await fetchRows(supabase);
@@ -108,6 +110,7 @@ async function main() {
 
   const toPublish = [];
   const missingZh = [];
+  const held = [];
   const lines = [
     `## Whitelist publish — ${table} (${applyMode ? "apply" : "dry-run"})`,
     "",
@@ -116,12 +119,12 @@ async function main() {
   ];
 
   for (const [repo, repoRows] of byRepo) {
-    const missing = repoRows.filter((r) => !hasZh(r));
-    const ready = allowMissingZh ? repoRows : repoRows.filter(hasZh);
-    toPublish.push(...ready.filter((r) => r.status !== "published"));
-    missingZh.push(...missing);
+    const plan = planRepoRows(table, repoRows, { allowMissingZh });
+    toPublish.push(...plan.toPublish);
+    missingZh.push(...plan.missingZh);
+    held.push(...plan.held);
     const published = repoRows.filter((r) => r.status === "published").length;
-    lines.push(`| ${repo} | ${repoRows.length} | ${published} | ${missing.length} |`);
+    lines.push(`| ${repo} | ${repoRows.length} | ${published} | ${plan.missingZh.length} |`);
     // Repos with several rows are often the same server listed by several registries
     if (repoRows.length > 1) {
       for (const r of repoRows) lines.push(`|   ↳ ${r.slug} (${r.status}) | | | |`);
@@ -134,6 +137,7 @@ async function main() {
     `To publish: **${toPublish.length}** rows`,
     excluded.size ? `Excluded by slug: ${excluded.size}` : "",
     `Missing Chinese copy: ${missingZh.length} rows${allowMissingZh ? " (published anyway)" : " (skipped)"}`,
+    ...(held.length ? [`Hidden, not republished: ${held.length} rows (${held.map((r) => r.slug).join(", ")})`] : []),
     notFound.length ? `Repos with no rows in DB: ${notFound.join(", ")}` : "All whitelisted repos have rows in DB",
     "",
     missingZh.length ? `Missing zh slugs: ${missingZh.map((r) => r.slug).join(", ")}` : "",
@@ -149,16 +153,20 @@ async function main() {
   }
 
   let errors = 0;
+  let published = 0;
   const slugs = toPublish.map((r) => r.slug);
   for (let i = 0; i < slugs.length; i += BATCH_SIZE) {
     const batch = slugs.slice(i, i + BATCH_SIZE);
-    const { error } = await supabase.from(table).update({ status: "published" }).in("slug", batch);
-    if (error) {
-      log.error(`Batch ${i / BATCH_SIZE + 1}: ${error.message}`);
+    const result = await publishBatch(supabase, table, batch);
+    published += result.published;
+    if (result.error) {
+      log.error(`Batch ${i / BATCH_SIZE + 1}: ${result.error.message}`);
       errors += batch.length;
     }
   }
-  log.success(`Published ${slugs.length - errors}, errors ${errors}`);
+  const changed = slugs.length - published - errors;
+  if (changed > 0) log.info(`Skipped ${changed} rows that were no longer draft at write time`);
+  log.success(`Published ${published}, errors ${errors}`);
   log.done();
   if (errors > 0) process.exit(1);
 }
