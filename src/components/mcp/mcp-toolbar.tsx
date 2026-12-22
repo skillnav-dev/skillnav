@@ -16,12 +16,43 @@ import { mcpSearchParams } from "@/lib/mcp-search-params";
 import { ScrollFade } from "@/components/shared/scroll-fade";
 import { cn } from "@/lib/utils";
 
+const LABELS = {
+  zh: {
+    searchPlaceholder: "搜索 MCP Server...",
+    sortStars: "Stars 排序",
+    sortLatest: "最新优先",
+    editorsPick: "编辑精选",
+    all: "全部",
+    found: (count: number) => `找到 ${count} 个 MCP Server`,
+    total: (count: number) => `共 ${count} 个 MCP Server`,
+  },
+  en: {
+    searchPlaceholder: "Search MCP servers...",
+    sortStars: "Stars",
+    sortLatest: "Latest",
+    editorsPick: "Editor's Pick",
+    all: "All",
+    found: (count: number) =>
+      `Found ${count} MCP ${count === 1 ? "server" : "servers"}`,
+    total: (count: number) =>
+      `${count} MCP ${count === 1 ? "server" : "servers"} in total`,
+  },
+};
+
 interface MCPToolbarProps {
+  /** Raw category values from the data layer, shown and filtered as is. */
   categories: string[];
   totalCount: number;
+  /** Route prefix of the list page; sets the copy language. Chinese by default. */
+  basePath?: "/mcp" | "/en/mcp";
 }
 
-export function MCPToolbar({ categories, totalCount }: MCPToolbarProps) {
+export function MCPToolbar({
+  categories,
+  totalCount,
+  basePath = "/mcp",
+}: MCPToolbarProps) {
+  const labels = LABELS[basePath === "/en/mcp" ? "en" : "zh"];
   const [isPending, startTransition] = useTransition();
 
   const [q, setQ] = useQueryState(
@@ -98,7 +129,7 @@ export function MCPToolbar({ categories, totalCount }: MCPToolbarProps) {
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             type="search"
-            placeholder="搜索 MCP Server..."
+            placeholder={labels.searchPlaceholder}
             value={q}
             onChange={(e) => handleSearch(e.target.value)}
             className="h-10 pl-9 pr-9"
@@ -118,8 +149,8 @@ export function MCPToolbar({ categories, totalCount }: MCPToolbarProps) {
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="stars">Stars 排序</SelectItem>
-            <SelectItem value="latest">最新优先</SelectItem>
+            <SelectItem value="stars">{labels.sortStars}</SelectItem>
+            <SelectItem value="latest">{labels.sortLatest}</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -137,7 +168,7 @@ export function MCPToolbar({ categories, totalCount }: MCPToolbarProps) {
           )}
         >
           <Award className="mr-1 size-3.5" />
-          编辑精选
+          {labels.editorsPick}
         </Button>
         <Button
           variant={!category && tier !== "S" ? "default" : "outline"}
@@ -145,7 +176,7 @@ export function MCPToolbar({ categories, totalCount }: MCPToolbarProps) {
           onClick={() => handleCategory("")}
           className="shrink-0"
         >
-          全部
+          {labels.all}
         </Button>
         {categories.map((cat) => (
           <Button
@@ -167,9 +198,7 @@ export function MCPToolbar({ categories, totalCount }: MCPToolbarProps) {
           isPending && "opacity-50",
         )}
       >
-        {q || category
-          ? `找到 ${totalCount} 个 MCP Server`
-          : `共 ${totalCount} 个 MCP Server`}
+        {q || category ? labels.found(totalCount) : labels.total(totalCount)}
       </p>
     </div>
   );

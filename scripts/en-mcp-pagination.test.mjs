@@ -190,9 +190,9 @@ const CHANGES = [
   ["clear button", clear, { q: undefined }],
   ["another category", press("y"), { category: "y" }],
   ["same category toggled off", press("x"), { category: undefined }],
-  ["all categories", press("全部"), { category: undefined }],
-  ["editor picks off", press("编辑精选"), { tier: undefined }],
-  ["editor picks on", press("编辑精选"), { tier: "S" }, { ...FILTERS, tier: undefined }],
+  ["all categories", press("All"), { category: undefined }],
+  ["editor picks off", press("Editor's Pick"), { tier: undefined }],
+  ["editor picks on", press("Editor's Pick"), { tier: "S" }, { ...FILTERS, tier: undefined }],
   ["default sort", sortBy("stars"), { sort: undefined }],
   ["latest sort", sortBy("latest"), { sort: "latest" }, { ...FILTERS, sort: undefined }],
 ];

@@ -71,7 +71,11 @@ export default async function EnMCPPage({ searchParams }: PageProps) {
           description="Curated Model Context Protocol servers — connect AI agents to external tools and data sources"
         />
         <div className="mt-6">
-          <MCPToolbar categories={categories} totalCount={result.total} />
+          <MCPToolbar
+            categories={categories}
+            totalCount={result.total}
+            basePath="/en/mcp"
+          />
         </div>
         <Suspense fallback={<MCPGridSkeleton />}>
           <MCPGrid
