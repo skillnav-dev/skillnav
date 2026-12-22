@@ -33,6 +33,15 @@ export default async function EnMCPPage({ searchParams }: PageProps) {
   const page = Math.max(1, rawPage);
   const offset = (page - 1) * MCP_PAGE_SIZE;
 
+  const filters = new URLSearchParams();
+  for (const [key, value] of Object.entries({ q, category, sort, tier })) {
+    if (value) filters.set(key, value);
+  }
+  const firstPage = filters.size ? `/en/mcp?${filters}` : "/en/mcp";
+
+  // Beyond safe integers the row range is no longer exact, so never query it.
+  if (!Number.isSafeInteger(offset + MCP_PAGE_SIZE - 1)) redirect(firstPage);
+
   const [categories, result] = await Promise.all([
     getMcpCategories(),
     getMcpServersWithCount({
@@ -45,13 +54,7 @@ export default async function EnMCPPage({ searchParams }: PageProps) {
     }),
   ]);
 
-  if (page > 1 && !result.servers.length) {
-    const filters = new URLSearchParams();
-    for (const [key, value] of Object.entries({ q, category, sort, tier })) {
-      if (value) filters.set(key, value);
-    }
-    redirect(filters.size ? `/en/mcp?${filters}` : "/en/mcp");
-  }
+  if (page > 1 && !result.servers.length) redirect(firstPage);
 
   return (
     <>

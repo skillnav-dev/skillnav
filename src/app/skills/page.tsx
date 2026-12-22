@@ -62,13 +62,26 @@ export default async function SkillsPage({ searchParams }: PageProps) {
   const isRepoDetail = !!repo;
   const isFlatView = !!tab || !!q || !!category || !!sort;
 
+  // Only the flat grid is paginated; repo views ignore the page param.
+  const isPaged = isFlatView && !isRepoDetail;
+  const offset = isPaged ? (Math.max(1, page) - 1) * PAGE_SIZE : 0;
+
+  const filters = new URLSearchParams();
+  for (const [key, value] of Object.entries({ q, category, tab, sort })) {
+    if (value) filters.set(key, value);
+  }
+  const firstPage = filters.size ? `/skills?${filters}` : "/skills";
+
+  // Beyond safe integers the row range is no longer exact, so never query it.
+  if (!Number.isSafeInteger(offset + PAGE_SIZE - 1)) redirect(firstPage);
+
   // Only fetch categories + count for flat view
   const [categories, countResult] = await Promise.all([
     getSkillCategories(),
     isFlatView || isRepoDetail
       ? getSkillsWithCount({
           limit: PAGE_SIZE,
-          offset: isRepoDetail ? 0 : (Math.max(1, page) - 1) * PAGE_SIZE,
+          offset,
           category: category || undefined,
           search: q || undefined,
           tab: tab || undefined,
@@ -77,13 +90,7 @@ export default async function SkillsPage({ searchParams }: PageProps) {
       : Promise.resolve({ skills: [], total: 0 }),
   ]);
 
-  if (isFlatView && !isRepoDetail && page > 1 && !countResult.skills.length) {
-    const filters = new URLSearchParams();
-    for (const [key, value] of Object.entries({ q, category, tab, sort })) {
-      if (value) filters.set(key, value);
-    }
-    redirect(filters.size ? `/skills?${filters}` : "/skills");
-  }
+  if (isPaged && page > 1 && !countResult.skills.length) redirect(firstPage);
 
   return (
     <>

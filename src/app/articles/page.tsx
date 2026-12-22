@@ -51,13 +51,27 @@ export default async function ArticlesPage({ searchParams }: PageProps) {
   const { q, category, source, sort, page } =
     await articlesParamsCache.parse(searchParams);
 
+  const offset = (Math.max(1, page) - 1) * ARTICLES_PAGE_SIZE;
+
+  const filters = new URLSearchParams();
+  for (const [key, value] of Object.entries({ q, category, source, sort })) {
+    // "latest" is the default sort, so page links omit it too.
+    if (value && !(key === "sort" && value === "latest")) {
+      filters.set(key, value);
+    }
+  }
+  const firstPage = filters.size ? `/articles?${filters}` : "/articles";
+
+  // Beyond safe integers the row range is no longer exact, so never query it.
+  if (!Number.isSafeInteger(offset + ARTICLES_PAGE_SIZE - 1)) redirect(firstPage);
+
   // Parallel fetch: categories + sources + count for toolbar
   const [categories, sources, { articles, total }] = await Promise.all([
     getArticleCategories(),
     getArticleSources(),
     getArticlesWithCount({
       limit: ARTICLES_PAGE_SIZE,
-      offset: (Math.max(1, page) - 1) * ARTICLES_PAGE_SIZE,
+      offset,
       category: category || undefined,
       source: source || undefined,
       search: q || undefined,
@@ -66,16 +80,7 @@ export default async function ArticlesPage({ searchParams }: PageProps) {
     }),
   ]);
 
-  if (page > 1 && !articles.length) {
-    const filters = new URLSearchParams();
-    for (const [key, value] of Object.entries({ q, category, source, sort })) {
-      // "latest" is the default sort, so page links omit it too.
-      if (value && !(key === "sort" && value === "latest")) {
-        filters.set(key, value);
-      }
-    }
-    redirect(filters.size ? `/articles?${filters}` : "/articles");
-  }
+  if (page > 1 && !articles.length) redirect(firstPage);
 
   return (
     <>
