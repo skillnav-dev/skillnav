@@ -34,7 +34,7 @@ import { appendFileSync, readFileSync } from "node:fs";
 import { createAdminClient } from "./lib/supabase-admin.mjs";
 import { createLogger } from "./lib/logger.mjs";
 import { validateEnv } from "./lib/validate-env.mjs";
-import { planRepoRows, publishBatch } from "./lib/whitelist-publish.mjs";
+import { publishRows, selectRows } from "./lib/whitelist-publish.mjs";
 
 const log = createLogger("whitelist");
 
@@ -62,14 +62,8 @@ if (!["skills", "mcp_servers"].includes(table)) {
 }
 
 const PAGE_SIZE = 1000;
-const BATCH_SIZE = 200;
 
 // ── Helpers ───────────────────────────────────────────────────────────
-
-function repoKey(url) {
-  const m = url?.match(/github\.com\/([^/]+)\/([^/#?]+)/i);
-  return m ? `${m[1]}/${m[2].replace(/\.git$/, "")}`.toLowerCase() : null;
-}
 
 async function fetchRows(supabase) {
   const rows = [];
@@ -102,15 +96,8 @@ async function main() {
   log.info(`Mode: ${applyMode ? "APPLY" : "DRY RUN"} | ${table} | ${whitelist.size} repos from ${listFile}`);
 
   const rows = await fetchRows(supabase);
-  const byRepo = new Map([...whitelist].map((r) => [r, []]));
-  for (const row of rows) {
-    const key = repoKey(row.github_url);
-    if (key && byRepo.has(key) && !excluded.has(row.slug)) byRepo.get(key).push(row);
-  }
+  const { repos, toPublish, missingZh, held } = selectRows(table, rows, { whitelist, excluded, allowMissingZh });
 
-  const toPublish = [];
-  const missingZh = [];
-  const held = [];
   const lines = [
     `## Whitelist publish — ${table} (${applyMode ? "apply" : "dry-run"})`,
     "",
@@ -118,20 +105,16 @@ async function main() {
     "|------|------|-------------------|------------|",
   ];
 
-  for (const [repo, repoRows] of byRepo) {
-    const plan = planRepoRows(table, repoRows, { allowMissingZh });
-    toPublish.push(...plan.toPublish);
-    missingZh.push(...plan.missingZh);
-    held.push(...plan.held);
+  for (const { repo, rows: repoRows, missingZh: repoMissing } of repos) {
     const published = repoRows.filter((r) => r.status === "published").length;
-    lines.push(`| ${repo} | ${repoRows.length} | ${published} | ${plan.missingZh.length} |`);
+    lines.push(`| ${repo} | ${repoRows.length} | ${published} | ${repoMissing.length} |`);
     // Repos with several rows are often the same server listed by several registries
     if (repoRows.length > 1) {
       for (const r of repoRows) lines.push(`|   ↳ ${r.slug} (${r.status}) | | | |`);
     }
   }
 
-  const notFound = [...byRepo].filter(([, r]) => r.length === 0).map(([repo]) => repo);
+  const notFound = repos.filter((r) => r.rows.length === 0).map((r) => r.repo);
   const summary = [
     "",
     `To publish: **${toPublish.length}** rows`,
@@ -146,25 +129,17 @@ async function main() {
   console.log(md);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + "\n");
 
+  // Writes nothing unless apply is true
+  const { published, errors, changed } = await publishRows(supabase, table, toPublish, {
+    apply: applyMode,
+    onBatchError: (n, error) => log.error(`Batch ${n}: ${error.message}`),
+  });
   if (dryRun) {
     log.info("[DRY RUN] No DB changes made");
     log.done();
     return;
   }
 
-  let errors = 0;
-  let published = 0;
-  const slugs = toPublish.map((r) => r.slug);
-  for (let i = 0; i < slugs.length; i += BATCH_SIZE) {
-    const batch = slugs.slice(i, i + BATCH_SIZE);
-    const result = await publishBatch(supabase, table, batch);
-    published += result.published;
-    if (result.error) {
-      log.error(`Batch ${i / BATCH_SIZE + 1}: ${result.error.message}`);
-      errors += batch.length;
-    }
-  }
-  const changed = slugs.length - published - errors;
   if (changed > 0) log.info(`Skipped ${changed} rows that were no longer draft at write time`);
   log.success(`Published ${published}, errors ${errors}`);
   log.done();
