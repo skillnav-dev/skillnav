@@ -79,7 +79,7 @@ export default async function SkillsPage({ searchParams }: PageProps) {
   // Beyond safe integers the row range is no longer exact, so never query it.
   if (!Number.isSafeInteger(offset + PAGE_SIZE - 1)) redirect(firstPage);
 
-  // Repo detail loads its matching rows once, for both the count and the cards.
+  // Repo detail loads only its own rows, once for both the count and the cards.
   // Its list has never applied tab or sort, so its query leaves them out.
   const [categories, countResult] = await Promise.all([
     getSkillCategories(),
@@ -87,6 +87,7 @@ export default async function SkillsPage({ searchParams }: PageProps) {
       ? getSkillsWithCount({
           limit: isRepoDetail ? 500 : PAGE_SIZE,
           offset,
+          repo: repo || undefined,
           category: category || undefined,
           search: q || undefined,
           tab: (!isRepoDetail && tab) || undefined,
@@ -130,7 +131,10 @@ export default async function SkillsPage({ searchParams }: PageProps) {
           fallback={<SkillsSkeleton />}
         >
           {isRepoDetail ? (
-            <SkillsRepoDetail group={repoGroup} />
+            <SkillsRepoDetail
+              group={repoGroup}
+              truncated={countResult.skills.length < countResult.total}
+            />
           ) : isFlatView ? (
             <SkillsGrid
               result={countResult}

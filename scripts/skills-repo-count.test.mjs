@@ -96,12 +96,17 @@ function queryRows() {
   const query = {
     select: () => query,
     order: (field, { ascending }) => {
-      assert.equal(ascending, false);
-      rows.sort((a, b) => (a[field] < b[field] ? 1 : -1));
+      // Only the tiebreaker of a repo query ascends; no stars tie in these rows.
+      assert.equal(ascending, field === "id");
+      if (!ascending) rows.sort((a, b) => (a[field] < b[field] ? 1 : -1));
       return query;
     },
     eq: (field, value) => keep((row) => row[field] === value),
     in: (field, values) => keep((row) => values.includes(row[field])),
+    filter: (field, operator, pattern) => {
+      assert.equal(operator, "match");
+      return keep((row) => new RegExp(pattern).test(row[field]));
+    },
     or: (filter) => {
       const [, keyword] = filter.match(/^name\.ilike\.%(.*)%,name_zh\.ilike\.%\1%$/);
       return keep((row) => row.name.includes(keyword));
@@ -168,14 +173,14 @@ async function visit(params) {
 }
 
 /** The repo detail must show exactly `cards`, and count exactly those. */
-async function assertDetail(params, cards) {
+async function assertDetail(params, cards, queries = 1) {
   const message = JSON.stringify(params);
   const page = await visit(params);
   assert.equal(page.view, "SkillsRepoDetail", message);
   assert.deepEqual(page.cards, cards, message);
   const prefix = params.q || params.category || params.tab ? "找到" : "共";
   assert.equal(page.count, `${prefix} ${cards.length} 个 Skills`, message);
-  assert.equal(page.queries, 1, `one skills list query only: ${message}`);
+  assert.equal(page.queries, queries, `skills list queries: ${message}`);
   return page;
 }
 
@@ -217,7 +222,9 @@ test("repo detail: no matching row counts 0 and shows the empty state", async ()
     { repo: "x/b" },
     { repo: "b" },
   ]) {
-    const { body } = await assertDetail(params, []);
+    // A name without an owner is not a repo, so there is nothing to query.
+    const queries = params.repo.includes("/") ? 1 : 0;
+    const { body } = await assertDetail(params, [], queries);
     assert.match(body, /未找到该仓库/, JSON.stringify(params));
   }
 });

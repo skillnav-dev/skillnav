@@ -154,21 +154,49 @@ export async function getSkillsCount(): Promise<number> {
   return count ?? 0;
 }
 
+/** Most rows one repo view reads, to stay within the Worker's limits. */
+const REPO_MAX_ROWS = 1000;
+
+/** Characters GitHub allows; of these only "." is special in a regex. */
+const REPO_PATTERN = /^[\w.-]+\/[\w.-]+$/;
+
+/**
+ * Regex for the GitHub URLs of exactly this repo, valid in both Postgres and JS.
+ * Not LIKE: there "_" matches any character, and a leading "%" also matches
+ * another repo's URL that contains this one in its path.
+ */
+function repoUrlPattern(repo: string): string {
+  return `^(https?://)?(www\\.)?github\\.com/${repo.replaceAll(".", "\\.")}(/|$)`;
+}
+
 /**
  * Get skills with total count (for paginated listing).
+ *
+ * With `repo` ("owner/name"), `offset` is ignored: that repo's rows are read
+ * from the start in batches of `limit`, up to REPO_MAX_ROWS, and
+ * `skills.length < total` means the rest was left out. The query matches the
+ * repo exactly, so similar repos take up neither the batches nor the total.
  */
 export async function getSkillsWithCount(options?: {
   limit?: number;
   offset?: number;
+  repo?: string;
   category?: string;
   source?: string;
   search?: string;
   tab?: string;
   sort?: string;
 }): Promise<{ skills: Skill[]; total: number }> {
+  const repo = options?.repo;
+  if (repo && !REPO_PATTERN.test(repo)) return { skills: [], total: 0 };
+
   if (!isSupabaseConfigured()) {
     const { mockSkills } = await import("@/data/mock-skills");
     let results = [...mockSkills];
+    if (repo) {
+      const repoUrl = new RegExp(repoUrlPattern(repo));
+      results = results.filter((s) => repoUrl.test(s.githubUrl ?? ""));
+    }
     if (options?.category) {
       results = results.filter((s) => s.category === options.category);
     }
@@ -194,29 +222,57 @@ export async function getSkillsWithCount(options?: {
   const supabase = await createServerClient();
 
   const sortField = options?.sort === "latest" ? "created_at" : "stars";
-  let query = supabase
-    .from("skills")
-    .select("*", { count: "exact" })
-    .order(sortField, { ascending: false });
+  const buildQuery = (start: number, limit?: number) => {
+    let query = supabase
+      .from("skills")
+      .select("*", { count: "exact" })
+      .order(sortField, { ascending: false });
 
-  query = onlyPublished(query);
+    query = onlyPublished(query);
 
-  if (options?.category) query = query.eq("category", options.category);
-  if (options?.source) query = query.eq("source", options.source);
-  if (options?.tab === "featured") {
-    query = query.eq("is_featured", true).in("quality_tier", ["A", "B"]);
-  }
-  if (options?.search) {
-    query = query.or(
-      `name.ilike.%${options.search}%,name_zh.ilike.%${options.search}%`,
-    );
-  }
-  if (options?.limit) {
-    const start = options.offset ?? 0;
-    query = query.range(start, start + options.limit - 1);
+    if (repo) {
+      // Stars tie within a repo; a unique column keeps batches from overlapping.
+      query = query
+        .order("id", { ascending: true })
+        .filter("github_url", "match", repoUrlPattern(repo));
+    }
+    if (options?.category) query = query.eq("category", options.category);
+    if (options?.source) query = query.eq("source", options.source);
+    if (options?.tab === "featured") {
+      query = query.eq("is_featured", true).in("quality_tier", ["A", "B"]);
+    }
+    if (options?.search) {
+      query = query.or(
+        `name.ilike.%${options.search}%,name_zh.ilike.%${options.search}%`,
+      );
+    }
+    if (limit) query = query.range(start, start + limit - 1);
+    return query;
+  };
+
+  if (repo) {
+    const batchSize = options?.limit ?? 500;
+    const skills: Skill[] = [];
+    let total = 0;
+    while (skills.length < REPO_MAX_ROWS) {
+      const size = Math.min(batchSize, REPO_MAX_ROWS - skills.length);
+      const { data, count, error } = await buildQuery(skills.length, size);
+      // Rows were removed between two batches: everything left has been read.
+      if (error?.code === "PGRST103" && skills.length > 0) {
+        return { skills, total: skills.length };
+      }
+      if (error) throw error;
+      skills.push(...(data ?? []).map(mapSkillRow));
+      total = count ?? skills.length;
+      if (!data?.length || skills.length >= total) break;
+    }
+    return { skills, total };
   }
 
-  const { data, count, error } = await query;
+  const { data, count, error } = await buildQuery(
+    options?.offset ?? 0,
+    options?.limit,
+  );
   // PostgREST returns 416 when a formerly valid page is past the last row.
   if (error?.code === "PGRST103" && (options?.offset ?? 0) > 0 && options?.limit) {
     return { skills: [], total: 0 };

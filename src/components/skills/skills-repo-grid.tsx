@@ -178,9 +178,14 @@ export async function SkillsRepoIndex() {
 interface SkillsRepoDetailProps {
   /** The repo with its matching skills; undefined when nothing matches */
   group: RepoGroup | undefined;
+  /** Whether more skills match than one page reads */
+  truncated: boolean;
 }
 
-export function SkillsRepoDetail({ group: current }: SkillsRepoDetailProps) {
+export function SkillsRepoDetail({
+  group: current,
+  truncated,
+}: SkillsRepoDetailProps) {
   if (!current) {
     return (
       <div className="flex flex-col items-center py-12 text-center">
@@ -257,6 +262,11 @@ export function SkillsRepoDetail({ group: current }: SkillsRepoDetailProps) {
           <SkillCard key={skill.id} skill={skill} />
         ))}
       </div>
+      {truncated && (
+        <p className="mt-6 text-center text-sm text-muted-foreground">
+          匹配的 Skills 较多，仅显示前 {current.skills.length} 个，可用搜索或分类缩小范围。
+        </p>
+      )}
     </div>
   );
 }

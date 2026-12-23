@@ -92,12 +92,17 @@ function queryRows() {
   const query = {
     select: () => query,
     order: (field, { ascending }) => {
-      assert.equal(ascending, false);
-      rows.sort((a, b) => (a[field] < b[field] ? 1 : -1));
+      // Only the tiebreaker of a repo query ascends; no stars tie in these rows.
+      assert.equal(ascending, field === "id");
+      if (!ascending) rows.sort((a, b) => (a[field] < b[field] ? 1 : -1));
       return query;
     },
     eq: (field, value) => keep((row) => row[field] === value),
     in: (field, values) => keep((row) => values.includes(row[field])),
+    filter: (field, operator, pattern) => {
+      assert.equal(operator, "match");
+      return keep((row) => new RegExp(pattern).test(row[field]));
+    },
     or: (filter) => {
       const [, keyword] = filter.match(/^name\.ilike\.%(.*)%,name_zh\.ilike\.%\1%$/);
       return keep((row) => row.name.includes(keyword));
