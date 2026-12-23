@@ -96,7 +96,7 @@ function queryRows() {
   const query = {
     select: () => query,
     order: (field, { ascending }) => {
-      // Only the tiebreaker of a repo query ascends; no stars tie in these rows.
+      // Only the id tiebreaker ascends; no stars tie in these rows.
       assert.equal(ascending, field === "id");
       if (!ascending) rows.sort((a, b) => (a[field] < b[field] ? 1 : -1));
       return query;

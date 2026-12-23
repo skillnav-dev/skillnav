@@ -228,12 +228,12 @@ export async function getSkillsWithCount(options?: {
     let query = supabase
       .from("skills")
       .select("*", { count: "exact" })
-      .order(sortField, { ascending: false });
+      .order(sortField, { ascending: false })
+      // Stars and dates tie; a unique column keeps pages and batches from overlapping.
+      .order("id", { ascending: true });
 
     query = onlyPublished(query);
 
-    // Stars tie within a repo; a unique column keeps batches from overlapping.
-    if (readAll) query = query.order("id", { ascending: true });
     if (repo) query = query.filter("github_url", "match", repoUrlPattern(repo));
     if (options?.category) query = query.eq("category", options.category);
     if (options?.source) query = query.eq("source", options.source);
