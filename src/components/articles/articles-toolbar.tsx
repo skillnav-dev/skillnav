@@ -107,6 +107,7 @@ export function ArticlesToolbar({
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             type="search"
+            aria-label="搜索文章"
             placeholder="搜索文章..."
             value={q}
             onChange={(e) => handleSearch(e.target.value)}
@@ -114,6 +115,7 @@ export function ArticlesToolbar({
           />
           {q && (
             <button
+              aria-label="清空搜索"
               onClick={handleClear}
               className="absolute right-1 top-1/2 -translate-y-1/2 p-2 text-muted-foreground hover:text-foreground"
             >
@@ -124,7 +126,10 @@ export function ArticlesToolbar({
         <div className="flex w-full gap-2 sm:w-auto">
           {sources.length > 0 && (
             <Select value={source || "all"} onValueChange={handleSource}>
-              <SelectTrigger className="h-10 w-full sm:w-[140px]">
+              <SelectTrigger
+                aria-label="文章来源"
+                className="h-10 w-full sm:w-[140px]"
+              >
                 <SelectValue placeholder="全部来源" />
               </SelectTrigger>
               <SelectContent>
@@ -138,7 +143,10 @@ export function ArticlesToolbar({
             </Select>
           )}
           <Select value={sort || "latest"} onValueChange={handleSort}>
-            <SelectTrigger className="h-10 w-full sm:w-[120px]">
+            <SelectTrigger
+              aria-label="排序方式"
+              className="h-10 w-full sm:w-[120px]"
+            >
               <ArrowUpDown className="mr-1 size-3.5" />
               <SelectValue />
             </SelectTrigger>
@@ -154,6 +162,7 @@ export function ArticlesToolbar({
       <ScrollFade>
         <Button
           variant={!category ? "default" : "outline"}
+          aria-pressed={!category}
           size="sm"
           onClick={() => handleCategory("")}
           className="shrink-0"
@@ -164,6 +173,7 @@ export function ArticlesToolbar({
           <Button
             key={cat}
             variant={cat === category ? "default" : "outline"}
+            aria-pressed={cat === category}
             size="sm"
             onClick={() => handleCategory(cat)}
             className="shrink-0"

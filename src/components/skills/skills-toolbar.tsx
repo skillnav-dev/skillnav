@@ -116,6 +116,7 @@ export function SkillsToolbar({
             <Button
               key={opt.value}
               variant={(tab || "") === opt.value ? "default" : "ghost"}
+              aria-pressed={(tab || "") === opt.value}
               size="sm"
               onClick={() => handleTab(opt.value)}
               className="rounded-sm"
@@ -137,6 +138,7 @@ export function SkillsToolbar({
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             type="search"
+            aria-label="搜索 Skills"
             placeholder="搜索 Skills..."
             value={q}
             onChange={(e) => handleSearch(e.target.value)}
@@ -144,6 +146,7 @@ export function SkillsToolbar({
           />
           {q && (
             <button
+              aria-label="清空搜索"
               onClick={handleClear}
               className="absolute right-1 top-1/2 -translate-y-1/2 p-2 text-muted-foreground hover:text-foreground"
             >
@@ -156,7 +159,10 @@ export function SkillsToolbar({
             value={sort === "latest" ? "latest" : "stars"}
             onValueChange={handleSort}
           >
-            <SelectTrigger className="h-10 w-full sm:w-[120px]">
+            <SelectTrigger
+              aria-label="排序方式"
+              className="h-10 w-full sm:w-[120px]"
+            >
               <ArrowUpDown className="mr-1 size-3.5" />
               <SelectValue />
             </SelectTrigger>
@@ -172,6 +178,7 @@ export function SkillsToolbar({
       <ScrollFade className={isRepoView ? "hidden" : undefined}>
         <Button
           variant={!category ? "default" : "outline"}
+          aria-pressed={!category}
           size="sm"
           onClick={() => handleCategory("")}
           className="shrink-0"
@@ -182,6 +189,7 @@ export function SkillsToolbar({
           <Button
             key={cat}
             variant={cat === category ? "default" : "outline"}
+            aria-pressed={cat === category}
             size="sm"
             onClick={() => handleCategory(cat)}
             className="shrink-0"
