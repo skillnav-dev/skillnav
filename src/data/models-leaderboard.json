@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T07:35:09.057Z",
+  "updatedAt": "2026-12-23T07:34:14.080Z",
   "methodVersion": "2026.12-v1",
   "domains": [
     {
@@ -52,7 +52,7 @@
       "domain": "coding",
       "org": "Artificial Analysis",
       "url": "https://artificialanalysis.ai/evaluations/scicode",
-      "models": 57
+      "models": 56
     },
     {
       "id": "frontiercode",
@@ -68,7 +68,7 @@
       "domain": "coding",
       "org": "Epoch AI",
       "url": "https://epoch.ai/benchmarks",
-      "models": 43
+      "models": 47
     },
     {
       "id": "weirdml-v3",
@@ -100,7 +100,7 @@
       "domain": "science",
       "org": "Epoch AI",
       "url": "https://epoch.ai/benchmarks",
-      "models": 65
+      "models": 66
     },
     {
       "id": "frontiermath-4",
@@ -108,7 +108,7 @@
       "domain": "science",
       "org": "Epoch AI",
       "url": "https://epoch.ai/benchmarks",
-      "models": 63
+      "models": 64
     },
     {
       "id": "critpt",
@@ -116,7 +116,7 @@
       "domain": "science",
       "org": "Artificial Analysis",
       "url": "https://epoch.ai/benchmarks",
-      "models": 59
+      "models": 58
     },
     {
       "id": "chess-puzzles",
@@ -140,7 +140,7 @@
       "domain": "science",
       "org": "Vals AI",
       "url": "https://www.vals.ai/benchmarks/proof_bench",
-      "models": 55
+      "models": 54
     },
     {
       "id": "arc-agi-2",
@@ -156,7 +156,7 @@
       "domain": "office",
       "org": "Mercor",
       "url": "https://epoch.ai/benchmarks",
-      "models": 61
+      "models": 59
     },
     {
       "id": "vending-bench-2",
@@ -164,7 +164,7 @@
       "domain": "office",
       "org": "Andon Labs",
       "url": "https://epoch.ai/benchmarks",
-      "models": 50
+      "models": 49
     },
     {
       "id": "gdp-pdf",
@@ -196,7 +196,7 @@
       "domain": "knowledge",
       "org": "Epoch AI",
       "url": "https://epoch.ai/benchmarks",
-      "models": 69
+      "models": 70
     },
     {
       "id": "arena-text",
@@ -212,7 +212,7 @@
       "domain": "preference",
       "org": "LMArena",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "models": 61
+      "models": 60
     }
   ],
   "models": [
@@ -223,26 +223,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-12-11",
-      "score": 92.4,
+      "score": 90.9,
       "domains": {
         "coding": {
-          "score": 98.8,
+          "score": 97.2,
           "evals": 1
         },
         "science": {
-          "score": 91.1,
+          "score": 89,
           "evals": 5
         },
         "office": {
-          "score": 85.4,
+          "score": 84.2,
           "evals": 2
         },
         "knowledge": {
-          "score": 83.9,
+          "score": 83,
           "evals": 2
         },
         "preference": {
-          "score": 96,
+          "score": 94.7,
           "evals": 2
         }
       },
@@ -290,11 +290,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1545.2478
+          "raw": 1547.4565
         },
         {
           "id": "arena-webdev",
-          "raw": 1942.3627
+          "raw": 1939.4544
         }
       ],
       "price": {
@@ -308,32 +308,98 @@
       "valueIndex": null
     },
     {
+      "key": "gptada",
+      "name": "GPT-Ada",
+      "organization": "OpenAI",
+      "isChinese": false,
+      "isOpen": false,
+      "releaseDate": "2026-12-21",
+      "score": 84.4,
+      "domains": {
+        "coding": {
+          "score": 81.8,
+          "evals": 1
+        },
+        "science": {
+          "score": 93.2,
+          "evals": 4
+        },
+        "office": {
+          "score": 83.7,
+          "evals": 0
+        },
+        "knowledge": {
+          "score": 80.9,
+          "evals": 2
+        },
+        "preference": {
+          "score": 83.7,
+          "evals": 0
+        }
+      },
+      "coverage": 7,
+      "evals": [
+        {
+          "id": "mirrorcode",
+          "raw": 0.9111
+        },
+        {
+          "id": "frontiermath-1-3",
+          "raw": 0.9439
+        },
+        {
+          "id": "frontiermath-4",
+          "raw": 1
+        },
+        {
+          "id": "chess-puzzles",
+          "raw": 0.92
+        },
+        {
+          "id": "mystery-game",
+          "raw": 1
+        },
+        {
+          "id": "simpleqa-verified",
+          "raw": 0.789
+        },
+        {
+          "id": "gpqa-diamond",
+          "raw": 0.964
+        }
+      ],
+      "price": null,
+      "rank": null,
+      "unrankedReason": "编程评测不足 2 项；专业办公评测不足 1 项；评测机构少于 2 家；没有公开 API 价格或开放权重",
+      "valueIndex": null
+    },
+    {
       "key": "claudefable52",
       "name": "Claude Fable 5.2",
       "organization": "Anthropic",
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-11-09",
-      "score": 82.4,
+      "score": 81.4,
       "domains": {
         "coding": {
-          "score": 84.6,
+          "score": 83.9,
           "evals": 4
         },
         "science": {
-          "score": 84.5,
+          "score": 83,
           "evals": 6
         },
         "office": {
-          "score": 77.1,
+          "score": 76.2,
           "evals": 4
         },
         "knowledge": {
-          "score": 84.4,
+          "score": 83.4,
           "evals": 2
         },
         "preference": {
-          "score": 77,
+          "score": 75.9,
           "evals": 2
         }
       },
@@ -405,11 +471,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1480.9472
+          "raw": 1480.2178
         },
         {
           "id": "arena-webdev",
-          "raw": 1817.6566
+          "raw": 1817.2189
         }
       ],
       "price": {
@@ -420,7 +486,7 @@
       },
       "rank": 1,
       "unrankedReason": null,
-      "valueIndex": 0.8
+      "valueIndex": 1.3
     },
     {
       "key": "gemini4carbon",
@@ -429,26 +495,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-11-10",
-      "score": 77.5,
+      "score": 76.6,
       "domains": {
         "coding": {
-          "score": 76.2,
+          "score": 75.2,
           "evals": 3
         },
         "science": {
-          "score": 76.2,
+          "score": 75,
           "evals": 6
         },
         "office": {
-          "score": 77.5,
+          "score": 76.5,
           "evals": 4
         },
         "knowledge": {
-          "score": 79.2,
+          "score": 78.4,
           "evals": 2
         },
         "preference": {
-          "score": 82.8,
+          "score": 81.8,
           "evals": 2
         }
       },
@@ -516,11 +582,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1537.3506
+          "raw": 1538.6931
         },
         {
           "id": "arena-webdev",
-          "raw": 1757.1013
+          "raw": 1759.1992
         }
       ],
       "price": {
@@ -531,7 +597,7 @@
       },
       "rank": 2,
       "unrankedReason": null,
-      "valueIndex": 1.5
+      "valueIndex": 2.4
     },
     {
       "key": "gpt62astra",
@@ -540,26 +606,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-11-17",
-      "score": 77.5,
+      "score": 76.5,
       "domains": {
         "coding": {
-          "score": 79.4,
+          "score": 78.5,
           "evals": 2
         },
         "science": {
-          "score": 85.1,
+          "score": 83.3,
           "evals": 5
         },
         "office": {
-          "score": 72.7,
+          "score": 71.8,
           "evals": 2
         },
         "knowledge": {
-          "score": 80.3,
+          "score": 79.5,
           "evals": 2
         },
         "preference": {
-          "score": 61.3,
+          "score": 60.4,
           "evals": 2
         }
       },
@@ -611,11 +677,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1405.9635
+          "raw": 1404.0325
         },
         {
           "id": "arena-webdev",
-          "raw": 1776.8928
+          "raw": 1780.1984
         }
       ],
       "price": {
@@ -626,7 +692,7 @@
       },
       "rank": 3,
       "unrankedReason": null,
-      "valueIndex": 0.8
+      "valueIndex": 1.2
     },
     {
       "key": "gemini4neon",
@@ -635,26 +701,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-11-18",
-      "score": 77.1,
+      "score": 76.1,
       "domains": {
         "coding": {
-          "score": 74.7,
+          "score": 73.8,
           "evals": 3
         },
         "science": {
-          "score": 81,
+          "score": 79.5,
           "evals": 5
         },
         "office": {
-          "score": 76.2,
+          "score": 75.2,
           "evals": 4
         },
         "knowledge": {
-          "score": 77.5,
+          "score": 76.8,
           "evals": 2
         },
         "preference": {
-          "score": 80.3,
+          "score": 79.3,
           "evals": 2
         }
       },
@@ -718,11 +784,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1523.5121
+          "raw": 1524.1265
         },
         {
           "id": "arena-webdev",
-          "raw": 1759.1248
+          "raw": 1761.2524
         }
       ],
       "price": {
@@ -733,7 +799,7 @@
       },
       "rank": 4,
       "unrankedReason": null,
-      "valueIndex": 2.1
+      "valueIndex": 3.1
     },
     {
       "key": "gpt62sol",
@@ -742,26 +808,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-11-17",
-      "score": 75.2,
+      "score": 74.2,
       "domains": {
         "coding": {
-          "score": 79.1,
+          "score": 78.2,
           "evals": 2
         },
         "science": {
-          "score": 80,
+          "score": 78.3,
           "evals": 5
         },
         "office": {
-          "score": 70,
+          "score": 69.2,
           "evals": 2
         },
         "knowledge": {
-          "score": 75.3,
+          "score": 74.6,
           "evals": 2
         },
         "preference": {
-          "score": 60.9,
+          "score": 60.5,
           "evals": 2
         }
       },
@@ -813,11 +879,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1413.0098
+          "raw": 1414.3064
         },
         {
           "id": "arena-webdev",
-          "raw": 1754.8362
+          "raw": 1755.7421
         }
       ],
       "price": {
@@ -828,7 +894,7 @@
       },
       "rank": 5,
       "unrankedReason": null,
-      "valueIndex": 3
+      "valueIndex": 4.6
     },
     {
       "key": "claudeopus55",
@@ -837,26 +903,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-09-22",
-      "score": 73.4,
+      "score": 72.6,
       "domains": {
         "coding": {
-          "score": 75,
+          "score": 74.3,
           "evals": 5
         },
         "science": {
-          "score": 76.1,
+          "score": 74.9,
           "evals": 6
         },
         "office": {
-          "score": 70.1,
+          "score": 69.3,
           "evals": 4
         },
         "knowledge": {
-          "score": 66.1,
+          "score": 65.5,
           "evals": 2
         },
         "preference": {
-          "score": 79.1,
+          "score": 78,
           "evals": 2
         }
       },
@@ -932,11 +998,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1510.7505
+          "raw": 1510.4752
         },
         {
           "id": "arena-webdev",
-          "raw": 1818.6814
+          "raw": 1819.8378
         }
       ],
       "price": {
@@ -947,7 +1013,78 @@
       },
       "rank": 6,
       "unrankedReason": null,
-      "valueIndex": 1.5
+      "valueIndex": 2.2
+    },
+    {
+      "key": "geminihelium",
+      "name": "Gemini Helium",
+      "organization": "Google DeepMind",
+      "isChinese": false,
+      "isOpen": false,
+      "releaseDate": "2026-12-18",
+      "score": 72.2,
+      "domains": {
+        "coding": {
+          "score": 72.1,
+          "evals": 0
+        },
+        "science": {
+          "score": 73.2,
+          "evals": 3
+        },
+        "office": {
+          "score": 72.1,
+          "evals": 0
+        },
+        "knowledge": {
+          "score": 69.5,
+          "evals": 2
+        },
+        "preference": {
+          "score": 74.6,
+          "evals": 2
+        }
+      },
+      "coverage": 7,
+      "evals": [
+        {
+          "id": "frontiermath-1-3",
+          "raw": 0.8877
+        },
+        {
+          "id": "frontiermath-4",
+          "raw": 0.878
+        },
+        {
+          "id": "chess-puzzles",
+          "raw": 0.76
+        },
+        {
+          "id": "simpleqa-verified",
+          "raw": 0.727
+        },
+        {
+          "id": "gpqa-diamond",
+          "raw": 0.9362
+        },
+        {
+          "id": "arena-text",
+          "raw": 1503.9145
+        },
+        {
+          "id": "arena-webdev",
+          "raw": 1756.1901
+        }
+      ],
+      "price": {
+        "openrouterId": "google/gemini-helium",
+        "prompt": 1.5,
+        "completion": 7.5,
+        "cacheRead": 0.075
+      },
+      "rank": null,
+      "unrankedReason": "编程评测不足 2 项；专业办公评测不足 1 项",
+      "valueIndex": null
     },
     {
       "key": "gpt6astra",
@@ -956,26 +1093,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-09-03",
-      "score": 73,
+      "score": 72.1,
       "domains": {
         "coding": {
-          "score": 72.8,
+          "score": 72,
           "evals": 6
         },
         "science": {
-          "score": 78.8,
+          "score": 77.5,
           "evals": 7
         },
         "office": {
-          "score": 69.8,
+          "score": 69,
           "evals": 4
         },
         "knowledge": {
-          "score": 74.9,
+          "score": 74.3,
           "evals": 2
         },
         "preference": {
-          "score": 65.7,
+          "score": 64.9,
           "evals": 2
         }
       },
@@ -1059,11 +1196,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1443.5833
+          "raw": 1443.4865
         },
         {
           "id": "arena-webdev",
-          "raw": 1766.1277
+          "raw": 1766.3971
         }
       ],
       "price": {
@@ -1074,7 +1211,7 @@
       },
       "rank": 7,
       "unrankedReason": null,
-      "valueIndex": 0.6
+      "valueIndex": 0.9
     },
     {
       "key": "gemini4argon",
@@ -1083,26 +1220,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-10-13",
-      "score": 72,
+      "score": 71.2,
       "domains": {
         "coding": {
-          "score": 68.9,
+          "score": 68.1,
           "evals": 6
         },
         "science": {
-          "score": 70.4,
+          "score": 69.4,
           "evals": 7
         },
         "office": {
-          "score": 73.9,
+          "score": 73.1,
           "evals": 4
         },
         "knowledge": {
-          "score": 76.5,
+          "score": 75.8,
           "evals": 2
         },
         "preference": {
-          "score": 77.3,
+          "score": 76.3,
           "evals": 2
         }
       },
@@ -1186,11 +1323,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1530.9041
+          "raw": 1531.2356
         },
         {
           "id": "arena-webdev",
-          "raw": 1683.812
+          "raw": 1684.2326
         }
       ],
       "price": {
@@ -1201,7 +1338,7 @@
       },
       "rank": 8,
       "unrankedReason": null,
-      "valueIndex": 1.4
+      "valueIndex": 2.2
     },
     {
       "key": "claudefable51",
@@ -1210,26 +1347,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-09-01",
-      "score": 71.8,
+      "score": 71,
       "domains": {
         "coding": {
-          "score": 72.7,
+          "score": 72.1,
           "evals": 5
         },
         "science": {
-          "score": 70.9,
+          "score": 70,
           "evals": 6
         },
         "office": {
-          "score": 67.9,
+          "score": 67.2,
           "evals": 4
         },
         "knowledge": {
-          "score": 72.4,
+          "score": 71.7,
           "evals": 1
         },
         "preference": {
-          "score": 75.9,
+          "score": 74.9,
           "evals": 2
         }
       },
@@ -1301,11 +1438,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1510.6729
+          "raw": 1511.0999
         },
         {
           "id": "arena-webdev",
-          "raw": 1743.1814
+          "raw": 1743.6527
         }
       ],
       "price": {
@@ -1316,110 +1453,7 @@
       },
       "rank": 9,
       "unrankedReason": null,
-      "valueIndex": 0.6
-    },
-    {
-      "key": "gemini4hydrogen",
-      "name": "Gemini 4 Hydrogen",
-      "organization": "Google DeepMind",
-      "isChinese": false,
-      "isOpen": false,
-      "releaseDate": "2026-11-12",
-      "score": 71.1,
-      "domains": {
-        "coding": {
-          "score": 68.4,
-          "evals": 2
-        },
-        "science": {
-          "score": 70.8,
-          "evals": 5
-        },
-        "office": {
-          "score": 72.6,
-          "evals": 4
-        },
-        "knowledge": {
-          "score": 75.6,
-          "evals": 2
-        },
-        "preference": {
-          "score": 73.2,
-          "evals": 2
-        }
-      },
-      "coverage": 15,
-      "evals": [
-        {
-          "id": "frontierswe",
-          "raw": 0.5311
-        },
-        {
-          "id": "ale-bench",
-          "raw": 1825.67
-        },
-        {
-          "id": "frontiermath-1-3",
-          "raw": 0.8807
-        },
-        {
-          "id": "frontiermath-4",
-          "raw": 0.878
-        },
-        {
-          "id": "chess-puzzles",
-          "raw": 0.6
-        },
-        {
-          "id": "mystery-game",
-          "raw": 0.65
-        },
-        {
-          "id": "arc-agi-2",
-          "raw": 0.925
-        },
-        {
-          "id": "apex-agents",
-          "raw": 0.78
-        },
-        {
-          "id": "vending-bench-2",
-          "raw": 14549.49
-        },
-        {
-          "id": "gdp-pdf",
-          "raw": 0.542
-        },
-        {
-          "id": "rli",
-          "raw": 0.15
-        },
-        {
-          "id": "simpleqa-verified",
-          "raw": 0.709
-        },
-        {
-          "id": "gpqa-diamond",
-          "raw": 0.9678
-        },
-        {
-          "id": "arena-text",
-          "raw": 1505.9909
-        },
-        {
-          "id": "arena-webdev",
-          "raw": 1698.4726
-        }
-      ],
-      "price": {
-        "openrouterId": "google/gemini-4-hydrogen",
-        "prompt": 1.5,
-        "completion": 7.5,
-        "cacheRead": 0.075
-      },
-      "rank": 10,
-      "unrankedReason": null,
-      "valueIndex": 3.8
+      "valueIndex": 0.9
     },
     {
       "key": "gpt61sol",
@@ -1428,26 +1462,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-09-29",
-      "score": 71,
+      "score": 70.1,
       "domains": {
         "coding": {
-          "score": 70.2,
+          "score": 69.4,
           "evals": 5
         },
         "science": {
-          "score": 77.8,
+          "score": 76.6,
           "evals": 7
         },
         "office": {
-          "score": 67.6,
+          "score": 66.8,
           "evals": 3
         },
         "knowledge": {
-          "score": 72.9,
+          "score": 72.2,
           "evals": 2
         },
         "preference": {
-          "score": 64.9,
+          "score": 64.1,
           "evals": 2
         }
       },
@@ -1523,11 +1557,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1445.9898
+          "raw": 1446.0071
         },
         {
           "id": "arena-webdev",
-          "raw": 1750.7361
+          "raw": 1750.0475
         }
       ],
       "price": {
@@ -1536,9 +1570,9 @@
         "completion": 10,
         "cacheRead": 0.1
       },
-      "rank": 11,
+      "rank": 10,
       "unrankedReason": null,
-      "valueIndex": 2.8
+      "valueIndex": 4.3
     },
     {
       "key": "claudesonnet55",
@@ -1547,26 +1581,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-09-28",
-      "score": 70.7,
+      "score": 70,
       "domains": {
         "coding": {
-          "score": 72.8,
+          "score": 72.2,
           "evals": 5
         },
         "science": {
-          "score": 70.9,
+          "score": 69.8,
           "evals": 6
         },
         "office": {
-          "score": 70.5,
+          "score": 69.7,
           "evals": 3
         },
         "knowledge": {
-          "score": 66,
+          "score": 65.6,
           "evals": 2
         },
         "preference": {
-          "score": 69.5,
+          "score": 68.8,
           "evals": 2
         }
       },
@@ -1638,11 +1672,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1469.5855
+          "raw": 1470.061
         },
         {
           "id": "arena-webdev",
-          "raw": 1771.0854
+          "raw": 1771.2961
         }
       ],
       "price": {
@@ -1651,9 +1685,116 @@
         "completion": 10,
         "cacheRead": 0.1
       },
+      "rank": 11,
+      "unrankedReason": null,
+      "valueIndex": 4.3
+    },
+    {
+      "key": "gemini4hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "organization": "Google DeepMind",
+      "isChinese": false,
+      "isOpen": false,
+      "releaseDate": "2026-11-12",
+      "score": 69.6,
+      "domains": {
+        "coding": {
+          "score": 66.1,
+          "evals": 3
+        },
+        "science": {
+          "score": 69.6,
+          "evals": 5
+        },
+        "office": {
+          "score": 71.6,
+          "evals": 4
+        },
+        "knowledge": {
+          "score": 74.7,
+          "evals": 2
+        },
+        "preference": {
+          "score": 72.1,
+          "evals": 2
+        }
+      },
+      "coverage": 16,
+      "evals": [
+        {
+          "id": "mirrorcode",
+          "raw": 0.5889
+        },
+        {
+          "id": "frontierswe",
+          "raw": 0.5311
+        },
+        {
+          "id": "ale-bench",
+          "raw": 1825.67
+        },
+        {
+          "id": "frontiermath-1-3",
+          "raw": 0.8807
+        },
+        {
+          "id": "frontiermath-4",
+          "raw": 0.878
+        },
+        {
+          "id": "chess-puzzles",
+          "raw": 0.6
+        },
+        {
+          "id": "mystery-game",
+          "raw": 0.65
+        },
+        {
+          "id": "arc-agi-2",
+          "raw": 0.925
+        },
+        {
+          "id": "apex-agents",
+          "raw": 0.78
+        },
+        {
+          "id": "vending-bench-2",
+          "raw": 14549.49
+        },
+        {
+          "id": "gdp-pdf",
+          "raw": 0.542
+        },
+        {
+          "id": "rli",
+          "raw": 0.15
+        },
+        {
+          "id": "simpleqa-verified",
+          "raw": 0.709
+        },
+        {
+          "id": "gpqa-diamond",
+          "raw": 0.9678
+        },
+        {
+          "id": "arena-text",
+          "raw": 1506.6021
+        },
+        {
+          "id": "arena-webdev",
+          "raw": 1697.7572
+        }
+      ],
+      "price": {
+        "openrouterId": "google/gemini-4-hydrogen",
+        "prompt": 1.5,
+        "completion": 7.5,
+        "cacheRead": 0.075
+      },
       "rank": 12,
       "unrankedReason": null,
-      "valueIndex": 2.8
+      "valueIndex": 5.7
     },
     {
       "key": "claudeopus5",
@@ -1662,26 +1803,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-07-24",
-      "score": 67.7,
+      "score": 67,
       "domains": {
         "coding": {
-          "score": 68.7,
+          "score": 68,
           "evals": 6
         },
         "science": {
-          "score": 67.8,
+          "score": 66.9,
           "evals": 7
         },
         "office": {
-          "score": 65.5,
+          "score": 64.8,
           "evals": 2
         },
         "knowledge": {
-          "score": 65.2,
+          "score": 64.6,
           "evals": 2
         },
         "preference": {
-          "score": 71.9,
+          "score": 70.9,
           "evals": 2
         }
       },
@@ -1757,11 +1898,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1506.291
+          "raw": 1506.2225
         },
         {
           "id": "arena-webdev",
-          "raw": 1692.0764
+          "raw": 1692.0597
         }
       ],
       "price": {
@@ -1772,7 +1913,7 @@
       },
       "rank": 13,
       "unrankedReason": null,
-      "valueIndex": 1.1
+      "valueIndex": 1.6
     },
     {
       "key": "gpt61terra",
@@ -1781,26 +1922,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-10-26",
-      "score": 67.6,
+      "score": 66.8,
       "domains": {
         "coding": {
-          "score": 69.8,
+          "score": 69.1,
           "evals": 4
         },
         "science": {
-          "score": 71.9,
+          "score": 70.5,
           "evals": 5
         },
         "office": {
-          "score": 65.6,
+          "score": 64.9,
           "evals": 2
         },
         "knowledge": {
-          "score": 65.1,
+          "score": 64.6,
           "evals": 2
         },
         "preference": {
-          "score": 58.1,
+          "score": 57.7,
           "evals": 2
         }
       },
@@ -1860,11 +2001,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1425.2373
+          "raw": 1425.6623
         },
         {
           "id": "arena-webdev",
-          "raw": 1691.6698
+          "raw": 1694.4022
         }
       ],
       "price": {
@@ -1875,7 +2016,7 @@
       },
       "rank": 14,
       "unrankedReason": null,
-      "valueIndex": 5.4
+      "valueIndex": 8.2
     },
     {
       "key": "gpt55pro",
@@ -1884,26 +2025,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-04-23",
-      "score": 65.9,
+      "score": 65.4,
       "domains": {
         "coding": {
-          "score": 65.8,
+          "score": 65.3,
           "evals": 0
         },
         "science": {
-          "score": 67.2,
+          "score": 66.6,
           "evals": 5
         },
         "office": {
-          "score": 65.8,
+          "score": 65.3,
           "evals": 0
         },
         "knowledge": {
-          "score": 64.9,
+          "score": 64.4,
           "evals": 1
         },
         "preference": {
-          "score": 65.8,
+          "score": 65.3,
           "evals": 0
         }
       },
@@ -1951,26 +2092,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-10-12",
-      "score": 65.5,
+      "score": 64.8,
       "domains": {
         "coding": {
-          "score": 63.7,
+          "score": 63.1,
           "evals": 4
         },
         "science": {
-          "score": 63.8,
+          "score": 62.8,
           "evals": 6
         },
         "office": {
-          "score": 68.9,
+          "score": 68.1,
           "evals": 3
         },
         "knowledge": {
-          "score": 65.5,
+          "score": 64.8,
           "evals": 0
         },
         "preference": {
-          "score": 69.2,
+          "score": 68.4,
           "evals": 2
         }
       },
@@ -2030,11 +2171,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1504.8162
+          "raw": 1505.4882
         },
         {
           "id": "arena-webdev",
-          "raw": 1642.535
+          "raw": 1643.0709
         }
       ],
       "price": {
@@ -2054,26 +2195,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-06-09",
-      "score": 65.5,
+      "score": 64.8,
       "domains": {
         "coding": {
-          "score": 67,
+          "score": 66.3,
           "evals": 5
         },
         "science": {
-          "score": 67.3,
+          "score": 66.4,
           "evals": 6
         },
         "office": {
-          "score": 64.5,
+          "score": 63.8,
           "evals": 3
         },
         "knowledge": {
-          "score": 60.1,
+          "score": 59.4,
           "evals": 2
         },
         "preference": {
-          "score": 66.2,
+          "score": 65.4,
           "evals": 2
         }
       },
@@ -2145,11 +2286,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1491.5538
+          "raw": 1491.7702
         },
         {
           "id": "arena-webdev",
-          "raw": 1625.5122
+          "raw": 1625.5849
         }
       ],
       "price": {
@@ -2160,7 +2301,7 @@
       },
       "rank": 15,
       "unrankedReason": null,
-      "valueIndex": 0.5
+      "valueIndex": 0.8
     },
     {
       "key": "gpt56sol",
@@ -2169,26 +2310,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-07-09",
-      "score": 63.7,
+      "score": 63.1,
       "domains": {
         "coding": {
-          "score": 63.6,
+          "score": 62.9,
           "evals": 6
         },
         "science": {
-          "score": 68.4,
+          "score": 67.5,
           "evals": 7
         },
         "office": {
-          "score": 59.9,
+          "score": 59.3,
           "evals": 2
         },
         "knowledge": {
-          "score": 65.8,
+          "score": 65.2,
           "evals": 2
         },
         "preference": {
-          "score": 59.8,
+          "score": 59.1,
           "evals": 1
         }
       },
@@ -2264,18 +2405,18 @@
         },
         {
           "id": "arena-text",
-          "raw": 1457.43
+          "raw": 1457.4363
         }
       ],
       "price": {
         "openrouterId": "openai/gpt-5.6-sol",
-        "prompt": 5,
-        "completion": 30,
-        "cacheRead": 0.5
+        "prompt": 5.5,
+        "completion": 33,
+        "cacheRead": 0.55
       },
       "rank": 16,
       "unrankedReason": null,
-      "valueIndex": 0.9
+      "valueIndex": 1.3
     },
     {
       "key": "gpt6sol",
@@ -2284,26 +2425,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-09-22",
-      "score": 63.7,
+      "score": 63,
       "domains": {
         "coding": {
-          "score": 65.6,
+          "score": 64.9,
           "evals": 5
         },
         "science": {
-          "score": 67.3,
+          "score": 66.5,
           "evals": 7
         },
         "office": {
-          "score": 61.5,
+          "score": 60.9,
           "evals": 2
         },
         "knowledge": {
-          "score": 64.7,
+          "score": 64.2,
           "evals": 2
         },
         "preference": {
-          "score": 51.9,
+          "score": 51.4,
           "evals": 2
         }
       },
@@ -2375,11 +2516,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1399.8243
+          "raw": 1399.6793
         },
         {
           "id": "arena-webdev",
-          "raw": 1673.3766
+          "raw": 1673.0916
         }
       ],
       "price": {
@@ -2390,7 +2531,7 @@
       },
       "rank": 17,
       "unrankedReason": null,
-      "valueIndex": 2.5
+      "valueIndex": 3.9
     },
     {
       "key": "kimik31pro",
@@ -2399,26 +2540,26 @@
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2026-10-23",
-      "score": 63,
+      "score": 62.3,
       "domains": {
         "coding": {
-          "score": 62.6,
+          "score": 61.9,
           "evals": 4
         },
         "science": {
-          "score": 61.6,
+          "score": 60.7,
           "evals": 6
         },
         "office": {
-          "score": 64.1,
+          "score": 63.4,
           "evals": 2
         },
         "knowledge": {
-          "score": 64.8,
+          "score": 64.2,
           "evals": 2
         },
         "preference": {
-          "score": 62.3,
+          "score": 61.6,
           "evals": 2
         }
       },
@@ -2482,22 +2623,22 @@
         },
         {
           "id": "arena-text",
-          "raw": 1460.8045
+          "raw": 1461.153
         },
         {
           "id": "arena-webdev",
-          "raw": 1681.706
+          "raw": 1681.1127
         }
       ],
       "price": {
         "openrouterId": "moonshotai/kimi-k3.1-pro",
-        "prompt": 0.207,
-        "completion": 8.1,
-        "cacheRead": 0.155
+        "prompt": 0.3,
+        "completion": 8,
+        "cacheRead": 0.15
       },
       "rank": 18,
       "unrankedReason": null,
-      "valueIndex": 4.6
+      "valueIndex": 6.9
     },
     {
       "key": "gpt54pro",
@@ -2506,26 +2647,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-03-05",
-      "score": 62.8,
+      "score": 62.3,
       "domains": {
         "coding": {
-          "score": 62.7,
+          "score": 62.2,
           "evals": 0
         },
         "science": {
-          "score": 64,
+          "score": 63.5,
           "evals": 5
         },
         "office": {
-          "score": 62.7,
+          "score": 62.2,
           "evals": 0
         },
         "knowledge": {
-          "score": 61.4,
+          "score": 61.1,
           "evals": 2
         },
         "preference": {
-          "score": 62.7,
+          "score": 62.2,
           "evals": 0
         }
       },
@@ -2577,26 +2718,26 @@
       "isChinese": true,
       "isOpen": false,
       "releaseDate": "2026-11-16",
-      "score": 62.1,
+      "score": 61.4,
       "domains": {
         "coding": {
-          "score": 61.6,
+          "score": 60.9,
           "evals": 2
         },
         "science": {
-          "score": 57.3,
+          "score": 56.5,
           "evals": 4
         },
         "office": {
-          "score": 65.1,
+          "score": 64.4,
           "evals": 1
         },
         "knowledge": {
-          "score": 62.3,
+          "score": 61.8,
           "evals": 2
         },
         "preference": {
-          "score": 67.3,
+          "score": 66.5,
           "evals": 1
         }
       },
@@ -2640,7 +2781,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1738.113
+          "raw": 1736.5896
         }
       ],
       "price": {
@@ -2651,7 +2792,7 @@
       },
       "rank": 19,
       "unrankedReason": null,
-      "valueIndex": 4.6
+      "valueIndex": 7.1
     },
     {
       "key": "musespark13",
@@ -2660,26 +2801,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-09-02",
-      "score": 61.2,
+      "score": 60.6,
       "domains": {
         "coding": {
-          "score": 59.9,
+          "score": 59.3,
           "evals": 5
         },
         "science": {
-          "score": 55.9,
+          "score": 55.3,
           "evals": 6
         },
         "office": {
-          "score": 66.6,
+          "score": 65.8,
           "evals": 2
         },
         "knowledge": {
-          "score": 61.5,
+          "score": 60.9,
           "evals": 0
         },
         "preference": {
-          "score": 66.1,
+          "score": 65.3,
           "evals": 2
         }
       },
@@ -2739,11 +2880,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1492.3677
+          "raw": 1492.6969
         },
         {
           "id": "arena-webdev",
-          "raw": 1651.3513
+          "raw": 1651.0096
         }
       ],
       "price": {
@@ -2763,26 +2904,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-04-23",
-      "score": 61,
+      "score": 60.3,
       "domains": {
         "coding": {
-          "score": 59.2,
+          "score": 58.5,
           "evals": 4
         },
         "science": {
-          "score": 63.8,
+          "score": 62.9,
           "evals": 7
         },
         "office": {
-          "score": 59,
+          "score": 58.4,
           "evals": 3
         },
         "knowledge": {
-          "score": 64,
+          "score": 63.4,
           "evals": 2
         },
         "preference": {
-          "score": 62.1,
+          "score": 61.3,
           "evals": 1
         }
       },
@@ -2854,7 +2995,7 @@
         },
         {
           "id": "arena-text",
-          "raw": 1471.1747
+          "raw": 1471.3005
         }
       ],
       "price": {
@@ -2865,7 +3006,7 @@
       },
       "rank": 20,
       "unrankedReason": null,
-      "valueIndex": 0.9
+      "valueIndex": 1.3
     },
     {
       "key": "deepseekv41flash1017",
@@ -2874,26 +3015,26 @@
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2026-10-17",
-      "score": 60.4,
+      "score": 59.7,
       "domains": {
         "coding": {
-          "score": 59,
+          "score": 58.4,
           "evals": 3
         },
         "science": {
-          "score": 59.3,
+          "score": 58.6,
           "evals": 6
         },
         "office": {
-          "score": 65.3,
+          "score": 64.6,
           "evals": 1
         },
         "knowledge": {
-          "score": 57.6,
+          "score": 57.2,
           "evals": 2
         },
         "preference": {
-          "score": 62.1,
+          "score": 61.4,
           "evals": 1
         }
       },
@@ -2949,7 +3090,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1656.5677
+          "raw": 1656.7493
         }
       ],
       "price": {
@@ -2960,7 +3101,7 @@
       },
       "rank": 21,
       "unrankedReason": null,
-      "valueIndex": 65.7
+      "valueIndex": 100
     },
     {
       "key": "gemini37flash",
@@ -2969,26 +3110,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-08-13",
-      "score": 59.7,
+      "score": 59.1,
       "domains": {
         "coding": {
-          "score": 56.1,
+          "score": 55.6,
           "evals": 5
         },
         "science": {
-          "score": 58.8,
+          "score": 58.2,
           "evals": 7
         },
         "office": {
-          "score": 60.8,
+          "score": 60.2,
           "evals": 2
         },
         "knowledge": {
-          "score": 66.8,
+          "score": 66.2,
           "evals": 2
         },
         "preference": {
-          "score": 62.8,
+          "score": 62.1,
           "evals": 2
         }
       },
@@ -3060,11 +3201,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1489.6905
+          "raw": 1489.8088
         },
         {
           "id": "arena-webdev",
-          "raw": 1589.1192
+          "raw": 1589.3018
         }
       ],
       "price": {
@@ -3075,7 +3216,7 @@
       },
       "rank": 22,
       "unrankedReason": null,
-      "valueIndex": 6.4
+      "valueIndex": 9.7
     },
     {
       "key": "gemini38flash",
@@ -3084,26 +3225,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-09-02",
-      "score": 59.6,
+      "score": 59.1,
       "domains": {
         "coding": {
-          "score": 56.1,
+          "score": 55.6,
           "evals": 6
         },
         "science": {
-          "score": 58.5,
+          "score": 57.8,
           "evals": 7
         },
         "office": {
-          "score": 59.3,
+          "score": 58.7,
           "evals": 4
         },
         "knowledge": {
-          "score": 68.1,
+          "score": 67.5,
           "evals": 2
         },
         "preference": {
-          "score": 64.2,
+          "score": 63.7,
           "evals": 2
         }
       },
@@ -3187,11 +3328,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1499.134
+          "raw": 1500.2296
         },
         {
           "id": "arena-webdev",
-          "raw": 1583.7121
+          "raw": 1584.5881
         }
       ],
       "price": {
@@ -3202,7 +3343,7 @@
       },
       "rank": 23,
       "unrankedReason": null,
-      "valueIndex": 5.8
+      "valueIndex": 8.8
     },
     {
       "key": "gpt56terra",
@@ -3211,26 +3352,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-07-09",
-      "score": 59.2,
+      "score": 58.6,
       "domains": {
         "coding": {
-          "score": 59.5,
+          "score": 58.9,
           "evals": 4
         },
         "science": {
-          "score": 61.5,
+          "score": 60.8,
           "evals": 7
         },
         "office": {
-          "score": 59.6,
+          "score": 59,
           "evals": 2
         },
         "knowledge": {
-          "score": 57.3,
+          "score": 56.9,
           "evals": 2
         },
         "preference": {
-          "score": 55.4,
+          "score": 54.9,
           "evals": 1
         }
       },
@@ -3298,7 +3439,7 @@
         },
         {
           "id": "arena-text",
-          "raw": 1448.9318
+          "raw": 1449.1091
         }
       ],
       "price": {
@@ -3309,7 +3450,7 @@
       },
       "rank": 24,
       "unrankedReason": null,
-      "valueIndex": 2.1
+      "valueIndex": 3.2
     },
     {
       "key": "tencenthy4",
@@ -3318,26 +3459,26 @@
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2026-11-04",
-      "score": 59.1,
+      "score": 58.5,
       "domains": {
         "coding": {
-          "score": 58.7,
+          "score": 58.2,
           "evals": 1
         },
         "science": {
-          "score": 60,
+          "score": 59.1,
           "evals": 4
         },
         "office": {
-          "score": 59,
+          "score": 58.4,
           "evals": 0
         },
         "knowledge": {
-          "score": 59.1,
+          "score": 58.7,
           "evals": 2
         },
         "preference": {
-          "score": 59,
+          "score": 58.4,
           "evals": 0
         }
       },
@@ -3384,26 +3525,26 @@
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2026-09-21",
-      "score": 58.9,
+      "score": 58.3,
       "domains": {
         "coding": {
-          "score": 57.4,
+          "score": 56.8,
           "evals": 2
         },
         "science": {
-          "score": 60.2,
+          "score": 59.6,
           "evals": 2
         },
         "office": {
-          "score": 58,
+          "score": 57.5,
           "evals": 1
         },
         "knowledge": {
-          "score": 58.8,
+          "score": 58.2,
           "evals": 0
         },
         "preference": {
-          "score": 64.1,
+          "score": 63.4,
           "evals": 2
         }
       },
@@ -3431,11 +3572,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1491.7466
+          "raw": 1492.207
         },
         {
           "id": "arena-webdev",
-          "raw": 1625.6481
+          "raw": 1624.1735
         }
       ],
       "price": {
@@ -3455,26 +3596,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-11-09",
-      "score": 58.4,
+      "score": 57.7,
       "domains": {
         "coding": {
-          "score": 57.2,
+          "score": 56.6,
           "evals": 1
         },
         "science": {
-          "score": 55,
+          "score": 54.3,
           "evals": 4
         },
         "office": {
-          "score": 64.1,
+          "score": 63.4,
           "evals": 2
         },
         "knowledge": {
-          "score": 58.3,
+          "score": 57.6,
           "evals": 0
         },
         "preference": {
-          "score": 58.3,
+          "score": 57.6,
           "evals": 0
         }
       },
@@ -3526,26 +3667,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-05-28",
-      "score": 58.2,
+      "score": 57.6,
       "domains": {
         "coding": {
-          "score": 59.2,
+          "score": 58.7,
           "evals": 4
         },
         "science": {
-          "score": 59,
+          "score": 58.3,
           "evals": 7
         },
         "office": {
-          "score": 57.6,
+          "score": 57,
           "evals": 3
         },
         "knowledge": {
-          "score": 56.4,
+          "score": 56,
           "evals": 2
         },
         "preference": {
-          "score": 56.3,
+          "score": 55.7,
           "evals": 2
         }
       },
@@ -3617,11 +3758,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1461.681
+          "raw": 1461.7434
         },
         {
           "id": "arena-webdev",
-          "raw": 1555.9301
+          "raw": 1555.8468
         }
       ],
       "price": {
@@ -3632,7 +3773,7 @@
       },
       "rank": 25,
       "unrankedReason": null,
-      "valueIndex": 0.9
+      "valueIndex": 1.4
     },
     {
       "key": "grok47",
@@ -3641,26 +3782,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-09-21",
-      "score": 57.9,
+      "score": 57.4,
       "domains": {
         "coding": {
-          "score": 59.9,
+          "score": 59.3,
           "evals": 6
         },
         "science": {
-          "score": 51.3,
+          "score": 50.8,
           "evals": 7
         },
         "office": {
-          "score": 64.5,
+          "score": 63.8,
           "evals": 3
         },
         "knowledge": {
-          "score": 59.3,
+          "score": 58.8,
           "evals": 2
         },
         "preference": {
-          "score": 48.7,
+          "score": 48.2,
           "evals": 2
         }
       },
@@ -3740,11 +3881,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1398.8047
+          "raw": 1398.084
         },
         {
           "id": "arena-webdev",
-          "raw": 1640.478
+          "raw": 1639.2655
         }
       ],
       "price": {
@@ -3755,7 +3896,7 @@
       },
       "rank": 26,
       "unrankedReason": null,
-      "valueIndex": 3.1
+      "valueIndex": 4.7
     },
     {
       "key": "grok46",
@@ -3764,26 +3905,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-08-12",
-      "score": 57.8,
+      "score": 57.3,
       "domains": {
         "coding": {
-          "score": 58.4,
+          "score": 57.8,
           "evals": 5
         },
         "science": {
-          "score": 54,
+          "score": 53.4,
           "evals": 7
         },
         "office": {
-          "score": 61.6,
+          "score": 61,
           "evals": 2
         },
         "knowledge": {
-          "score": 59.5,
+          "score": 59.1,
           "evals": 2
         },
         "preference": {
-          "score": 53.2,
+          "score": 52.6,
           "evals": 2
         }
       },
@@ -3855,11 +3996,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1429.9586
+          "raw": 1429.8255
         },
         {
           "id": "arena-webdev",
-          "raw": 1618.719
+          "raw": 1618.4271
         }
       ],
       "price": {
@@ -3870,7 +4011,7 @@
       },
       "rank": 27,
       "unrankedReason": null,
-      "valueIndex": 3.1
+      "valueIndex": 4.7
     },
     {
       "key": "kimik3",
@@ -3879,30 +4020,30 @@
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2026-07-16",
-      "score": 57.6,
+      "score": 57.1,
       "domains": {
         "coding": {
-          "score": 58.9,
-          "evals": 5
+          "score": 58.5,
+          "evals": 6
         },
         "science": {
-          "score": 56,
+          "score": 55.4,
           "evals": 7
         },
         "office": {
-          "score": 53.7,
+          "score": 53.2,
           "evals": 3
         },
         "knowledge": {
-          "score": 58.4,
+          "score": 58,
           "evals": 2
         },
         "preference": {
-          "score": 62.2,
+          "score": 61.4,
           "evals": 2
         }
       },
-      "coverage": 19,
+      "coverage": 20,
       "evals": [
         {
           "id": "scicode",
@@ -3911,6 +4052,10 @@
         {
           "id": "frontiercode",
           "raw": 0.4417
+        },
+        {
+          "id": "mirrorcode",
+          "raw": 0.5
         },
         {
           "id": "weirdml-v3",
@@ -3974,11 +4119,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1475.1678
+          "raw": 1474.711
         },
         {
           "id": "arena-webdev",
-          "raw": 1659.6404
+          "raw": 1659.3684
         }
       ],
       "price": {
@@ -3989,161 +4134,7 @@
       },
       "rank": 28,
       "unrankedReason": null,
-      "valueIndex": 2.2
-    },
-    {
-      "key": "glm54",
-      "name": "GLM-5.4",
-      "organization": "Z.ai (Zhipu AI)",
-      "isChinese": true,
-      "isOpen": false,
-      "releaseDate": "2026-11-23",
-      "score": 57.6,
-      "domains": {
-        "coding": {
-          "score": 57.9,
-          "evals": 0
-        },
-        "science": {
-          "score": 55.4,
-          "evals": 4
-        },
-        "office": {
-          "score": 60.6,
-          "evals": 1
-        },
-        "knowledge": {
-          "score": 51.9,
-          "evals": 2
-        },
-        "preference": {
-          "score": 62.5,
-          "evals": 1
-        }
-      },
-      "coverage": 8,
-      "evals": [
-        {
-          "id": "frontiermath-1-3",
-          "raw": 0.6737
-        },
-        {
-          "id": "frontiermath-4",
-          "raw": 0.4146
-        },
-        {
-          "id": "chess-puzzles",
-          "raw": 0.39
-        },
-        {
-          "id": "mystery-game",
-          "raw": 0.43
-        },
-        {
-          "id": "apex-agents",
-          "raw": 0.62
-        },
-        {
-          "id": "simpleqa-verified",
-          "raw": 0.37
-        },
-        {
-          "id": "gpqa-diamond",
-          "raw": 0.9053
-        },
-        {
-          "id": "arena-webdev",
-          "raw": 1690.8847
-        }
-      ],
-      "price": {
-        "openrouterId": "z-ai/glm-5.4",
-        "prompt": 1.4,
-        "completion": 4.4,
-        "cacheRead": 0.26
-      },
-      "rank": null,
-      "unrankedReason": "编程评测不足 2 项",
-      "valueIndex": null
-    },
-    {
-      "key": "musespark11",
-      "name": "Muse Spark 1.1",
-      "organization": "Meta AI",
-      "isChinese": false,
-      "isOpen": false,
-      "releaseDate": "2026-07-09",
-      "score": 57.5,
-      "domains": {
-        "coding": {
-          "score": 61,
-          "evals": 1
-        },
-        "science": {
-          "score": 53.1,
-          "evals": 3
-        },
-        "office": {
-          "score": 52.1,
-          "evals": 2
-        },
-        "knowledge": {
-          "score": 60.3,
-          "evals": 1
-        },
-        "preference": {
-          "score": 58.7,
-          "evals": 2
-        }
-      },
-      "coverage": 9,
-      "evals": [
-        {
-          "id": "scicode",
-          "raw": 0.588
-        },
-        {
-          "id": "critpt",
-          "raw": 0.1514
-        },
-        {
-          "id": "chess-puzzles",
-          "raw": 0.34
-        },
-        {
-          "id": "proofbench",
-          "raw": 0.39
-        },
-        {
-          "id": "apex-agents",
-          "raw": 0.318
-        },
-        {
-          "id": "vending-bench-2",
-          "raw": 6520.475
-        },
-        {
-          "id": "simpleqa-verified",
-          "raw": 0.5779
-        },
-        {
-          "id": "arena-text",
-          "raw": 1479.4394
-        },
-        {
-          "id": "arena-webdev",
-          "raw": 1541.241
-        }
-      ],
-      "price": {
-        "openrouterId": "meta/muse-spark-1.1",
-        "prompt": 1.25,
-        "completion": 4.25,
-        "cacheRead": 0.15
-      },
-      "rank": null,
-      "unrankedReason": "编程评测不足 2 项",
-      "valueIndex": null
+      "valueIndex": 3.4
     },
     {
       "key": "claudehaiku55",
@@ -4152,26 +4143,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-10-07",
-      "score": 56.4,
+      "score": 55.9,
       "domains": {
         "coding": {
-          "score": 61.7,
+          "score": 61.2,
           "evals": 6
         },
         "science": {
-          "score": 58.3,
+          "score": 57.7,
           "evals": 7
         },
         "office": {
-          "score": 56.4,
+          "score": 55.9,
           "evals": 2
         },
         "knowledge": {
-          "score": 46.4,
+          "score": 46.2,
           "evals": 2
         },
         "preference": {
-          "score": 46.4,
+          "score": 46.2,
           "evals": 2
         }
       },
@@ -4247,11 +4238,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1398.9215
+          "raw": 1399.6359
         },
         {
           "id": "arena-webdev",
-          "raw": 1594.9807
+          "raw": 1595.1273
         }
       ],
       "price": {
@@ -4262,7 +4253,7 @@
       },
       "rank": 29,
       "unrankedReason": null,
-      "valueIndex": 45.1
+      "valueIndex": 68.8
     },
     {
       "key": "gpt54",
@@ -4271,26 +4262,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-03-05",
-      "score": 55.9,
+      "score": 55.4,
       "domains": {
         "coding": {
-          "score": 55.5,
+          "score": 54.9,
           "evals": 3
         },
         "science": {
-          "score": 57.9,
+          "score": 57.2,
           "evals": 7
         },
         "office": {
-          "score": 56.7,
+          "score": 56.2,
           "evals": 2
         },
         "knowledge": {
-          "score": 56.7,
+          "score": 56.3,
           "evals": 2
         },
         "preference": {
-          "score": 51.3,
+          "score": 50.8,
           "evals": 2
         }
       },
@@ -4354,11 +4345,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1468.9647
+          "raw": 1468.9426
         },
         {
           "id": "arena-webdev",
-          "raw": 1398.7175
+          "raw": 1398.5634
         }
       ],
       "price": {
@@ -4369,7 +4360,7 @@
       },
       "rank": 30,
       "unrankedReason": null,
-      "valueIndex": 1.6
+      "valueIndex": 2.4
     },
     {
       "key": "claudeopus47",
@@ -4378,26 +4369,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-04-16",
-      "score": 55.7,
+      "score": 55.2,
       "domains": {
         "coding": {
-          "score": 55.1,
+          "score": 54.6,
           "evals": 4
         },
         "science": {
-          "score": 53.9,
+          "score": 53.4,
           "evals": 7
         },
         "office": {
-          "score": 57.2,
+          "score": 56.6,
           "evals": 2
         },
         "knowledge": {
-          "score": 54.4,
+          "score": 54,
           "evals": 2
         },
         "preference": {
-          "score": 60.4,
+          "score": 59.6,
           "evals": 2
         }
       },
@@ -4465,11 +4456,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1489.9317
+          "raw": 1489.9878
         },
         {
           "id": "arena-webdev",
-          "raw": 1557.655
+          "raw": 1557.3495
         }
       ],
       "price": {
@@ -4480,7 +4471,7 @@
       },
       "rank": 31,
       "unrankedReason": null,
-      "valueIndex": 0.9
+      "valueIndex": 1.4
     },
     {
       "key": "glm53",
@@ -4489,26 +4480,26 @@
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2026-08-14",
-      "score": 55.7,
+      "score": 55.2,
       "domains": {
         "coding": {
-          "score": 57.7,
+          "score": 57.1,
           "evals": 4
         },
         "science": {
-          "score": 53.6,
+          "score": 52.9,
           "evals": 6
         },
         "office": {
-          "score": 53.7,
+          "score": 53.2,
           "evals": 3
         },
         "knowledge": {
-          "score": 52.6,
+          "score": 52.2,
           "evals": 2
         },
         "preference": {
-          "score": 60.3,
+          "score": 59.6,
           "evals": 2
         }
       },
@@ -4576,11 +4567,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1476.068
+          "raw": 1476.5534
         },
         {
           "id": "arena-webdev",
-          "raw": 1621.482
+          "raw": 1620.7018
         }
       ],
       "price": {
@@ -4591,7 +4582,7 @@
       },
       "rank": 32,
       "unrankedReason": null,
-      "valueIndex": 19.9
+      "valueIndex": 30.4
     },
     {
       "key": "claudesonnet5",
@@ -4600,26 +4591,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-06-30",
-      "score": 55.4,
+      "score": 54.9,
       "domains": {
         "coding": {
-          "score": 57.7,
+          "score": 57.2,
           "evals": 4
         },
         "science": {
-          "score": 55.2,
+          "score": 54.5,
           "evals": 6
         },
         "office": {
-          "score": 57.1,
+          "score": 56.6,
           "evals": 2
         },
         "knowledge": {
-          "score": 50.1,
+          "score": 49.8,
           "evals": 2
         },
         "preference": {
-          "score": 51.5,
+          "score": 51,
           "evals": 2
         }
       },
@@ -4683,11 +4674,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1441.9598
+          "raw": 1442.0295
         },
         {
           "id": "arena-webdev",
-          "raw": 1540.1386
+          "raw": 1540.175
         }
       ],
       "price": {
@@ -4698,7 +4689,7 @@
       },
       "rank": 33,
       "unrankedReason": null,
-      "valueIndex": 2.2
+      "valueIndex": 3.4
     },
     {
       "key": "musespark12",
@@ -4707,26 +4698,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-08-05",
-      "score": 54.9,
+      "score": 54.4,
       "domains": {
         "coding": {
-          "score": 54.8,
+          "score": 54.3,
           "evals": 2
         },
         "science": {
-          "score": 51.8,
+          "score": 51.3,
           "evals": 3
         },
         "office": {
-          "score": 52.7,
+          "score": 52.2,
           "evals": 1
         },
         "knowledge": {
-          "score": 59.7,
+          "score": 59.2,
           "evals": 1
         },
         "preference": {
-          "score": 58.3,
+          "score": 57.5,
           "evals": 2
         }
       },
@@ -4762,11 +4753,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1484.5481
+          "raw": 1483.9985
         },
         {
           "id": "arena-webdev",
-          "raw": 1533.721
+          "raw": 1533.462
         }
       ],
       "price": {
@@ -4777,7 +4768,7 @@
       },
       "rank": 34,
       "unrankedReason": null,
-      "valueIndex": 4.4
+      "valueIndex": 6.7
     },
     {
       "key": "grok45",
@@ -4786,26 +4777,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-07-08",
-      "score": 54.4,
+      "score": 53.9,
       "domains": {
         "coding": {
-          "score": 54.7,
+          "score": 54.2,
           "evals": 4
         },
         "science": {
-          "score": 50.7,
+          "score": 50.2,
           "evals": 6
         },
         "office": {
-          "score": 56.2,
+          "score": 55.7,
           "evals": 2
         },
         "knowledge": {
-          "score": 57.3,
+          "score": 56.9,
           "evals": 2
         },
         "preference": {
-          "score": 52.7,
+          "score": 52.1,
           "evals": 2
         }
       },
@@ -4869,11 +4860,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1447.7611
+          "raw": 1447.7778
         },
         {
           "id": "arena-webdev",
-          "raw": 1552.6049
+          "raw": 1552.7937
         }
       ],
       "price": {
@@ -4884,7 +4875,7 @@
       },
       "rank": 35,
       "unrankedReason": null,
-      "valueIndex": 2.9
+      "valueIndex": 4.4
     },
     {
       "key": "deepseekv41flash",
@@ -4893,26 +4884,26 @@
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2026-09-09",
-      "score": 54,
+      "score": 53.6,
       "domains": {
         "coding": {
-          "score": 54.3,
+          "score": 53.9,
           "evals": 5
         },
         "science": {
-          "score": 55.2,
+          "score": 54.6,
           "evals": 7
         },
         "office": {
-          "score": 54.2,
+          "score": 53.8,
           "evals": 2
         },
         "knowledge": {
-          "score": 51.3,
+          "score": 51,
           "evals": 2
         },
         "preference": {
-          "score": 53.9,
+          "score": 53.4,
           "evals": 0
         }
       },
@@ -4991,7 +4982,7 @@
       },
       "rank": 36,
       "unrankedReason": null,
-      "valueIndex": 35.2
+      "valueIndex": 53.9
     },
     {
       "key": "musesparkopen",
@@ -5000,26 +4991,26 @@
       "isChinese": false,
       "isOpen": true,
       "releaseDate": "2026-10-15",
-      "score": 53.5,
+      "score": 53,
       "domains": {
         "coding": {
-          "score": 57.7,
+          "score": 57.1,
           "evals": 2
         },
         "science": {
-          "score": 53.4,
+          "score": 52.9,
           "evals": 4
         },
         "office": {
-          "score": 46.9,
+          "score": 46.6,
           "evals": 1
         },
         "knowledge": {
-          "score": 53.2,
+          "score": 52.8,
           "evals": 2
         },
         "preference": {
-          "score": 50.9,
+          "score": 50.4,
           "evals": 1
         }
       },
@@ -5063,7 +5054,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1522.4998
+          "raw": 1521.1853
         }
       ],
       "price": {
@@ -5074,7 +5065,7 @@
       },
       "rank": 37,
       "unrankedReason": null,
-      "valueIndex": 4.3
+      "valueIndex": 6.5
     },
     {
       "key": "gpt56luna",
@@ -5083,26 +5074,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-07-09",
-      "score": 53,
+      "score": 52.5,
       "domains": {
         "coding": {
-          "score": 53.5,
+          "score": 53,
           "evals": 5
         },
         "science": {
-          "score": 55.6,
+          "score": 55.1,
           "evals": 7
         },
         "office": {
-          "score": 52.3,
+          "score": 51.9,
           "evals": 2
         },
         "knowledge": {
-          "score": 52.3,
+          "score": 52,
           "evals": 2
         },
         "preference": {
-          "score": 47.8,
+          "score": 47.4,
           "evals": 1
         }
       },
@@ -5174,7 +5165,7 @@
         },
         {
           "id": "arena-text",
-          "raw": 1431.1532
+          "raw": 1431.2512
         }
       ],
       "price": {
@@ -5185,7 +5176,7 @@
       },
       "rank": 38,
       "unrankedReason": null,
-      "valueIndex": 18.8
+      "valueIndex": 28.7
     },
     {
       "key": "deepseekv4pro0813",
@@ -5194,26 +5185,26 @@
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2026-08-13",
-      "score": 52.9,
+      "score": 52.4,
       "domains": {
         "coding": {
-          "score": 51.6,
+          "score": 51.1,
           "evals": 4
         },
         "science": {
-          "score": 54.5,
+          "score": 53.8,
           "evals": 7
         },
         "office": {
-          "score": 52.4,
+          "score": 51.9,
           "evals": 1
         },
         "knowledge": {
-          "score": 55.4,
+          "score": 55,
           "evals": 2
         },
         "preference": {
-          "score": 52.7,
+          "score": 52.1,
           "evals": 2
         }
       },
@@ -5277,11 +5268,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1444.75
+          "raw": 1444.7991
         },
         {
           "id": "arena-webdev",
-          "raw": 1581.6411
+          "raw": 1581.5743
         }
       ],
       "price": {
@@ -5292,7 +5283,7 @@
       },
       "rank": 39,
       "unrankedReason": null,
-      "valueIndex": 4.3
+      "valueIndex": 6.5
     },
     {
       "key": "gemini36flash",
@@ -5301,26 +5292,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-07-21",
-      "score": 52.4,
+      "score": 52,
       "domains": {
         "coding": {
-          "score": 48.6,
+          "score": 48.1,
           "evals": 4
         },
         "science": {
-          "score": 50.9,
+          "score": 50.4,
           "evals": 7
         },
         "office": {
-          "score": 52.1,
+          "score": 51.7,
           "evals": 1
         },
         "knowledge": {
-          "score": 62.3,
+          "score": 61.8,
           "evals": 2
         },
         "preference": {
-          "score": 56.8,
+          "score": 56.2,
           "evals": 2
         }
       },
@@ -5384,11 +5375,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1479.2729
+          "raw": 1479.3478
         },
         {
           "id": "arena-webdev",
-          "raw": 1537.8553
+          "raw": 1537.9466
         }
       ],
       "price": {
@@ -5399,7 +5390,7 @@
       },
       "rank": 40,
       "unrankedReason": null,
-      "valueIndex": 5.6
+      "valueIndex": 8.5
     },
     {
       "key": "gpt6luna",
@@ -5408,26 +5399,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-09-22",
-      "score": 51.5,
+      "score": 51.1,
       "domains": {
         "coding": {
-          "score": 54.5,
+          "score": 54,
           "evals": 5
         },
         "science": {
-          "score": 52,
+          "score": 51.8,
           "evals": 7
         },
         "office": {
-          "score": 50.4,
+          "score": 50,
           "evals": 1
         },
         "knowledge": {
-          "score": 50.7,
+          "score": 50.4,
           "evals": 2
         },
         "preference": {
-          "score": 42.6,
+          "score": 42.4,
           "evals": 2
         }
       },
@@ -5495,11 +5486,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1388.5406
+          "raw": 1388.7124
         },
         {
           "id": "arena-webdev",
-          "raw": 1580.0551
+          "raw": 1580.6939
         }
       ],
       "price": {
@@ -5510,7 +5501,7 @@
       },
       "rank": 41,
       "unrankedReason": null,
-      "valueIndex": 41.1
+      "valueIndex": 62.9
     },
     {
       "key": "claudeopus46",
@@ -5519,26 +5510,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-02-05",
-      "score": 51.4,
+      "score": 51,
       "domains": {
         "coding": {
-          "score": 48.4,
+          "score": 48,
           "evals": 3
         },
         "science": {
-          "score": 49.8,
+          "score": 49.3,
           "evals": 6
         },
         "office": {
-          "score": 53.7,
+          "score": 53.3,
           "evals": 3
         },
         "knowledge": {
-          "score": 52.3,
+          "score": 51.9,
           "evals": 2
         },
         "preference": {
-          "score": 60.5,
+          "score": 59.8,
           "evals": 2
         }
       },
@@ -5602,11 +5593,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1501.5913
+          "raw": 1501.4399
         },
         {
           "id": "arena-webdev",
-          "raw": 1546.395
+          "raw": 1546.7884
         }
       ],
       "price": {
@@ -5617,7 +5608,7 @@
       },
       "rank": 42,
       "unrankedReason": null,
-      "valueIndex": 0.8
+      "valueIndex": 1.3
     },
     {
       "key": "gemini35flash",
@@ -5626,26 +5617,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-05-19",
-      "score": 51.3,
+      "score": 50.9,
       "domains": {
         "coding": {
-          "score": 48.2,
+          "score": 47.8,
           "evals": 2
         },
         "science": {
-          "score": 52.4,
+          "score": 51.9,
           "evals": 7
         },
         "office": {
-          "score": 48.2,
+          "score": 47.8,
           "evals": 2
         },
         "knowledge": {
-          "score": 59.8,
+          "score": 59.3,
           "evals": 2
         },
         "preference": {
-          "score": 55.6,
+          "score": 55,
           "evals": 2
         }
       },
@@ -5705,11 +5696,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1483.0229
+          "raw": 1483.0365
         },
         {
           "id": "arena-webdev",
-          "raw": 1499.7754
+          "raw": 1499.5793
         }
       ],
       "price": {
@@ -5720,7 +5711,7 @@
       },
       "rank": 43,
       "unrankedReason": null,
-      "valueIndex": 2.4
+      "valueIndex": 3.7
     },
     {
       "key": "glm52",
@@ -5729,26 +5720,26 @@
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2026-06-16",
-      "score": 50.4,
+      "score": 50,
       "domains": {
         "coding": {
-          "score": 48.5,
+          "score": 48.1,
           "evals": 4
         },
         "science": {
-          "score": 47.3,
+          "score": 46.8,
           "evals": 7
         },
         "office": {
-          "score": 53.8,
+          "score": 53.3,
           "evals": 2
         },
         "knowledge": {
-          "score": 50.2,
+          "score": 50,
           "evals": 2
         },
         "preference": {
-          "score": 57,
+          "score": 56.4,
           "evals": 2
         }
       },
@@ -5816,11 +5807,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1469.3849
+          "raw": 1469.5687
         },
         {
           "id": "arena-webdev",
-          "raw": 1608.0454
+          "raw": 1608.0922
         }
       ],
       "price": {
@@ -5831,7 +5822,7 @@
       },
       "rank": 44,
       "unrankedReason": null,
-      "valueIndex": 7.5
+      "valueIndex": 11.5
     },
     {
       "key": "kimik26",
@@ -5840,26 +5831,26 @@
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2026-04-20",
-      "score": 49.3,
+      "score": 48.9,
       "domains": {
         "coding": {
-          "score": 49,
+          "score": 48.6,
           "evals": 2
         },
         "science": {
-          "score": 44.5,
+          "score": 44.2,
           "evals": 6
         },
         "office": {
-          "score": 54.2,
+          "score": 53.7,
           "evals": 1
         },
         "knowledge": {
-          "score": 48.9,
+          "score": 48.6,
           "evals": 2
         },
         "preference": {
-          "score": 50.9,
+          "score": 50.4,
           "evals": 2
         }
       },
@@ -5911,11 +5902,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1455.8449
+          "raw": 1456.0514
         },
         {
           "id": "arena-webdev",
-          "raw": 1508.9969
+          "raw": 1508.5548
         }
       ],
       "price": {
@@ -5926,7 +5917,7 @@
       },
       "rank": 45,
       "unrankedReason": null,
-      "valueIndex": 5.9
+      "valueIndex": 9
     },
     {
       "key": "gpt52",
@@ -5935,26 +5926,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2025-12-11",
-      "score": 49.1,
+      "score": 48.8,
       "domains": {
         "coding": {
-          "score": 50.3,
+          "score": 49.8,
           "evals": 3
         },
         "science": {
-          "score": 50,
+          "score": 49.6,
           "evals": 6
         },
         "office": {
-          "score": 49.8,
+          "score": 49.4,
           "evals": 2
         },
         "knowledge": {
-          "score": 49.9,
+          "score": 49.6,
           "evals": 2
         },
         "preference": {
-          "score": 40.7,
+          "score": 40.5,
           "evals": 2
         }
       },
@@ -6014,11 +6005,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1416.4087
+          "raw": 1416.4574
         },
         {
           "id": "arena-webdev",
-          "raw": 1418.9393
+          "raw": 1418.974
         }
       ],
       "price": {
@@ -6029,7 +6020,7 @@
       },
       "rank": 46,
       "unrankedReason": null,
-      "valueIndex": 1.6
+      "valueIndex": 2.5
     },
     {
       "key": "glm53flash",
@@ -6038,26 +6029,26 @@
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2026-08-20",
-      "score": 48.5,
+      "score": 48.2,
       "domains": {
         "coding": {
-          "score": 45.7,
+          "score": 45.5,
           "evals": 4
         },
         "science": {
-          "score": 45.2,
+          "score": 45.1,
           "evals": 7
         },
         "office": {
-          "score": 52.6,
+          "score": 52.1,
           "evals": 1
         },
         "knowledge": {
-          "score": 49.2,
+          "score": 48.9,
           "evals": 1
         },
         "preference": {
-          "score": 56.6,
+          "score": 56.1,
           "evals": 2
         }
       },
@@ -6117,22 +6108,22 @@
         },
         {
           "id": "arena-text",
-          "raw": 1469.3686
+          "raw": 1469.5876
         },
         {
           "id": "arena-webdev",
-          "raw": 1612.1141
+          "raw": 1612.2163
         }
       ],
       "price": {
         "openrouterId": "z-ai/glm-5.3-flash",
-        "prompt": 0.042,
-        "completion": 0.184,
-        "cacheRead": 0.041
+        "prompt": 0.075,
+        "completion": 0.25,
+        "cacheRead": 0.015
       },
       "rank": 47,
       "unrankedReason": null,
-      "valueIndex": 100
+      "valueIndex": 99.9
     },
     {
       "key": "mistrallarge4preview",
@@ -6141,26 +6132,26 @@
       "isChinese": false,
       "isOpen": true,
       "releaseDate": "2026-10-06",
-      "score": 47.4,
+      "score": 47.1,
       "domains": {
         "coding": {
-          "score": 52.5,
+          "score": 52.1,
           "evals": 5
         },
         "science": {
-          "score": 45.8,
+          "score": 45.5,
           "evals": 6
         },
         "office": {
-          "score": 44.1,
+          "score": 43.8,
           "evals": 2
         },
         "knowledge": {
-          "score": 40.6,
+          "score": 40.5,
           "evals": 2
         },
         "preference": {
-          "score": 47,
+          "score": 46.7,
           "evals": 0
         }
       },
@@ -6239,26 +6230,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-02-17",
-      "score": 47,
+      "score": 46.7,
       "domains": {
         "coding": {
-          "score": 45.8,
+          "score": 45.5,
           "evals": 3
         },
         "science": {
-          "score": 44.3,
+          "score": 44.1,
           "evals": 5
         },
         "office": {
-          "score": 51.8,
+          "score": 51.4,
           "evals": 2
         },
         "knowledge": {
-          "score": 44.9,
+          "score": 44.7,
           "evals": 2
         },
         "preference": {
-          "score": 50.9,
+          "score": 50.3,
           "evals": 2
         }
       },
@@ -6314,11 +6305,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1458.057
+          "raw": 1457.8683
         },
         {
           "id": "arena-webdev",
-          "raw": 1522.1385
+          "raw": 1522.0751
         }
       ],
       "price": {
@@ -6329,7 +6320,7 @@
       },
       "rank": 49,
       "unrankedReason": null,
-      "valueIndex": 1.3
+      "valueIndex": 1.9
     },
     {
       "key": "claudeopus45",
@@ -6341,28 +6332,32 @@
       "score": 45.6,
       "domains": {
         "coding": {
-          "score": 44.6,
-          "evals": 2
+          "score": 44.9,
+          "evals": 3
         },
         "science": {
-          "score": 40.6,
+          "score": 40.4,
           "evals": 6
         },
         "office": {
-          "score": 51.2,
+          "score": 50.9,
           "evals": 2
         },
         "knowledge": {
-          "score": 46,
+          "score": 45.8,
           "evals": 2
         },
         "preference": {
-          "score": 48.2,
+          "score": 47.8,
           "evals": 2
         }
       },
-      "coverage": 14,
+      "coverage": 15,
       "evals": [
+        {
+          "id": "mirrorcode",
+          "raw": 0.1889
+        },
         {
           "id": "weirdml-v3",
           "raw": 0.0713
@@ -6413,11 +6408,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1450.788
+          "raw": 1450.7858
         },
         {
           "id": "arena-webdev",
-          "raw": 1493.8787
+          "raw": 1494.0239
         }
       ],
       "price": {
@@ -6428,7 +6423,7 @@
       },
       "rank": 50,
       "unrankedReason": null,
-      "valueIndex": 0.7
+      "valueIndex": 1.1
     },
     {
       "key": "deepseekv4pro",
@@ -6437,26 +6432,26 @@
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2026-04-24",
-      "score": 45.5,
+      "score": 45.2,
       "domains": {
         "coding": {
-          "score": 43.2,
+          "score": 42.9,
           "evals": 3
         },
         "science": {
-          "score": 41,
+          "score": 40.7,
           "evals": 6
         },
         "office": {
-          "score": 50.2,
+          "score": 49.8,
           "evals": 1
         },
         "knowledge": {
-          "score": 50.9,
+          "score": 50.6,
           "evals": 2
         },
         "preference": {
-          "score": 46.8,
+          "score": 46.4,
           "evals": 2
         }
       },
@@ -6512,11 +6507,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1451.8543
+          "raw": 1451.9106
         },
         {
           "id": "arena-webdev",
-          "raw": 1448.6988
+          "raw": 1448.7288
         }
       ],
       "price": {
@@ -6527,7 +6522,7 @@
       },
       "rank": 51,
       "unrankedReason": null,
-      "valueIndex": 7
+      "valueIndex": 10.7
     },
     {
       "key": "kimik27code",
@@ -6536,26 +6531,26 @@
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2026-06-12",
-      "score": 44.8,
+      "score": 44.5,
       "domains": {
         "coding": {
-          "score": 44.1,
+          "score": 43.8,
           "evals": 3
         },
         "science": {
-          "score": 42.5,
+          "score": 42.1,
           "evals": 4
         },
         "office": {
-          "score": 48.8,
+          "score": 48.4,
           "evals": 2
         },
         "knowledge": {
-          "score": 44.8,
+          "score": 44.6,
           "evals": 2
         },
         "preference": {
-          "score": 44.3,
+          "score": 43.9,
           "evals": 1
         }
       },
@@ -6607,7 +6602,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1474.6656
+          "raw": 1474.8177
         }
       ],
       "price": {
@@ -6618,7 +6613,7 @@
       },
       "rank": 52,
       "unrankedReason": null,
-      "valueIndex": 5.3
+      "valueIndex": 8.1
     },
     {
       "key": "gpt51",
@@ -6627,26 +6622,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2025-11-13",
-      "score": 43.7,
+      "score": 43.4,
       "domains": {
         "coding": {
-          "score": 41.4,
+          "score": 41.2,
           "evals": 2
         },
         "science": {
-          "score": 43.6,
+          "score": 43.2,
           "evals": 4
         },
         "office": {
-          "score": 46.5,
+          "score": 46.1,
           "evals": 1
         },
         "knowledge": {
-          "score": 47.2,
+          "score": 46.9,
           "evals": 2
         },
         "preference": {
-          "score": 42.6,
+          "score": 42.3,
           "evals": 2
         }
       },
@@ -6690,11 +6685,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1442.5124
+          "raw": 1442.4892
         },
         {
           "id": "arena-webdev",
-          "raw": 1397.4409
+          "raw": 1397.4693
         }
       ],
       "price": {
@@ -6705,7 +6700,7 @@
       },
       "rank": 53,
       "unrankedReason": null,
-      "valueIndex": 2
+      "valueIndex": 3.1
     },
     {
       "key": "glm51",
@@ -6714,26 +6709,26 @@
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2026-04-07",
-      "score": 43.4,
+      "score": 43.1,
       "domains": {
         "coding": {
-          "score": 39.6,
+          "score": 39.3,
           "evals": 2
         },
         "science": {
-          "score": 40.1,
+          "score": 39.8,
           "evals": 4
         },
         "office": {
-          "score": 49.5,
+          "score": 49.1,
           "evals": 2
         },
         "knowledge": {
-          "score": 45.6,
+          "score": 45.4,
           "evals": 2
         },
         "preference": {
-          "score": 49.9,
+          "score": 49.4,
           "evals": 2
         }
       },
@@ -6781,11 +6776,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1462.4968
+          "raw": 1462.5101
         },
         {
           "id": "arena-webdev",
-          "raw": 1508.5678
+          "raw": 1508.6431
         }
       ],
       "price": {
@@ -6796,7 +6791,7 @@
       },
       "rank": 54,
       "unrankedReason": null,
-      "valueIndex": 4.7
+      "valueIndex": 7.2
     },
     {
       "key": "kimik25",
@@ -6805,26 +6800,26 @@
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2026-01-27",
-      "score": 41.3,
+      "score": 41,
       "domains": {
         "coding": {
-          "score": 41,
+          "score": 40.7,
           "evals": 2
         },
         "science": {
-          "score": 36.4,
+          "score": 36,
           "evals": 2
         },
         "office": {
-          "score": 44.6,
+          "score": 44.2,
           "evals": 1
         },
         "knowledge": {
-          "score": 42.9,
+          "score": 42.6,
           "evals": 2
         },
         "preference": {
-          "score": 43.6,
+          "score": 43.2,
           "evals": 2
         }
       },
@@ -6860,11 +6855,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1444.6467
+          "raw": 1444.475
         },
         {
           "id": "arena-webdev",
-          "raw": 1436.2693
+          "raw": 1436.4619
         }
       ],
       "price": {
@@ -6875,7 +6870,7 @@
       },
       "rank": 55,
       "unrankedReason": null,
-      "valueIndex": 5.5
+      "valueIndex": 8.4
     },
     {
       "key": "gpt5",
@@ -6884,26 +6879,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2025-08-07",
-      "score": 40.6,
+      "score": 40.2,
       "domains": {
         "coding": {
-          "score": 38.2,
+          "score": 37.7,
           "evals": 3
         },
         "science": {
-          "score": 44.6,
+          "score": 44.1,
           "evals": 7
         },
         "office": {
-          "score": 40.4,
+          "score": 40.1,
           "evals": 1
         },
         "knowledge": {
-          "score": 45.4,
+          "score": 45,
           "evals": 2
         },
         "preference": {
-          "score": 36.2,
+          "score": 36,
           "evals": 2
         }
       },
@@ -6963,11 +6958,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1406.5444
+          "raw": 1406.5151
         },
         {
           "id": "arena-webdev",
-          "raw": 1417.6179
+          "raw": 1417.6946
         }
       ],
       "price": {
@@ -6978,7 +6973,7 @@
       },
       "rank": 56,
       "unrankedReason": null,
-      "valueIndex": 1.9
+      "valueIndex": 2.9
     },
     {
       "key": "minimaxm3",
@@ -6987,26 +6982,26 @@
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2026-06-01",
-      "score": 40.3,
+      "score": 40.1,
       "domains": {
         "coding": {
-          "score": 37.1,
+          "score": 36.9,
           "evals": 3
         },
         "science": {
-          "score": 36.1,
+          "score": 36.3,
           "evals": 4
         },
         "office": {
-          "score": 45.6,
+          "score": 45.3,
           "evals": 2
         },
         "knowledge": {
-          "score": 46.3,
+          "score": 46.1,
           "evals": 1
         },
         "preference": {
-          "score": 41.8,
+          "score": 41.4,
           "evals": 2
         }
       },
@@ -7054,11 +7049,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1424.7434
+          "raw": 1424.2444
         },
         {
           "id": "arena-webdev",
-          "raw": 1484.0573
+          "raw": 1484.3208
         }
       ],
       "price": {
@@ -7069,7 +7064,7 @@
       },
       "rank": 57,
       "unrankedReason": null,
-      "valueIndex": 12.3
+      "valueIndex": 18.8
     },
     {
       "key": "inkling",
@@ -7078,26 +7073,26 @@
       "isChinese": false,
       "isOpen": true,
       "releaseDate": "2026-07-15",
-      "score": 39.7,
+      "score": 39.5,
       "domains": {
         "coding": {
-          "score": 38.4,
+          "score": 38.3,
           "evals": 5
         },
         "science": {
-          "score": 36.6,
+          "score": 36.4,
           "evals": 6
         },
         "office": {
-          "score": 40.6,
+          "score": 40.4,
           "evals": 1
         },
         "knowledge": {
-          "score": 44.5,
+          "score": 44.3,
           "evals": 2
         },
         "preference": {
-          "score": 42,
+          "score": 41.7,
           "evals": 2
         }
       },
@@ -7161,11 +7156,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1442.8537
+          "raw": 1443.1004
         },
         {
           "id": "arena-webdev",
-          "raw": 1414.3751
+          "raw": 1414.3594
         }
       ],
       "price": {
@@ -7176,7 +7171,7 @@
       },
       "rank": 58,
       "unrankedReason": null,
-      "valueIndex": 3
+      "valueIndex": 4.5
     },
     {
       "key": "qwen36plus",
@@ -7185,10 +7180,10 @@
       "isChinese": true,
       "isOpen": false,
       "releaseDate": "2026-03-31",
-      "score": 39.5,
+      "score": 39.4,
       "domains": {
         "coding": {
-          "score": 33.9,
+          "score": 33.8,
           "evals": 2
         },
         "science": {
@@ -7196,15 +7191,15 @@
           "evals": 4
         },
         "office": {
-          "score": 48.8,
+          "score": 48.4,
           "evals": 1
         },
         "knowledge": {
-          "score": 45.7,
+          "score": 45.4,
           "evals": 2
         },
         "preference": {
-          "score": 42.7,
+          "score": 42.4,
           "evals": 2
         }
       },
@@ -7248,11 +7243,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1436.3157
+          "raw": 1436.2856
         },
         {
           "id": "arena-webdev",
-          "raw": 1462.2568
+          "raw": 1462.2943
         }
       ],
       "price": {
@@ -7263,7 +7258,7 @@
       },
       "rank": 59,
       "unrankedReason": null,
-      "valueIndex": 8.6
+      "valueIndex": 13.3
     },
     {
       "key": "claudesonnet45",
@@ -7272,26 +7267,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2025-09-29",
-      "score": 38.1,
+      "score": 37.9,
       "domains": {
         "coding": {
-          "score": 37.6,
+          "score": 37.5,
           "evals": 2
         },
         "science": {
-          "score": 32.3,
+          "score": 32.1,
           "evals": 7
         },
         "office": {
-          "score": 45.6,
+          "score": 45.3,
           "evals": 2
         },
         "knowledge": {
-          "score": 37,
+          "score": 36.8,
           "evals": 2
         },
         "preference": {
-          "score": 38.4,
+          "score": 38.2,
           "evals": 0
         }
       },
@@ -7358,7 +7353,7 @@
       },
       "rank": 60,
       "unrankedReason": null,
-      "valueIndex": 1
+      "valueIndex": 1.6
     },
     {
       "key": "glm47",
@@ -7367,26 +7362,26 @@
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2025-12-22",
-      "score": 37.2,
+      "score": 37,
       "domains": {
         "coding": {
-          "score": 33.5,
+          "score": 33.4,
           "evals": 2
         },
         "science": {
-          "score": 34.3,
+          "score": 34.1,
           "evals": 3
         },
         "office": {
-          "score": 45,
+          "score": 44.6,
           "evals": 1
         },
         "knowledge": {
-          "score": 37.8,
+          "score": 37.7,
           "evals": 2
         },
         "preference": {
-          "score": 40.8,
+          "score": 40.5,
           "evals": 2
         }
       },
@@ -7426,11 +7421,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1435.7249
+          "raw": 1435.6099
         },
         {
           "id": "arena-webdev",
-          "raw": 1435.7947
+          "raw": 1435.6958
         }
       ],
       "price": {
@@ -7441,7 +7436,7 @@
       },
       "rank": 61,
       "unrankedReason": null,
-      "valueIndex": 8.1
+      "valueIndex": 12.4
     },
     {
       "key": "gemini35flashlite",
@@ -7450,26 +7445,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-07-21",
-      "score": 34.2,
+      "score": 34,
       "domains": {
         "coding": {
-          "score": 33.2,
+          "score": 33.1,
           "evals": 2
         },
         "science": {
-          "score": 32.3,
+          "score": 32.1,
           "evals": 7
         },
         "office": {
-          "score": 35.8,
+          "score": 35.6,
           "evals": 1
         },
         "knowledge": {
-          "score": 33.4,
+          "score": 33.2,
           "evals": 1
         },
         "preference": {
-          "score": 39.6,
+          "score": 39.3,
           "evals": 2
         }
       },
@@ -7521,11 +7516,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1435.0606
+          "raw": 1435.1272
         },
         {
           "id": "arena-webdev",
-          "raw": 1434.8119
+          "raw": 1435.272
         }
       ],
       "price": {
@@ -7536,7 +7531,7 @@
       },
       "rank": 62,
       "unrankedReason": null,
-      "valueIndex": 6.4
+      "valueIndex": 9.8
     },
     {
       "key": "nemotron3ultra",
@@ -7548,11 +7543,11 @@
       "score": 32.3,
       "domains": {
         "coding": {
-          "score": 31.2,
+          "score": 31.1,
           "evals": 2
         },
         "science": {
-          "score": 33.8,
+          "score": 33.7,
           "evals": 3
         },
         "office": {
@@ -7560,11 +7555,11 @@
           "evals": 1
         },
         "knowledge": {
-          "score": 34.6,
+          "score": 34.4,
           "evals": 1
         },
         "preference": {
-          "score": 32.4,
+          "score": 32.3,
           "evals": 0
         }
       },
@@ -7607,7 +7602,7 @@
       },
       "rank": 63,
       "unrankedReason": null,
-      "valueIndex": 9.8
+      "valueIndex": 15.1
     },
     {
       "key": "claudehaiku45",
@@ -7616,26 +7611,26 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2025-10-15",
-      "score": 28.8,
+      "score": 28.7,
       "domains": {
         "coding": {
-          "score": 31.1,
+          "score": 31,
           "evals": 2
         },
         "science": {
-          "score": 23,
+          "score": 22.8,
           "evals": 3
         },
         "office": {
-          "score": 35.3,
+          "score": 35.1,
           "evals": 1
         },
         "knowledge": {
-          "score": 21.2,
+          "score": 21.3,
           "evals": 2
         },
         "preference": {
-          "score": 29.3,
+          "score": 29.2,
           "evals": 0
         }
       },
@@ -7682,7 +7677,7 @@
       },
       "rank": 64,
       "unrankedReason": null,
-      "valueIndex": 2.3
+      "valueIndex": 3.5
     },
     {
       "key": "gpt5mini",
@@ -7691,7 +7686,7 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2025-08-07",
-      "score": 20.9,
+      "score": 21.1,
       "domains": {
         "coding": {
           "score": 26.9,
@@ -7702,15 +7697,15 @@
           "evals": 7
         },
         "office": {
-          "score": -0.7,
+          "score": -0.2,
           "evals": 1
         },
         "knowledge": {
-          "score": 23.5,
+          "score": 23.6,
           "evals": 2
         },
         "preference": {
-          "score": 16.6,
+          "score": 16.8,
           "evals": 1
         }
       },
@@ -7766,7 +7761,7 @@
         },
         {
           "id": "arena-text",
-          "raw": 1373.5616
+          "raw": 1373.5225
         }
       ],
       "price": {
@@ -7777,7 +7772,7 @@
       },
       "rank": 65,
       "unrankedReason": null,
-      "valueIndex": 4.9
+      "valueIndex": 7.6
     },
     {
       "key": "gptoss120b",
@@ -7786,26 +7781,26 @@
       "isChinese": false,
       "isOpen": true,
       "releaseDate": "2025-08-05",
-      "score": 13.4,
+      "score": 14,
       "domains": {
         "coding": {
-          "score": 21,
+          "score": 21.2,
           "evals": 2
         },
         "science": {
-          "score": 13.8,
+          "score": 15.4,
           "evals": 2
         },
         "office": {
-          "score": -3.8,
+          "score": -3,
           "evals": 2
         },
         "knowledge": {
-          "score": 16.4,
+          "score": 16.6,
           "evals": 1
         },
         "preference": {
-          "score": 11.7,
+          "score": 12.3,
           "evals": 1
         }
       },
@@ -7841,18 +7836,18 @@
         },
         {
           "id": "arena-text",
-          "raw": 1365.5178
+          "raw": 1365.5809
         }
       ],
       "price": {
         "openrouterId": "openai/gpt-oss-120b",
-        "prompt": 0.037,
-        "completion": 0.17,
-        "cacheRead": 0.0185
+        "prompt": 0.09,
+        "completion": 0.36,
+        "cacheRead": null
       },
       "rank": 66,
       "unrankedReason": null,
-      "valueIndex": 30.5
+      "valueIndex": 21.9
     }
   ]
 }
