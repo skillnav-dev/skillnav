@@ -19,6 +19,9 @@ import { cn } from "@/lib/utils";
 const LABELS = {
   zh: {
     searchPlaceholder: "搜索 MCP Server...",
+    searchLabel: "搜索 MCP Server",
+    clearLabel: "清空搜索",
+    sortLabel: "排序方式",
     sortStars: "Stars 排序",
     sortLatest: "最新优先",
     editorsPick: "编辑精选",
@@ -28,6 +31,9 @@ const LABELS = {
   },
   en: {
     searchPlaceholder: "Search MCP servers...",
+    searchLabel: "Search MCP servers",
+    clearLabel: "Clear search",
+    sortLabel: "Sort by",
     sortStars: "Stars",
     sortLatest: "Latest",
     editorsPick: "Editor's Pick",
@@ -129,6 +135,7 @@ export function MCPToolbar({
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             type="search"
+            aria-label={labels.searchLabel}
             placeholder={labels.searchPlaceholder}
             value={q}
             onChange={(e) => handleSearch(e.target.value)}
@@ -136,6 +143,7 @@ export function MCPToolbar({
           />
           {q && (
             <button
+              aria-label={labels.clearLabel}
               onClick={handleClear}
               className="absolute right-1 top-1/2 -translate-y-1/2 p-2 text-muted-foreground hover:text-foreground"
             >
@@ -144,7 +152,10 @@ export function MCPToolbar({
           )}
         </div>
         <Select value={sort || "stars"} onValueChange={handleSort}>
-          <SelectTrigger className="h-10 w-full sm:w-[120px]">
+          <SelectTrigger
+            aria-label={labels.sortLabel}
+            className="h-10 w-full sm:w-[120px]"
+          >
             <ArrowUpDown className="mr-1 size-3.5" />
             <SelectValue />
           </SelectTrigger>
@@ -159,6 +170,7 @@ export function MCPToolbar({
       <ScrollFade>
         <Button
           variant={tier === "S" ? "default" : "outline"}
+          aria-pressed={tier === "S"}
           size="sm"
           onClick={handleTier}
           className={cn(
@@ -172,6 +184,7 @@ export function MCPToolbar({
         </Button>
         <Button
           variant={!category && tier !== "S" ? "default" : "outline"}
+          aria-pressed={!category && tier !== "S"}
           size="sm"
           onClick={() => handleCategory("")}
           className="shrink-0"
@@ -182,6 +195,7 @@ export function MCPToolbar({
           <Button
             key={cat}
             variant={cat === category ? "default" : "outline"}
+            aria-pressed={cat === category}
             size="sm"
             onClick={() => handleCategory(cat)}
             className="shrink-0"

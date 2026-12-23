@@ -1,7 +1,10 @@
-// Offline regression for #105 S09: copy language of the MCP filter toolbar.
+// Offline regression for #105 S09 and S10: copy language, accessible names and
+// pressed states of the MCP filter toolbar.
 // Invariant: fixed toolbar copy follows the page language and is Chinese by
 // default; category values are data and stay as is; both languages write the
-// same raw filter values, keep the other params and return to page 1.
+// same raw filter values, keep the other params and return to page 1. Search,
+// clear and sort controls are named in the page language; a filter button is
+// pressed exactly when it is highlighted.
 // Runs the real list pages with the toolbar they mount; only the framework, URL
 // state, leaf components and the data layer are stubbed.
 // Needs installed deps, no network and no env vars.
@@ -109,9 +112,20 @@ function readBar(bar) {
   };
 }
 
+/** Accessible names of the controls that have no visible label. */
+function readNames(bar) {
+  const label = (node) => node?.props["aria-label"];
+  return {
+    search: label(named(bar, "Input")[0]),
+    clear: label(nodes(bar).find((n) => n.type === "button")),
+    sort: label(named(bar, "SelectTrigger")[0]),
+  };
+}
+
 const COUNTS = [0, 1, 99];
 const COPY = {
   "/mcp": {
+    names: { search: "搜索 MCP Server", clear: "清空搜索", sort: "排序方式" },
     placeholder: "搜索 MCP Server...",
     sort: [["stars", "Stars 排序"], ["latest", "最新优先"]],
     editorsPick: "编辑精选",
@@ -120,6 +134,7 @@ const COPY = {
     found: ["找到 0 个 MCP Server", "找到 1 个 MCP Server", "找到 99 个 MCP Server"],
   },
   "/en/mcp": {
+    names: { search: "Search MCP servers", clear: "Clear search", sort: "Sort by" },
     placeholder: "Search MCP servers...",
     sort: [["stars", "Stars"], ["latest", "Latest"]],
     editorsPick: "Editor's Pick",
@@ -184,6 +199,41 @@ for (const [path, copy] of Object.entries(COPY)) {
     }
   });
 
+  test(`${path}: accessible names of search, clear and sort`, async () => {
+    const { bar } = await openToolbar(path, { q: "files" });
+    assert.deepEqual(readNames(bar), copy.names);
+    // The clear button only exists while there is a keyword.
+    const { bar: empty } = await openToolbar(path);
+    assert.deepEqual(readNames(empty), { ...copy.names, clear: undefined });
+  });
+
+  test(`${path}: filter buttons are pressed exactly when highlighted`, async () => {
+    const cases = [
+      [{}, [copy.all]],
+      [{ q: "files", sort: "latest" }, [copy.all]],
+      [{ category: "数据库" }, ["数据库"]],
+      [{ category: "Developer Tools" }, ["Developer Tools"]],
+      [{ tier: "S" }, [copy.editorsPick]],
+      [{ tier: "S", category: "数据库" }, [copy.editorsPick, "数据库"]],
+      [{ tier: "A" }, [copy.all]],
+      [{ category: "unknown" }, []],
+    ];
+    for (const [params, pressed] of cases) {
+      const { bar } = await openToolbar(path, params);
+      // Unpressed toggles must say false, not omit the attribute.
+      const actual = named(bar, "Button").map((n) => [
+        text(n),
+        n.props["aria-pressed"],
+        n.props.variant,
+      ]);
+      const expected = [copy.editorsPick, copy.all, ...CATEGORIES].map((label) => {
+        const on = pressed.includes(label);
+        return [label, on, on ? "default" : "outline"];
+      });
+      assert.deepEqual(actual, expected, JSON.stringify(params));
+    }
+  });
+
   for (const [label, action, changed, start = FILTERS] of changes(copy)) {
     test(`${path}: ${label} writes raw values and returns to page 1`, async () => {
       const { bar, params } = await openToolbar(path, { ...defined(start), page: "3" });
@@ -198,17 +248,18 @@ test("/en/mcp: no Chinese besides category data", async () => {
     const { bar } = await openToolbar("/en/mcp", params);
     const { placeholder, sort, buttons, count } = readBar(bar);
     const fixed = buttons.filter((label) => !CATEGORIES.includes(label));
-    assert.doesNotMatch([placeholder, ...sort.flat(), ...fixed, count].join(" "), HAN);
+    const names = Object.values(readNames(bar));
+    assert.doesNotMatch([placeholder, ...sort.flat(), ...fixed, count, ...names].join(" "), HAN);
   }
 });
 
 test("MCPToolbar: Chinese by default", () => {
   const resolve = resolver(new URLSearchParams(), 1);
   const { MCPToolbar } = load("components/mcp/mcp-toolbar.tsx", resolve);
-  const { placeholder, sort, buttons, count } = readBar(
-    MCPToolbar({ categories: [], totalCount: 1 }),
-  );
+  const bar = MCPToolbar({ categories: [], totalCount: 1 });
+  const { placeholder, sort, buttons, count } = readBar(bar);
   const zh = COPY["/mcp"];
+  assert.deepEqual(readNames(bar), { ...zh.names, clear: undefined });
   assert.deepEqual(
     [placeholder, sort, buttons, count],
     [zh.placeholder, zh.sort, [zh.editorsPick, zh.all], zh.total[1]],
