@@ -79,7 +79,13 @@ export function SkillsToolbar({
     }),
   );
 
-  const [repo] = useQueryState("repo", skillsSearchParams.repo);
+  const [repo, setRepo] = useQueryState(
+    "repo",
+    skillsSearchParams.repo.withOptions({
+      shallow: false,
+      startTransition,
+    }),
+  );
 
   // A flat list without a tab (search, category or sort only) matches no tab.
   const isFlatView = isSkillsFlatView({ q, category, tab, sort, repo });
@@ -97,6 +103,8 @@ export function SkillsToolbar({
 
   function handleTab(t: string) {
     setTab(t || null);
+    // Featured and latest are site-wide lists, so picking one leaves the repo
+    if (t) setRepo(null);
     // When switching to "latest" tab, also set sort to latest
     if (t === "latest") {
       setSort("latest");
