@@ -12,7 +12,11 @@ import {
 } from "@/components/skills/skills-repo-grid";
 import { SkillsSkeleton } from "@/components/skills/skills-skeleton";
 import { getSkillCategories, getSkillsWithCount } from "@/lib/data";
-import { loadSkillsParams, PAGE_SIZE } from "@/lib/skills-search-params";
+import {
+  isSkillsFlatView,
+  loadSkillsParams,
+  PAGE_SIZE,
+} from "@/lib/skills-search-params";
 
 interface PageProps {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -60,11 +64,10 @@ export default async function SkillsPage({ searchParams }: PageProps) {
   // - tab set (featured/latest) or search active → flat grid
   // - default → repo index (cards)
   const isRepoDetail = !!repo;
-  const isFlatView = !!tab || !!q || !!category || !!sort;
+  const isFlatView = isSkillsFlatView({ q, category, tab, sort, repo });
 
   // Only the flat grid is paginated; repo views ignore the page param.
-  const isPaged = isFlatView && !isRepoDetail;
-  const offset = isPaged ? (Math.max(1, page) - 1) * PAGE_SIZE : 0;
+  const offset = isFlatView ? (Math.max(1, page) - 1) * PAGE_SIZE : 0;
 
   const filters = new URLSearchParams();
   for (const [key, value] of Object.entries({ q, category, tab, sort })) {
@@ -90,7 +93,7 @@ export default async function SkillsPage({ searchParams }: PageProps) {
       : Promise.resolve({ skills: [], total: 0 }),
   ]);
 
-  if (isPaged && page > 1 && !countResult.skills.length) redirect(firstPage);
+  if (isFlatView && page > 1 && !countResult.skills.length) redirect(firstPage);
 
   return (
     <>

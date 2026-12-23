@@ -12,7 +12,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { skillsSearchParams } from "@/lib/skills-search-params";
+import {
+  isSkillsFlatView,
+  skillsSearchParams,
+} from "@/lib/skills-search-params";
 import { ScrollFade } from "@/components/shared/scroll-fade";
 import { cn } from "@/lib/utils";
 
@@ -76,6 +79,12 @@ export function SkillsToolbar({
     }),
   );
 
+  const [repo] = useQueryState("repo", skillsSearchParams.repo);
+
+  // A flat list without a tab (search, category or sort only) matches no tab.
+  const isFlatView = isSkillsFlatView({ q, category, tab, sort, repo });
+  const activeTab = tab || (isFlatView ? null : "");
+
   function handleSearch(value: string) {
     setQ(value || null);
     setPage(1);
@@ -115,8 +124,8 @@ export function SkillsToolbar({
           {TAB_OPTIONS.map((opt) => (
             <Button
               key={opt.value}
-              variant={(tab || "") === opt.value ? "default" : "ghost"}
-              aria-pressed={(tab || "") === opt.value}
+              variant={activeTab === opt.value ? "default" : "ghost"}
+              aria-pressed={activeTab === opt.value}
               size="sm"
               onClick={() => handleTab(opt.value)}
               className="rounded-sm"

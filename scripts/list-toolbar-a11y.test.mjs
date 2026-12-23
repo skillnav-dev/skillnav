@@ -1,8 +1,9 @@
-// Offline regression for #105 S11: accessible names and pressed states of the
-// /skills and /articles filter toolbars.
+// Offline regression for #105 S11 and S12: accessible names and pressed states
+// of the /skills and /articles filter toolbars.
 // Invariant: search, clear, sort and source controls have a fixed name, while
 // the selects still show their current value; a tab or category button is
-// pressed exactly when it is highlighted.
+// pressed exactly when it is highlighted; the repo tab of /skills is never
+// pressed while the page shows the flat list.
 // Runs the real list pages with the toolbar they mount; only the framework, URL
 // state, leaf components and the data layer are stubbed. How interactions change
 // the URL is covered by catalog-pagination.test.mjs.
@@ -80,10 +81,16 @@ const PAGES = {
     pressed: [
       [{}, ["按仓库", "全部"]],
       [{ repo: "a/b" }, ["按仓库", "全部"]],
-      [{ q: "files", sort: "latest" }, ["按仓库", "全部"]],
+      [{ repo: "a/b", q: "files" }, ["按仓库", "全部"]],
+      [{ repo: "a/b", category: "数据库" }, ["按仓库", "数据库"]],
+      // Flat list without a tab: no tab is highlighted.
+      [{ q: "files" }, ["全部"]],
+      [{ sort: "latest" }, ["全部"]],
+      [{ sort: "stars" }, ["全部"]],
+      [{ q: "files", sort: "latest" }, ["全部"]],
       [{ tab: "featured" }, ["精选", "全部"]],
       [{ tab: "latest", sort: "latest" }, ["最新", "全部"]],
-      [{ category: "数据库" }, ["按仓库", "数据库"]],
+      [{ category: "数据库" }, ["数据库"]],
       [{ tab: "featured", category: "Developer Tools" }, ["精选", "Developer Tools"]],
       [{ tab: "unknown", category: "unknown" }, []],
     ],
@@ -116,8 +123,8 @@ const PAGES = {
   },
 };
 
-/** Open a list page and render the toolbar it mounts. */
-async function openToolbar(path, params = {}, overrides = {}) {
+/** Open a list page and render the toolbar it mounts; returns both trees. */
+async function openPage(path, params = {}, overrides = {}) {
   const { toolbar: name, data } = PAGES[path];
   const state = new URLSearchParams(params);
   const rows = Object.fromEntries(
@@ -147,10 +154,13 @@ async function openToolbar(path, params = {}, overrides = {}) {
   };
   const { default: Page } = load(`app${path}/page.tsx`, resolve);
   const searchParams = Promise.resolve(Object.fromEntries(state));
-  const [toolbar] = named(await Page({ searchParams }), name);
+  const tree = await Page({ searchParams });
+  const [toolbar] = named(tree, name);
   assert.ok(toolbar, `${name} must be on the page`);
-  return toolbar.type(toolbar.props);
+  return { tree, bar: toolbar.type(toolbar.props) };
 }
+
+const openToolbar = async (...args) => (await openPage(...args)).bar;
 
 /** Names of the controls without a visible label, selects in display order. */
 function readNames(bar) {
@@ -203,6 +213,43 @@ for (const [path, page] of Object.entries(PAGES)) {
     }
   });
 }
+
+// #105 S12: the repo tab must describe the list the page really shows.
+test("/skills: the repo tab is pressed exactly when a repo view has no other tab", async () => {
+  const values = {
+    q: ["", "files"],
+    category: ["", "数据库"],
+    tab: ["", "featured", "latest"],
+    sort: ["", "latest", "stars"],
+    repo: ["", "a/b"],
+  };
+  let cases = [{}];
+  for (const [key, options] of Object.entries(values)) {
+    cases = cases.flatMap((params) =>
+      options.map((value) => (value ? { ...params, [key]: value } : params)),
+    );
+  }
+  for (const params of cases) {
+    const { tree, bar } = await openPage("/skills", params);
+    const message = JSON.stringify(params);
+    const { q, category, tab, sort, repo } = params;
+    const view = repo
+      ? "SkillsRepoDetail"
+      : q || category || tab || sort
+        ? "SkillsGrid"
+        : "SkillsRepoIndex";
+    const shown = ["SkillsRepoIndex", "SkillsRepoDetail", "SkillsGrid"].filter(
+      (name) => named(tree, name).length,
+    );
+    assert.deepEqual(shown, [view], message);
+    const pressed = named(bar, "Button")
+      .filter((n) => n.props["aria-pressed"])
+      .map(text)
+      .filter((name) => ["按仓库", "精选", "最新"].includes(name));
+    const expected = { featured: ["精选"], latest: ["最新"] }[tab];
+    assert.deepEqual(pressed, expected ?? (view === "SkillsGrid" ? [] : ["按仓库"]), message);
+  }
+});
 
 test("/articles: without sources only the sort select remains, still named", async () => {
   const bar = await openToolbar("/articles", {}, { getArticleSources: [] });
