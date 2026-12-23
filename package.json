@@ -9,7 +9,7 @@
     "lint": "eslint",
     "check:admin-guards": "node scripts/check-admin-guards.mjs",
     "check:affiliate": "node scripts/check-affiliate.mjs",
-    "test:catalog": "node --test scripts/hero-search.test.mjs scripts/catalog-pagination.test.mjs scripts/papers-pagination.test.mjs scripts/oversized-pagination.test.mjs scripts/en-mcp-pagination.test.mjs scripts/mcp-card-links.test.mjs scripts/mcp-list-copy.test.mjs scripts/mcp-toolbar-copy.test.mjs scripts/list-toolbar-a11y.test.mjs scripts/skills-repo-tabs.test.mjs scripts/skills-repo-count.test.mjs scripts/skills-repo-range.test.mjs",
+    "test:catalog": "node --test scripts/hero-search.test.mjs scripts/catalog-pagination.test.mjs scripts/papers-pagination.test.mjs scripts/oversized-pagination.test.mjs scripts/en-mcp-pagination.test.mjs scripts/mcp-card-links.test.mjs scripts/mcp-list-copy.test.mjs scripts/mcp-toolbar-copy.test.mjs scripts/list-toolbar-a11y.test.mjs scripts/skills-repo-tabs.test.mjs scripts/skills-repo-count.test.mjs scripts/skills-repo-range.test.mjs scripts/skills-repo-index.test.mjs",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",

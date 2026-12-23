@@ -94,9 +94,10 @@ export function groupByRepo(skills: Skill[]): RepoGroup[] {
  * Default view: repo cards as primary navigation
  */
 export async function SkillsRepoIndex() {
-  const { skills } = await getSkillsWithCount({
+  const { skills, total } = await getSkillsWithCount({
     limit: 500,
     offset: 0,
+    all: true,
   });
 
   const repos = groupByRepo(skills);
@@ -168,6 +169,11 @@ export async function SkillsRepoIndex() {
           </Link>
         );
       })}
+      {skills.length < total && (
+        <p className="col-span-full mt-2 text-center text-sm text-muted-foreground">
+          收录的 Skills 较多，仓库列表仅按前 {skills.length} 个汇总，部分仓库和数量可能不全，可用搜索或分类查找。
+        </p>
+      )}
     </div>
   );
 }

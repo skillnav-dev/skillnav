@@ -154,7 +154,7 @@ export async function getSkillsCount(): Promise<number> {
   return count ?? 0;
 }
 
-/** Most rows one repo view reads, to stay within the Worker's limits. */
+/** Most rows the repo index or a repo detail reads, to stay within the Worker's limits. */
 const REPO_MAX_ROWS = 1000;
 
 /** Characters GitHub allows; of these only "." is special in a regex. */
@@ -172,14 +172,15 @@ function repoUrlPattern(repo: string): string {
 /**
  * Get skills with total count (for paginated listing).
  *
- * With `repo` ("owner/name"), `offset` is ignored: that repo's rows are read
- * from the start in batches of `limit`, up to REPO_MAX_ROWS, and
- * `skills.length < total` means the rest was left out. The query matches the
- * repo exactly, so similar repos take up neither the batches nor the total.
+ * With `all` or `repo`, `offset` is ignored: matching rows are read from the
+ * start in batches of `limit`, up to REPO_MAX_ROWS, and `skills.length < total`
+ * means some were left out. `repo` ("owner/name") matches that repo exactly, so
+ * similar repos take up neither the batches nor the total.
  */
 export async function getSkillsWithCount(options?: {
   limit?: number;
   offset?: number;
+  all?: boolean;
   repo?: string;
   category?: string;
   source?: string;
@@ -188,6 +189,7 @@ export async function getSkillsWithCount(options?: {
   sort?: string;
 }): Promise<{ skills: Skill[]; total: number }> {
   const repo = options?.repo;
+  const readAll = options?.all || !!repo;
   if (repo && !REPO_PATTERN.test(repo)) return { skills: [], total: 0 };
 
   if (!isSupabaseConfigured()) {
@@ -230,12 +232,9 @@ export async function getSkillsWithCount(options?: {
 
     query = onlyPublished(query);
 
-    if (repo) {
-      // Stars tie within a repo; a unique column keeps batches from overlapping.
-      query = query
-        .order("id", { ascending: true })
-        .filter("github_url", "match", repoUrlPattern(repo));
-    }
+    // Stars tie within a repo; a unique column keeps batches from overlapping.
+    if (readAll) query = query.order("id", { ascending: true });
+    if (repo) query = query.filter("github_url", "match", repoUrlPattern(repo));
     if (options?.category) query = query.eq("category", options.category);
     if (options?.source) query = query.eq("source", options.source);
     if (options?.tab === "featured") {
@@ -250,23 +249,31 @@ export async function getSkillsWithCount(options?: {
     return query;
   };
 
-  if (repo) {
+  if (readAll) {
     const batchSize = options?.limit ?? 500;
-    const skills: Skill[] = [];
+    // Keyed by id: a row added between two batches makes the next repeat a row.
+    const skills = new Map<string, Skill>();
+    let read = 0;
     let total = 0;
-    while (skills.length < REPO_MAX_ROWS) {
-      const size = Math.min(batchSize, REPO_MAX_ROWS - skills.length);
-      const { data, count, error } = await buildQuery(skills.length, size);
+    while (read < REPO_MAX_ROWS) {
+      const size = Math.min(batchSize, REPO_MAX_ROWS - read);
+      const { data, count, error } = await buildQuery(read, size);
       // Rows were removed between two batches: everything left has been read.
-      if (error?.code === "PGRST103" && skills.length > 0) {
-        return { skills, total: skills.length };
+      if (error?.code === "PGRST103" && read > 0) {
+        total = skills.size;
+        break;
       }
       if (error) throw error;
-      skills.push(...(data ?? []).map(mapSkillRow));
-      total = count ?? skills.length;
-      if (!data?.length || skills.length >= total) break;
+      for (const row of data ?? []) {
+        const skill = mapSkillRow(row);
+        skills.set(skill.id, skill);
+      }
+      // Advance by what came back: the server may cap a batch below `size`.
+      read += data?.length ?? 0;
+      total = count ?? skills.size;
+      if (!data?.length || read >= total) break;
     }
-    return { skills, total };
+    return { skills: [...skills.values()], total };
   }
 
   const { data, count, error } = await buildQuery(
