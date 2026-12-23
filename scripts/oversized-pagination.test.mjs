@@ -63,7 +63,8 @@ function fakeSupabase(total, queries) {
       return { data: null, count: null, error: { code: "PGRST103" } };
     }
     const length = Math.max(0, Math.min(end + 1, total) - start);
-    const data = Array.from({ length }, (_, i) => ({ id: start + i, slug: start + i }));
+    const githubUrl = "https://github.com/a/b";
+    const data = Array.from({ length }, (_, i) => ({ id: start + i, slug: start + i, githubUrl }));
     return { data, count: total, error: null };
   };
   const from = () => {
@@ -109,7 +110,7 @@ async function open(href, total) {
     }
     if (id === "@/lib/data/articles") return load("lib/data/articles.ts", resolve);
     if (id.endsWith("-search-params")) return load(`${id.slice(2)}.ts`, resolve);
-    if (/\/(articles|skills|mcp)-grid$/.test(id)) return load(`${id.slice(2)}.tsx`, resolve);
+    if (/\/(articles|skills|skills-repo|mcp)-grid$/.test(id)) return load(`${id.slice(2)}.tsx`, resolve);
     return stubComponents();
   };
 
@@ -240,9 +241,9 @@ for (const [label, page] of OVERSIZED) {
     for (const params of [{ repo: "a/b" }, { repo: "a/b", q: Q, sort: "latest" }]) {
       const detail = await open(hrefOf("/skills", { ...params, page }), 1);
       assert.equal(detail.redirect, undefined);
-      assert.deepEqual(detail.ranges, [[0, 23]]);
+      assert.deepEqual(detail.ranges, [[0, 499]]);
       const [view] = nodes(detail.tree).filter((n) => n.type?.name === "SkillsRepoDetail");
-      assert.equal(view.props.repo, "a/b");
+      assert.equal(view.props.group.repo, "a/b");
     }
     const index = await open(hrefOf("/skills", { page }), 1);
     assert.equal(index.redirect, undefined);

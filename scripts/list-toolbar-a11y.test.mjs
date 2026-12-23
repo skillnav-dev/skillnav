@@ -149,7 +149,9 @@ async function openPage(path, params = {}, overrides = {}) {
     if (id.endsWith("-search-params") || id === "@/lib/article-constants") {
       return load(`${id.slice(2)}.ts`, resolve);
     }
-    if (/\/(skills|articles)-toolbar$/.test(id)) return load(`${id.slice(2)}.tsx`, resolve);
+    if (/\/(skills-toolbar|skills-repo-grid|articles-toolbar)$/.test(id)) {
+      return load(`${id.slice(2)}.tsx`, resolve);
+    }
     return stubComponents();
   };
   const { default: Page } = load(`app${path}/page.tsx`, resolve);

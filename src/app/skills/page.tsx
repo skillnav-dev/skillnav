@@ -9,6 +9,7 @@ import { SkillsGrid } from "@/components/skills/skills-grid";
 import {
   SkillsRepoIndex,
   SkillsRepoDetail,
+  groupByRepo,
 } from "@/components/skills/skills-repo-grid";
 import { SkillsSkeleton } from "@/components/skills/skills-skeleton";
 import { getSkillCategories, getSkillsWithCount } from "@/lib/data";
@@ -78,22 +79,30 @@ export default async function SkillsPage({ searchParams }: PageProps) {
   // Beyond safe integers the row range is no longer exact, so never query it.
   if (!Number.isSafeInteger(offset + PAGE_SIZE - 1)) redirect(firstPage);
 
-  // Only fetch categories + count for flat view
+  // Repo detail loads its matching rows once, for both the count and the cards.
+  // Its list has never applied tab or sort, so its query leaves them out.
   const [categories, countResult] = await Promise.all([
     getSkillCategories(),
     isFlatView || isRepoDetail
       ? getSkillsWithCount({
-          limit: PAGE_SIZE,
+          limit: isRepoDetail ? 500 : PAGE_SIZE,
           offset,
           category: category || undefined,
           search: q || undefined,
-          tab: tab || undefined,
-          sort: sort || undefined,
+          tab: (!isRepoDetail && tab) || undefined,
+          sort: (!isRepoDetail && sort) || undefined,
         })
       : Promise.resolve({ skills: [], total: 0 }),
   ]);
 
   if (isFlatView && page > 1 && !countResult.skills.length) redirect(firstPage);
+
+  const repoGroup = isRepoDetail
+    ? groupByRepo(countResult.skills).find((group) => group.repo === repo)
+    : undefined;
+  const totalCount = isRepoDetail
+    ? (repoGroup?.skills.length ?? 0)
+    : countResult.total;
 
   return (
     <>
@@ -112,7 +121,7 @@ export default async function SkillsPage({ searchParams }: PageProps) {
         <div className="mt-6">
           <SkillsToolbar
             categories={categories}
-            totalCount={countResult.total}
+            totalCount={totalCount}
             isRepoView={!isFlatView && !isRepoDetail}
           />
         </div>
@@ -121,7 +130,7 @@ export default async function SkillsPage({ searchParams }: PageProps) {
           fallback={<SkillsSkeleton />}
         >
           {isRepoDetail ? (
-            <SkillsRepoDetail repo={repo} q={q} category={category} />
+            <SkillsRepoDetail group={repoGroup} />
           ) : isFlatView ? (
             <SkillsGrid
               result={countResult}

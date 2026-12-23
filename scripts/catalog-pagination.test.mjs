@@ -85,7 +85,8 @@ async function open(scope, href, total) {
   const fetchRows = async (options) => {
     queries.push(options);
     const length = Math.max(0, Math.min(options.limit, total - options.offset));
-    return { [rows]: Array.from({ length }, (_, id) => ({ id, slug: id })), total };
+    const githubUrl = "https://github.com/a/b";
+    return { [rows]: Array.from({ length }, (_, id) => ({ id, slug: id, githubUrl })), total };
   };
   const data = new Proxy(
     {},
@@ -102,7 +103,7 @@ async function open(scope, href, total) {
     if (id === "@/lib/constants") return { siteConfig: { url: ORIGIN } };
     if (id === "@/lib/data" || id.startsWith("@/lib/data/")) return data;
     if (id.endsWith("-search-params")) return load(`${id.slice(2)}.ts`, resolve);
-    const real = id.match(/\/(skills|mcp|articles)-(grid|pagination)$/);
+    const real = id.match(/\/(skills|mcp|articles)-(grid|repo-grid|pagination)$/);
     if (real) return load(`components/${real[1]}${real[0]}.tsx`, resolve);
     return stubComponents();
   };
@@ -289,7 +290,7 @@ test("skills: repo views ignore page instead of redirecting", async () => {
   const detail = await open("skills", "/skills?repo=a%2Fb&page=9", 1);
   assert.equal(detail.redirect, undefined);
   assert.equal(detail.query.offset, 0);
-  assert.equal(named(detail.tree, "SkillsRepoDetail")[0].props.repo, "a/b");
+  assert.equal(named(detail.tree, "SkillsRepoDetail")[0].props.group.repo, "a/b");
   const index = await open("skills", "/skills?page=9", 1);
   assert.equal(index.redirect, undefined);
   assert.equal(named(index.tree, "SkillsRepoIndex").length, 1);

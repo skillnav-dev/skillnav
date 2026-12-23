@@ -176,26 +176,11 @@ export async function SkillsRepoIndex() {
  * Repo detail view: all skills in a specific repo
  */
 interface SkillsRepoDetailProps {
-  repo: string;
-  q: string;
-  category: string;
+  /** The repo with its matching skills; undefined when nothing matches */
+  group: RepoGroup | undefined;
 }
 
-export async function SkillsRepoDetail({
-  repo,
-  q,
-  category,
-}: SkillsRepoDetailProps) {
-  const { skills } = await getSkillsWithCount({
-    limit: 500,
-    offset: 0,
-    category: category || undefined,
-    search: q || undefined,
-  });
-
-  const repos = groupByRepo(skills);
-  const current = repos.find((r) => r.repo === repo);
-
+export function SkillsRepoDetail({ group: current }: SkillsRepoDetailProps) {
   if (!current) {
     return (
       <div className="flex flex-col items-center py-12 text-center">
