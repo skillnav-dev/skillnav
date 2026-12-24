@@ -24,6 +24,7 @@ import {
   nameKey,
 } from "./lib/leaderboard-data.mjs";
 import { transformValue, scoreModels } from "./lib/leaderboard-score.mjs";
+import { recordModelChanges } from "./lib/model-changes.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
@@ -234,6 +235,8 @@ async function main() {
   }
   writeFileSync(OUTPUT_PATH, JSON.stringify(payload, null, 2) + "\n", "utf-8");
   console.log(`[leaderboard] wrote ${OUTPUT_PATH}`);
+  // A trial run with --out leaves the site's own data alone.
+  if (!argValue("--out")) recordModelChanges();
 }
 
 main().catch((err) => {

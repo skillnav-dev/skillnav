@@ -8,41 +8,44 @@ import {
   getSitemapWeeklies,
   getSitemapDailies,
 } from "@/lib/data";
+import { getTopicsIndex } from "@/lib/data/topics";
+import * as dates from "@/lib/sitemap-dates";
 import { LEARN_CONCEPTS } from "@/data/learn";
 import { SERIES_META } from "@/data/series";
-import { TOPICS } from "@/data/topics";
 import { getModelCatalog } from "@/data/model-catalog";
-import { ALL_PROVIDER_PAGES } from "@/data/model-providers";
+import { ALL_PROVIDER_PAGES, getProviderPageModels } from "@/data/model-providers";
 import { ALTERNATIVE_TARGETS } from "@/data/model-alternatives";
 import { getMonthlySnapshots } from "@/data/monthly-rankings";
 import { BEST_JOBS } from "@/data/model-best-for";
 import { getComparePairs } from "@/data/model-compare";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [skills, articles, mcpServers, weeklies, dailies] = await Promise.all([
+  const [skills, articles, mcpServers, weeklies, dailies, topics] = await Promise.all([
     getSitemapSkills(),
     getSitemapArticles(),
     getSitemapMcpServers(),
     getSitemapWeeklies(),
     getSitemapDailies(),
+    getTopicsIndex(),
   ]);
+  const newestArticle = dates.latestDate(articles.map((a) => a.updatedAt));
 
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: siteConfig.url,
-      lastModified: new Date(),
+      lastModified: newestArticle,
       changeFrequency: "daily",
       priority: 1,
     },
     {
       url: `${siteConfig.url}/skills`,
-      lastModified: new Date(),
+      lastModified: dates.latestDate(skills.map((s) => s.updatedAt)),
       changeFrequency: "daily",
       priority: 0.9,
     },
     {
       url: `${siteConfig.url}/articles`,
-      lastModified: new Date(),
+      lastModified: newestArticle,
       changeFrequency: "daily",
       priority: 0.8,
     },
@@ -53,43 +56,43 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${siteConfig.url}/models`,
-      lastModified: new Date(),
+      lastModified: dates.pricingChangedAt,
       changeFrequency: "daily",
       priority: 0.9,
     },
     {
       url: `${siteConfig.url}/models/leaderboard`,
-      lastModified: new Date(),
+      lastModified: dates.leaderboardChangedAt,
       changeFrequency: "daily",
       priority: 0.9,
     },
     {
       url: `${siteConfig.url}/models/free`,
-      lastModified: new Date(),
+      lastModified: dates.freeTokensChangedAt,
       changeFrequency: "daily",
       priority: 0.8,
     },
     {
       url: `${siteConfig.url}/models/best`,
-      lastModified: new Date(),
+      lastModified: dates.bestIndexChangedAt(),
       changeFrequency: "daily",
       priority: 0.8,
     },
     ...BEST_JOBS.map((j) => ({
       url: `${siteConfig.url}/models/best/${j.slug}`,
-      lastModified: new Date(),
+      lastModified: dates.bestJobChangedAt(j),
       changeFrequency: "daily" as const,
       priority: 0.8,
     })),
     {
       url: `${siteConfig.url}/models/coding-plans`,
-      lastModified: new Date(),
+      lastModified: dates.codingPlansChangedAt,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${siteConfig.url}/models/monthly`,
-      lastModified: new Date(),
+      lastModified: dates.monthlyChangedAt,
       changeFrequency: "monthly",
       priority: 0.7,
     },
@@ -101,61 +104,60 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     {
       url: `${siteConfig.url}/models/alternatives`,
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.8,
     },
     ...ALTERNATIVE_TARGETS.map((t) => ({
       url: `${siteConfig.url}/models/alternatives/${t.slug}`,
-      lastModified: new Date(),
+      lastModified: dates.alternativeChangedAt(t),
       changeFrequency: "daily" as const,
       priority: 0.8,
     })),
     {
       url: `${siteConfig.url}/tools/cost-calculator`,
-      lastModified: new Date(),
+      lastModified: dates.pricingChangedAt,
       changeFrequency: "daily",
       priority: 0.8,
     },
     {
       url: `${siteConfig.url}/models/compare`,
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.8,
     },
     ...getComparePairs().map((p) => ({
       url: `${siteConfig.url}/models/compare/${p.slug}`,
-      lastModified: new Date(),
+      lastModified: dates.modelsChangedAt([p.a, p.b]),
       changeFrequency: "weekly" as const,
       priority: 0.7,
     })),
     ...ALL_PROVIDER_PAGES.map((p) => ({
       url: `${siteConfig.url}/models/providers/${p.slug}`,
-      lastModified: new Date(),
+      lastModified: dates.modelsChangedAt(getProviderPageModels(p)),
       changeFrequency: "daily" as const,
       priority: 0.8,
     })),
-    ...getModelCatalog().map((m) => ({
+    // Pages without eval results are near copies of each other. They stay online
+    // but are only listed once the leaderboard has data for the model.
+    ...getModelCatalog().filter((m) => m.leaderboard).map((m) => ({
       url: `${siteConfig.url}/models/${m.slug}`,
-      lastModified: new Date(),
+      lastModified: dates.modelsChangedAt([m]),
       changeFrequency: "weekly" as const,
       priority: 0.7,
     })),
     {
       url: `${siteConfig.url}/agent`,
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${siteConfig.url}/topics`,
-      lastModified: new Date(),
+      lastModified: dates.latestDate(topics.map((t) => t.latestArticleAt)),
       changeFrequency: "daily",
       priority: 0.9,
     },
-    ...TOPICS.map((t) => ({
-      url: `${siteConfig.url}/topics/${t.slug}`,
-      lastModified: new Date(),
+    ...topics.map((t) => ({
+      url: `${siteConfig.url}/topics/${t.config.slug}`,
+      lastModified: dates.latestDate([t.latestArticleAt]),
       changeFrequency: "daily" as const,
       priority: 0.85,
     })),
