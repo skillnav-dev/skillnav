@@ -27,6 +27,8 @@ Distribute weekly tasks by category across weekdays:
 
 Daily heartbeat (unchanged): article sync 2x + daily brief (workflow_run) + health-check.
 
+Update 2026-12-24: the daily brief is paused and no longer runs automatically; it can still be run by hand.
+
 ## Consequences
 
 - CI budget: ~3,700 → ~1,800 min/mo (within free tier)
