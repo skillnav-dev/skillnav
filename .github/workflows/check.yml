@@ -38,17 +38,23 @@ jobs:
         run: npm i --no-audit --no-fund --prefix /tmp/skillnav-verify playwright-core@1.66.1
 
       - name: Browser smoke test
+        timeout-minutes: 6
         env:
           NEXT_PUBLIC_SUPABASE_URL: ""
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ""
           NEXT_TELEMETRY_DISABLED: "1"
         run: |
           npx next dev -p 4199 > /tmp/next-dev.log 2>&1 &
+          timeout 60 bash -c 'until (: < /dev/tcp/127.0.0.1/4199) 2>/dev/null; do sleep 1; done'
           # Compile the pages first, so slow first loads do not time out the test.
           for path in / /skills /mcp /articles /models/free /topics /mcp/filesystem /skills/pdf-reader; do
-            curl -sS -o /dev/null --retry 30 --retry-delay 2 --retry-connrefused --max-time 120 "http://localhost:4199$path"
+            curl -sS -o /dev/null -w "%{http_code} %{time_total}s $path\n" --max-time 60 "http://localhost:4199$path"
           done
           node .claude/skills/verify/smoke.mjs
+
+      - name: Show server log
+        if: failure()
+        run: tail -c 6000 /tmp/next-dev.log
 
       - name: Keep screenshots and server log
         if: failure()
