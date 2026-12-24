@@ -19,6 +19,8 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
+export const revalidate = 3600; // 1h ISR
+
 export async function generateStaticParams() {
   const slugs = await getAllSkillSlugs();
   return slugs.map((slug) => ({ slug }));

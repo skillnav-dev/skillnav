@@ -15,7 +15,7 @@ import { siteConfig } from "@/lib/constants";
 import {
   getArticleBySlug,
   getArticles,
-  getAllArticleSlugs,
+  getLatestArticleSlugs,
   getSeriesArticles,
   isArticleSlugHidden,
 } from "@/lib/data";
@@ -60,8 +60,12 @@ interface PageProps {
 export const dynamicParams = true;
 export const revalidate = 3600; // 1h ISR
 
+// Prerender only the newest articles: every deploy reads them all from the
+// database. Older ones render on their first visit and are cached after that.
+const PRERENDERED_ARTICLES = 100;
+
 export async function generateStaticParams() {
-  const slugs = await getAllArticleSlugs();
+  const slugs = await getLatestArticleSlugs(PRERENDERED_ARTICLES);
   return slugs.map((slug) => ({ slug }));
 }
 

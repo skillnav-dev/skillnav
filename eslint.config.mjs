@@ -5,6 +5,21 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    // The cookie-bound client silently turns off page caching.
+    files: ["src/lib/data/**/*.ts"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            ":matches(ImportExpression, ImportDeclaration)[source.value='@/lib/supabase/server']",
+          message:
+            "Reading cookies disables page caching. Use createStaticClient from @/lib/supabase/static.",
+        },
+      ],
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
