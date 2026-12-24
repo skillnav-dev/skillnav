@@ -47,8 +47,9 @@ jobs:
           npx next dev -p 4199 > /tmp/next-dev.log 2>&1 &
           timeout 60 bash -c 'until (: < /dev/tcp/127.0.0.1/4199) 2>/dev/null; do sleep 1; done'
           # Compile the pages first, so slow first loads do not time out the test.
+          # A request can hang while the server starts; the smoke test decides, not this.
           for path in / /skills /mcp /articles /models/free /topics /mcp/filesystem /skills/pdf-reader; do
-            curl -sS -o /dev/null -w "%{http_code} %{time_total}s $path\n" --max-time 60 "http://localhost:4199$path"
+            curl -sS -o /dev/null -w "%{http_code} %{time_total}s $path\n" --max-time 60 "http://localhost:4199$path" || true
           done
           node .claude/skills/verify/smoke.mjs
 
