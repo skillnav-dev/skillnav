@@ -114,6 +114,9 @@ async function fetchModels() {
   const rankedIds = rankedModelIds(
     JSON.parse(readFileSync(LEADERBOARD_PATH, "utf-8")),
   );
+  if (rankedIds.size === 0) {
+    throw new Error("No ranked models in models-leaderboard.json — aborting.");
+  }
   const entries = [];
 
   for (const m of raw) {
@@ -153,6 +156,12 @@ async function fetchModels() {
     });
   }
 
+  // Usually a maker missing from PROVIDER_META, or a model gone from OpenRouter.
+  const known = new Set(entries.map((e) => e.id));
+  const missing = [...rankedIds].filter((id) => !known.has(id));
+  if (missing.length > 0) {
+    console.warn(`[sync-models] Ranked but not listed: ${missing.join(", ")}`);
+  }
   return selectModels(entries, rankedIds);
 }
 
