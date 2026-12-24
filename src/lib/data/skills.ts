@@ -1,4 +1,5 @@
 import type { Skill } from "@/data/types";
+import { isMissingRow } from "./read-result";
 
 const isSupabaseConfigured = () =>
   !!process.env.NEXT_PUBLIC_SUPABASE_URL &&
@@ -47,9 +48,9 @@ export async function getSkills(options?: {
     return results;
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
+  const { createStaticClient } = await import("@/lib/supabase/static");
   const { mapSkillRow } = await import("@/lib/supabase/mappers");
-  const supabase = await createServerClient();
+  const supabase = createStaticClient();
 
   const sortField = options?.sort === "latest" ? "created_at" : "stars";
   let query = supabase
@@ -88,9 +89,9 @@ export async function getSkillBySlug(slug: string): Promise<Skill | null> {
     return mockSkills.find((s) => s.slug === slug) ?? null;
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
+  const { createStaticClient } = await import("@/lib/supabase/static");
   const { mapSkillRow } = await import("@/lib/supabase/mappers");
-  const supabase = await createServerClient();
+  const supabase = createStaticClient();
 
   const { data, error } = await supabase
     .from("skills")
@@ -99,8 +100,8 @@ export async function getSkillBySlug(slug: string): Promise<Skill | null> {
     .eq("status", "published")
     .single();
 
-  if (error) return null;
-  return mapSkillRow(data);
+  if (isMissingRow("getSkillBySlug", data, error)) return null;
+  return mapSkillRow(data!);
 }
 
 /**
@@ -112,9 +113,9 @@ export async function getFeaturedSkills(limit = 6): Promise<Skill[]> {
     return mockSkills.slice(0, limit);
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
+  const { createStaticClient } = await import("@/lib/supabase/static");
   const { mapSkillRow } = await import("@/lib/supabase/mappers");
-  const supabase = await createServerClient();
+  const supabase = createStaticClient();
 
   let query = supabase
     .from("skills")
@@ -140,8 +141,8 @@ export async function getSkillsCount(): Promise<number> {
     return mockSkills.length;
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
-  const supabase = await createServerClient();
+  const { createStaticClient } = await import("@/lib/supabase/static");
+  const supabase = createStaticClient();
 
   let query = supabase
     .from("skills")
@@ -189,9 +190,9 @@ export async function getSkillsWithCount(options?: {
     return { skills: results, total };
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
+  const { createStaticClient } = await import("@/lib/supabase/static");
   const { mapSkillRow } = await import("@/lib/supabase/mappers");
-  const supabase = await createServerClient();
+  const supabase = createStaticClient();
 
   const sortField = options?.sort === "latest" ? "created_at" : "stars";
   let query = supabase
@@ -237,8 +238,8 @@ export async function getSkillCategories(): Promise<string[]> {
     return [...new Set(mockSkills.map((s) => s.category))].sort();
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
-  const supabase = await createServerClient();
+  const { createStaticClient } = await import("@/lib/supabase/static");
+  const supabase = createStaticClient();
 
   let query = supabase.from("skills").select("category");
 
@@ -260,8 +261,8 @@ export async function getSkillCategories(): Promise<string[]> {
 export async function getSkillPlatforms(): Promise<string[]> {
   if (!isSupabaseConfigured()) return ["claude"];
 
-  const { createServerClient } = await import("@/lib/supabase/server");
-  const supabase = await createServerClient();
+  const { createStaticClient } = await import("@/lib/supabase/static");
+  const supabase = createStaticClient();
 
   let query = supabase.from("skills").select("platform");
   query = onlyPublished(query);
@@ -287,8 +288,8 @@ export async function getSkillPlatforms(): Promise<string[]> {
 export async function getSkillRepoSources(): Promise<string[]> {
   if (!isSupabaseConfigured()) return [];
 
-  const { createServerClient } = await import("@/lib/supabase/server");
-  const supabase = await createServerClient();
+  const { createStaticClient } = await import("@/lib/supabase/static");
+  const supabase = createStaticClient();
 
   let query = supabase.from("skills").select("repo_source");
   query = onlyPublished(query);

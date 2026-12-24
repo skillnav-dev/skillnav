@@ -106,9 +106,9 @@ export async function getMcpServers(options?: {
     return filterStatic(mapped, options);
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
+  const { createStaticClient } = await import("@/lib/supabase/static");
   const { mapMcpServerRow } = await import("@/lib/supabase/mappers");
-  const supabase = await createServerClient();
+  const supabase = createStaticClient();
 
   const sortField = options?.sort === "latest" ? "created_at" : "stars";
   let query = supabase
@@ -184,9 +184,9 @@ export async function getMcpServersWithCount(options?: {
     return { servers: results, total };
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
+  const { createStaticClient } = await import("@/lib/supabase/static");
   const { mapMcpServerRow } = await import("@/lib/supabase/mappers");
-  const supabase = await createServerClient();
+  const supabase = createStaticClient();
 
   const sortField = options?.sort === "latest" ? "created_at" : "stars";
   let query = supabase
@@ -232,6 +232,10 @@ export async function getMcpServerBySlug(
     return found ? mapStaticToMcpServer(found) : null;
   }
 
+  // Keeps the MCP detail pages dynamic on purpose: null below also covers failed
+  // reads, and caching that would turn an outage into a 24h 404. Switch to
+  // createStaticClient() once failures throw (#118).
+  // eslint-disable-next-line no-restricted-syntax
   const { createServerClient } = await import("@/lib/supabase/server");
   const { mapMcpServerRow } = await import("@/lib/supabase/mappers");
   const supabase = await createServerClient();
@@ -260,9 +264,9 @@ export async function getFeaturedMcpServers(limit = 6): Promise<McpServer[]> {
       .slice(0, limit);
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
+  const { createStaticClient } = await import("@/lib/supabase/static");
   const { mapMcpServerRow } = await import("@/lib/supabase/mappers");
-  const supabase = await createServerClient();
+  const supabase = createStaticClient();
 
   const { data, error } = await supabase
     .from("mcp_servers")
@@ -285,8 +289,8 @@ export async function getMcpServersCount(): Promise<number> {
     return mcpServers.length;
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
-  const supabase = await createServerClient();
+  const { createStaticClient } = await import("@/lib/supabase/static");
+  const supabase = createStaticClient();
 
   const { count, error } = await supabase
     .from("mcp_servers")
@@ -306,8 +310,8 @@ export async function getMcpCategories(): Promise<string[]> {
     return [...new Set(mcpServers.map((s) => s.category))].sort();
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
-  const supabase = await createServerClient();
+  const { createStaticClient } = await import("@/lib/supabase/static");
+  const supabase = createStaticClient();
 
   const { data, error } = (await supabase
     .from("mcp_servers")

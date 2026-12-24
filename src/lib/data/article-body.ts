@@ -1,10 +1,12 @@
+import { throwReadError } from "./read-result";
+
 const isSupabaseConfigured = () =>
   !!process.env.NEXT_PUBLIC_SUPABASE_URL &&
   !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 /**
  * Markdown body of a published article (Chinese first), fetched on its own so
- * the page can server-render it. Returns null when missing.
+ * the page can server-render it. Returns null when missing, throws on failure.
  */
 export async function getArticleBody(slug: string): Promise<string | null> {
   if (!isSupabaseConfigured()) {
@@ -23,7 +25,9 @@ export async function getArticleBody(slug: string): Promise<string | null> {
     .limit(1)
     .maybeSingle();
 
-  if (error || !data) return null;
+  // Do not let a failed read cache the page without its body.
+  if (error) throwReadError("getArticleBody", error);
+  if (!data) return null;
   const row = data as { content: string | null; content_zh: string | null };
   return row.content_zh || row.content || null;
 }
