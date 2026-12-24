@@ -10,7 +10,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+
   deploy:
+    needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -22,15 +26,6 @@ jobs:
           cache: "npm"
 
       - run: npm ci
-
-      - name: Lint
-        run: npm run lint
-
-      - name: Type check
-        run: npx tsc --noEmit
-
-      - name: Admin auth guard check
-        run: npm run check:admin-guards
 
       - name: Build & Deploy
         run: npx opennextjs-cloudflare build && npx opennextjs-cloudflare deploy

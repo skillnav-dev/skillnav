@@ -11,7 +11,7 @@ description: 改完 SkillNav 的页面、组件或数据读取代码后，在真
 
 ```bash
 npm ci   # 没装过依赖时才需要
-npm i --no-audit --no-fund --prefix /tmp/skillnav-verify playwright-core   # 装在仓库外，不改 package.json
+npm i --no-audit --no-fund --prefix /tmp/skillnav-verify playwright-core@1.66.1   # 装在仓库外，不改 package.json
 NEXT_PUBLIC_SUPABASE_URL= NEXT_PUBLIC_SUPABASE_ANON_KEY= npx next dev -p 4199   # 放后台跑
 ```
 
@@ -41,7 +41,7 @@ node .claude/skills/verify/smoke.mjs
 2. 至少试两种会弄坏它的情况，例如空数据、重复点击、超长中文、请求失败、直接打开深层链接。
 3. 修 bug 时，先在旧代码上复现，再确认新代码不再出现。
 
-能长期防回归的检查，加进 `smoke.mjs`。
+能长期防回归的检查，加进 `smoke.mjs`。它也在 CI 里跑（`.github/workflows/check.yml`）：每个 PR 一次，每次部署前一次，不通过就不部署。
 
 ## 4. 报告
 
