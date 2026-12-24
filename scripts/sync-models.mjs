@@ -9,10 +9,10 @@
  * - Optional `--check-links` flag probes domestic/extra URLs in src/data/free-tokens.ts.
  */
 
+import { rankedModelIds, selectModels } from "./lib/select-models.mjs";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { rankedModelIds, selectModels } from "./lib/select-models.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
