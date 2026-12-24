@@ -72,7 +72,7 @@
 - 统一 CST 日期锚点：`getCSTDate()` UTC+8 手算（scrape-x-signals.mjs:38-43），禁止裸 `new Date()` 当日期用
 - 标准参数三件套：`--dry-run`（预览不写）、`--date`（指定日期回补，scrape-signals.mjs:170-181）、`--force`（覆盖重生成，paper-radar.mjs:482-486）
 - 源发刊时区错位 fallback：TLDR 当天未发则抓昨天 URL（scrape-signals.mjs:85-96）
-- 事件链式调度：generate-daily.yml 用 `workflow_run` 挂在上游采集完成后，条件 `conclusion != 'cancelled'`（部分失败仍产出）
+- 事件链式调度：generate-daily.yml 用 `workflow_run` 挂在上游采集完成后，条件 `conclusion != 'cancelled'`（部分失败仍产出）。日报 2026-12-24 起暂停，触发配置移到该文件开头的注释里，写法仍可参考
 - launchd/GH Actions 选择见 §6
 
 ### 2.6 可靠性层

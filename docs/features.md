@@ -100,7 +100,7 @@
 | USER-01 | 用户系统 | planned | |
 | PAY-01 | 付费 Skill 套件 | planned | LemonSqueezy |
 | DIST-01 | X 社交分发 | wip | @skillnav_dev 已建立，API CreditsDepleted 待解决 |
-| DAILY-01 | 每日简报生成 + Admin Dashboard | shipped | LLM 策划 + 5 格式输出（MD/WeChat/X/Zhihu/XHS）+ 审核/编辑/发布 |
+| DAILY-01 | 每日简报生成 + Admin Dashboard | shipped | 2026-12-24 起暂停自动生成，可手动运行。LLM 策划 + 5 格式输出（MD/WeChat/X/Zhihu/XHS）+ 审核/编辑/发布 |
 | DAILY-02 | 每日简报多渠道发布 | shipped | RSS auto + WeChat/X/Zhihu/XHS copy-ready，publication tracking |
 | DAILY-03 | 简报配图卡片生成 | shipped | HTML 模板 + gstack browse 渲染：6 张 XHS 卡片 (1080x1350) + WeChat 头图 (1080x608)，admin 内预览下载 |
 | DAILY-04 | 日报「今日覆盖 N 个源」 | shipped | 生成时把每个源（资讯 RSS、5 个 Newsletter、HF Papers、X / HN / Reddit）的抓取结果写进 `daily_briefs.coverage`；`/daily` 卡片显示 N，详情页可展开明细，失败的源照实显示。需先执行迁移 `20261101_daily_brief_coverage.sql`，旧日报不显示 |
