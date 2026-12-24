@@ -407,30 +407,20 @@ for (const { locale, file } of locales) {
     assert.equal(page.revalidate, undefined);
   });
 
-  // Known gaps. "todo" reports the failure without failing the whole run;
-  // remove the option once the behaviour is fixed.
   const secondary = locale === "zh" ? ["related-mcp", "skills"] : ["related-mcp"];
   for (const kind of secondary) {
-    test(
-      `[${locale}] ${kind} read failure does not leak upstream details`,
-      { todo: "secondary reads rethrow the raw PostgREST error" },
-      async () => {
-        resetWorld({ intercept: failOn(kind) });
-        assertRedacted(await render());
-      },
-    );
+    test(`[${locale}] ${kind} read failure does not leak upstream details`, async () => {
+      resetWorld({ intercept: failOn(kind) });
+      assertRedacted(await render());
+    });
   }
 
-  test(
-    `[${locale}] upstream 404 with an empty body is not a missing row`,
-    { todo: "postgrest-js may report this as data=null, error=null" },
-    async () => {
-      resetWorld({
-        intercept: failOn("detail", () => new Response("", { status: 404 })),
-      });
-      assertReadFailure(await render());
-    },
-  );
+  test(`[${locale}] upstream 404 with an empty body is not a missing row`, async () => {
+    resetWorld({
+      intercept: failOn("detail", () => new Response("", { status: 404 })),
+    });
+    assertReadFailure(await render());
+  });
 }
 
 test("[zh] OG image separates missing from read failure", async () => {
