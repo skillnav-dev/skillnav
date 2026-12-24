@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 
 const SCOPES = [
   { value: "skills", label: "Skills", path: "/skills" },
-  { value: "mcp", label: "MCP", path: "/skills" },
+  { value: "mcp", label: "MCP", path: "/mcp" },
   { value: "articles", label: "文章", path: "/articles" },
 ] as const;
 
