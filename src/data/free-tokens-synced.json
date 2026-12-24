@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-11T16:48:54.499Z",
+  "updatedAt": "2026-12-23T07:33:57.087Z",
   "upstreamLastUpdated": "2026-11-15",
   "source": "mnfst/awesome-free-llm-apis",
   "license": "CC0-1.0",
-  "count": 18,
+  "count": 19,
   "items": [
     {
       "id": "aion-labs",
@@ -66,6 +66,18 @@
       "source": "mnfst/awesome-free-llm-apis"
     },
     {
+      "id": "cl-d",
+      "provider": "CLōD",
+      "models": "gemma-4-31b-it / qwen3p5-9b / trinity-mini",
+      "quota": "Permanent free tier, no credit card: 50 requests and 200K tokens per day, shared across the free text models. Open models hosted on CLōD's own infrastructure. OpenAI SDK-compatible.",
+      "region": "海外",
+      "lastVerified": "2026-11-15",
+      "url": "https://app.clod.io",
+      "baseUrl": "https://api.clod.io/v1",
+      "modelCount": 3,
+      "source": "mnfst/awesome-free-llm-apis"
+    },
+    {
       "id": "cloudflare-workers-ai",
       "provider": "Cloudflare Workers AI",
       "models": "llama-3.3-70b-instruct-fp8-fast / llama-4-scout-17b-16e-instruct / gpt-oss-120b 等 7 款",
@@ -104,13 +116,13 @@
     {
       "id": "inpherio",
       "provider": "Inpherio",
-      "models": "qwen3.5:2b / qwen3.5:0.8b / granite3.3:2b",
-      "quota": "Permanent free tier, no credit card: any account with a verified email can call the models marked Free*, up to 100 free calls a day across them. A UK marketplace where independent hosts serve open models on their own GPUs and Macs. OpenAI SDK-compatible.",
+      "models": "gemma4:e4b / qwen3.5:2b / qwen3.5:0.8b 等 4 款",
+      "quota": "Permanent free tier, no credit card: an account with a verified email and two-factor sign-in (2FA) can call the models marked Free*, up to 25 free calls a day across them. A UK marketplace where independent hosts serve open models on their own GPUs and Macs. OpenAI SDK-compatible.",
       "region": "海外",
       "lastVerified": "2026-11-15",
       "url": "https://inpherio.co.uk/register",
       "baseUrl": "https://inpherio.co.uk/v1",
-      "modelCount": 3,
+      "modelCount": 4,
       "source": "mnfst/awesome-free-llm-apis"
     },
     {
@@ -212,13 +224,13 @@
     {
       "id": "vaaya",
       "provider": "Vaaya",
-      "models": "gpt-oss-120b:free / deepseek-v4-flash:free / gemma-4-26b-a4b-it:free 等 4 款",
-      "quota": "Permanent free tier, no credit card. 200,000 tokens/day and 30 RPM per account on open-weight models. Sign-up needs a GitHub account at least 90 days old.",
+      "models": "gpt-oss-120b:free / deepseek-v4-flash:free / gemma-4-26b-a4b-it:free 等 5 款",
+      "quota": "Permanent free tier, no credit card. 200,000 tokens/day and 30 RPM per account on open-weight models, plus 1,000,000 embedding tokens/day. Sign-up needs a GitHub account at least 90 days old.",
       "region": "海外",
       "lastVerified": "2026-11-15",
       "url": "https://vaaya.ai/free-llm-api/key",
       "baseUrl": "https://vaaya.ai/api/llm/v1",
-      "modelCount": 4,
+      "modelCount": 5,
       "source": "mnfst/awesome-free-llm-apis"
     }
   ]

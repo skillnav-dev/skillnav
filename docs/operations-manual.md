@@ -137,7 +137,7 @@ node scripts/sync-articles.mjs --retranslate-drafts      # 重译草稿
 → 后台预览 → 审批 → 发布（多渠道）
 ```
 
-**触发**: sync-articles 完成后自动触发（workflow_run）
+**触发**: 2026-12-24 起暂停自动生成，只在 Actions 页手动运行 Generate Daily Brief。恢复方法写在 `generate-daily.yml` 开头
 
 **LLM**: DeepSeek（主）+ Gemini（fallback）
 
@@ -268,21 +268,19 @@ node scripts/govern-articles.mjs --apply           # 按评分调整状态
 
 ### 4.1 设计原则
 
-- **每天只有心跳**（采集 + 健康检查 + 日报），零人工
+- **每天只有心跳**（采集 + 健康检查），零人工
 - **周任务按品类分天**，互不干扰，故障隔离
 - **降频即降本** — backfill 每周一次，元数据刷新每周两次（月省 ~1900min CI）
-- **周末自治** — 采集和日报照跑，CEO 零投入，周一补审
+- **周末自治** — 采集照跑，CEO 零投入
 
 ### 4.2 每日心跳（每天自动运行）
 
 | 时间 CST | 工作流 | 触发方式 | 时长 | LLM |
 |---------|--------|---------|------|-----|
 | 06:15 | sync-articles（晨间） | cron | 30-60min | DeepSeek |
-| 采集后 | generate-daily | workflow_run | 10-15min | DeepSeek |
 | 03:17 | db-backup（数据库备份） | cron | ~3min | — |
 | 07:45 | health-check | cron | 5min | — |
 | 18:15 | sync-articles（午后） | cron | 30-60min | DeepSeek |
-| 采集后 | generate-daily | workflow_run | 10-15min | DeepSeek |
 
 ### 4.3 周任务分布
 
@@ -295,26 +293,26 @@ node scripts/govern-articles.mjs --apply           # 按评分调整状态
 | 13:00 | | | 数据回填 | MCP 同步 | |
 | 13:30 | | | | | MCP 治理 |
 
-**周末**：仅每日心跳（采集 + 日报 + 健康检查），无周任务。
+**周末**：仅每日心跳（采集 + 健康检查），无周任务。
 
 ### 4.4 CEO 周节奏
 
-| 日 | 投入 | 事项 |
-|----|------|------|
-| 周一 | ~40min | 日报审批 + 周刊审批 + 清理周末 draft |
-| 周二-四 | 各 ~10min | 日报审批 |
-| 周五 | ~25min | 日报审批 + 可选周回顾 |
-| 周末 | 0 | 采集和日报自动跑，draft 攒着周一处理 |
+日报暂停期间没有每日审批（2026-12-24 起）。
 
-**总计 ~1.5h/周**。
+| 日 | 事项 |
+|----|------|
+| 周一 | 周刊审批 + 清理周末 draft |
+| 周五 | 可选周回顾 |
+| 周末 | 采集自动跑，draft 攒着周一处理 |
 
 ### 4.5 依赖关系图
 
 ```
 每日心跳：
   sync-articles (06:15 + 18:15)
-    └──[workflow_run]──→ generate-daily（自动触发，含 scrape-signals）
-                           └── 写入 daily_briefs（draft）
+
+日报（2026-12-24 起暂停自动触发，需要时手动运行）：
+  generate-daily（含 scrape-signals）→ 写入 daily_briefs（draft）
   publish-daily ← 人工审批 via /admin/daily
 
 周任务（按品类分天，互不干扰）：
@@ -434,7 +432,7 @@ mkdir -p ~/.claude/skills/skillnav && curl -sL \
 | 指标 | 查看方式 | 目标 |
 |------|---------|------|
 | 每日新增文章 | Slack 通知 / `govern-articles.mjs --audit` | 5-15 篇/天 |
-| 日报发布 | `/admin/daily` | 工作日 1 篇/天 |
+| 日报发布 | `/admin/daily` | 暂停（2026-12-24 起） |
 | API 响应时间 | Cloudflare Analytics | < 500ms |
 | 网站流量 | Umami 仪表盘 / GA4 | 持续增长 |
 | Skill 安装量 | API 日志（待建） | 上线后跟踪 |
@@ -444,9 +442,6 @@ mkdir -p ~/.claude/skills/skillnav && curl -sL \
 
 ```
 [ ] sync-articles: 运行成功（查看 Slack）
-[ ] generate-daily: 日报已生成（查看 /admin/daily）
-[ ] 日报已审阅并审批
-[ ] 已发布到 RSS（自动）+ 社交渠道（手动）
 ```
 
 ### 7.4 每周检查清单（周一）
@@ -471,6 +466,8 @@ mkdir -p ~/.claude/skills/skillnav && curl -sL \
 已自动、不在上表：每日模型价格和榜单同步、IndexNow/百度推送、每月 1 日月榜冻结、每周一流量基线。第一指标是 PV/访问（2026-12 基线 ≈1.02，基本是单页访问）。
 
 ### 7.5 流量基线
+
+分类周报的指标、测试排除和上线检查见[流量周报](traffic-quality.md)。本表保留原始基线口径。
 
 > 来源：issue #53。后续每项对标功能都用这里的数字回答「带来多少流量和收入」。口径固定，不要中途改。
 
@@ -550,6 +547,8 @@ done
 |------|--------|------|---------|-------|---------|-----------|--------|------|------|------------|---------|
 | 2026-12-12 | 1566 | 1601 | 5900 | 6010 | 0 | 0 | 174 | 0 | 274 | 1422 | 0/0 |
 | 2026-12-14 | 3000 | 3000 | 7100 | 7200 | 0 | 0 | 175 | 0 | 277 | 1376 | 10/0 |
+| 2026-12-16 | 2088 | 2129 | 6710 | 6850 | 0 | 0 | 175 | 0 | 278 | 2640 | 10/0 |
+| 2026-12-21 | 2861 | 2889 | 7900 | 8030 | 1 | 1 | 8 | 0 | 13 | 2659 | 10/0 |
 <!-- traffic-weekly:end -->
 
 ---

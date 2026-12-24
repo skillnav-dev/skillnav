@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { appendFileSync } from "node:fs";
 /**
  * Weekly traffic baseline (issue #53).
  * Pulls Cloudflare Web Analytics, outbound clicks from Supabase and Google
@@ -35,6 +36,8 @@ import {
   sitemapEntries,
 } from "./lib/traffic-sources.mjs";
 import { cloudflareTop, outboundClickDetail, gscTop, renderDetail } from "./lib/traffic-detail.mjs";
+
+import { qualityReport } from "./lib/traffic-quality.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const MANUAL_PATH = join(ROOT, "docs/operations-manual.md");
@@ -188,11 +191,22 @@ const detailMd = renderDetail({
   ),
 });
 
+let quality;
+try {
+  quality = await qualityReport({ ...cfArgs, apiToken: env.CF_TRAFFIC_READ_TOKEN || cfArgs.apiToken });
+} catch (error) {
+  const reason = /^(Analytics Engine HTTP \d+|未配置 Analytics Engine 读取凭据|无分类数据，检查部署和写入|分类数据格式异常)$/.test(error.message)
+    ? error.message : "查询异常";
+  quality = { complete: false, md: "## 访问质量与抓取\n\n⚠️ 分类数据不可用（" + reason + "），不能视为零流量。" };
+}
+if (!quality.complete) console.warn("::warning::Traffic classification incomplete. Check binding, dataset and read permissions.");
+if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, quality.md + "\n");
+const report = detailMd.replace(/^(# [^\n]+\n)/, "$1\n" + quality.md + "\n");
 if (DRY_RUN) {
-  console.log(`\n${detailMd}`);
+  console.log(`\n${report}`);
 } else {
   mkdirSync(DETAIL_DIR, { recursive: true });
-  writeFileSync(join(DETAIL_DIR, `${runDate}.md`), detailMd);
+  writeFileSync(join(DETAIL_DIR, `${runDate}.md`), report);
   console.log(`Wrote docs/ops-data/traffic-detail/${runDate}.md`);
 }
 

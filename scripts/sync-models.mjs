@@ -4,18 +4,23 @@
  * 1. Model pricing & context window from OpenRouter public API → src/data/models-pricing.json
  * 2. Permanent free LLM APIs from mnfst/awesome-free-llm-apis (CC0-1.0) → src/data/free-tokens-synced.json
  *
+ * Also records which models' prices changed today (src/data/model-changes.json, for the sitemap).
+ *
  * - Zero API key required.
  * - Only writes files when content actually changes (avoids noisy git diffs).
  * - Optional `--check-links` flag probes domestic/extra URLs in src/data/free-tokens.ts.
  */
 
+import { rankedModelIds, selectModels } from "./lib/select-models.mjs";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { recordModelChanges } from "./lib/model-changes.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 const MODELS_OUTPUT_PATH = join(ROOT, "src/data/models-pricing.json");
+const LEADERBOARD_PATH = join(ROOT, "src/data/models-leaderboard.json");
 const FREE_OUTPUT_PATH = join(ROOT, "src/data/free-tokens-synced.json");
 const FREE_TOKENS_TS_PATH = join(ROOT, "src/data/free-tokens.ts");
 
@@ -40,13 +45,21 @@ const PROVIDER_META = {
   tencent: { label: "Tencent", url: "https://cloud.tencent.com/product/hunyuan" },
   stepfun: { label: "StepFun", url: "https://platform.stepfun.com/" },
   xiaomi: { label: "Xiaomi", url: "https://mimo.mi.com/docs/en-US/news/previous-news/billing" },
+  nvidia: { label: "NVIDIA", url: "https://openrouter.ai/nvidia" },
+  thinkingmachines: {
+    label: "Thinking Machines",
+    url: "https://openrouter.ai/thinkingmachines",
+  },
 };
 
 // OpenRouter has listed some makers under more than one prefix.
-const PROVIDER_ALIASES = { "stepfun-ai": "stepfun" };
+const PROVIDER_ALIASES = { "stepfun-ai": "stepfun", meta: "meta-llama" };
+
+// Listed only when a model of theirs is ranked, so the rest of their catalog
+// neither fills the table nor pushes out models already shown (Llama).
+const RANKED_ONLY_PREFIXES = new Set(["meta", "nvidia", "thinkingmachines"]);
 
 const SKIP_SUFFIXES = [":extended", ":nitro", ":floor", ":online", ":beta", ":exacto"];
-const MAX_PER_PROVIDER = 10;
 
 function slugify(str) {
   return String(str || "")
@@ -99,7 +112,15 @@ async function fetchModels() {
   const payload = await res.json();
   const raw = Array.isArray(payload?.data) ? payload.data : [];
 
-  const byProvider = new Map();
+  // Written by sync-leaderboard.mjs, which runs after this script: a model
+  // ranked for the first time today is guaranteed a row from tomorrow.
+  const rankedIds = rankedModelIds(
+    JSON.parse(readFileSync(LEADERBOARD_PATH, "utf-8")),
+  );
+  if (rankedIds.size === 0) {
+    throw new Error("No ranked models in models-leaderboard.json — aborting.");
+  }
+  const entries = [];
 
   for (const m of raw) {
     const id = String(m.id || "");
@@ -119,9 +140,10 @@ async function fetchModels() {
     if (contextLength <= 0) continue;
 
     const isFree = promptPerMillion === 0 && completionPerMillion === 0;
-    if (/-\d{4}-\d{2}-\d{2}$/.test(id) && !isFree) continue;
+    const isDatedSnapshot = /-\d{4}-\d{2}-\d{2}$/.test(id);
+    if (isDatedSnapshot && !isFree && !rankedIds.has(id)) continue;
 
-    const entry = {
+    entries.push({
       id,
       name: cleanName(m.name || id),
       provider: meta.label,
@@ -133,23 +155,17 @@ async function fetchModels() {
       created: Number(m.created) || 0,
       url: `https://openrouter.ai/${id}`,
       officialPricingUrl: meta.url,
-    };
-
-    if (!byProvider.has(providerSlug)) byProvider.set(providerSlug, []);
-    byProvider.get(providerSlug).push(entry);
+      rankedOnly: RANKED_ONLY_PREFIXES.has(rawPrefix),
+    });
   }
 
-  const selected = [];
-  for (const slug of Object.keys(PROVIDER_META)) {
-    const list = byProvider.get(slug) || [];
-    list.sort((a, b) => b.created - a.created);
-    const paid = list.filter((x) => !x.isFree).slice(0, MAX_PER_PROVIDER - 2);
-    const free = list.filter((x) => x.isFree).slice(0, 2);
-    selected.push(...paid, ...free);
+  // Usually a maker missing from PROVIDER_META, or a model gone from OpenRouter.
+  const known = new Set(entries.map((e) => e.id));
+  const missing = [...rankedIds].filter((id) => !known.has(id));
+  if (missing.length > 0) {
+    console.warn(`[sync-models] Ranked but not listed: ${missing.join(", ")}`);
   }
-
-  selected.sort((a, b) => b.created - a.created || a.id.localeCompare(b.id));
-  return selected;
+  return selectModels(entries, rankedIds);
 }
 
 async function fetchFreeTokenProviders() {
@@ -244,6 +260,7 @@ async function main() {
       ? `[sync-models] Updated ${MODELS_OUTPUT_PATH} (${models.length} models).`
       : `[sync-models] No model pricing changes (${models.length} models).`
   );
+  recordModelChanges();
 
   const freeChanged = writeJsonIfChanged(FREE_OUTPUT_PATH, "items", {
     updatedAt: new Date().toISOString(),

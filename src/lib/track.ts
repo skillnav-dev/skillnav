@@ -1,3 +1,4 @@
+import { skipAnalytics } from "./internal-traffic";
 /**
  * Client-side Umami event tracking. No-op when the Umami script is absent
  * (e.g. NEXT_PUBLIC_UMAMI_WEBSITE_ID unset in local dev).
@@ -11,7 +12,7 @@ declare global {
 }
 
 export function trackEvent(event: string, data?: UmamiData): void {
-  if (typeof window === "undefined") return;
+  if (skipAnalytics()) return;
   try {
     window.umami?.track(event, data);
   } catch {

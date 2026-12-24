@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { SectionHeader } from "@/components/shared/section-header";
@@ -11,7 +12,7 @@ import {
 } from "@/components/skills/skills-repo-grid";
 import { SkillsSkeleton } from "@/components/skills/skills-skeleton";
 import { getSkillCategories, getSkillsWithCount } from "@/lib/data";
-import { skillsParamsCache, PAGE_SIZE } from "@/lib/skills-search-params";
+import { loadSkillsParams, PAGE_SIZE } from "@/lib/skills-search-params";
 
 interface PageProps {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -21,7 +22,7 @@ export async function generateMetadata({
   searchParams,
 }: PageProps): Promise<Metadata> {
   const { q, category, tab, page } =
-    await skillsParamsCache.parse(searchParams);
+    await loadSkillsParams(searchParams);
   const parts = ["Skills 导航"];
   if (tab === "featured") parts.push("精选");
   if (category) parts.push(category);
@@ -52,7 +53,7 @@ export async function generateMetadata({
 
 export default async function SkillsPage({ searchParams }: PageProps) {
   const { q, category, tab, sort, repo, page } =
-    await skillsParamsCache.parse(searchParams);
+    await loadSkillsParams(searchParams);
 
   // Determine view mode:
   // - repo param set → show skills in that repo
@@ -67,7 +68,7 @@ export default async function SkillsPage({ searchParams }: PageProps) {
     isFlatView || isRepoDetail
       ? getSkillsWithCount({
           limit: PAGE_SIZE,
-          offset: (Math.max(1, page) - 1) * PAGE_SIZE,
+          offset: isRepoDetail ? 0 : (Math.max(1, page) - 1) * PAGE_SIZE,
           category: category || undefined,
           search: q || undefined,
           tab: tab || undefined,
@@ -75,6 +76,14 @@ export default async function SkillsPage({ searchParams }: PageProps) {
         })
       : Promise.resolve({ skills: [], total: 0 }),
   ]);
+
+  if (isFlatView && !isRepoDetail && page > 1 && !countResult.skills.length) {
+    const filters = new URLSearchParams();
+    for (const [key, value] of Object.entries({ q, category, tab, sort })) {
+      if (value) filters.set(key, value);
+    }
+    redirect(filters.size ? `/skills?${filters}` : "/skills");
+  }
 
   return (
     <>
@@ -105,6 +114,7 @@ export default async function SkillsPage({ searchParams }: PageProps) {
             <SkillsRepoDetail repo={repo} q={q} category={category} />
           ) : isFlatView ? (
             <SkillsGrid
+              result={countResult}
               q={q}
               category={category}
               tab={tab}

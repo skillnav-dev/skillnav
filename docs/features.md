@@ -30,7 +30,7 @@
 | GH-01 | GitHub 开源导航页 | shipped | AI Agent 生态项目导航 |
 | GROK-01 | Grok Bot 栏目 | shipped | `/grok-bot` 静态精选页（xAI 桌面 Agent）：速览、核心能力、上手步骤、落地场景、与 Skills/MCP 定位对比、教程、FAQ。数据在 `src/data/grok-bot.ts` |
 | HN-01 | HN 灵感站导航 | shipped | `/hackeragain` 外链导航页：按品类筛选（视频/书/论文/电影/游戏/地点/工具/产品/播客/维基/目录/评测/博客/代码库）+ 搜索，39 个站点，含 HackerTV、HackerBlogs、hnrepos、HackerPapers、HackerGames、HackerEverything、HackerShow、Hacker Living、HackTok、Y Recombinator、Still Working On It、School of HN、HackerFriction、HackerCinema、HN Atlas、HN Arcade 等。数据在 `src/data/hackeragain-sites.ts`，条目按筛选按钮的品类顺序排列 |
-| MOD-01 | 模型详情页 | shipped | `/models/[slug]`：价格表和综合榜合并成一份目录（`src/data/model-catalog.ts`），每个模型一页，含价格（美元+人民币折算）、上下文、分领域评测原始成绩、其它计费方式、调用入口、同厂商与排名相近模型、FAQ JSON-LD。数据随每日模型同步重建，进 sitemap |
+| MOD-01 | 模型详情页 | shipped | `/models/[slug]`：价格表和综合榜合并成一份目录（`src/data/model-catalog.ts`），每个模型一页，含价格（美元+人民币折算）、上下文、分领域评测原始成绩、其它计费方式、调用入口、同厂商与排名相近模型、FAQ JSON-LD。数据随每日模型同步重建；有评测数据的进 sitemap，没有的照常可访问、暂不列入 |
 | MOD-02 | 国产厂商 API 价格页 + 推广链接说明 | shipped | `/models/providers/[provider]`：10 家国产厂商（DeepSeek / 通义千问 / 智谱 GLM / Kimi / MiniMax / 豆包 / 文心 ERNIE / 腾讯混元 / 阶跃星辰 / 小米 MiMo）+ 2 个推理平台（硅基流动 / OpenRouter，`kind: "host"`，列平台上热门模型的参考价），配置在 `src/data/model-provider-list.ts`，每页带适合谁 / 不适合谁；新厂商价格靠 `scripts/sync-models.mjs` 的 `PROVIDER_META` 每日同步，未同步到时显示占位说明，开通入口复用 `free-tokens.ts` 的推广链接，标「广告」并带 `rel="sponsored"`；外链点击上报 Umami `model_outbound_click`。`/about/affiliate` 说明推广链接规则 |
 | MOD-10 | 推广计划登记表与自营入口 | shipped | `src/data/affiliate-programs.ts` 统一登记推广计划（状态 live / to_apply / applied / to_verify / paused、条款摘要、核对日期），`AFFILIATE_OVERRIDES` 由此派生；`npm run check:affiliate` 校验 id 与链接，`sync-models.yml` 每日运行（不阻塞同步）。`/about/affiliate` 改为从登记表生成名单，补自营、赞助、点击记录、联系方式，新增英文版 `/en/about/affiliate`。自营产品 `src/data/owned-products.ts`（XTEM）默认关闭，`NEXT_PUBLIC_XTEM_ENTRY=on` 时在 `/models/free` 与费用计算器显示「自营」卡片。规范见 `docs/specs/affiliate-ops.md`、`docs/specs/xtem-entry.md` |
 | MOD-03 | 免费 API 额度专页 | shipped | `/models/free`：复用 `free-tokens.ts`（去掉只按量付费的条目），按国内 / 海外 / 全球分组，可按限制标签筛选；页首三家推荐、适合谁 / 不适合谁、FAQ JSON-LD；每条带核对日期、数据来源和官方页链接，「去领」走推广链接（标「广告」+ `rel="sponsored"`），点击上报 `model_outbound_click`（tab=free_page）。`/models` 和各厂商价格页有入口，进 sitemap |
@@ -78,7 +78,7 @@
 
 | ID | 功能 | 状态 | 说明 |
 |----|------|------|------|
-| SEO-01 | Sitemap + robots.txt + canonical | shipped | S/A 级工具 + 文章，B-tier 移除 sitemap + noindex |
+| SEO-01 | Sitemap + robots.txt + canonical | shipped | S/A 级工具 + 文章，B-tier 移除 sitemap + noindex。`lastmod` 只写内容真正变化的日期（`src/lib/sitemap-dates.ts`），没有可靠日期的页面不写；模型页取价格或评测变化日，由每日同步记在 `src/data/model-changes.json`（规则见 `scripts/lib/model-changes.mjs`） |
 | SEO-02 | JSON-LD 结构化数据 | shipped | 含 MCP FAQ 可见化（JSON-LD + 页面同步） |
 | SEO-03 | llms.txt / llms-full.txt | shipped | AI 可读摘要 |
 | SEO-04 | Umami + GA + GSC | shipped | 三重分析 |
@@ -100,7 +100,7 @@
 | USER-01 | 用户系统 | planned | |
 | PAY-01 | 付费 Skill 套件 | planned | LemonSqueezy |
 | DIST-01 | X 社交分发 | wip | @skillnav_dev 已建立，API CreditsDepleted 待解决 |
-| DAILY-01 | 每日简报生成 + Admin Dashboard | shipped | LLM 策划 + 5 格式输出（MD/WeChat/X/Zhihu/XHS）+ 审核/编辑/发布 |
+| DAILY-01 | 每日简报生成 + Admin Dashboard | shipped | 2026-12-24 起暂停自动生成，可手动运行。LLM 策划 + 5 格式输出（MD/WeChat/X/Zhihu/XHS）+ 审核/编辑/发布 |
 | DAILY-02 | 每日简报多渠道发布 | shipped | RSS auto + WeChat/X/Zhihu/XHS copy-ready，publication tracking |
 | DAILY-03 | 简报配图卡片生成 | shipped | HTML 模板 + gstack browse 渲染：6 张 XHS 卡片 (1080x1350) + WeChat 头图 (1080x608)，admin 内预览下载 |
 | DAILY-04 | 日报「今日覆盖 N 个源」 | shipped | 生成时把每个源（资讯 RSS、5 个 Newsletter、HF Papers、X / HN / Reddit）的抓取结果写进 `daily_briefs.coverage`；`/daily` 卡片显示 N，详情页可展开明细，失败的源照实显示。需先执行迁移 `20261101_daily_brief_coverage.sql`，旧日报不显示 |

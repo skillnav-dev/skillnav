@@ -1,9 +1,12 @@
 name: Generate Daily Brief
 
+# Paused 2026-12-24: manual runs only. Drafts piled up with nobody approving them.
+# To resume, add this back under `on:`:
+#   workflow_run:
+#     workflows: ["Sync Articles", "Scrape Community Signals"]
+#     types: [completed]
+# and skip cancelled upstream runs with a job-level `if`.
 on:
-  workflow_run:
-    workflows: ["Sync Articles", "Scrape Community Signals"]
-    types: [completed]
   workflow_dispatch:
     inputs:
       hours:
@@ -24,8 +27,6 @@ concurrency:
 
 jobs:
   generate:
-    # Run after any sync completion (partial failures still insert usable articles)
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:

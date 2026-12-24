@@ -40,9 +40,12 @@ export async function POST(request: NextRequest) {
   // Store only the kind of copy, never the command or source page.
   const row = copy ? { event } : {
     event,
-    tab: str(body.tab, 64),
+    // Topic and HackerAgain links send kind/target and category/slug instead
+    // of tab/model_or_item; keep their link identity so the report can tell
+    // which outbound or affiliate link was clicked.
+    tab: str(body.tab ?? body.kind ?? body.category, 64),
     provider: str(body.provider, 128),
-    item: str(body.model_or_item ?? body.item, 256),
+    item: str(body.model_or_item ?? body.item ?? body.target ?? body.slug, 256),
     is_affiliate: body.is_affiliate === true || body.is_affiliate === "true",
     path: str(body.path, 512),
   };

@@ -38,10 +38,10 @@ export async function cloudflareTop({ apiToken, accountId, host, startAt, endAt,
   }));
 }
 
-/** All outbound clicks in the window, aggregated by provider and by source path. */
+/** All outbound clicks in the window, aggregated by provider, link and source path. */
 export async function outboundClickDetail({ supabaseUrl, serviceKey, startAt, endAt }) {
   const params = new URLSearchParams({
-    select: "id,event,provider,is_affiliate,path",
+    select: "id,event,provider,item,is_affiliate,path",
     order: "id.asc",
     created_at: `gte.${new Date(startAt).toISOString()}`,
     limit: "500",
@@ -84,6 +84,7 @@ export async function outboundClickDetail({ supabaseUrl, serviceKey, startAt, en
     total: rows.length,
     byEvent: tally((r) => r.event),
     byProvider: tally((r) => r.provider || "—"),
+    byItem: tally((r) => r.item || "—"),
     byPath: tally((r) => r.path || "—"),
   };
 }
@@ -140,7 +141,7 @@ export function renderDetail({ runDate, window, pages, referrers, devices, click
     section("流量来源（Cloudflare，7 天）", referrers, cf),
     section("设备（Cloudflare，7 天）", devices, cf),
     section("出站点击（outbound_clicks，7 天）", clicks, (c) =>
-      `合计 ${c.total}\n\n### 按事件\n\n${clk(c.byEvent)}\n### 按服务商\n\n${clk(c.byProvider)}\n### 按来源页\n\n${clk(c.byPath)}`),
+      `合计 ${c.total}\n\n### 按事件\n\n${clk(c.byEvent)}\n### 按服务商\n\n${clk(c.byProvider)}\n### 按具体链接\n\n${clk(c.byItem)}\n### 按来源页\n\n${clk(c.byPath)}`),
     section("安装内容复制（7 天）", clicks, (c) =>
       `Skill ${c.skillCopies} 次 · MCP ${c.mcpCopies} 次。按复制成功事件计数，未去重，不代表安装成功。启用采集前的数据未补录。\n`),
     section("搜索（GSC，28 天）", gsc, (g) =>

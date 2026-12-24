@@ -26,9 +26,13 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Verify traffic classification
+        run: node --test scripts/traffic-quality.test.mjs
+
       - name: Collect traffic baseline
         run: node scripts/traffic-baseline.mjs
         env:
+          CF_TRAFFIC_READ_TOKEN: ${{ secrets.CF_TRAFFIC_READ_TOKEN }}
           CF_ANALYTICS_TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}

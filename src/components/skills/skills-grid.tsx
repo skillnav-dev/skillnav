@@ -1,10 +1,11 @@
-import { getSkillsWithCount } from "@/lib/data";
+import type { getSkillsWithCount } from "@/lib/data";
 import { PAGE_SIZE } from "@/lib/skills-search-params";
 import { SkillCard } from "./skill-card";
 import { SkillsEmpty } from "./skills-empty";
 import { SkillsPagination } from "./skills-pagination";
 
 interface SkillsGridProps {
+  result: Awaited<ReturnType<typeof getSkillsWithCount>>;
   q: string;
   category: string;
   tab: string;
@@ -25,7 +26,8 @@ function buildPageUrl(q: string, category: string, tab: string, sort: string) {
   };
 }
 
-export async function SkillsGrid({
+export function SkillsGrid({
+  result,
   q,
   category,
   tab,
@@ -33,17 +35,7 @@ export async function SkillsGrid({
   page,
 }: SkillsGridProps) {
   const validPage = Math.max(1, page);
-  const offset = (validPage - 1) * PAGE_SIZE;
-
-  const { skills, total } = await getSkillsWithCount({
-    limit: PAGE_SIZE,
-    offset,
-    category: category || undefined,
-    search: q || undefined,
-    tab: tab || undefined,
-    sort: sort || undefined,
-  });
-
+  const { skills, total } = result;
   const totalPages = Math.ceil(total / PAGE_SIZE);
 
   if (skills.length === 0) {

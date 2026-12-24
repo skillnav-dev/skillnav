@@ -213,6 +213,10 @@ export async function getMcpServersWithCount(options?: {
   }
 
   const { data, count, error } = await query;
+  // PostgREST returns 416 when a formerly valid page is past the last row.
+  if (error?.code === "PGRST103" && (options?.offset ?? 0) > 0 && options?.limit) {
+    return { servers: [], total: 0 };
+  }
   if (error) throw error;
   return {
     servers: (data ?? []).map(mapMcpServerRow),
@@ -400,8 +404,8 @@ export async function getSitemapMcpServers(): Promise<
 > {
   if (!isSupabaseConfigured()) {
     const { mcpServers } = await import("@/data/mcp-servers");
-    const now = new Date().toISOString();
-    return mcpServers.map((s) => ({ slug: s.slug, updatedAt: now }));
+    // Sample rows carry no date; a fixed one keeps the sitemap the same on every build.
+    return mcpServers.map((s) => ({ slug: s.slug, updatedAt: "2026-01-01" }));
   }
 
   const { createStaticClient } = await import("@/lib/supabase/static");
