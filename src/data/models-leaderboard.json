@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T07:34:14.080Z",
+  "updatedAt": "2026-12-24T07:40:00.277Z",
   "methodVersion": "2026.12-v1",
   "domains": [
     {
@@ -223,7 +223,7 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-12-11",
-      "score": 90.9,
+      "score": 91,
       "domains": {
         "coding": {
           "score": 97.2,
@@ -242,7 +242,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 94.7,
+          "score": 95,
           "evals": 2
         }
       },
@@ -290,11 +290,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1547.4565
+          "raw": 1548.2521
         },
         {
           "id": "arena-webdev",
-          "raw": 1939.4544
+          "raw": 1938.3975
         }
       ],
       "price": {
@@ -387,7 +387,7 @@
           "evals": 4
         },
         "science": {
-          "score": 83,
+          "score": 82.9,
           "evals": 6
         },
         "office": {
@@ -399,7 +399,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 75.9,
+          "score": 75.8,
           "evals": 2
         }
       },
@@ -471,11 +471,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1480.2178
+          "raw": 1479.7026
         },
         {
           "id": "arena-webdev",
-          "raw": 1817.2189
+          "raw": 1815.0885
         }
       ],
       "price": {
@@ -514,7 +514,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 81.8,
+          "score": 81.9,
           "evals": 2
         }
       },
@@ -582,11 +582,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1538.6931
+          "raw": 1538.7409
         },
         {
           "id": "arena-webdev",
-          "raw": 1759.1992
+          "raw": 1758.4057
         }
       ],
       "price": {
@@ -606,7 +606,7 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-11-17",
-      "score": 76.5,
+      "score": 76.4,
       "domains": {
         "coding": {
           "score": 78.5,
@@ -621,7 +621,7 @@
           "evals": 2
         },
         "knowledge": {
-          "score": 79.5,
+          "score": 79.4,
           "evals": 2
         },
         "preference": {
@@ -677,11 +677,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1404.0325
+          "raw": 1403.5732
         },
         {
           "id": "arena-webdev",
-          "raw": 1780.1984
+          "raw": 1779.3733
         }
       ],
       "price": {
@@ -701,14 +701,14 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-11-18",
-      "score": 76.1,
+      "score": 76.2,
       "domains": {
         "coding": {
           "score": 73.8,
           "evals": 3
         },
         "science": {
-          "score": 79.5,
+          "score": 79.4,
           "evals": 5
         },
         "office": {
@@ -720,7 +720,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 79.3,
+          "score": 79.9,
           "evals": 2
         }
       },
@@ -784,11 +784,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1524.1265
+          "raw": 1526.7575
         },
         {
           "id": "arena-webdev",
-          "raw": 1761.2524
+          "raw": 1761.6883
         }
       ],
       "price": {
@@ -815,7 +815,7 @@
           "evals": 2
         },
         "science": {
-          "score": 78.3,
+          "score": 78.2,
           "evals": 5
         },
         "office": {
@@ -879,11 +879,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1414.3064
+          "raw": 1413.4293
         },
         {
           "id": "arena-webdev",
-          "raw": 1755.7421
+          "raw": 1755.6336
         }
       ],
       "price": {
@@ -918,7 +918,7 @@
           "evals": 4
         },
         "knowledge": {
-          "score": 65.5,
+          "score": 65.4,
           "evals": 2
         },
         "preference": {
@@ -998,11 +998,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1510.4752
+          "raw": 1509.8506
         },
         {
           "id": "arena-webdev",
-          "raw": 1819.8378
+          "raw": 1819.5077
         }
       ],
       "price": {
@@ -1037,11 +1037,11 @@
           "evals": 0
         },
         "knowledge": {
-          "score": 69.5,
+          "score": 69.4,
           "evals": 2
         },
         "preference": {
-          "score": 74.6,
+          "score": 74.7,
           "evals": 2
         }
       },
@@ -1069,11 +1069,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1503.9145
+          "raw": 1503.7992
         },
         {
           "id": "arena-webdev",
-          "raw": 1756.1901
+          "raw": 1755.9255
         }
       ],
       "price": {
@@ -1100,7 +1100,7 @@
           "evals": 6
         },
         "science": {
-          "score": 77.5,
+          "score": 77.4,
           "evals": 7
         },
         "office": {
@@ -1108,11 +1108,11 @@
           "evals": 4
         },
         "knowledge": {
-          "score": 74.3,
+          "score": 74.2,
           "evals": 2
         },
         "preference": {
-          "score": 64.9,
+          "score": 65,
           "evals": 2
         }
       },
@@ -1196,11 +1196,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1443.4865
+          "raw": 1443.4616
         },
         {
           "id": "arena-webdev",
-          "raw": 1766.3971
+          "raw": 1765.9288
         }
       ],
       "price": {
@@ -1239,7 +1239,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 76.3,
+          "score": 76.4,
           "evals": 2
         }
       },
@@ -1323,11 +1323,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1531.2356
+          "raw": 1531.4742
         },
         {
           "id": "arena-webdev",
-          "raw": 1684.2326
+          "raw": 1684.1342
         }
       ],
       "price": {
@@ -1354,7 +1354,7 @@
           "evals": 5
         },
         "science": {
-          "score": 70,
+          "score": 69.9,
           "evals": 6
         },
         "office": {
@@ -1366,7 +1366,7 @@
           "evals": 1
         },
         "preference": {
-          "score": 74.9,
+          "score": 75,
           "evals": 2
         }
       },
@@ -1438,11 +1438,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1511.0999
+          "raw": 1510.9397
         },
         {
           "id": "arena-webdev",
-          "raw": 1743.6527
+          "raw": 1742.2674
         }
       ],
       "price": {
@@ -1469,7 +1469,7 @@
           "evals": 5
         },
         "science": {
-          "score": 76.6,
+          "score": 76.5,
           "evals": 7
         },
         "office": {
@@ -1481,7 +1481,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 64.1,
+          "score": 64.2,
           "evals": 2
         }
       },
@@ -1557,11 +1557,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1446.0071
+          "raw": 1446.0777
         },
         {
           "id": "arena-webdev",
-          "raw": 1750.0475
+          "raw": 1750.0674
         }
       ],
       "price": {
@@ -1596,7 +1596,7 @@
           "evals": 3
         },
         "knowledge": {
-          "score": 65.6,
+          "score": 65.5,
           "evals": 2
         },
         "preference": {
@@ -1672,11 +1672,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1470.061
+          "raw": 1469.55
         },
         {
           "id": "arena-webdev",
-          "raw": 1771.2961
+          "raw": 1770.9106
         }
       ],
       "price": {
@@ -1779,11 +1779,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1506.6021
+          "raw": 1506.2316
         },
         {
           "id": "arena-webdev",
-          "raw": 1697.7572
+          "raw": 1696.6681
         }
       ],
       "price": {
@@ -1806,11 +1806,11 @@
       "score": 67,
       "domains": {
         "coding": {
-          "score": 68,
+          "score": 68.1,
           "evals": 6
         },
         "science": {
-          "score": 66.9,
+          "score": 66.8,
           "evals": 7
         },
         "office": {
@@ -1822,7 +1822,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 70.9,
+          "score": 71,
           "evals": 2
         }
       },
@@ -1898,11 +1898,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1506.2225
+          "raw": 1506.0662
         },
         {
           "id": "arena-webdev",
-          "raw": 1692.0597
+          "raw": 1691.8795
         }
       ],
       "price": {
@@ -1941,7 +1941,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 57.7,
+          "score": 57.6,
           "evals": 2
         }
       },
@@ -2001,11 +2001,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1425.6623
+          "raw": 1424.7468
         },
         {
           "id": "arena-webdev",
-          "raw": 1694.4022
+          "raw": 1693.887
         }
       ],
       "price": {
@@ -2032,7 +2032,7 @@
           "evals": 0
         },
         "science": {
-          "score": 66.6,
+          "score": 66.5,
           "evals": 5
         },
         "office": {
@@ -2171,11 +2171,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1505.4882
+          "raw": 1505.0668
         },
         {
           "id": "arena-webdev",
-          "raw": 1643.0709
+          "raw": 1644.1325
         }
       ],
       "price": {
@@ -2214,7 +2214,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 65.4,
+          "score": 65.5,
           "evals": 2
         }
       },
@@ -2286,11 +2286,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1491.7702
+          "raw": 1491.7125
         },
         {
           "id": "arena-webdev",
-          "raw": 1625.5849
+          "raw": 1625.3974
         }
       ],
       "price": {
@@ -2310,7 +2310,7 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2026-07-09",
-      "score": 63.1,
+      "score": 63,
       "domains": {
         "coding": {
           "score": 62.9,
@@ -2405,7 +2405,7 @@
         },
         {
           "id": "arena-text",
-          "raw": 1457.4363
+          "raw": 1457.3871
         }
       ],
       "price": {
@@ -2432,7 +2432,7 @@
           "evals": 5
         },
         "science": {
-          "score": 66.5,
+          "score": 66.4,
           "evals": 7
         },
         "office": {
@@ -2440,7 +2440,7 @@
           "evals": 2
         },
         "knowledge": {
-          "score": 64.2,
+          "score": 64.1,
           "evals": 2
         },
         "preference": {
@@ -2516,11 +2516,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1399.6793
+          "raw": 1399.4186
         },
         {
           "id": "arena-webdev",
-          "raw": 1673.0916
+          "raw": 1673.7731
         }
       ],
       "price": {
@@ -2534,13 +2534,84 @@
       "valueIndex": 3.9
     },
     {
+      "key": "gpt54pro",
+      "name": "GPT-5.4 Pro",
+      "organization": "OpenAI",
+      "isChinese": false,
+      "isOpen": false,
+      "releaseDate": "2026-03-05",
+      "score": 62.3,
+      "domains": {
+        "coding": {
+          "score": 62.2,
+          "evals": 0
+        },
+        "science": {
+          "score": 63.4,
+          "evals": 5
+        },
+        "office": {
+          "score": 62.2,
+          "evals": 0
+        },
+        "knowledge": {
+          "score": 61.1,
+          "evals": 2
+        },
+        "preference": {
+          "score": 62.2,
+          "evals": 0
+        }
+      },
+      "coverage": 7,
+      "evals": [
+        {
+          "id": "frontiermath-1-3",
+          "raw": 0.8246
+        },
+        {
+          "id": "frontiermath-4",
+          "raw": 0.5854
+        },
+        {
+          "id": "critpt",
+          "raw": 0.3
+        },
+        {
+          "id": "chess-puzzles",
+          "raw": 0.59
+        },
+        {
+          "id": "arc-agi-2",
+          "raw": 0.8333
+        },
+        {
+          "id": "simpleqa-verified",
+          "raw": 0.463
+        },
+        {
+          "id": "gpqa-diamond",
+          "raw": 0.946
+        }
+      ],
+      "price": {
+        "openrouterId": "openai/gpt-5.4-pro",
+        "prompt": 30,
+        "completion": 180,
+        "cacheRead": null
+      },
+      "rank": null,
+      "unrankedReason": "编程评测不足 2 项；专业办公评测不足 1 项",
+      "valueIndex": null
+    },
+    {
       "key": "kimik31pro",
       "name": "Kimi K3.1 Pro",
       "organization": "Moonshot",
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2026-10-23",
-      "score": 62.3,
+      "score": 62.2,
       "domains": {
         "coding": {
           "score": 61.9,
@@ -2551,7 +2622,7 @@
           "evals": 6
         },
         "office": {
-          "score": 63.4,
+          "score": 63.3,
           "evals": 2
         },
         "knowledge": {
@@ -2559,7 +2630,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 61.6,
+          "score": 61.1,
           "evals": 2
         }
       },
@@ -2623,11 +2694,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1461.153
+          "raw": 1457.1835
         },
         {
           "id": "arena-webdev",
-          "raw": 1681.1127
+          "raw": 1681.5639
         }
       ],
       "price": {
@@ -2639,77 +2710,6 @@
       "rank": 18,
       "unrankedReason": null,
       "valueIndex": 6.9
-    },
-    {
-      "key": "gpt54pro",
-      "name": "GPT-5.4 Pro",
-      "organization": "OpenAI",
-      "isChinese": false,
-      "isOpen": false,
-      "releaseDate": "2026-03-05",
-      "score": 62.3,
-      "domains": {
-        "coding": {
-          "score": 62.2,
-          "evals": 0
-        },
-        "science": {
-          "score": 63.5,
-          "evals": 5
-        },
-        "office": {
-          "score": 62.2,
-          "evals": 0
-        },
-        "knowledge": {
-          "score": 61.1,
-          "evals": 2
-        },
-        "preference": {
-          "score": 62.2,
-          "evals": 0
-        }
-      },
-      "coverage": 7,
-      "evals": [
-        {
-          "id": "frontiermath-1-3",
-          "raw": 0.8246
-        },
-        {
-          "id": "frontiermath-4",
-          "raw": 0.5854
-        },
-        {
-          "id": "critpt",
-          "raw": 0.3
-        },
-        {
-          "id": "chess-puzzles",
-          "raw": 0.59
-        },
-        {
-          "id": "arc-agi-2",
-          "raw": 0.8333
-        },
-        {
-          "id": "simpleqa-verified",
-          "raw": 0.463
-        },
-        {
-          "id": "gpqa-diamond",
-          "raw": 0.946
-        }
-      ],
-      "price": {
-        "openrouterId": "openai/gpt-5.4-pro",
-        "prompt": 30,
-        "completion": 180,
-        "cacheRead": null
-      },
-      "rank": null,
-      "unrankedReason": "编程评测不足 2 项；专业办公评测不足 1 项",
-      "valueIndex": null
     },
     {
       "key": "qwen4max",
@@ -2737,7 +2737,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 66.5,
+          "score": 66.6,
           "evals": 1
         }
       },
@@ -2781,7 +2781,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1736.5896
+          "raw": 1735.8543
         }
       ],
       "price": {
@@ -2812,7 +2812,7 @@
           "evals": 6
         },
         "office": {
-          "score": 65.8,
+          "score": 65.9,
           "evals": 2
         },
         "knowledge": {
@@ -2880,11 +2880,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1492.6969
+          "raw": 1492.5869
         },
         {
           "id": "arena-webdev",
-          "raw": 1651.0096
+          "raw": 1650.9102
         }
       ],
       "price": {
@@ -2995,7 +2995,7 @@
         },
         {
           "id": "arena-text",
-          "raw": 1471.3005
+          "raw": 1471.2087
         }
       ],
       "price": {
@@ -3015,7 +3015,7 @@
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2026-10-17",
-      "score": 59.7,
+      "score": 59.8,
       "domains": {
         "coding": {
           "score": 58.4,
@@ -3034,7 +3034,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 61.4,
+          "score": 61.5,
           "evals": 1
         }
       },
@@ -3090,7 +3090,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1656.7493
+          "raw": 1656.8504
         }
       ],
       "price": {
@@ -3117,7 +3117,7 @@
           "evals": 5
         },
         "science": {
-          "score": 58.2,
+          "score": 58.1,
           "evals": 7
         },
         "office": {
@@ -3129,7 +3129,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 62.1,
+          "score": 62.2,
           "evals": 2
         }
       },
@@ -3201,11 +3201,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1489.8088
+          "raw": 1489.8779
         },
         {
           "id": "arena-webdev",
-          "raw": 1589.3018
+          "raw": 1589.4543
         }
       ],
       "price": {
@@ -3244,7 +3244,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 63.7,
+          "score": 63.9,
           "evals": 2
         }
       },
@@ -3328,11 +3328,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1500.2296
+          "raw": 1501.0046
         },
         {
           "id": "arena-webdev",
-          "raw": 1584.5881
+          "raw": 1585.2058
         }
       ],
       "price": {
@@ -3439,7 +3439,7 @@
         },
         {
           "id": "arena-text",
-          "raw": 1449.1091
+          "raw": 1449.1517
         }
       ],
       "price": {
@@ -3474,7 +3474,7 @@
           "evals": 0
         },
         "knowledge": {
-          "score": 58.7,
+          "score": 58.6,
           "evals": 2
         },
         "preference": {
@@ -3572,11 +3572,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1492.207
+          "raw": 1492.197
         },
         {
           "id": "arena-webdev",
-          "raw": 1624.1735
+          "raw": 1624.6358
         }
       ],
       "price": {
@@ -3686,7 +3686,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 55.7,
+          "score": 55.8,
           "evals": 2
         }
       },
@@ -3758,11 +3758,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1461.7434
+          "raw": 1461.9348
         },
         {
           "id": "arena-webdev",
-          "raw": 1555.8468
+          "raw": 1555.6234
         }
       ],
       "price": {
@@ -3789,11 +3789,11 @@
           "evals": 6
         },
         "science": {
-          "score": 50.8,
+          "score": 50.7,
           "evals": 7
         },
         "office": {
-          "score": 63.8,
+          "score": 63.9,
           "evals": 3
         },
         "knowledge": {
@@ -3801,7 +3801,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 48.2,
+          "score": 48.5,
           "evals": 2
         }
       },
@@ -3881,11 +3881,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1398.084
+          "raw": 1399.0992
         },
         {
           "id": "arena-webdev",
-          "raw": 1639.2655
+          "raw": 1640.7429
         }
       ],
       "price": {
@@ -3924,7 +3924,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 52.6,
+          "score": 52.7,
           "evals": 2
         }
       },
@@ -3996,11 +3996,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1429.8255
+          "raw": 1429.698
         },
         {
           "id": "arena-webdev",
-          "raw": 1618.4271
+          "raw": 1618.7665
         }
       ],
       "price": {
@@ -4039,7 +4039,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 61.4,
+          "score": 61.5,
           "evals": 2
         }
       },
@@ -4119,11 +4119,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1474.711
+          "raw": 1474.9288
         },
         {
           "id": "arena-webdev",
-          "raw": 1659.3684
+          "raw": 1659.4491
         }
       ],
       "price": {
@@ -4162,7 +4162,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 46.2,
+          "score": 46.3,
           "evals": 2
         }
       },
@@ -4238,11 +4238,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1399.6359
+          "raw": 1400.2731
         },
         {
           "id": "arena-webdev",
-          "raw": 1595.1273
+          "raw": 1594.8427
         }
       ],
       "price": {
@@ -4253,7 +4253,7 @@
       },
       "rank": 29,
       "unrankedReason": null,
-      "valueIndex": 68.8
+      "valueIndex": 68.7
     },
     {
       "key": "gpt54",
@@ -4273,7 +4273,7 @@
           "evals": 7
         },
         "office": {
-          "score": 56.2,
+          "score": 56.1,
           "evals": 2
         },
         "knowledge": {
@@ -4281,7 +4281,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 50.8,
+          "score": 50.7,
           "evals": 2
         }
       },
@@ -4345,11 +4345,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1468.9426
+          "raw": 1468.8914
         },
         {
           "id": "arena-webdev",
-          "raw": 1398.5634
+          "raw": 1398.3175
         }
       ],
       "price": {
@@ -4388,7 +4388,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 59.6,
+          "score": 59.7,
           "evals": 2
         }
       },
@@ -4456,11 +4456,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1489.9878
+          "raw": 1489.9493
         },
         {
           "id": "arena-webdev",
-          "raw": 1557.3495
+          "raw": 1557.465
         }
       ],
       "price": {
@@ -4480,7 +4480,7 @@
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2026-08-14",
-      "score": 55.2,
+      "score": 55.1,
       "domains": {
         "coding": {
           "score": 57.1,
@@ -4567,11 +4567,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1476.5534
+          "raw": 1476.1436
         },
         {
           "id": "arena-webdev",
-          "raw": 1620.7018
+          "raw": 1619.9565
         }
       ],
       "price": {
@@ -4582,7 +4582,7 @@
       },
       "rank": 32,
       "unrankedReason": null,
-      "valueIndex": 30.4
+      "valueIndex": 30.3
     },
     {
       "key": "claudesonnet5",
@@ -4674,11 +4674,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1442.0295
+          "raw": 1442.0292
         },
         {
           "id": "arena-webdev",
-          "raw": 1540.175
+          "raw": 1540.1277
         }
       ],
       "price": {
@@ -4717,7 +4717,7 @@
           "evals": 1
         },
         "preference": {
-          "score": 57.5,
+          "score": 57.6,
           "evals": 2
         }
       },
@@ -4753,11 +4753,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1483.9985
+          "raw": 1484.4009
         },
         {
           "id": "arena-webdev",
-          "raw": 1533.462
+          "raw": 1533.4539
         }
       ],
       "price": {
@@ -4796,7 +4796,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 52.1,
+          "score": 52.2,
           "evals": 2
         }
       },
@@ -4860,11 +4860,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1447.7778
+          "raw": 1447.93
         },
         {
           "id": "arena-webdev",
-          "raw": 1552.7937
+          "raw": 1552.826
         }
       ],
       "price": {
@@ -4884,7 +4884,7 @@
       "isChinese": true,
       "isOpen": true,
       "releaseDate": "2026-09-09",
-      "score": 53.6,
+      "score": 53.5,
       "domains": {
         "coding": {
           "score": 53.9,
@@ -4982,7 +4982,7 @@
       },
       "rank": 36,
       "unrankedReason": null,
-      "valueIndex": 53.9
+      "valueIndex": 53.7
     },
     {
       "key": "musesparkopen",
@@ -5006,7 +5006,7 @@
           "evals": 1
         },
         "knowledge": {
-          "score": 52.8,
+          "score": 52.7,
           "evals": 2
         },
         "preference": {
@@ -5054,7 +5054,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1521.1853
+          "raw": 1520.9173
         }
       ],
       "price": {
@@ -5165,7 +5165,7 @@
         },
         {
           "id": "arena-text",
-          "raw": 1431.2512
+          "raw": 1431.3069
         }
       ],
       "price": {
@@ -5204,7 +5204,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 52.1,
+          "score": 52.2,
           "evals": 2
         }
       },
@@ -5268,11 +5268,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1444.7991
+          "raw": 1444.9629
         },
         {
           "id": "arena-webdev",
-          "raw": 1581.5743
+          "raw": 1581.6841
         }
       ],
       "price": {
@@ -5311,7 +5311,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 56.2,
+          "score": 56.3,
           "evals": 2
         }
       },
@@ -5375,11 +5375,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1479.3478
+          "raw": 1479.5426
         },
         {
           "id": "arena-webdev",
-          "raw": 1537.9466
+          "raw": 1538.1706
         }
       ],
       "price": {
@@ -5418,7 +5418,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 42.4,
+          "score": 42.3,
           "evals": 2
         }
       },
@@ -5486,11 +5486,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1388.7124
+          "raw": 1388.1528
         },
         {
           "id": "arena-webdev",
-          "raw": 1580.6939
+          "raw": 1580.6904
         }
       ],
       "price": {
@@ -5501,7 +5501,7 @@
       },
       "rank": 41,
       "unrankedReason": null,
-      "valueIndex": 62.9
+      "valueIndex": 62.8
     },
     {
       "key": "claudeopus46",
@@ -5593,11 +5593,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1501.4399
+          "raw": 1501.5316
         },
         {
           "id": "arena-webdev",
-          "raw": 1546.7884
+          "raw": 1546.4666
         }
       ],
       "price": {
@@ -5636,7 +5636,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 55,
+          "score": 54.9,
           "evals": 2
         }
       },
@@ -5696,11 +5696,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1483.0365
+          "raw": 1482.7593
         },
         {
           "id": "arena-webdev",
-          "raw": 1499.5793
+          "raw": 1499.4911
         }
       ],
       "price": {
@@ -5727,11 +5727,11 @@
           "evals": 4
         },
         "science": {
-          "score": 46.8,
+          "score": 46.9,
           "evals": 7
         },
         "office": {
-          "score": 53.3,
+          "score": 53.4,
           "evals": 2
         },
         "knowledge": {
@@ -5739,7 +5739,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 56.4,
+          "score": 56.5,
           "evals": 2
         }
       },
@@ -5807,11 +5807,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1469.5687
+          "raw": 1469.7084
         },
         {
           "id": "arena-webdev",
-          "raw": 1608.0922
+          "raw": 1608.0995
         }
       ],
       "price": {
@@ -5902,11 +5902,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1456.0514
+          "raw": 1456.138
         },
         {
           "id": "arena-webdev",
-          "raw": 1508.5548
+          "raw": 1508.5989
         }
       ],
       "price": {
@@ -5926,7 +5926,7 @@
       "isChinese": false,
       "isOpen": false,
       "releaseDate": "2025-12-11",
-      "score": 48.8,
+      "score": 48.7,
       "domains": {
         "coding": {
           "score": 49.8,
@@ -6005,11 +6005,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1416.4574
+          "raw": 1416.4229
         },
         {
           "id": "arena-webdev",
-          "raw": 1418.974
+          "raw": 1419.1095
         }
       ],
       "price": {
@@ -6040,7 +6040,7 @@
           "evals": 7
         },
         "office": {
-          "score": 52.1,
+          "score": 52.2,
           "evals": 1
         },
         "knowledge": {
@@ -6048,7 +6048,7 @@
           "evals": 1
         },
         "preference": {
-          "score": 56.1,
+          "score": 56.3,
           "evals": 2
         }
       },
@@ -6108,11 +6108,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1469.5876
+          "raw": 1470.2925
         },
         {
           "id": "arena-webdev",
-          "raw": 1612.2163
+          "raw": 1612.3148
         }
       ],
       "price": {
@@ -6123,7 +6123,7 @@
       },
       "rank": 47,
       "unrankedReason": null,
-      "valueIndex": 99.9
+      "valueIndex": 99.8
     },
     {
       "key": "mistrallarge4preview",
@@ -6249,7 +6249,7 @@
           "evals": 2
         },
         "preference": {
-          "score": 50.3,
+          "score": 50.4,
           "evals": 2
         }
       },
@@ -6305,11 +6305,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1457.8683
+          "raw": 1457.9964
         },
         {
           "id": "arena-webdev",
-          "raw": 1522.0751
+          "raw": 1522.1395
         }
       ],
       "price": {
@@ -6408,11 +6408,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1450.7858
+          "raw": 1450.6848
         },
         {
           "id": "arena-webdev",
-          "raw": 1494.0239
+          "raw": 1494.2228
         }
       ],
       "price": {
@@ -6507,17 +6507,17 @@
         },
         {
           "id": "arena-text",
-          "raw": 1451.9106
+          "raw": 1451.7912
         },
         {
           "id": "arena-webdev",
-          "raw": 1448.7288
+          "raw": 1448.6053
         }
       ],
       "price": {
         "openrouterId": "deepseek/deepseek-v4-pro",
-        "prompt": 0.8882,
-        "completion": 1.5082,
+        "prompt": 0.89,
+        "completion": 1.5016,
         "cacheRead": 0.2
       },
       "rank": 51,
@@ -6538,7 +6538,7 @@
           "evals": 3
         },
         "science": {
-          "score": 42.1,
+          "score": 42.2,
           "evals": 4
         },
         "office": {
@@ -6602,7 +6602,7 @@
         },
         {
           "id": "arena-webdev",
-          "raw": 1474.8177
+          "raw": 1474.8526
         }
       ],
       "price": {
@@ -6629,7 +6629,7 @@
           "evals": 2
         },
         "science": {
-          "score": 43.2,
+          "score": 43.3,
           "evals": 4
         },
         "office": {
@@ -6685,11 +6685,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1442.4892
+          "raw": 1442.4658
         },
         {
           "id": "arena-webdev",
-          "raw": 1397.4693
+          "raw": 1397.4375
         }
       ],
       "price": {
@@ -6776,11 +6776,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1462.5101
+          "raw": 1462.5981
         },
         {
           "id": "arena-webdev",
-          "raw": 1508.6431
+          "raw": 1508.7702
         }
       ],
       "price": {
@@ -6791,7 +6791,7 @@
       },
       "rank": 54,
       "unrankedReason": null,
-      "valueIndex": 7.2
+      "valueIndex": 7.1
     },
     {
       "key": "kimik25",
@@ -6815,7 +6815,7 @@
           "evals": 1
         },
         "knowledge": {
-          "score": 42.6,
+          "score": 42.7,
           "evals": 2
         },
         "preference": {
@@ -6855,11 +6855,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1444.475
+          "raw": 1444.4516
         },
         {
           "id": "arena-webdev",
-          "raw": 1436.4619
+          "raw": 1436.397
         }
       ],
       "price": {
@@ -6958,11 +6958,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1406.5151
+          "raw": 1406.4408
         },
         {
           "id": "arena-webdev",
-          "raw": 1417.6946
+          "raw": 1417.5665
         }
       ],
       "price": {
@@ -7049,11 +7049,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1424.2444
+          "raw": 1423.9868
         },
         {
           "id": "arena-webdev",
-          "raw": 1484.3208
+          "raw": 1484.1641
         }
       ],
       "price": {
@@ -7156,11 +7156,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1443.1004
+          "raw": 1442.9719
         },
         {
           "id": "arena-webdev",
-          "raw": 1414.3594
+          "raw": 1414.576
         }
       ],
       "price": {
@@ -7243,11 +7243,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1436.2856
+          "raw": 1436.2009
         },
         {
           "id": "arena-webdev",
-          "raw": 1462.2943
+          "raw": 1462.3752
         }
       ],
       "price": {
@@ -7258,7 +7258,7 @@
       },
       "rank": 59,
       "unrankedReason": null,
-      "valueIndex": 13.3
+      "valueIndex": 13.2
     },
     {
       "key": "claudesonnet45",
@@ -7270,7 +7270,7 @@
       "score": 37.9,
       "domains": {
         "coding": {
-          "score": 37.5,
+          "score": 37.4,
           "evals": 2
         },
         "science": {
@@ -7421,11 +7421,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1435.6099
+          "raw": 1435.5292
         },
         {
           "id": "arena-webdev",
-          "raw": 1435.6958
+          "raw": 1435.6912
         }
       ],
       "price": {
@@ -7436,7 +7436,7 @@
       },
       "rank": 61,
       "unrankedReason": null,
-      "valueIndex": 12.4
+      "valueIndex": 12.3
     },
     {
       "key": "gemini35flashlite",
@@ -7448,7 +7448,7 @@
       "score": 34,
       "domains": {
         "coding": {
-          "score": 33.1,
+          "score": 33,
           "evals": 2
         },
         "science": {
@@ -7516,11 +7516,11 @@
         },
         {
           "id": "arena-text",
-          "raw": 1435.1272
+          "raw": 1435.1258
         },
         {
           "id": "arena-webdev",
-          "raw": 1435.272
+          "raw": 1435.2723
         }
       ],
       "price": {
@@ -7618,7 +7618,7 @@
           "evals": 2
         },
         "science": {
-          "score": 22.8,
+          "score": 22.9,
           "evals": 3
         },
         "office": {
@@ -7761,7 +7761,7 @@
         },
         {
           "id": "arena-text",
-          "raw": 1373.5225
+          "raw": 1373.5121
         }
       ],
       "price": {
@@ -7772,7 +7772,7 @@
       },
       "rank": 65,
       "unrankedReason": null,
-      "valueIndex": 7.6
+      "valueIndex": 7.5
     },
     {
       "key": "gptoss120b",
@@ -7836,7 +7836,7 @@
         },
         {
           "id": "arena-text",
-          "raw": 1365.5809
+          "raw": 1365.5906
         }
       ],
       "price": {
