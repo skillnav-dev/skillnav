@@ -6,10 +6,10 @@
  * not yet discovered, per section.
  *
  * Env: GSC_OAUTH_JSON (or GSC_SERVICE_ACCOUNT_JSON), GSC_SITE_URL (optional)
- * Flags: --per-section N (default 8)  --dry-run
+ * Flags: --per-section N (default 8, ignored when a fixed sample exists)  --dry-run
  */
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -49,10 +49,26 @@ const SECTIONS = [
   ["专题", /^\/topics\/.+/],
 ];
 
+// When this file exists, inspect exactly these pages so weekly runs stay
+// comparable. Delete it to go back to sampling the sitemap.
+const FIXED_SAMPLE = join(ROOT, "docs/ops-data/index-status/fixed-sample.json");
+
 const args = process.argv.slice(2);
 const perIdx = args.indexOf("--per-section");
 const perSection = perIdx >= 0 ? Number(args[perIdx + 1]) : 8;
 const dryRun = args.includes("--dry-run");
+
+function fixedSample() {
+  if (!existsSync(FIXED_SAMPLE)) return null;
+  const { pages } = JSON.parse(readFileSync(FIXED_SAMPLE, "utf8"));
+  if (!Array.isArray(pages) || pages.length === 0)
+    throw new Error("fixed-sample.json has no pages");
+  return pages.map(({ section, path }) => {
+    if (!section || !path?.startsWith("/"))
+      throw new Error("fixed-sample.json has an invalid page");
+    return [section, path];
+  });
+}
 
 function pickSample(entries) {
   const paths = entries.map((e) => new URL(e.loc).pathname);
@@ -100,7 +116,7 @@ async function inspect(token, siteUrl, path) {
   };
 }
 
-function render(date, rows) {
+function render(date, rows, isFixed) {
   const bySection = new Map();
   for (const row of rows) {
     const s = bySection.get(row.section) ?? { total: 0, pass: 0 };
@@ -115,7 +131,7 @@ function render(date, rows) {
   const lines = [
     `# Google 收录抽查 ${date}`,
     "",
-    "> 自动生成（scripts/gsc-inspect.mjs，URL Inspection API）。按栏目从 sitemap 抽样，PASS = 已收录。",
+    `> 自动生成（scripts/gsc-inspect.mjs，URL Inspection API）。${isFixed ? "按固定清单 fixed-sample.json 抽查" : "按栏目从 sitemap 抽样"}，PASS = 已收录。`,
     "",
     "## 按栏目",
     "",
@@ -151,7 +167,9 @@ async function main() {
     throw new Error("GSC_OAUTH_JSON or GSC_SERVICE_ACCOUNT_JSON required");
   const siteUrl = process.env.GSC_SITE_URL || `${SITE}/`;
 
-  const sample = pickSample(await sitemapEntries(`${SITE}/sitemap.xml`));
+  const fixed = fixedSample();
+  const sample =
+    fixed ?? pickSample(await sitemapEntries(`${SITE}/sitemap.xml`));
   console.log(`Inspecting ${sample.length} URLs`);
   const token = await googleAccessToken(credentialJson);
 
@@ -172,7 +190,7 @@ async function main() {
   }
 
   const date = new Date().toISOString().slice(0, 10);
-  const md = render(date, rows);
+  const md = render(date, rows, Boolean(fixed));
   if (dryRun) {
     console.log(md);
     return;
