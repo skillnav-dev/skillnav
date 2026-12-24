@@ -10,6 +10,9 @@
  *   one new model moves nearly all of them. They are left out on purpose.
  * - arena ratings are refit upstream every few days and drift a few points. Such
  *   drift only counts once it adds up to ARENA_TOLERANCE since the last change.
+ *
+ * Models drop out of the upstream data for a day or two and come back unchanged.
+ * That is not a change either, so their last record is kept while they are away.
  */
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -57,13 +60,21 @@ const sameKeys = (a, b) => {
   return keys.length === Object.keys(b).length && keys.every((k) => k in b);
 };
 
+const samePrice = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+
 function isSame(prev, next, arenaIds) {
-  if (!sameKeys(prev.prices, next.prices) || !sameKeys(prev.evals, next.evals)) return false;
-  const samePrices = Object.entries(next.prices).every(
-    ([id, price]) => JSON.stringify(price) === JSON.stringify(prev.prices[id]),
-  );
+  if (!sameKeys(prev.prices, next.prices)) return false;
+  const ids = Object.keys(next.prices);
+
+  // Off the leaderboard: evals and the cache price that comes with them are
+  // missing, not changed. Compare the input and output prices only.
+  if (Object.keys(next.evals).length === 0) {
+    return ids.every((id) => samePrice(next.prices[id].slice(0, 2), prev.prices[id].slice(0, 2)));
+  }
+
   return (
-    samePrices &&
+    sameKeys(prev.evals, next.evals) &&
+    ids.every((id) => samePrice(next.prices[id], prev.prices[id])) &&
     Object.entries(next.evals).every(([id, raw]) =>
       arenaIds.has(id)
         ? Math.abs(raw - prev.evals[id]) < ARENA_TOLERANCE
@@ -72,13 +83,14 @@ function isSame(prev, next, arenaIds) {
   );
 }
 
-/** Unchanged models keep their old record; new or changed ones get `date`. */
+/** New or changed models get `date`; unchanged and currently missing ones keep their record. */
 export function applyModelChanges(prevRecords, snapshots, arenaIds, date) {
   const records = {};
-  for (const key of Object.keys(snapshots).sort()) {
+  for (const key of [...new Set([...Object.keys(prevRecords), ...Object.keys(snapshots)])].sort()) {
     const prev = prevRecords[key];
-    records[key] =
-      prev && isSame(prev, snapshots[key], arenaIds) ? prev : { changedAt: date, ...snapshots[key] };
+    const next = snapshots[key];
+    const keep = prev && (!next || isSame(prev, next, arenaIds));
+    records[key] = keep ? prev : { changedAt: date, ...next };
   }
   return records;
 }
@@ -94,7 +106,7 @@ export function recordModelChanges(date = new Date().toISOString().slice(0, 10))
   const models = applyModelChanges(prev, snapshots, arenaIds, date);
 
   const changed = Object.keys(models).filter((key) => models[key] !== prev[key]).length;
-  if (changed === 0 && sameKeys(prev, models)) {
+  if (changed === 0) {
     console.log("[model-changes] no price or eval changes");
     return;
   }
