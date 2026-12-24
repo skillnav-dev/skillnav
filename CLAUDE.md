@@ -47,7 +47,7 @@ node .claude/skills/verify/smoke.mjs  # Browser smoke test on sample data (setup
 
 ## Deployment
 
-Cloudflare Workers (OpenNext adapter) · Domain: skillnav.dev · CI/CD: GitHub Actions
+Cloudflare Workers (OpenNext adapter) · Domain: skillnav.dev · CI/CD: GitHub Actions (`check.yml` runs on every PR and must pass before `deploy.yml` deploys)
 
 ## Architecture
 
