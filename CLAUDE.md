@@ -35,6 +35,7 @@ npm run dev        # Local dev
 npm run build      # Production build
 npm run lint       # Linter
 npm run check:admin-guards  # Every admin server action / API must check auth
+node .claude/skills/verify/smoke.mjs  # Browser smoke test on sample data (setup: .claude/skills/verify/SKILL.md)
 ```
 
 ## Development Conventions
