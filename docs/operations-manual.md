@@ -254,6 +254,8 @@ node scripts/backfill-mcp-description-zh.mjs --apply --tier B
 node scripts/backfill-editor-comments.mjs --type skills --limit 30
 ```
 
+编辑点评只写入完整的句子：模型返回 JSON、过短或被截断时跳过，下次再试。已存成 JSON 的旧点评，页面和 API 不显示，回填时会重写。
+
 ### 3.5 内容审计
 
 ```bash
