@@ -136,7 +136,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily" as const,
       priority: 0.8,
     })),
-    ...getModelCatalog().map((m) => ({
+    // Pages without eval results are near copies of each other. They stay online
+    // but are only listed once the leaderboard has data for the model.
+    ...getModelCatalog().filter((m) => m.leaderboard).map((m) => ({
       url: `${siteConfig.url}/models/${m.slug}`,
       lastModified: dates.modelsChangedAt([m]),
       changeFrequency: "weekly" as const,
