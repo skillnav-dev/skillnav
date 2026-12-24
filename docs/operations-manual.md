@@ -587,6 +587,23 @@ done
 2. GPT → 无 fallback（backfill、curated-skills）— 次日自动重试
 3. 手动切换: `LLM_PROVIDER=gemini node scripts/sync-articles.mjs`
 
+**站点地图的更新时间或收录范围要退回**（PR #129，两处修复合并时压成了一个提交 `062c3c0`）:
+
+每日同步每天都会改写 `src/data/model-changes.json`，所以直接 `git revert` 会冲突。它是生成的数据，按下面处理，不用手工合并。在新分支上做，推送后开 PR，合并即部署。
+
+- 只退「没有评测数据的模型页移出站点地图」：在 `src/app/sitemap.ts` 删掉 `.filter((m) => m.leaderboard)` 和它上面两行注释。不涉及数据文件，不会冲突。
+- 只退「真实更新时间」，或两处都退：
+  ```bash
+  git fetch origin pull/129/head           # 取回压缩前的两个提交
+  git revert --no-commit d559554           # 只退真实更新时间
+  # git revert --no-commit 062c3c0         # 或者：两处都退（二选一）
+  git rm -f src/data/model-changes.json scripts/lib/model-changes.mjs scripts/lib/model-changes.test.mjs
+  git status                               # revert 会提示上面三个文件冲突，属正常；别的文件有冲突就停下来看
+  git commit -m "revert(seo): ..."
+  ```
+  提交前跑 `npx tsc --noEmit` 和 `npm run lint`。退回后每日同步不再写这个文件，不用改别的设置。
+- 要重新启用时，还原这次退回的提交即可。`model-changes.json` 里的旧日期会接着用，停用期间变过的模型记成重新启用后第一次同步的那天。
+
 **数据库数据丢失或被改坏**（备份方案见 [ADR-008](adr/008-database-backup.md)）:
 1. 先停掉会写库的工作流（sync-*、backfill-data），避免继续覆盖
 2. 在本机安装 restic 和 PostgreSQL 17 客户端，从密码管理器取出 R2 和 restic 的凭证：

@@ -66,7 +66,37 @@ test("a model falling out of the price list keeps its date while the leaderboard
   assert.equal(next["org/a"].changedAt, "2026-01-01");
 });
 
-test("models without a price are keyed by leaderboard key; vanished models are dropped", () => {
-  const next = run(base(), [], [ranked("c", { id: null })], "2026-01-02");
+test("models without a price are keyed by leaderboard key", () => {
+  const next = run({}, [], [ranked("c", { id: null })], "2026-01-02");
   assert.deepEqual(Object.keys(next), ["c"]);
+});
+
+test("a model that vanishes and comes back unchanged keeps its date", () => {
+  const away = run(base(), [row("org/b")], [ranked("b")], "2026-01-02");
+  const back = run(away, [row("org/a"), row("org/b")], [ranked("a"), ranked("b")], "2026-01-03");
+  assert.equal(serialize(back), serialize(base()));
+});
+
+test("a model that comes back with a new price or eval gets that day's date", () => {
+  const away = run(base(), [row("org/b")], [ranked("b")], "2026-01-02");
+  for (const [pricing, lb] of [
+    [row("org/a", 3), ranked("a")],
+    [row("org/a"), ranked("a", { evals: { scicode: 0.6, "arena-text": 1500 } })],
+  ]) {
+    assert.equal(run(away, [pricing], [lb], "2026-01-03")["org/a"].changedAt, "2026-01-03");
+  }
+});
+
+test("dropping off the leaderboard and returning is not a change, a price change meanwhile is", () => {
+  const off = run(base(), [row("org/a"), row("org/b")], [ranked("b")], "2026-01-02");
+  assert.equal(off["org/a"].changedAt, "2026-01-01");
+  const back = run(off, [row("org/a"), row("org/b")], [ranked("a"), ranked("b")], "2026-01-03");
+  assert.equal(back["org/a"].changedAt, "2026-01-01");
+  assert.equal(run(base(), [row("org/a", 3)], [], "2026-01-02")["org/a"].changedAt, "2026-01-02");
+});
+
+test("a model listed without evals gets a new date when its first evals arrive", () => {
+  const listed = run({}, [row("org/a")], [], "2026-01-01");
+  const next = run(listed, [row("org/a")], [ranked("a")], "2026-01-02");
+  assert.equal(next["org/a"].changedAt, "2026-01-02");
 });
