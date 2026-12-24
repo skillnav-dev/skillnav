@@ -364,8 +364,8 @@ export async function getSitemapMcpServers(): Promise<
 > {
   if (!isSupabaseConfigured()) {
     const { mcpServers } = await import("@/data/mcp-servers");
-    const now = new Date().toISOString();
-    return mcpServers.map((s) => ({ slug: s.slug, updatedAt: now }));
+    // Sample rows carry no date; a fixed one keeps the sitemap the same on every build.
+    return mcpServers.map((s) => ({ slug: s.slug, updatedAt: "2026-01-01" }));
   }
 
   const { createStaticClient } = await import("@/lib/supabase/static");

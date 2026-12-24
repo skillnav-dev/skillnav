@@ -78,7 +78,7 @@
 
 | ID | 功能 | 状态 | 说明 |
 |----|------|------|------|
-| SEO-01 | Sitemap + robots.txt + canonical | shipped | S/A 级工具 + 文章，B-tier 移除 sitemap + noindex |
+| SEO-01 | Sitemap + robots.txt + canonical | shipped | S/A 级工具 + 文章，B-tier 移除 sitemap + noindex。`lastmod` 只写内容真正变化的日期（`src/lib/sitemap-dates.ts`），没有可靠日期的页面不写；模型页取价格或评测变化日，由每日同步记在 `src/data/model-changes.json`（规则见 `scripts/lib/model-changes.mjs`） |
 | SEO-02 | JSON-LD 结构化数据 | shipped | 含 MCP FAQ 可见化（JSON-LD + 页面同步） |
 | SEO-03 | llms.txt / llms-full.txt | shipped | AI 可读摘要 |
 | SEO-04 | Umami + GA + GSC | shipped | 三重分析 |

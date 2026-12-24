@@ -4,6 +4,8 @@
  * 1. Model pricing & context window from OpenRouter public API → src/data/models-pricing.json
  * 2. Permanent free LLM APIs from mnfst/awesome-free-llm-apis (CC0-1.0) → src/data/free-tokens-synced.json
  *
+ * Also records which models' prices changed today (src/data/model-changes.json, for the sitemap).
+ *
  * - Zero API key required.
  * - Only writes files when content actually changes (avoids noisy git diffs).
  * - Optional `--check-links` flag probes domestic/extra URLs in src/data/free-tokens.ts.
@@ -12,6 +14,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { recordModelChanges } from "./lib/model-changes.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
@@ -244,6 +247,7 @@ async function main() {
       ? `[sync-models] Updated ${MODELS_OUTPUT_PATH} (${models.length} models).`
       : `[sync-models] No model pricing changes (${models.length} models).`
   );
+  recordModelChanges();
 
   const freeChanged = writeJsonIfChanged(FREE_OUTPUT_PATH, "items", {
     updatedAt: new Date().toISOString(),

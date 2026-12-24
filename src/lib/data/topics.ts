@@ -40,6 +40,8 @@ export interface TopicIndexEntry {
   modelsCount: number;
   freeTokensCount: number;
   latestArticle: TopicArticleItem | null;
+  /** Newest publish date among the topic's articles; null when there is none */
+  latestArticleAt: string | null;
 }
 
 export interface TopicDetailData {
@@ -189,6 +191,17 @@ function filterArticlesForTopic(
   return [...titleHits, ...summaryHits];
 }
 
+function latestPublishedAt(articles: TopicArticleItem[]): string | null {
+  // Rows without a publish date carry "" and sort first, so scan them all.
+  return articles.reduce<string | null>(
+    (latest, a) =>
+      a.publishedAt && (!latest || Date.parse(a.publishedAt) > Date.parse(latest))
+        ? a.publishedAt
+        : latest,
+    null,
+  );
+}
+
 export async function getTopicsIndex(): Promise<TopicIndexEntry[]> {
   const { articles, skills, mcpServers } = await loadRawEntities();
   const cutoff30d = Date.now() - 30 * 24 * 60 * 60 * 1000;
@@ -220,6 +233,7 @@ export async function getTopicsIndex(): Promise<TopicIndexEntry[]> {
       modelsCount,
       freeTokensCount,
       latestArticle: matchedArticles[0] ?? null,
+      latestArticleAt: latestPublishedAt(matchedArticles),
     };
   });
 }
