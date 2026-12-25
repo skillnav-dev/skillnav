@@ -5,6 +5,7 @@ import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { ProviderModelTable } from "@/components/models/provider-model-table";
 import { ProviderAccess, ProviderFit } from "@/components/models/provider-access";
+import { TopicLinks } from "@/components/topics/topic-links";
 import { USD_TO_RMB } from "@/components/models/leaderboard-format";
 import { catalogUpdatedAt } from "@/data/model-catalog";
 import {
@@ -16,6 +17,7 @@ import {
   getProviderPageModels,
 } from "@/data/model-providers";
 import { siteConfig } from "@/lib/constants";
+import { TOPICS_FOR_MODELS, getTopicSlugForProvider } from "@/data/topics";
 
 interface PageProps {
   params: Promise<{ provider: string }>;
@@ -153,6 +155,10 @@ export default async function ProviderPage({ params }: PageProps) {
                 综合榜
               </Link>
             </div>
+            <TopicLinks
+              className="pt-2"
+              slugs={[getTopicSlugForProvider(provider.providerSlug), ...TOPICS_FOR_MODELS]}
+            />
           </section>
         </div>
       </div>

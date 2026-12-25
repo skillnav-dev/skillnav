@@ -5,6 +5,7 @@ import {
   ModelsWorkbench,
   type ModelPricingItem,
 } from "@/components/models/models-workbench";
+import { TopicLinks } from "@/components/topics/topic-links";
 import modelsPricingData from "@/data/models-pricing.json";
 import { getFreeTokenItems } from "@/data/free-tokens";
 import { getDetailSlugMap } from "@/data/model-catalog";
@@ -84,6 +85,7 @@ export default function ModelsPage() {
               月榜
             </Link>
           </nav>
+          <TopicLinks label="按专题看：" className="mt-3" />
         </div>
         <ModelsWorkbench
           models={models}
