@@ -4,11 +4,13 @@ import { SectionHeader } from "@/components/shared/section-header";
 import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { ConceptCard } from "@/components/learn/concept-card";
 import { LEARN_CONCEPTS } from "@/data/learn";
+import { siteConfig } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "学习中心 — AI Agent 工程概念通俗解读",
   description:
     "用通俗语言理解 AI Agent 工程的核心概念：Agent、MCP、RAG、Tool Use 等，每个概念配有可视化解读和代码示例。",
+  alternates: { canonical: `${siteConfig.url}/learn` },
 };
 
 export default function LearnPage() {

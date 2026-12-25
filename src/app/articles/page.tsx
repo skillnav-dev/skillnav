@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { SectionHeader } from "@/components/shared/section-header";
 import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { siteConfig } from "@/lib/constants";
+import { listCanonical } from "@/lib/list-canonical";
 import { ArticlesToolbar } from "@/components/articles/articles-toolbar";
 import { ArticlesGrid } from "@/components/articles/articles-grid";
 import { ArticlesSkeleton } from "@/components/articles/articles-skeleton";
@@ -23,7 +24,8 @@ interface PageProps {
 export async function generateMetadata({
   searchParams,
 }: PageProps): Promise<Metadata> {
-  const { q, category, page } = await articlesParamsCache.parse(searchParams);
+  const { q, category, source, sort, page } =
+    await articlesParamsCache.parse(searchParams);
   const parts = ["资讯"];
   if (category) parts.push(category);
   if (q) parts.push(`「${q}」`);
@@ -41,7 +43,10 @@ export async function generateMetadata({
       url: `${siteConfig.url}/articles`,
     },
     alternates: {
-      canonical: `${siteConfig.url}/articles`,
+      canonical: listCanonical("/articles", {
+        page,
+        filters: { q, category, source, oldest: sort === "oldest" ? 1 : null },
+      }),
     },
   };
 }

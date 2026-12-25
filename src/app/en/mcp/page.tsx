@@ -4,28 +4,42 @@ import { Suspense } from "react";
 import { SectionHeader } from "@/components/shared/section-header";
 import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { siteConfig } from "@/lib/constants";
+import { listCanonical } from "@/lib/list-canonical";
 import { mcpParamsCache, MCP_PAGE_SIZE } from "@/lib/mcp-search-params";
 import { getMcpServersWithCount, getMcpCategories } from "@/lib/data";
 import { MCPToolbar } from "@/components/mcp/mcp-toolbar";
 import { MCPGrid } from "@/components/mcp/mcp-grid";
 import { MCPGridSkeleton } from "@/components/mcp/mcp-grid-skeleton";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "MCP Servers Directory",
   description:
     "Curated collection of high-quality MCP (Model Context Protocol) servers. Connect AI agents to filesystems, databases, APIs, and more.",
-  alternates: {
-    canonical: `${siteConfig.url}/en/mcp`,
-    languages: {
-      "zh-CN": `${siteConfig.url}/mcp`,
-      en: `${siteConfig.url}/en/mcp`,
-    },
-  },
 };
 
 type PageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
+
+export async function generateMetadata({
+  searchParams,
+}: PageProps): Promise<Metadata> {
+  const { page, ...filters } = await mcpParamsCache.parse(searchParams);
+  const canonical = listCanonical("/en/mcp", { page, filters });
+  return {
+    ...baseMetadata,
+    alternates: {
+      canonical,
+      // Later pages have no counterpart in the other language.
+      ...(canonical === `${siteConfig.url}/en/mcp` && {
+        languages: {
+          "zh-CN": `${siteConfig.url}/mcp`,
+          en: `${siteConfig.url}/en/mcp`,
+        },
+      }),
+    },
+  };
+}
 
 export default async function EnMCPPage({ searchParams }: PageProps) {
   const { q, category, sort, tier, page: rawPage } =

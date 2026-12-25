@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { SectionHeader } from "@/components/shared/section-header";
 import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { siteConfig } from "@/lib/constants";
+import { listCanonical } from "@/lib/list-canonical";
 import { SkillsToolbar } from "@/components/skills/skills-toolbar";
 import { SkillsGrid } from "@/components/skills/skills-grid";
 import {
@@ -21,7 +22,7 @@ interface PageProps {
 export async function generateMetadata({
   searchParams,
 }: PageProps): Promise<Metadata> {
-  const { q, category, tab, page } =
+  const { q, category, tab, sort, repo, page } =
     await loadSkillsParams(searchParams);
   const parts = ["Skills 导航"];
   if (tab === "featured") parts.push("精选");
@@ -30,6 +31,13 @@ export async function generateMetadata({
   if (page > 1) parts.push(`第 ${page} 页`);
 
   const title = parts.join(" - ");
+  // Without a tab the page shows the repository index, which has no pages.
+  const canonical = listCanonical("/skills", {
+    page: tab ? page : 1,
+    filters: { q, category, sort, repo },
+    kept: { tab },
+  });
+  const isFirstPage = canonical === `${siteConfig.url}/skills`;
   const description =
     "浏览和发现最好用的 AI Agent Skills，支持 Claude Code、Codex 等多平台。";
 
@@ -42,11 +50,14 @@ export async function generateMetadata({
       url: `${siteConfig.url}/skills`,
     },
     alternates: {
-      canonical: `${siteConfig.url}/skills`,
-      languages: {
-        "zh-CN": `${siteConfig.url}/skills`,
-        en: `${siteConfig.url}/en/skills`,
-      },
+      canonical,
+      // Later pages have no counterpart in the other language.
+      ...(isFirstPage && {
+        languages: {
+          "zh-CN": `${siteConfig.url}/skills`,
+          en: `${siteConfig.url}/en/skills`,
+        },
+      }),
     },
   };
 }
