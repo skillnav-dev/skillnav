@@ -32,11 +32,10 @@ export const PACKS: Pack[] = [
     title: "前端开发装机包",
     audience: "用 React / Next.js 写页面的前端开发者",
     summary:
-      "查最新文档、照规范写组件、打开浏览器自测，一套装齐，让 Agent 写的页面能直接用。",
+      "查最新文档、提高页面质感、打开浏览器自测，一套装齐，让 Agent 写的页面能直接用。",
     items: [
       mcp("context7"),
       skill("anthropic--frontend-design"),
-      skill("vercel-labs--next-skills"),
       mcp("microsoft--playwright-mcp"),
       mcp("io-github-chromedevtools--chrome-devtools-mcp"),
     ],

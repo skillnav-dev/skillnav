@@ -46,7 +46,6 @@ export const ROLES: Role[] = [
         "io-github-chromedevtools--chrome-devtools-mcp",
         "看控制台、网络请求和性能，排查前端 bug",
       ),
-      skill("vercel-labs--next-skills", "Next.js 官方团队写的最佳实践"),
       skill("vercel-labs--agent-skills", "React 组件和性能的规则集"),
       mcp(
         "io-github-glips--figma-context-mcp",

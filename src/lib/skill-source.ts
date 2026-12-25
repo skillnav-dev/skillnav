@@ -35,11 +35,29 @@ function isRemovedCodexSkillUrl(url: string): boolean {
   }
 }
 
+/**
+ * vercel-labs/next-skills still exists but holds no skills any more (upstream
+ * commit ae552b1): next-best-practices was folded into the docs bundled with
+ * Next.js. As above, only the default branch is dead; pinned refs still work.
+ */
+const EMPTIED_NEXT_SKILLS_PATH =
+  /^\/vercel-labs\/next-skills(?:\.git)?(?:\/(?:tree|blob)\/(?:main|HEAD)(?:\/.*)?)?\/?$/i;
+
+function isEmptiedNextSkillsUrl(url: string): boolean {
+  try {
+    const { hostname, pathname } = new URL(url);
+    return hostname === "github.com" && EMPTIED_NEXT_SKILLS_PATH.test(pathname);
+  } catch {
+    return false;
+  }
+}
+
 export function isDeadSourceUrl(url?: string | null): boolean {
   if (!url) return false;
   return (
     DEAD_SOURCE_PATTERNS.some((pattern) => url.includes(pattern)) ||
-    isRemovedCodexSkillUrl(url)
+    isRemovedCodexSkillUrl(url) ||
+    isEmptiedNextSkillsUrl(url)
   );
 }
 
