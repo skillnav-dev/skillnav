@@ -4,7 +4,7 @@
 
 | ID | 功能 | 状态 | 说明 |
 |----|------|------|------|
-| SKL-01 | Skills 列表 + 详情页 | wip | 2026-10-31 起清空重建（ADR-009）：仅保留 S 级，其余下架待按严格标准重新上架；未发布条目详情页 404 |
+| SKL-01 | Skills 列表 + 详情页 | wip | 2026-10-31 起清空重建（ADR-009）：仅保留 S 级，其余下架待按严格标准重新上架；未发布条目详情页 404。2026-12-25 起 17 个重复的旧地址 `anthropic-<name>` 301 到 `anthropic--<name>`，名单在 `src/data/legacy-skill-slugs.ts` |
 | SKL-02 | Skills 中文翻译（name_zh/description_zh） | shipped | LLM 批量翻译 |
 | SKL-03 | Skills 标签系统 | shipped | LLM 生成 3-5 标签 |
 | SKL-04 | Skills 编辑评论 | shipped | Wirecutter 风格一句话推荐 |

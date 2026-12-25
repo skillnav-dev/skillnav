@@ -1,4 +1,5 @@
 import type { Skill } from "@/data/types";
+import { LEGACY_SKILL_SLUG_LIST } from "@/data/legacy-skill-slugs";
 import { isMissingRow } from "./read-result";
 
 const isSupabaseConfigured = () =>
@@ -6,12 +7,17 @@ const isSupabaseConfigured = () =>
   !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 /**
- * Filter to only published skills using the status column.
+ * Filter to only published skills using the status column, minus the old
+ * duplicate rows whose URLs redirect.
  * Replaces legacy excludeHidden() which used is_hidden.
  */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function onlyPublished<T extends { eq: (...args: any[]) => any }>(query: T): T {
-  return query.eq("status", "published");
+function onlyPublished<
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  T extends { eq: (...args: any[]) => any; not: (...args: any[]) => any },
+>(query: T): T {
+  return query
+    .eq("status", "published")
+    .not("slug", "in", LEGACY_SKILL_SLUG_LIST);
 }
 
 /**
