@@ -256,13 +256,9 @@ export async function getMcpServerBySlug(
     return found ? mapStaticToMcpServer(found) : null;
   }
 
-  // Keeps the MCP detail pages dynamic on purpose: null below also covers failed
-  // reads, and caching that would turn an outage into a 24h 404. Switch to
-  // createStaticClient() once failures throw (#118).
-  // eslint-disable-next-line no-restricted-syntax
-  const { createServerClient } = await import("@/lib/supabase/server");
+  const { createStaticClient } = await import("@/lib/supabase/static");
   const { mapMcpServerRow } = await import("@/lib/supabase/mappers");
-  const supabase = await createServerClient();
+  const supabase = createStaticClient();
 
   const { data, error } = await supabase
     .from("mcp_servers")
@@ -272,6 +268,7 @@ export async function getMcpServerBySlug(
     .single();
 
   // Only an explicit "0 rows" answer means missing → null so the page 404s.
+  // The pages are cached, so null for a failed read would cache a false 404.
   // slug is UNIQUE, so PGRST116 cannot mean "multiple rows" here.
   // maybeSingle() would also turn an empty upstream 404 into null.
   if (error?.code === "PGRST116") return null;

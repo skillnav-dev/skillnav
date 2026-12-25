@@ -24,6 +24,7 @@ import { getReviewedPermissions } from "@/lib/data/permissions";
 import { SkillCard } from "@/components/skills/skill-card";
 import { siteConfig } from "@/lib/constants";
 import {
+  getAllMcpSlugs,
   getMcpServerBySlug,
   getMcpServers,
   getSkills,
@@ -39,9 +40,14 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-// These detail queries use request cookies. An empty build-time slug list
-// otherwise makes Next attempt static generation on the first request.
-export const dynamic = "force-dynamic";
+// Every published server is prerendered and served as a static file (see
+// worker.mjs). Servers published after the last deploy render on demand.
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  const slugs = await getAllMcpSlugs();
+  return slugs.map((slug) => ({ slug }));
+}
 
 export async function generateMetadata({
   params,
