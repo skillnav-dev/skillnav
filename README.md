@@ -10,26 +10,33 @@
 
 ---
 
-SkillNav 帮助中文开发者发现、评估和使用 AI Agent 工具。我们持续追踪 AI 智能体生态，提供结构化的工具导航、每日精选资讯和深度技术专栏。
+SkillNav 帮助中文开发者发现、评估和使用 AI Agent 工具。我们持续追踪 AI 智能体生态，提供结构化的工具导航、精选资讯和深度技术专栏。
 
 ## 收录内容
 
-- **168+ Skills** — Claude Code 自定义技能，按场景分类、安全评分
-- **3,900+ MCP Servers** — 模型上下文协议服务器精选导航，S/A/B 分级
-- **240+ 资讯** — 每日自动采集 10+ 海外 AI 源，中文编译发布
-- **11 深度专栏** — AI 架构、Prompt 工程、RAG vs 微调等交互式指南
-- **每日简报** — AI 热点 5 分钟速览，多平台同步分发
+- **[Skills](https://skillnav.dev/skills)** 与 **[MCP Servers](https://skillnav.dev/mcp)** — 只收录通过审核的精选条目，附中文说明和多客户端安装配置。2026-10-31 起清空重建，旧条目按新标准陆续重新上架
+- **[装机包](https://skillnav.dev/packs)** — 按场景搭配好的 Skills 与 MCP 组合，附上手步骤
+- **[模型](https://skillnav.dev/models)** — 价格、榜单、两两对比、编程套餐与免费额度
+- **[资讯](https://skillnav.dev/articles)** — 每天两次自动采集海外 AI 源并编译成中文。模型打分达标的自动发布，不确定的留给人工审核，不合格的隐藏
+- **[论文](https://skillnav.dev/papers)** — 自动收集候选论文，人工挑选后翻译成中文草稿，再由人工发布
+- **[深度专栏](https://skillnav.dev/guides)** — 11 篇交互式指南，涵盖 AI 架构、Prompt 工程、RAG vs 微调等
+- **[日报](https://skillnav.dev/daily)** — AI 热点速览。2026-12-24 起暂停自动生成，需要时手动生成
+- **[周刊](https://skillnav.dev/weekly)** — 每周一自动生成草稿，人工审核后发布
 
 ## 技术栈
 
-Next.js 15 (App Router + RSC + ISR) · Tailwind CSS + shadcn/ui · Supabase (PostgreSQL + PGroonga 中文全文搜索) · Cloudflare Workers (OpenNext) · GitHub Actions CI/CD
+Next.js 16 (App Router + RSC + ISR) · Tailwind CSS + shadcn/ui · Supabase (PostgreSQL + PGroonga 中文全文搜索) · Cloudflare Workers (OpenNext) · GitHub Actions CI/CD
 
 ## 本地开发
+
+CI 使用 Node.js 22。不配置数据库时，页面使用 `src/data/` 里的样例数据。
 
 ```bash
 npm install
 npm run dev    # http://localhost:3000
 ```
+
+需要连接数据库时，参照 [.env.example](.env.example) 填写环境变量。提交前运行 `npm run lint` 和 `npm run build`。
 
 ## License
 
