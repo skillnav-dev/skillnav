@@ -26,7 +26,6 @@ import { siteConfig } from "@/lib/constants";
 import {
   getMcpServerBySlug,
   getMcpServers,
-  getAllMcpSlugs,
   getSkills,
 } from "@/lib/data";
 import { fetchReadme } from "@/lib/github-readme";
@@ -40,13 +39,9 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export const dynamicParams = true;
-export const revalidate = 86400; // 24h ISR
-
-export async function generateStaticParams() {
-  const slugs = await getAllMcpSlugs({ limit: 200 });
-  return slugs.map((slug) => ({ slug }));
-}
+// These detail queries use request cookies. An empty build-time slug list
+// otherwise makes Next attempt static generation on the first request.
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
