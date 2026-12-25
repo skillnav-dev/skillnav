@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "./supabase/types";
+import { visibleEditorComment } from "./editor-comment";
 
 export interface TrendingTool {
   tool_type: "skill" | "mcp";
@@ -92,6 +93,7 @@ export async function getTrendingTools(
   const dedupedSkills = dedupeByRepo(
     ((skills as unknown as RawRow[]) ?? []).map((s) => ({
       ...s,
+      editor_comment_zh: visibleEditorComment(s.editor_comment_zh),
       tool_type: "skill" as const,
       url: `https://skillnav.dev/skills/${s.slug}`,
     })),
@@ -100,6 +102,7 @@ export async function getTrendingTools(
   const dedupedMcps = dedupeByRepo(
     ((mcps as RawRow[]) ?? []).map((m) => ({
       ...m,
+      editor_comment_zh: visibleEditorComment(m.editor_comment_zh),
       tool_type: "mcp" as const,
       url: `https://skillnav.dev/mcp/${m.slug}`,
     })),

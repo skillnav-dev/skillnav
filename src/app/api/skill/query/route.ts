@@ -5,6 +5,7 @@ import {
   parsePapersFromBriefs,
   type BriefSection,
 } from "@/lib/parse-brief";
+import { visibleEditorComment } from "@/lib/editor-comment";
 import { getTrendingTools } from "@/lib/get-trending-tools";
 import { SKILL_VERSION } from "@/lib/constants";
 import { LEARN_CONCEPTS } from "@/data/learn";
@@ -130,7 +131,7 @@ async function handleMcp(
       name_zh: r.name_zh,
       description_zh: r.description_zh,
       category: r.category,
-      editor_comment_zh: r.editor_comment_zh,
+      editor_comment_zh: visibleEditorComment(r.editor_comment_zh),
       stars: r.stars,
       install_command: r.install_command,
       github_url: r.github_url,
@@ -329,7 +330,7 @@ async function handleSearch(
     name: r.name,
     name_zh: r.name_zh,
     description_zh: r.description_zh,
-    editor_comment_zh: r.editor_comment_zh,
+    editor_comment_zh: visibleEditorComment(r.editor_comment_zh),
     stars: r.stars,
     install_command: r.install_command,
     url: `https://skillnav.dev/mcp/${r.slug}`,
@@ -341,7 +342,7 @@ async function handleSearch(
       name: r.name,
       name_zh: r.name_zh,
       description_zh: r.description_zh,
-      editor_comment_zh: r.editor_comment_zh,
+      editor_comment_zh: visibleEditorComment(r.editor_comment_zh),
       stars: r.stars,
       install_command: r.install_command,
       url: `https://skillnav.dev/skills/${r.slug}`,
