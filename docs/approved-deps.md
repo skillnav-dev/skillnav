@@ -39,6 +39,7 @@
 - ai / @ai-sdk/openai / @ai-sdk/openai-compatible / @ai-sdk/anthropic — 统一模型接入层（scripts/lib/llm-provider.mjs）
 - ai-fallback — 主备模型切换（大版本须与 ai 对应：v3 ↔ ai 7）
 - dotenv — 环境变量加载
+- yaml — 解析 SKILL.md 头部的 YAML（同步脚本，scripts/lib/skill-description.mjs）
 
 ## 部署
 
