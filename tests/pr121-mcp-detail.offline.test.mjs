@@ -401,10 +401,13 @@ for (const { locale, file } of locales) {
     assert.ok(world.detailReads >= 4, "every render must read again");
   });
 
-  test(`[${locale}] route is configured as force-dynamic`, () => {
-    assert.equal(page.dynamic, "force-dynamic");
-    assert.equal(page.generateStaticParams, undefined);
-    assert.equal(page.revalidate, undefined);
+  test(`[${locale}] every published server is prerendered`, async () => {
+    resetWorld({
+      rows: [publishedRow, { ...publishedRow, slug: "draft", status: "draft" }],
+    });
+    assert.equal(page.dynamic, undefined);
+    assert.equal(page.revalidate, 3600);
+    assert.deepEqual(await page.generateStaticParams(), [{ slug: SLUG }]);
   });
 
   const secondary = locale === "zh" ? ["related-mcp", "skills"] : ["related-mcp"];
