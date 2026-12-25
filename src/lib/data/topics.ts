@@ -1,4 +1,5 @@
 import { TOPICS, getTopicConfig, type TopicConfig } from "@/data/topics";
+import { LEGACY_SKILL_SLUG_LIST } from "@/data/legacy-skill-slugs";
 import modelsPricingData from "@/data/models-pricing.json";
 import { getFreeTokenItems, type FreeTokenItem } from "@/data/free-tokens";
 import type { ModelPricingItem } from "@/components/models/models-workbench";
@@ -84,6 +85,7 @@ async function loadRawEntities(): Promise<{
     supabase
       .from("skills")
       .select("slug, name, name_zh, description, description_zh, stars, category, status")
+      .not("slug", "in", LEGACY_SKILL_SLUG_LIST)
       .order("stars", { ascending: false })
       .limit(300),
     supabase

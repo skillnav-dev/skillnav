@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "./supabase/types";
 import { visibleEditorComment } from "./editor-comment";
+import { LEGACY_SKILL_SLUG_LIST } from "@/data/legacy-skill-slugs";
 
 export interface TrendingTool {
   tool_type: "skill" | "mcp";
@@ -66,6 +67,7 @@ export async function getTrendingTools(
       .select(SELECT_FIELDS as "slug")
       .gte("weekly_stars_delta" as "slug", 1)
       .eq("status" as "slug", "published")
+      .not("slug", "in", LEGACY_SKILL_SLUG_LIST)
       .order("weekly_stars_delta" as "created_at", { ascending: false })
       .limit(queryLimit),
     sb

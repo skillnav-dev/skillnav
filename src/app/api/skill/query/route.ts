@@ -9,6 +9,7 @@ import { visibleEditorComment } from "@/lib/editor-comment";
 import { getTrendingTools } from "@/lib/get-trending-tools";
 import { storedSkillInstallCommand } from "@/lib/skill-install";
 import { SKILL_VERSION } from "@/lib/constants";
+import { LEGACY_SKILL_SLUG_LIST } from "@/data/legacy-skill-slugs";
 import { LEARN_CONCEPTS } from "@/data/learn";
 
 export const revalidate = 300; // 5 min ISR cache
@@ -290,6 +291,7 @@ async function handleSearch(
         "slug, name, name_zh, description_zh, category, editor_comment_zh, stars, install_command, github_url",
       )
       .eq("status", "published")
+      .not("slug", "in", LEGACY_SKILL_SLUG_LIST)
       .or(
         `name.ilike.${pattern},name_zh.ilike.${pattern},description.ilike.${pattern},description_zh.ilike.${pattern}`,
       )
