@@ -10,16 +10,18 @@
 
 ---
 
-SkillNav 帮助中文开发者发现、评估和使用 AI Agent 工具。我们持续追踪 AI 智能体生态，提供结构化的工具导航、每日精选资讯和深度技术专栏。
+SkillNav 帮助中文开发者发现、评估和使用 AI Agent 工具。我们持续追踪 AI 智能体生态，提供结构化的工具导航、精选资讯和深度技术专栏。
 
 ## 收录内容
 
 - **[Skills](https://skillnav.dev/skills)** 与 **[MCP Servers](https://skillnav.dev/mcp)** — 只收录通过审核的精选条目，附中文说明和多客户端安装配置。2026-10-31 起清空重建，旧条目按新标准陆续重新上架
 - **[装机包](https://skillnav.dev/packs)** — 按场景搭配好的 Skills 与 MCP 组合，附上手步骤
 - **[模型](https://skillnav.dev/models)** — 价格、榜单、两两对比、编程套餐与免费额度
-- **[资讯](https://skillnav.dev/articles)** 与 **[论文](https://skillnav.dev/papers)** — 每天两次自动采集海外 AI 源，中文编译发布
+- **[资讯](https://skillnav.dev/articles)** — 每天两次自动采集海外 AI 源并编译成中文，人工审核后发布
+- **[论文](https://skillnav.dev/papers)** — 自动收集候选论文，人工挑选后翻译成中文，审核后发布
 - **[深度专栏](https://skillnav.dev/guides)** — 11 篇交互式指南，涵盖 AI 架构、Prompt 工程、RAG vs 微调等
-- **[日报](https://skillnav.dev/daily)** 与 **[周刊](https://skillnav.dev/weekly)** — AI 热点速览
+- **[日报](https://skillnav.dev/daily)** — AI 热点速览。2026-12-24 起暂停自动生成，需要时手动生成
+- **[周刊](https://skillnav.dev/weekly)** — 每周一自动生成草稿，人工审核后发布
 
 ## 技术栈
 
