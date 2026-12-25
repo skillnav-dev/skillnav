@@ -17,6 +17,11 @@ on:
         type: boolean
         default: false
 
+permissions:
+  contents: read
+  # Needed to dispatch deploy.yml
+  actions: write
+
 concurrency:
   group: sync-articles
   cancel-in-progress: false
@@ -50,6 +55,13 @@ jobs:
           if [ "${{ inputs.limit }}" ]; then ARGS="$ARGS --limit ${{ inputs.limit }}"; fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           node scripts/sync-articles.mjs $ARGS
+
+      # Pages are prerendered at deploy time, so new articles need a deploy.
+      - name: Trigger deploy for new articles
+        if: steps.sync.outputs.inserted != '' && steps.sync.outputs.inserted != '0' && !inputs.dry_run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref "${{ github.ref_name }}"
 
       - name: Notify Slack on success
         if: success()

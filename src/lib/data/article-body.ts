@@ -1,3 +1,4 @@
+import { readSavedArticleBody } from "@/lib/article-body-cache.mjs";
 import { throwReadError } from "./read-result";
 
 const isSupabaseConfigured = () =>
@@ -14,6 +15,9 @@ export async function getArticleBody(slug: string): Promise<string | null> {
     const a = mockArticles.find((m) => m.slug === slug);
     return a?.contentZh || a?.content || null;
   }
+
+  const saved = await readSavedArticleBody(slug);
+  if (saved) return saved;
 
   const { createStaticClient } = await import("@/lib/supabase/static");
   const supabase = createStaticClient();

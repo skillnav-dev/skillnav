@@ -43,6 +43,9 @@ next-env.d.ts
 # supabase
 supabase/.temp/
 
+# article bodies saved for the build
+/.cache/
+
 # OpenNext
 .open-next
 .dev.vars
