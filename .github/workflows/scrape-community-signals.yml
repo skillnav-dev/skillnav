@@ -1,23 +1,26 @@
 name: Scrape Community Signals
 
+# X and Reddit are paused since 2026-12-25: scheduled runs collect Hacker News only.
+#   X: TwitterAPI.io has shut down; scripts/lib/x-client.mjs needs a new provider.
+#   Reddit: the anonymous .json API returns 403; it needs OAuth.
+# To test one, run this by hand with run_x or run_reddit. To resume it on the
+# schedule, remove the `if` from its step.
 on:
   schedule:
-    # HN + Reddit: twice daily CST 08:00 + 20:00 (UTC 00:00 + 12:00)
-    # X: once daily CST 07:00 (UTC 23:00 previous day)
-    # Combined: run at UTC 00:00, 06:00 and 12:00 (CST 08:00, 14:00, 20:00)
+    # UTC 00:00, 06:00 and 12:00 (CST 08:00, 14:00, 20:00)
     - cron: "0 0,6,12 * * *"
   workflow_dispatch:
     inputs:
-      skip_x:
-        description: "Skip X/Twitter collection"
+      run_x:
+        description: "Also collect X/Twitter (paused)"
         type: boolean
         default: false
       skip_hn:
         description: "Skip Hacker News collection"
         type: boolean
         default: false
-      skip_reddit:
-        description: "Skip Reddit collection"
+      run_reddit:
+        description: "Also collect Reddit (paused)"
         type: boolean
         default: false
       dry_run:
@@ -52,21 +55,21 @@ jobs:
       - run: npm ci
 
       - name: Collect HN signals
-        if: inputs.skip_hn != 'true'
+        if: ${{ !inputs.skip_hn }}
         run: |
           ARGS=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
           node scripts/scrape-hn-signals.mjs $ARGS
 
       - name: Collect Reddit signals
-        if: inputs.skip_reddit != 'true'
+        if: ${{ inputs.run_reddit }}
         run: |
           ARGS=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
           node scripts/scrape-reddit-signals.mjs $ARGS
 
       - name: Collect X signals
-        if: inputs.skip_x != 'true'
+        if: ${{ inputs.run_x }}
         run: |
           ARGS=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
