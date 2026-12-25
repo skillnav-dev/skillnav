@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { getWeeklyArticles } from "@/lib/data";
 import { siteConfig } from "@/lib/constants";
 
+export const revalidate = 3600; // 1h ISR
+
 export const metadata: Metadata = {
   title: "周刊",
   description:

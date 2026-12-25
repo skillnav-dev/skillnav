@@ -8,6 +8,7 @@ import type {
   McpStatus,
   FreshnessLevel,
 } from "@/data/types";
+import { visibleEditorComment } from "@/lib/editor-comment";
 
 /**
  * Map Supabase skill row (snake_case) to app Skill (camelCase).
@@ -44,7 +45,7 @@ export function mapSkillRow(row: SkillRow): Skill {
     requiresBins: row.requires_bins,
     editorRating: row.editor_rating ?? undefined,
     editorReviewZh: row.editor_review_zh ?? undefined,
-    editorCommentZh: row.editor_comment_zh ?? undefined,
+    editorCommentZh: visibleEditorComment(row.editor_comment_zh) ?? undefined,
     repoSource: row.repo_source ?? undefined,
     qualityTier: row.quality_tier ?? undefined,
     isHidden: row.is_hidden ?? undefined,
@@ -106,7 +107,7 @@ export function mapMcpServerRow(row: McpServerRow): McpServer {
     qualityScore: row.quality_score ?? undefined,
     qualityTier: row.quality_tier,
     qualityReason: row.quality_reason ?? undefined,
-    editorCommentZh: row.editor_comment_zh ?? undefined,
+    editorCommentZh: visibleEditorComment(row.editor_comment_zh) ?? undefined,
     editorRating: row.editor_rating ?? undefined,
     status: row.status as McpStatus,
     source: (row.source as McpSource) ?? undefined,

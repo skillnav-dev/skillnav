@@ -1,12 +1,22 @@
 import type { Article } from "@/data/types";
 import type { ArticleRow } from "@/lib/supabase/types";
+import { isMissingRow, throwReadError } from "./read-result";
 
 const isSupabaseConfigured = () =>
   !!process.env.NEXT_PUBLIC_SUPABASE_URL &&
   !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
+// Every column except content/content_zh, to keep long bodies out of the
+// Worker. The page loads the body separately (see article-body.ts).
+const LIGHT_COLS =
+  "id, slug, title, title_zh, summary, summary_zh, intro_zh, source, source_url, cover_image, reading_time, article_type, status, relevance_score, content_tier, series, series_number, published_at, created_at" as const;
+
+function withoutBody(row: unknown): ArticleRow {
+  return { ...(row as object), content: null, content_zh: null } as ArticleRow;
+}
+
 /**
- * Get all articles, sorted by published date descending.
+ * Get all articles without their bodies, sorted by published date descending.
  */
 export async function getArticles(options?: {
   limit?: number;
@@ -26,13 +36,13 @@ export async function getArticles(options?: {
     return results;
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
+  const { createStaticClient } = await import("@/lib/supabase/static");
   const { mapArticleRow } = await import("@/lib/supabase/mappers");
-  const supabase = await createServerClient();
+  const supabase = createStaticClient();
 
   let query = supabase
     .from("articles")
-    .select("*")
+    .select(LIGHT_COLS)
     .eq("status", "published")
     .order("published_at", { ascending: false });
 
@@ -44,7 +54,7 @@ export async function getArticles(options?: {
 
   const { data, error } = await query;
   if (error) throw error;
-  return (data ?? []).map(mapArticleRow);
+  return (data ?? []).map((row) => mapArticleRow(withoutBody(row)));
 }
 
 /**
@@ -56,14 +66,10 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
     return mockArticles.find((a) => a.slug === slug) ?? null;
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
+  const { createStaticClient } = await import("@/lib/supabase/static");
   const { mapArticleRow } = await import("@/lib/supabase/mappers");
-  const supabase = await createServerClient();
+  const supabase = createStaticClient();
 
-  // Select without content/content_zh to reduce CF Worker memory pressure.
-  // Long articles load content client-side via Supabase REST API.
-  const LIGHT_COLS =
-    "id, slug, title, title_zh, summary, summary_zh, intro_zh, source, source_url, cover_image, reading_time, article_type, status, relevance_score, content_tier, series, series_number, published_at, created_at" as const;
   const { data, error } = await supabase
     .from("articles")
     .select(LIGHT_COLS)
@@ -71,14 +77,8 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
     .eq("status", "published")
     .single();
 
-  if (error || !data) return null;
-  // Map with empty content — client-side fetch fills it for long articles
-  const row = data as Record<string, unknown>;
-  return mapArticleRow({
-    ...row,
-    content: null,
-    content_zh: null,
-  } as ArticleRow);
+  if (isMissingRow("getArticleBySlug", data, error)) return null;
+  return mapArticleRow(withoutBody(data));
 }
 
 /**
@@ -88,15 +88,16 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
 export async function isArticleSlugHidden(slug: string): Promise<boolean> {
   if (!isSupabaseConfigured()) return false;
 
-  const { createServerClient } = await import("@/lib/supabase/server");
-  const supabase = await createServerClient();
+  const { createStaticClient } = await import("@/lib/supabase/static");
+  const supabase = createStaticClient();
 
-  const { count } = await supabase
+  const { count, error } = await supabase
     .from("articles")
     .select("id", { count: "exact", head: true })
     .eq("slug", slug)
     .neq("status", "published");
 
+  if (error || count === null) throwReadError("isArticleSlugHidden", error);
   return (count ?? 0) > 0;
 }
 
@@ -109,9 +110,9 @@ export async function getLatestArticles(limit = 3): Promise<Article[]> {
     return mockArticles.slice(0, limit);
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
+  const { createStaticClient } = await import("@/lib/supabase/static");
   const { mapArticleRow } = await import("@/lib/supabase/mappers");
-  const supabase = await createServerClient();
+  const supabase = createStaticClient();
 
   const { data, error } = await supabase
     .from("articles")
@@ -133,8 +134,8 @@ export async function getArticlesCount(): Promise<number> {
     return mockArticles.length;
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
-  const supabase = await createServerClient();
+  const { createStaticClient } = await import("@/lib/supabase/static");
+  const supabase = createStaticClient();
 
   const { count, error } = await supabase
     .from("articles")
@@ -194,9 +195,9 @@ export async function getArticlesWithCount(options?: {
     return { articles: results, total };
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
+  const { createStaticClient } = await import("@/lib/supabase/static");
   const { mapArticleRow } = await import("@/lib/supabase/mappers");
-  const supabase = await createServerClient();
+  const supabase = createStaticClient();
 
   let query = supabase
     .from("articles")
@@ -246,9 +247,9 @@ export async function getPapersWithCount(options?: {
     return { articles: sliced, total };
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
+  const { createStaticClient } = await import("@/lib/supabase/static");
   const { mapArticleRow } = await import("@/lib/supabase/mappers");
-  const supabase = await createServerClient();
+  const supabase = createStaticClient();
 
   let query = supabase
     .from("articles")
@@ -281,9 +282,9 @@ export async function getEditorialArticles(limit = 10): Promise<Article[]> {
       .slice(0, limit);
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
+  const { createStaticClient } = await import("@/lib/supabase/static");
   const { mapArticleRow } = await import("@/lib/supabase/mappers");
-  const supabase = await createServerClient();
+  const supabase = createStaticClient();
 
   const { data, error } = await supabase
     .from("articles")
@@ -309,9 +310,9 @@ export async function getWeeklyArticles(limit = 10): Promise<Article[]> {
       .slice(0, limit);
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
+  const { createStaticClient } = await import("@/lib/supabase/static");
   const { mapArticleRow } = await import("@/lib/supabase/mappers");
-  const supabase = await createServerClient();
+  const supabase = createStaticClient();
 
   const { data, error } = await supabase
     .from("articles")
@@ -336,9 +337,9 @@ export async function getWeeklyBySlug(slug: string): Promise<Article | null> {
     );
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
+  const { createStaticClient } = await import("@/lib/supabase/static");
   const { mapArticleRow } = await import("@/lib/supabase/mappers");
-  const supabase = await createServerClient();
+  const supabase = createStaticClient();
 
   const { data, error } = await supabase
     .from("articles")
@@ -348,8 +349,8 @@ export async function getWeeklyBySlug(slug: string): Promise<Article | null> {
     .eq("status", "published")
     .single();
 
-  if (error) return null;
-  return mapArticleRow(data);
+  if (isMissingRow("getWeeklyBySlug", data, error)) return null;
+  return mapArticleRow(data!);
 }
 
 /**
@@ -363,8 +364,8 @@ export async function getArticleSources(): Promise<string[]> {
     ].sort();
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
-  const supabase = await createServerClient();
+  const { createStaticClient } = await import("@/lib/supabase/static");
+  const supabase = createStaticClient();
 
   const { data, error } = (await supabase
     .from("articles")
@@ -386,8 +387,8 @@ export async function getArticleCategories(): Promise<string[]> {
     return [...new Set(mockArticles.map((a) => a.category))].sort();
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
-  const supabase = await createServerClient();
+  const { createStaticClient } = await import("@/lib/supabase/static");
+  const supabase = createStaticClient();
 
   const { data, error } = (await supabase
     .from("articles")
@@ -403,12 +404,12 @@ export async function getArticleCategories(): Promise<string[]> {
 }
 
 /**
- * Get all article slugs (for generateStaticParams).
+ * Get the newest article slugs (for generateStaticParams).
  */
-export async function getAllArticleSlugs(): Promise<string[]> {
+export async function getLatestArticleSlugs(limit: number): Promise<string[]> {
   if (!isSupabaseConfigured()) {
     const { mockArticles } = await import("@/data/mock-articles");
-    return mockArticles.map((a) => a.slug);
+    return mockArticles.slice(0, limit).map((a) => a.slug);
   }
 
   const { createStaticClient } = await import("@/lib/supabase/static");
@@ -417,7 +418,9 @@ export async function getAllArticleSlugs(): Promise<string[]> {
   const { data, error } = (await supabase
     .from("articles")
     .select("slug")
-    .eq("status", "published")) as {
+    .eq("status", "published")
+    .order("published_at", { ascending: false })
+    .limit(limit)) as {
     data: { slug: string }[] | null;
     error: unknown;
   };
@@ -441,9 +444,9 @@ export async function getSeriesArticles(
       .sort((a, b) => (a.seriesNumber ?? 0) - (b.seriesNumber ?? 0));
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
+  const { createStaticClient } = await import("@/lib/supabase/static");
   const { mapArticleRow } = await import("@/lib/supabase/mappers");
-  const supabase = await createServerClient();
+  const supabase = createStaticClient();
 
   const { data, error } = await supabase
     .from("articles")
@@ -469,9 +472,9 @@ export async function getAllSeriesArticles(series: string): Promise<Article[]> {
       .sort((a, b) => (a.seriesNumber ?? 0) - (b.seriesNumber ?? 0));
   }
 
-  const { createServerClient } = await import("@/lib/supabase/server");
+  const { createStaticClient } = await import("@/lib/supabase/static");
   const { mapArticleRow } = await import("@/lib/supabase/mappers");
-  const supabase = await createServerClient();
+  const supabase = createStaticClient();
 
   const { data, error } = await supabase
     .from("articles")

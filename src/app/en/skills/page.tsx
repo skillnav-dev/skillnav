@@ -5,6 +5,8 @@ import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { siteConfig } from "@/lib/constants";
 import { getSkills, getSkillsCount } from "@/lib/data";
 
+export const revalidate = 3600; // 1h ISR
+
 export const metadata: Metadata = {
   title: "AI Agent Skills Directory",
   description:

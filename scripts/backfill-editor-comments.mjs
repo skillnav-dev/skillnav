@@ -20,13 +20,16 @@ dotenv.config();
 import { createAdminClient } from "./lib/supabase-admin.mjs";
 import { createLogger } from "./lib/logger.mjs";
 import { validateEnv } from "./lib/validate-env.mjs";
-import { callLLM, getProviderInfo } from "./lib/llm.mjs";
+import { callLLMText, getProviderInfo } from "./lib/llm.mjs";
+import { needsEditorComment, parseEditorComment } from "./lib/editor-comment.mjs";
 
 const log = createLogger("editor-comments");
 
 const DEFAULT_SKILLS_LIMIT = 30;
 const DEFAULT_MCP_LIMIT = 50;
 const RATE_LIMIT_MS = 500;
+// Reasoning models spend part of this before the sentence itself
+const MAX_TOKENS = 2048;
 
 const SYSTEM_PROMPT = `你是一位资深科技编辑，为 AI 开发工具撰写一句话编辑推荐语。
 
@@ -71,50 +74,35 @@ function buildUserPrompt({ name, description, category, tags, stars }) {
 Stars：${stars || 0}`;
 }
 
-function cleanLLMResponse(text) {
-  // Strip markdown fences, quotes, leading/trailing whitespace
-  return text
-    .replace(/^```\w*\s*\n?/, "")
-    .replace(/\n?```\s*$/, "")
-    .replace(/^["「]/, "")
-    .replace(/["」]$/, "")
-    .trim();
-}
-
 // ── DB helpers ──────────────────────────────────────────────────────
 
+// Published rows only (about 200), so filter here instead of in the query
+function pickRows(rows, limit) {
+  return (rows || [])
+    .filter((row) => FORCE || needsEditorComment(row.editor_comment_zh))
+    .slice(0, limit);
+}
+
 async function fetchSkills(supabase, limit) {
-  let query = supabase
+  const { data, error } = await supabase
     .from("skills")
     .select("slug, name, name_zh, description, category, tags, stars, editor_comment_zh")
     .eq("status", "published")
-    .order("stars", { ascending: false })
-    .limit(limit);
+    .order("stars", { ascending: false });
 
-  if (!FORCE) {
-    query = query.is("editor_comment_zh", null);
-  }
-
-  const { data, error } = await query;
   if (error) throw new Error(`DB read skills: ${error.message}`);
-  return data || [];
+  return pickRows(data, limit);
 }
 
 async function fetchMcpServers(supabase, limit) {
-  let query = supabase
+  const { data, error } = await supabase
     .from("mcp_servers")
     .select("slug, name, description, description_zh, category, tags, stars, editor_comment_zh")
     .eq("status", "published")
-    .order("stars", { ascending: false })
-    .limit(limit);
+    .order("stars", { ascending: false });
 
-  if (!FORCE) {
-    query = query.is("editor_comment_zh", null);
-  }
-
-  const { data, error } = await query;
   if (error) throw new Error(`DB read mcp_servers: ${error.message}`);
-  return data || [];
+  return pickRows(data, limit);
 }
 
 // ── Process a single item ───────────────────────────────────────────
@@ -128,8 +116,7 @@ async function generateComment(item, type) {
     stars: item.stars,
   });
 
-  const text = await callLLM(SYSTEM_PROMPT, prompt, 256);
-  return cleanLLMResponse(text);
+  return parseEditorComment(await callLLMText(SYSTEM_PROMPT, prompt, MAX_TOKENS));
 }
 
 // ── Main ────────────────────────────────────────────────────────────
@@ -150,7 +137,7 @@ async function main() {
 
   if (TYPE === "skills" || TYPE === "all") {
     const limit = CUSTOM_LIMIT || DEFAULT_SKILLS_LIMIT;
-    log.info(`\nFetching top ${limit} skills${FORCE ? " (force mode)" : " where editor_comment_zh IS NULL"}...`);
+    log.info(`\nFetching top ${limit} skills${FORCE ? " (force mode)" : " without a usable comment"}...`);
 
     const skills = await fetchSkills(supabase, limit);
     stats.skills = skills.length;
@@ -163,8 +150,8 @@ async function main() {
       try {
         const comment = await generateComment(skill, "skill");
 
-        if (!comment || comment.length < 10) {
-          log.warn(`  [${i + 1}/${skills.length}] ${label}: comment too short, skipping`);
+        if (!comment) {
+          log.warn(`  [${i + 1}/${skills.length}] ${label}: no usable comment, skipping`);
           stats.skipped++;
           continue;
         }
@@ -201,7 +188,7 @@ async function main() {
 
   if (TYPE === "mcp" || TYPE === "all") {
     const limit = CUSTOM_LIMIT || DEFAULT_MCP_LIMIT;
-    log.info(`\nFetching top ${limit} MCP servers${FORCE ? " (force mode)" : " where editor_comment_zh IS NULL"}...`);
+    log.info(`\nFetching top ${limit} MCP servers${FORCE ? " (force mode)" : " without a usable comment"}...`);
 
     const servers = await fetchMcpServers(supabase, limit);
     stats.mcp = servers.length;
@@ -214,8 +201,8 @@ async function main() {
       try {
         const comment = await generateComment(server, "mcp");
 
-        if (!comment || comment.length < 10) {
-          log.warn(`  [${i + 1}/${servers.length}] ${label}: comment too short, skipping`);
+        if (!comment) {
+          log.warn(`  [${i + 1}/${servers.length}] ${label}: no usable comment, skipping`);
           stats.skipped++;
           continue;
         }
