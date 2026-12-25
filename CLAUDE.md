@@ -34,6 +34,7 @@ Core tables: `skills` (slug, name, name_zh, category, tags, stars, security_scor
 npm run dev        # Local dev
 npm run build      # Production build
 npm run lint       # Linter
+node scripts/fetch-article-bodies.mjs  # Save article bodies before a build with a database (deploy.yml does this)
 npm run check:admin-guards  # Every admin server action / API must check auth
 node .claude/skills/verify/smoke.mjs  # Browser smoke test on sample data (setup: .claude/skills/verify/SKILL.md)
 ```

@@ -12,6 +12,8 @@ on:
 
 permissions:
   contents: read
+  # Needed to dispatch deploy.yml
+  actions: write
 
 concurrency:
   group: publish-editorial
@@ -45,6 +47,13 @@ jobs:
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+
+      # The push also starts a deploy, but it may build before the articles are
+      # in the database. A second deploy replaces it.
+      - name: Trigger deploy for published articles
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref "${{ github.ref_name }}"
 
       - name: Notify Slack on failure
         if: failure()

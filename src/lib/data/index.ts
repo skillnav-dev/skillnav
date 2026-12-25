@@ -33,7 +33,6 @@ export {
   getWeeklyArticles,
   getWeeklyBySlug,
   getSeriesArticles,
-  getLatestArticleSlugs,
   getAllWeeklySlugs,
   getSitemapArticles,
   getSitemapWeeklies,

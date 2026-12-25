@@ -32,9 +32,10 @@ Fake PostgREST, `opennextjs-cloudflare preview`, workerd CPU per request. The si
 
 ## Still dynamic
 
-- `/mcp/[slug]` and `/en/mcp/[slug]`: wait for #118, where failed reads start to throw. Then switch `getMcpServerBySlug` to `createStaticClient()`.
 - `/articles`, `/skills`, `/mcp`, `/papers`, `/trending`: they read `searchParams`.
 - `/daily/[date]`: it has no `generateStaticParams`, so its `revalidate` has no effect.
+
+Update 2026-12-25: article and MCP detail pages are now all prerendered and served as static files. See [the follow-up](2026-12-25-cold-article-1102.md), which replaces the prerender limit and the consequences below for those pages.
 
 ## Consequences
 

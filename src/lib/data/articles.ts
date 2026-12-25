@@ -404,32 +404,6 @@ export async function getArticleCategories(): Promise<string[]> {
 }
 
 /**
- * Get the newest article slugs (for generateStaticParams).
- */
-export async function getLatestArticleSlugs(limit: number): Promise<string[]> {
-  if (!isSupabaseConfigured()) {
-    const { mockArticles } = await import("@/data/mock-articles");
-    return mockArticles.slice(0, limit).map((a) => a.slug);
-  }
-
-  const { createStaticClient } = await import("@/lib/supabase/static");
-  const supabase = createStaticClient();
-
-  const { data, error } = (await supabase
-    .from("articles")
-    .select("slug")
-    .eq("status", "published")
-    .order("published_at", { ascending: false })
-    .limit(limit)) as {
-    data: { slug: string }[] | null;
-    error: unknown;
-  };
-
-  if (error) throw error;
-  return (data ?? []).map((r) => r.slug);
-}
-
-/**
  * Get other articles in the same series (for series navigation).
  * Returns all series articles ordered by series_number, excluding the current one.
  */

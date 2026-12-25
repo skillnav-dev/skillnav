@@ -1,4 +1,5 @@
 import { previewAsset } from "./src/lib/preview-asset.mjs";
+import { prerenderedPage } from "./src/lib/prerendered-page.mjs";
 import app from "./.open-next/worker.js";
 import { trafficEvent, isInternal } from "./src/lib/traffic.mjs";
 export * from "./.open-next/worker.js";
@@ -20,7 +21,9 @@ const worker = {
     if (path === "/api/track/click" && isInternal(request.headers)) {
       return new Response(null, { status: 204 });
     }
-    const response = signal ? new Response(null, { status: 204 }) : await app.fetch(request, env, ctx);
+    const response = signal
+      ? new Response(null, { status: 204 })
+      : (await prerenderedPage(request, env.ASSETS)) ?? (await app.fetch(request, env, ctx));
     try {
       const event = trafficEvent(request, response, signal);
       if (event) {

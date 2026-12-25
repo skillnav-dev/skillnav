@@ -15,8 +15,8 @@ import { siteConfig } from "@/lib/constants";
 import {
   getArticleBySlug,
   getArticles,
-  getLatestArticleSlugs,
   getSeriesArticles,
+  getSitemapArticles,
   isArticleSlugHidden,
 } from "@/lib/data";
 import { getSkills } from "@/lib/data/skills";
@@ -60,13 +60,13 @@ interface PageProps {
 export const dynamicParams = true;
 export const revalidate = 3600; // 1h ISR
 
-// Prerender only the newest articles: every deploy reads them all from the
-// database. Older ones render on their first visit and are cached after that.
-const PRERENDERED_ARTICLES = 100;
-
+// Prerender every article: rendering one in the Worker exceeds the free plan's
+// CPU limit. worker.mjs serves the results as static files, and the bodies come
+// from scripts/fetch-article-bodies.mjs. Only articles published after the last
+// deploy render on demand.
 export async function generateStaticParams() {
-  const slugs = await getLatestArticleSlugs(PRERENDERED_ARTICLES);
-  return slugs.map((slug) => ({ slug }));
+  const articles = await getSitemapArticles();
+  return articles.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({

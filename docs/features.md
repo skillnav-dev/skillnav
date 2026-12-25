@@ -108,6 +108,7 @@
 | SKILL-01 | SkillNav Skill（三合一） | shipped | brief + mcp search + trending。GitHub: skillnav-dev/skillnav-skill，ClawHub: skillnav@1.0.0 |
 | SKILL-02 | Skill CTA 全渠道集成 | shipped | 5 个 publisher footer 追加 `/skillnav brief` 安装提示 |
 | OPS-16 | 日报生成 Slack 通知 | shipped | 成功时推送"待审核"提醒 + admin 链接 |
+| OPS-17 | 文章和 MCP 详情页提前生成 | shipped | 每次部署前在 GitHub Actions 里生成全部已发布的文章和 MCP 详情页，Worker 直接发送静态文件，避免免费版 CPU 超限（1102）。正文缓存在 Actions 里，每周全量读一次库；有新文章时自动触发部署。改动要到下次部署才生效，说明见 `docs/troubleshooting/2026-12-25-cold-article-1102.md` |
 | PAPER-01 | 论文速递（Phase 1） | shipped | HF Daily Papers → LLM 选稿 → 日报论文板块 + /go/paper/[id] 点击追踪 |
 | PAPER-02 | 论文独立页面 /papers | shipped | 独立列表页（ISR 5min），资讯页排除 arxiv 论文，导航栏+footer 入口 |
 | PAPER-03 | 论文雷达自动翻译 | shipped | auto-translate-radar.mjs 扫描 [x] 论文 → 去重 → 翻译入库。launchd 22:00 定时 |
