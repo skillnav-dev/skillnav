@@ -34,10 +34,11 @@ function load(id, mocks = {}) {
     );
     assert.ok(file, `Cannot resolve ${base}`);
     if (cache.has(file)) return cache.get(file).exports;
-    const module = { exports: {} };
-    cache.set(file, module);
+    const mod = { exports: {} };
+    cache.set(file, mod);
     const { outputText } = ts.transpileModule(readFileSync(file, "utf8"), {
-      fileName: file,
+      // TypeScript leaves .mjs files as ES modules, so present them as .js
+      fileName: file.replace(/\.mjs$/, ".js"),
       compilerOptions: {
         module: ts.ModuleKind.CommonJS,
         target: ts.ScriptTarget.ES2022,
@@ -51,8 +52,8 @@ function load(id, mocks = {}) {
       if (spec.startsWith(".")) return loadFile(path.resolve(path.dirname(file), spec));
       return deps(spec);
     };
-    new Function("require", "module", "exports", outputText)(localRequire, module, module.exports);
-    return module.exports;
+    new Function("require", "module", "exports", outputText)(localRequire, mod, mod.exports);
+    return mod.exports;
   };
   return loadFile(path.join(ROOT, "src", id));
 }

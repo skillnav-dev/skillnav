@@ -26,13 +26,18 @@ const deps = createRequire(
 // The DOM must exist before react-dom is evaluated.
 const { JSDOM } = deps("jsdom");
 const { window } = new JSDOM("<!doctype html><body></body>", {
-  url: "https://skillnav.test/",
+  // Analytics only counts real browsers on the production host (src/lib/internal-traffic.ts)
+  url: "https://skillnav.dev/",
+});
+Object.defineProperty(window.navigator, "userAgent", {
+  value: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
 });
 const setGlobal = (name, value) =>
   Object.defineProperty(globalThis, name, { value, configurable: true, writable: true });
 setGlobal("window", window);
 setGlobal("document", window.document);
 setGlobal("navigator", window.navigator);
+setGlobal("location", window.location);
 setGlobal("IS_REACT_ACT_ENVIRONMENT", true);
 
 const ts = deps("typescript");
@@ -53,10 +58,11 @@ function createLoader(mocks = {}) {
   const cache = new Map();
   function loadFile(file) {
     if (cache.has(file)) return cache.get(file).exports;
-    const module = { exports: {} };
-    cache.set(file, module);
+    const mod = { exports: {} };
+    cache.set(file, mod);
     const { outputText } = ts.transpileModule(readFileSync(file, "utf8"), {
-      fileName: file,
+      // TypeScript leaves .mjs files as ES modules, so present them as .js
+      fileName: file.replace(/\.mjs$/, ".js"),
       compilerOptions: {
         module: ts.ModuleKind.CommonJS,
         target: ts.ScriptTarget.ES2022,
@@ -70,8 +76,8 @@ function createLoader(mocks = {}) {
       if (id.startsWith(".")) return loadFile(resolveSource(path.resolve(path.dirname(file), id)));
       return deps(id);
     };
-    new Function("require", "module", "exports", outputText)(localRequire, module, module.exports);
-    return module.exports;
+    new Function("require", "module", "exports", outputText)(localRequire, mod, mod.exports);
+    return mod.exports;
   }
   return (id) => loadFile(resolveSource(path.join(ROOT, "src", id)));
 }
@@ -153,22 +159,17 @@ test("starter packs list a retired skill as manual instead of emitting a command
   assert.equal(commands(pack.cursorSkills).length, 1);
 });
 
-test(
-  "a pinned release keeps its ref in the install command",
-  { todo: "review finding 1: ref is dropped, so the command targets the default branch" },
-  () => {
-    for (const url of PINNED) {
-      const ref = new URL(url).pathname.split("/")[4];
-      for (const { id, command } of buildSkillInstallTabs(url)) {
-        assert.ok(command.includes(ref), `${id}: "${command}" lost ref ${ref}`);
-      }
+test("a pinned release never gets an install command that drops its ref", () => {
+  for (const url of PINNED) {
+    const ref = new URL(url).pathname.split("/")[4];
+    for (const { id, command } of buildSkillInstallTabs(url)) {
+      assert.ok(command.includes(ref), `${id}: "${command}" lost ref ${ref}`);
     }
-  },
-);
+  }
+});
 
 test(
   "the public search API does not return an install command for a retired skill",
-  { todo: "review finding 2: /api/skill/query bypasses the source check" },
   async () => {
     const row = {
       slug: "codex--babysit-pr", name: "babysit-pr", stars: 1,
