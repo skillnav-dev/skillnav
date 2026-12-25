@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SectionHeader } from "@/components/shared/section-header";
+import { TopicLinks } from "@/components/topics/topic-links";
 import { getModelCatalog } from "@/data/model-catalog";
 import { CN_MODEL_PROVIDERS } from "@/data/model-providers";
 
@@ -116,6 +117,7 @@ export function ModelsHub() {
               </Link>
             ))}
           </div>
+          <TopicLinks label="按专题看：" />
         </div>
       </div>
     </section>

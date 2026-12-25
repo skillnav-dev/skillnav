@@ -17,6 +17,16 @@ export interface TopicConfig {
   faqs: TopicFaq[];
 }
 
+/** OpenRouter prefix to the provider name used in models-pricing.json. */
+const PROVIDER_NAMES: Record<string, string> = {
+  anthropic: "Anthropic",
+  openai: "OpenAI",
+  google: "Google",
+  deepseek: "DeepSeek",
+  qwen: "Qwen",
+  "z-ai": "Zhipu",
+};
+
 export const TOPIC_GROUPS = [
   { key: "provider", label: "厂商与模型" },
   { key: "tech", label: "核心技术方向" },
@@ -297,4 +307,13 @@ export const TOPICS: TopicConfig[] = [
 
 export function getTopicConfig(slug: string): TopicConfig | undefined {
   return TOPICS.find((t) => t.slug === slug);
+}
+
+/** Technical topics that suit any model or provider page. */
+export const TOPICS_FOR_MODELS = ["ai-coding", "agent"];
+
+/** Topic about a model maker, or "" when it has none. */
+export function getTopicSlugForProvider(providerSlug = ""): string {
+  const name = PROVIDER_NAMES[providerSlug];
+  return TOPICS.find((t) => t.modelProviders.includes(name))?.slug ?? "";
 }

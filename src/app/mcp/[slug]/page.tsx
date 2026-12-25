@@ -21,6 +21,7 @@ import { McpFaq } from "@/components/mcp/mcp-faq";
 import { McpReadme } from "@/components/mcp/mcp-readme";
 import { PermissionsCard } from "@/components/shared/permissions-card";
 import { getReviewedPermissions } from "@/lib/data/permissions";
+import { TopicLinks } from "@/components/topics/topic-links";
 import { SkillCard } from "@/components/skills/skill-card";
 import { siteConfig } from "@/lib/constants";
 import {
@@ -259,6 +260,7 @@ export default async function McpDetailPage({ params }: PageProps) {
             <McpToolsList server={server} />
             {readme && <McpReadme content={readme} />}
             <McpFaq server={server} />
+            <TopicLinks slugs={["mcp", "agent", "ai-coding"]} />
           </div>
 
           {/* Right: sidebar */}
