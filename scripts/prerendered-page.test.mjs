@@ -49,8 +49,10 @@ test("leaves everything else to Next.js", async () => {
   const paths = ["/", "/articles", "/articles/new", "/articles/a/x", "/skills/a"];
   for (const url of paths) assert.equal(await get(url), undefined, url);
   assert.equal(await get("/articles/a", {}, "POST"), undefined);
-  const headers = { rsc: "1", "next-router-segment-prefetch": "/nope" };
-  assert.equal(await get("/articles/a", headers), undefined);
+  for (const segment of ["/nope", "constructor"]) {
+    const headers = { rsc: "1", "next-router-segment-prefetch": segment };
+    assert.equal(await get("/articles/a", headers), undefined, segment);
+  }
 });
 
 function project(routes, entries) {

@@ -46,9 +46,10 @@ export async function prerenderedPage(request, assets) {
   });
   let body = asset.body;
   if (segment) {
-    body = (await asset.json())[segment];
+    const segments = await asset.json();
     // Unknown segment: let Next.js answer it.
-    if (body === undefined) return;
+    if (!Object.hasOwn(segments, segment)) return;
+    body = segments[segment];
     headers.set("x-nextjs-postponed", "2");
   }
   if (request.method === "HEAD") {
