@@ -60,7 +60,7 @@ function load(id, mocks = {}) {
 
 const { buildSkillInstallTabs, parseSkillSource, primarySkillInstallCommand } =
   load("lib/skill-install");
-const { isPinnedSourceUrl, liveSourceUrl } = load("lib/skill-source");
+const { isDeadSourceUrl, isPinnedSourceUrl, liveSourceUrl } = load("lib/skill-source");
 
 const REPO = "https://github.com/acme/kit";
 const RETIRED = "https://github.com/openai/codex/tree/main/.codex/skills/babysit-pr";
@@ -120,6 +120,46 @@ test("the panel sends pinned skills to their exact source, in both locales", () 
     assert.equal(/[㐀-鿿]/.test(html), locale === "zh");
     // Retired sources must not gain a link.
     assert.ok(!render({ githubUrl: RETIRED, locale }).includes("href="), locale);
+  }
+});
+
+test("the emptied next-skills repo is retired, but only its default branch", () => {
+  const repo = "https://github.com/vercel-labs/next-skills";
+  for (const url of [
+    repo,
+    `${repo}/`,
+    `${repo}.git`,
+    "https://github.com/Vercel-Labs/Next-Skills",
+    `${repo}/tree/main`,
+    `${repo}/tree/main/skills/next-best-practices`,
+    `${repo}/blob/main/skills/next-best-practices/SKILL.md`,
+  ]) {
+    assert.equal(isDeadSourceUrl(url), true, url);
+    assert.equal(liveSourceUrl(url), undefined, url);
+    assert.deepEqual(buildSkillInstallTabs(url, STORED), [], url);
+  }
+  for (const url of [
+    "https://github.com/vercel/next.js/tree/canary/skills/next-performance",
+    "https://github.com/vercel-labs/agent-skills",
+    `${repo}-extra`,
+    `${repo}/tree/v1.0.0/skills/next-best-practices`,
+    `${repo}/tree/main-old/skills/next-best-practices`,
+    "https://example.com/vercel-labs/next-skills",
+  ]) {
+    assert.equal(isDeadSourceUrl(url), false, url);
+  }
+});
+
+test("packs and role picks no longer recommend the retired next-skills entry", () => {
+  const { PACKS } = load("data/packs");
+  const { ROLES } = load("data/roles");
+  const slugs = [...PACKS.flatMap((p) => p.items), ...ROLES.flatMap((r) => r.picks)]
+    .map((ref) => ref.slug);
+  assert.ok(slugs.length > 0);
+  assert.ok(!slugs.includes("vercel-labs--next-skills"));
+  // packs.ts promises 4-6 tools per pack.
+  for (const pack of PACKS) {
+    assert.ok(pack.items.length >= 4 && pack.items.length <= 6, pack.slug);
   }
 });
 
