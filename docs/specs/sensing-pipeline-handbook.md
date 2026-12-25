@@ -234,9 +234,9 @@ runPipeline(main, { logger: log, defaultPipeline: "my-pipeline" });
 | 脚本 | 源 | 输出 | 调度 |
 |---|---|---|---|
 | scripts/paper-radar.mjs | HF Papers + Semantic Scholar + Newsletter（LLM 提取） | Vault 雷达 Markdown（`- [ ]` 人审复选框，3 天归档） | launchd 每天 14/17/20 点（com.skillnav.paper-radar.plist） |
-| scripts/scrape-x-signals.mjs | TwitterAPI.io，47 KOL（config/x-kol-list.json） | community_signals 表（50/批 upsert） | GitHub Actions（scrape-community-signals.yml 0,6,12 UTC） |
+| scripts/scrape-x-signals.mjs | TwitterAPI.io，47 KOL（config/x-kol-list.json） | community_signals 表（50/批 upsert） | 2026-12-25 起暂停：TwitterAPI.io 已关停，要换数据源。恢复方法见 scrape-community-signals.yml 开头 |
 | scripts/scrape-hn-signals.mjs | HN Firebase API top 500 | community_signals 表 | GitHub Actions（同上） |
-| scripts/scrape-reddit-signals.mjs | Reddit 公开 .json 端点，10 subreddits | community_signals 表 | GitHub Actions（同上） |
+| scripts/scrape-reddit-signals.mjs | Reddit 公开 .json 端点，10 subreddits | community_signals 表 | 2026-12-25 起暂停：匿名端点返回 403，要改用 OAuth。恢复方法同上 |
 | scripts/scrape-signals.mjs | 5 个 newsletter 网页直抓 | data/daily-newsletters/YYYY-MM-DD.json（30 天清理） | 日报链路上游（喂 generate-daily 编辑漏斗，支持 --date 回补） |
 | scripts/sync-articles.mjs | 15 RSS 源 | articles 表（L0/L1/L2 质量门 + source_url 幂等） | GitHub Actions（sync-articles.yml UTC 22:15/10:15 = CST 06:15/18:15）+ failover-check 本地热备 |
 
