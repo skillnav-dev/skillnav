@@ -9,7 +9,7 @@
  * ~/.claude/skills/ or ship inside plugins. Legacy rows still store such
  * commands, so they are ignored here.
  */
-import { isDeadSourceUrl } from "@/lib/skill-source";
+import { isDeadSourceUrl, isPinnedSourceUrl } from "@/lib/skill-source";
 
 export interface SkillInstallTab {
   id: string;
@@ -62,11 +62,28 @@ export function parseSkillSource(url?: string): SkillSourceRef | null {
   }
 }
 
+/**
+ * False when no command can install what the source URL points at: the source
+ * is gone, or it is pinned to a ref that `npx skills add <owner/repo>` drops.
+ */
+function canOfferInstall(githubUrl?: string | null): boolean {
+  return !isDeadSourceUrl(githubUrl) && !isPinnedSourceUrl(githubUrl);
+}
+
+/** Stored command for API output; null when the source rules it out. */
+export function storedSkillInstallCommand(
+  githubUrl: string | null,
+  installCommand: string | null,
+): string | null {
+  return canOfferInstall(githubUrl) ? installCommand : null;
+}
+
 /** Per-agent install commands; empty when no usable source exists. */
 export function buildSkillInstallTabs(
   githubUrl?: string,
   installCommand?: string,
 ): SkillInstallTab[] {
+  if (!canOfferInstall(githubUrl)) return [];
   const source = parseSkillSource(githubUrl);
   if (source) {
     const skillFlag = source.folder ? ` --skill ${source.folder}` : "";

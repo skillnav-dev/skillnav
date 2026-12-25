@@ -5,6 +5,7 @@ import { Terminal } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/track";
 import { buildSkillInstallTabs, parseSkillSource } from "@/lib/skill-install";
+import { isDeadSourceUrl, isPinnedSourceUrl } from "@/lib/skill-source";
 import { CopyButton } from "@/components/shared/copy-button";
 
 interface SkillInstallTabsProps {
@@ -14,7 +15,49 @@ interface SkillInstallTabsProps {
   githubUrl?: string;
   platform?: string[];
   skillName?: string;
+  locale?: "zh" | "en";
 }
+
+const COPY = {
+  zh: {
+    title: "安装",
+    defaultProject: "默认装到当前项目，加",
+    toGlobal: "装到全局。",
+    manual: "也可以手动安装：把",
+    repoPathBefore: "仓库里的",
+    repoPathAfter: "文件夹",
+    repoRoot: "仓库根目录（含 SKILL.md）",
+    copyTo: "复制到",
+    end: "。",
+    deadSource: "原始来源已失效，暂不提供安装命令。",
+    pinnedSource:
+      "此 Skill 指向仓库的特定版本，一键命令无法保证装到该版本，因此不提供。请打开源链接，手动安装该版本。",
+    viewSource: "查看该版本源码",
+    noCommand: "暂无可用的安装命令，请前往源仓库查看安装说明。",
+    requiredEnv: "必需环境变量",
+    requiredBins: "必需命令行工具",
+  },
+  en: {
+    title: "Install",
+    defaultProject: "Installs to the current project by default; add",
+    toGlobal: "to install globally.",
+    manual: " You can also install manually: copy",
+    repoPathBefore: "the",
+    repoPathAfter: "folder from the repository",
+    repoRoot: "the repository root (containing SKILL.md)",
+    copyTo: "to",
+    end: ".",
+    deadSource:
+      "The original source is no longer available, so no install command is provided.",
+    pinnedSource:
+      "This skill points to a specific version of its repository. A one-line command cannot be guaranteed to install that version, so none is provided. Open the source link and install that version manually.",
+    viewSource: "View source at this version",
+    noCommand:
+      "No install command is available. Please check the source repository for installation instructions.",
+    requiredEnv: "Required environment variables",
+    requiredBins: "Required command-line tools",
+  },
+} as const;
 
 export function SkillInstallTabs({
   installCommand,
@@ -22,9 +65,13 @@ export function SkillInstallTabs({
   requiresBins,
   githubUrl,
   skillName,
+  locale = "zh",
 }: SkillInstallTabsProps) {
+  const t = COPY[locale];
   const tabs = buildSkillInstallTabs(githubUrl, installCommand);
   const source = parseSkillSource(githubUrl);
+  const isDead = isDeadSourceUrl(githubUrl);
+  const isPinned = !isDead && isPinnedSourceUrl(githubUrl);
   const folder = source?.folder ?? skillName ?? "skill-name";
   const [activeTab, setActiveTab] = useState(tabs[0]?.id ?? "");
 
@@ -37,7 +84,7 @@ export function SkillInstallTabs({
     <div className="rounded-xl ring-1 ring-gray-950/10 bg-card p-6 dark:ring-gray-50/10">
       <div className="mb-4 flex items-center gap-2">
         <Terminal className="size-4 text-muted-foreground" />
-        <h2 className="text-lg font-semibold">安装</h2>
+        <h2 className="text-lg font-semibold">{t.title}</h2>
       </div>
 
       {/* Tab buttons */}
@@ -68,6 +115,7 @@ export function SkillInstallTabs({
               {activeCommand}
             </code>
             <CopyButton
+              locale={locale}
               text={activeCommand}
               onCopy={() =>
                 trackEvent("install-copy", {
@@ -80,25 +128,47 @@ export function SkillInstallTabs({
           </div>
           {source && (
             <p className="text-xs text-muted-foreground">
-              默认装到当前项目，加 <code className="font-mono">-g</code>{" "}
-              装到全局。也可以手动安装：把
-              {source.path ? (
+              {t.defaultProject} <code className="font-mono">-g</code>{" "}
+              {t.toGlobal}
+              {activeTab === "claude-code" && (
                 <>
-                  仓库里的 <code className="font-mono">{source.path}</code>{" "}
-                  文件夹
+                  {t.manual}
+                  {locale === "en" && " "}
+                  {source.path ? (
+                    <>
+                      {t.repoPathBefore}{" "}
+                      <code className="font-mono">{source.path}</code>{" "}
+                      {t.repoPathAfter}
+                    </>
+                  ) : (
+                    t.repoRoot
+                  )}
+                  {locale === "en" && " "}
+                  {t.copyTo}{" "}
+                  <code className="font-mono">~/.claude/skills/{folder}/</code>
+                  {t.end}
                 </>
-              ) : (
-                "仓库根目录（含 SKILL.md）"
               )}
-              复制到{" "}
-              <code className="font-mono">~/.claude/skills/{folder}/</code>。
             </p>
           )}
         </div>
       )}
       {!activeCommand && (
         <p className="mb-4 text-sm text-muted-foreground">
-          暂无可用的安装命令，请前往源仓库查看安装说明。
+          {isDead ? t.deadSource : isPinned ? t.pinnedSource : t.noCommand}
+          {isPinned && (
+            <>
+              {" "}
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:underline"
+              >
+                {t.viewSource}
+              </a>
+            </>
+          )}
         </p>
       )}
 
@@ -108,7 +178,7 @@ export function SkillInstallTabs({
           {hasEnv && (
             <div>
               <p className="mb-1.5 text-xs font-medium text-muted-foreground">
-                必需环境变量
+                {t.requiredEnv}
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {requiresEnv!.map((env) => (
@@ -125,7 +195,7 @@ export function SkillInstallTabs({
           {hasBins && (
             <div>
               <p className="mb-1.5 text-xs font-medium text-muted-foreground">
-                必需命令行工具
+                {t.requiredBins}
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {requiresBins!.map((bin) => (
