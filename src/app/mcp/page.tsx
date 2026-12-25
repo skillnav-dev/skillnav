@@ -4,13 +4,14 @@ import { Suspense } from "react";
 import { SectionHeader } from "@/components/shared/section-header";
 import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { siteConfig } from "@/lib/constants";
+import { listCanonical } from "@/lib/list-canonical";
 import { mcpParamsCache, MCP_PAGE_SIZE } from "@/lib/mcp-search-params";
 import { getMcpServersWithCount, getMcpCategories } from "@/lib/data";
 import { MCPToolbar } from "@/components/mcp/mcp-toolbar";
 import { MCPGrid } from "@/components/mcp/mcp-grid";
 import { MCPGridSkeleton } from "@/components/mcp/mcp-grid-skeleton";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "MCP Server 精选导航",
   description:
     "精选高质量 MCP (Model Context Protocol) Server，让 AI 连接文件系统、数据库、搜索引擎等外部工具。",
@@ -20,18 +21,31 @@ export const metadata: Metadata = {
       "精选高质量 MCP Server，让 AI 连接文件系统、数据库、搜索引擎等外部工具。",
     url: `${siteConfig.url}/mcp`,
   },
-  alternates: {
-    canonical: `${siteConfig.url}/mcp`,
-    languages: {
-      "zh-CN": `${siteConfig.url}/mcp`,
-      en: `${siteConfig.url}/en/mcp`,
-    },
-  },
 };
 
 type PageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
+
+export async function generateMetadata({
+  searchParams,
+}: PageProps): Promise<Metadata> {
+  const { page, ...filters } = await mcpParamsCache.parse(searchParams);
+  const canonical = listCanonical("/mcp", { page, filters });
+  return {
+    ...baseMetadata,
+    alternates: {
+      canonical,
+      // Later pages have no counterpart in the other language.
+      ...(canonical === `${siteConfig.url}/mcp` && {
+        languages: {
+          "zh-CN": `${siteConfig.url}/mcp`,
+          en: `${siteConfig.url}/en/mcp`,
+        },
+      }),
+    },
+  };
+}
 
 export default async function MCPPage({ searchParams }: PageProps) {
   const { q, category, sort, tier, page: rawPage } =

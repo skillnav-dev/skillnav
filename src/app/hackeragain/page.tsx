@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { SectionHeader } from "@/components/shared/section-header";
 import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { HackerAgainGrid } from "@/components/hackeragain/hackeragain-grid";
+import { siteConfig } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "HN 灵感站导航",
   description:
     "精选 Hacker News 相关衍生站：视频、书、论文、电影、游戏、地点、工具、播客、博客、代码库等，一站跳转。只做外链推荐，不托管站内资源。",
+  alternates: { canonical: `${siteConfig.url}/hackeragain` },
 };
 
 export default function HackerAgainPage() {

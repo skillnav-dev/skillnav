@@ -6,6 +6,7 @@ import { LeaderboardMethod } from "@/components/models/leaderboard-method";
 import type { LeaderboardData } from "@/components/models/leaderboard-types";
 import leaderboardJson from "@/data/models-leaderboard.json";
 import { getLeaderboardSlugMap } from "@/data/model-catalog";
+import { siteConfig } from "@/lib/constants";
 
 // Data is bundled at build time; the daily sync commits new JSON and redeploys.
 export const revalidate = 86400;
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
   title: "大模型综合榜",
   description:
     "汇总 Epoch AI、LMArena 等第三方公开评测，按编程、科研推理、专业办公、知识问答、人类盲评加权算出 SkillNav 综合分，附 API 价格和性价比，每日自动更新。",
+  alternates: { canonical: `${siteConfig.url}/models/leaderboard` },
 };
 
 export default function ModelsLeaderboardPage() {
