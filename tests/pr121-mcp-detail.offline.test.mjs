@@ -443,3 +443,26 @@ test("[zh] OG image separates missing from read failure", async () => {
   assert.ifError(recovered.error);
   assert.equal(recovered.value.title, NAME);
 });
+
+test("[zh] file guide needs a published server but no recommendation reads", async () => {
+  const page = loadApp("mcp/[slug]/page.tsx");
+  const sideReads = [];
+  const rows = [{ ...publishedRow, slug: "filesystem" }];
+  resetWorld({
+    rows,
+    intercept(kind) {
+      if (kind === "related-mcp" || kind === "skills") {
+        sideReads.push(kind);
+        return upstreamError();
+      }
+    },
+  });
+  const render = () => captureConsole(() => page.default(props("filesystem")));
+  const result = await render();
+  assert.ifError(result.error);
+  assert.deepEqual(sideReads, []);
+  world.rows = [];
+  assert.equal((await render()).error?.digest, NOT_FOUND_DIGEST);
+  resetWorld({ rows, intercept: failOn("detail") });
+  assertReadFailure(await render());
+});

@@ -1,5 +1,6 @@
 "use client";
 
+import { FILE_GUIDE, isFileTask } from "@/lib/filesystem-guide";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ChevronDown, Search } from "lucide-react";
@@ -24,6 +25,10 @@ export function HeroSearch() {
     e.preventDefault();
     const q = query.trim();
     if (!q) return;
+    if (scope !== "articles" && isFileTask(q)) {
+      router.push(FILE_GUIDE);
+      return;
+    }
     router.push(`${current.path}?q=${encodeURIComponent(q)}`);
   }
 

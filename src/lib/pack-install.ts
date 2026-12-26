@@ -46,6 +46,10 @@ export function buildPackInstall(tools: ResolvedTool[]): PackInstall {
       continue;
     }
 
+    if (tool.item.slug === "filesystem") {
+      manual.push("Filesystem（需指定目录，见 /mcp/filesystem#install）");
+      continue;
+    }
     const spec = deriveServerSpec(tool.item);
     if (!spec) {
       manual.push(tool.item.name);

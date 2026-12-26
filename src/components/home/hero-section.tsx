@@ -24,6 +24,9 @@ export function HeroSection() {
           </p>
           <div className="mt-8">
             <HeroSearch />
+            <Link href="/mcp/filesystem#install" className="mt-3 inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-primary hover:underline">
+              让 AI 读写本地文件 <ArrowRight className="size-4" />
+            </Link>
           </div>
           <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Button size="lg" className="w-full sm:w-auto" asChild>
