@@ -42,44 +42,59 @@ export function PackInstallPanel({
 
   return (
     <section className="rounded-xl bg-card p-6 shadow-sm ring-1 ring-border/40">
-      <h2 className="mb-3 text-lg font-semibold">一次装好整个包</h2>
-      <Tabs defaultValue="claude-code" className="gap-3">
-        <TabsList>
-          <TabsTrigger value="claude-code" className="text-xs">
-            Claude Code
-          </TabsTrigger>
-          <TabsTrigger value="cursor" className="text-xs">
-            Cursor
-          </TabsTrigger>
-        </TabsList>
-        <TabsContent value="claude-code" className="space-y-3">
-          <p className="text-sm text-muted-foreground">
-            在项目目录的终端里整段粘贴运行。Skills 通过 skills CLI 安装，MCP
-            通过 claude mcp add 添加。
-          </p>
-          <Block
-            label="终端命令"
-            code={install.claudeCode}
-            onCopy={() => track("claude-code")}
-          />
-        </TabsContent>
-        <TabsContent value="cursor" className="space-y-3">
-          {install.cursorMcpJson && (
+      <h2 className="mb-3 text-lg font-semibold">
+        {install.filesystemGuide ? "安装工具包" : "一次装好整个包"}
+      </h2>
+      {install.filesystemGuide && (
+        <div className="mb-4 rounded-lg bg-muted/60 p-3 text-sm">
+          <p>文件系统需要单独指定演示目录，不会自动安装。</p>
+          <div className="flex items-center gap-2">
+            <a href={install.filesystemGuide} className="break-all text-primary underline">
+              {install.filesystemGuide}
+            </a>
+            <CopyButton label="复制文件系统配置链接" text={install.filesystemGuide} />
+          </div>
+        </div>
+      )}
+      {(install.claudeCode || install.cursorMcpJson || install.cursorSkills) && (
+        <Tabs defaultValue="claude-code" className="gap-3">
+          <TabsList>
+            <TabsTrigger value="claude-code" className="text-xs">
+              Claude Code
+            </TabsTrigger>
+            <TabsTrigger value="cursor" className="text-xs">
+              Cursor
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="claude-code" className="space-y-3">
+            <p className="text-sm text-muted-foreground">
+              在项目目录的终端里整段粘贴运行。Skills 通过 skills CLI 安装，MCP
+              通过 claude mcp add 添加。
+            </p>
             <Block
-              label="合并进 ~/.cursor/mcp.json"
-              code={install.cursorMcpJson}
-              onCopy={() => track("cursor-mcp")}
+              label="终端命令"
+              code={install.claudeCode}
+              onCopy={() => track("claude-code")}
             />
-          )}
-          {install.cursorSkills && (
-            <Block
-              label="Skills（终端运行）"
-              code={install.cursorSkills}
-              onCopy={() => track("cursor-skills")}
-            />
-          )}
-        </TabsContent>
-      </Tabs>
+          </TabsContent>
+          <TabsContent value="cursor" className="space-y-3">
+            {install.cursorMcpJson && (
+              <Block
+                label="合并进 ~/.cursor/mcp.json"
+                code={install.cursorMcpJson}
+                onCopy={() => track("cursor-mcp")}
+              />
+            )}
+            {install.cursorSkills && (
+              <Block
+                label="Skills（终端运行）"
+                code={install.cursorSkills}
+                onCopy={() => track("cursor-skills")}
+              />
+            )}
+          </TabsContent>
+        </Tabs>
+      )}
       {install.needsEnv && (
         <p className="mt-3 text-xs text-muted-foreground">
           标有 {ENV_PLACEHOLDER}{" "}

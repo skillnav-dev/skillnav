@@ -24,8 +24,19 @@ export function validDemoPath(path: string) {
     );
 }
 
-export function fileClients(path: string) {
-  if (!validDemoPath(path)) return [];
+// Remove only a matching pair of copy-as-path quotes and one native separator.
+export function demoPath(input: string) {
+  const quote = input[0];
+  let path = (quote === '"' || quote === "'") && input.endsWith(quote)
+    ? input.slice(1, -1) : input;
+  const separator = path.startsWith("/") ? "/" : "\\";
+  if (path.endsWith(separator)) path = path.slice(0, -1);
+  return validDemoPath(path) ? path : "";
+}
+
+export function fileClients(input: string) {
+  const path = demoPath(input);
+  if (!path) return [];
   return buildClientInstalls({
     kind: "stdio", name: "skillnav-demo", command: "npx", env: {},
     args: ["-y", FILE_PACKAGE, "--confine-roots", path],

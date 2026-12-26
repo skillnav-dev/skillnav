@@ -43,3 +43,33 @@ test("seven client formats restrict roots and retain a spaced path as one argume
     else assert.ok(code.includes(JSON.stringify(path)));
   }
 });
+
+test("one matching wrapper and one trailing separator preserve the exact demo root", () => {
+  for (const [path, separator] of [["/Users/测试 目录/skillnav-demo", "/"], ["C:\\Users\\Test User\\skillnav-demo", "\\"]]) {
+    const expected = fileClients(path);
+    assert.equal(expected.length, 7);
+    for (const q of ["", "'", '"']) {
+      assert.deepEqual(fileClients(q + path + separator + q), expected);
+      assert.deepEqual(fileClients(q + path + q), expected);
+    }
+  }
+});
+
+test("do not repair ambiguous wrappers, invalid paths, or oversized input", () => {
+  for (const p of ['"/x/skillnav-demo', "/x/skillnav-demo'", "'/x/skillnav-demo\"",
+    '"/x/../skillnav-demo/"', '/x/skillnav-demo//', '/x/skillnav-demo\\',
+    '"/x/skillnav-demo/";echo', '"/x/skillnav-demo/\n"', '"/x/skillnav-demo/ "',
+    '"C:\\CON\\skillnav-demo\\"', '/' + 'a'.repeat(490) + '/skillnav-demo/']) {
+    assert.deepEqual(fileClients(p), [], p);
+  }
+});
+
+test("packs link to a portable scoped setup instead of installing an unscoped server", () => {
+  const { buildPackInstall } = load("pack-install");
+  const item = { name: "Filesystem", slug: "filesystem", installCommand: "npx unsafe" };
+  const pack = buildPackInstall([{type: "mcp", item}]);
+  assert.equal(pack.filesystemGuide, "https://skillnav.dev/mcp/filesystem#install");
+  assert.equal(pack.claudeCode, "");
+  assert.equal(pack.cursorMcpJson, "");
+  assert.equal(buildPackInstall([]).filesystemGuide, undefined);
+});
