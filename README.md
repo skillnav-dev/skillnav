@@ -1,5 +1,7 @@
 # SkillNav
 
+[协作与接手](AGENTS.md) · [功能编号](docs/features.md) · [项目文档](docs/README.md)
+
 **中文开发者的 AI 智能体工具站** — Skills · MCP · 实战资讯
 
 [skillnav.dev](https://skillnav.dev) · [@skillnav_dev](https://x.com/skillnav_dev)

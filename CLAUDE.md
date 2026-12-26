@@ -1,10 +1,12 @@
 # CLAUDE.md
 
+先读 [AGENTS.md](AGENTS.md)。按项目代号 SkillNav 查找入口卡和功能决策行，遵守其中的冲突处理与审批要求。
+
 ## Project Overview
 
 **SkillNav** -- 中文开发者的 AI 智能体工具站（Skills · MCP · 实战资讯）(skillnav.dev)
 
-Core flywheel: 资讯翻译(引流) → 工具导航(留存) → Skill 套件(变现)
+产品范围和本轮优先级从接手入口核对。
 
 GitHub org: `skillnav-dev` | Domain: `skillnav.dev` (Cloudflare Registrar)
 
@@ -12,7 +14,7 @@ GitHub org: `skillnav-dev` | Domain: `skillnav.dev` (Cloudflare Registrar)
 
 | Layer | Choice | Notes |
 |-------|--------|-------|
-| Framework | Next.js 15 (App Router + RSC + ISR) | 13K+ interactive listings |
+| Framework | Next.js (App Router + RSC + ISR) | Version in package.json |
 | UI | Tailwind CSS + shadcn/ui | |
 | i18n | next-intl | zh/en |
 | Database | Supabase (PostgreSQL + PGroonga) | Chinese full-text search |
@@ -20,7 +22,6 @@ GitHub org: `skillnav-dev` | Domain: `skillnav.dev` (Cloudflare Registrar)
 | Deploy | Cloudflare Workers (OpenNext adapter) | Zero bandwidth |
 | Analytics | Umami + Google Analytics + GSC | |
 | Email | Resend + React Email | |
-| Payment | LemonSqueezy | |
 
 ## Database Schema
 
