@@ -1,0 +1,23 @@
+name: Radar offline checks
+on:
+  pull_request:
+    paths:
+      - "scripts/radar*.mjs"
+      - "config/radar.json"
+      - ".github/workflows/radar-checks.yml"
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --test scripts/radar*.test.mjs
+      - run: node_modules/.bin/eslint --max-warnings 0 scripts/radar*.mjs
