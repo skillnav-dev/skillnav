@@ -91,7 +91,11 @@ export function MCPCard({ server }: MCPCardProps) {
           </p>
         )}
         {/* Install command */}
-        {server.installCommand && (
+        {server.slug === "filesystem" ? (
+          <Link href="/mcp/filesystem#install" className="relative z-10 block py-2 text-sm font-medium text-primary hover:underline">
+            选择目录并配置读写 →
+          </Link>
+        ) : server.installCommand && (
           <button
             onClick={handleCopy}
             className="relative z-10 flex w-full items-center gap-2 rounded-md ring-1 ring-border bg-muted/50 px-3 py-2 text-left text-xs font-mono text-muted-foreground transition-colors hover:bg-muted"

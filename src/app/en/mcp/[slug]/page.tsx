@@ -3,10 +3,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
   Star,
-  Github,
-  ExternalLink,
-  Calendar,
-  Clock,
   Award,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -110,7 +106,7 @@ export default async function EnMcpDetailPage({ params }: PageProps) {
         author={server.author}
         category={server.category ?? "DeveloperApplication"}
         stars={server.stars}
-        installCommand={server.installCommand}
+        installCommand={server.slug === "filesystem" ? undefined : server.installCommand}
       />
       <FAQJsonLd
         questions={[
@@ -118,7 +114,7 @@ export default async function EnMcpDetailPage({ params }: PageProps) {
             question: `What is ${server.name}?`,
             answer: server.description ?? `${server.name} is an MCP Server.`,
           },
-          ...(server.installCommand
+          ...(server.slug !== "filesystem" && server.installCommand
             ? [
                 {
                   question: `How to install ${server.name}?`,
@@ -197,7 +193,11 @@ export default async function EnMcpDetailPage({ params }: PageProps) {
           {/* Left: main content */}
           <div className="min-w-0 space-y-6">
             {/* Install command */}
-            {server.installCommand && (
+            {server.slug === "filesystem" ? (
+              <Link className="block underline" href="/mcp/filesystem#install">
+                Choose an allowed test directory and verify file access (Chinese guide)
+              </Link>
+            ) : server.installCommand && (
               <div className="rounded-xl border border-border/40 bg-card p-6">
                 <h2 className="mb-3 text-lg font-semibold">Install</h2>
                 <div className="flex items-center gap-2 rounded-md border bg-muted/50 px-3 py-2.5 font-mono text-sm">
@@ -210,7 +210,7 @@ export default async function EnMcpDetailPage({ params }: PageProps) {
             )}
 
             {/* Install config JSON */}
-            {server.installConfig && (
+            {server.slug !== "filesystem" && server.installConfig && (
               <div className="rounded-xl border border-border/40 bg-card p-6">
                 <h2 className="mb-3 text-lg font-semibold">
                   Configuration Example

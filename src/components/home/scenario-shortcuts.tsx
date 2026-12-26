@@ -19,8 +19,8 @@ const SCENARIOS = [
   },
   {
     label: "让 AI 读写文件",
-    description: "Filesystem · Google Drive · S3",
-    href: "/mcp?category=数据与存储&q=file",
+    description: "本地文件夹 · 配置与验证",
+    href: "/mcp/filesystem#install",
     icon: FolderOpen,
   },
   {

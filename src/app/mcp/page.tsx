@@ -50,6 +50,10 @@ export async function generateMetadata({
 export default async function MCPPage({ searchParams }: PageProps) {
   const { q, category, sort, tier, page: rawPage } =
     await mcpParamsCache.parse(searchParams);
+  // Preserve the old homepage bookmark without broadening unrelated filters.
+  if (category === "数据与存储" && q === "file" && !sort && !tier && rawPage === 1) {
+    redirect("/mcp/filesystem#install");
+  }
   const page = Math.max(1, rawPage);
   const offset = (page - 1) * MCP_PAGE_SIZE;
 

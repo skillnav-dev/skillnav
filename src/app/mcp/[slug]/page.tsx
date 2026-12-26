@@ -93,13 +93,14 @@ export default async function McpDetailPage({ params }: PageProps) {
   const server = await getMcpServerBySlug(slug);
   if (!server) notFound();
 
-  // Parallel fetch: related servers + README + related skills
+  // Keep the file setup task independent of unrelated category recommendations.
+  const showRelated = server.slug !== "filesystem" && server.category;
   const [allInCategory, readme, allSkills, permissions] = await Promise.all([
-    server.category
+    showRelated
       ? getMcpServers({ category: server.category, limit: 4 })
       : Promise.resolve([]),
     server.githubUrl ? fetchReadme(server.githubUrl) : Promise.resolve(null),
-    server.category
+    showRelated
       ? getSkills({ category: server.category, limit: 4 })
       : Promise.resolve([]),
     getReviewedPermissions("mcp", server.slug),
@@ -128,7 +129,7 @@ export default async function McpDetailPage({ params }: PageProps) {
         author={server.author}
         category={server.category ?? "DeveloperApplication"}
         stars={server.stars}
-        installCommand={server.installCommand}
+        installCommand={server.slug === "filesystem" ? undefined : server.installCommand}
       />
       <FAQJsonLd
         questions={[

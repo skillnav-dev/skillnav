@@ -1,3 +1,4 @@
+import { FilesystemGuide } from "./filesystem-guide";
 import { CopyButton } from "@/components/shared/copy-button";
 import { McpInstallTabs } from "@/components/mcp/mcp-install-tabs";
 import { deriveServerSpec, type ServerSpec } from "@/lib/install-spec";
@@ -17,6 +18,9 @@ interface McpInstallGuide {
 
 export function getMcpInstallGuide(server: McpServer): McpInstallGuide | null {
   const name = server.nameZh ?? server.name;
+  if (server.slug === "filesystem") {
+    return { spec: null, answer: "在使用区选择电脑客户端，指定演示目录，连接后先核对范围再读写。" };
+  }
   const spec = deriveServerSpec(server);
   if (spec) {
     return {
@@ -65,7 +69,9 @@ export function McpHowToUse({ server }: McpContentProps) {
       <h2 className="mb-3 text-lg font-semibold">
         如何使用 {server.nameZh ?? server.name}
       </h2>
-      {guide.spec ? (
+      {server.slug === "filesystem" ? (
+        <FilesystemGuide />
+      ) : guide.spec ? (
         <McpInstallTabs slug={server.slug} spec={guide.spec} />
       ) : (
         <McpRawInstall server={server} />
