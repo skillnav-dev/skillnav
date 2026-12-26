@@ -1,8 +1,21 @@
 {
-  "updatedAt": "2026-12-25T07:51:58.921Z",
+  "updatedAt": "2026-12-26T07:33:25.680Z",
   "source": "openrouter",
-  "count": 181,
+  "count": 183,
   "models": [
+    {
+      "id": "moonshotai/kimi-k3.2-flash",
+      "name": "Kimi K3.2 Flash",
+      "provider": "Moonshot",
+      "providerSlug": "moonshotai",
+      "contextLength": 1048576,
+      "promptPerMillion": 0.3,
+      "completionPerMillion": 1.2,
+      "isFree": false,
+      "created": 1798207066,
+      "url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
+      "officialPricingUrl": "https://platform.moonshot.cn/docs/pricing/chat"
+    },
     {
       "id": "tencent/hy4.1-flash",
       "name": "Hy4.1 flash",
@@ -14,6 +27,19 @@
       "isFree": false,
       "created": 1798084902,
       "url": "https://openrouter.ai/tencent/hy4.1-flash",
+      "officialPricingUrl": "https://cloud.tencent.com/product/hunyuan"
+    },
+    {
+      "id": "tencent/hy4.1-flash:tee",
+      "name": "Hy4.1 flash (TEE)",
+      "provider": "Tencent",
+      "providerSlug": "tencent",
+      "contextLength": 1048576,
+      "promptPerMillion": 0.15,
+      "completionPerMillion": 0.6,
+      "isFree": false,
+      "created": 1798084902,
+      "url": "https://openrouter.ai/tencent/hy4.1-flash:tee",
       "officialPricingUrl": "https://cloud.tencent.com/product/hunyuan"
     },
     {
@@ -165,8 +191,8 @@
       "provider": "DeepSeek",
       "providerSlug": "deepseek",
       "contextLength": 1048576,
-      "promptPerMillion": 0.027,
-      "completionPerMillion": 0.159,
+      "promptPerMillion": 0.026,
+      "completionPerMillion": 0.151,
       "isFree": false,
       "created": 1797250980,
       "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214:batch",
@@ -802,8 +828,8 @@
       "provider": "DeepSeek",
       "providerSlug": "deepseek",
       "contextLength": 1048576,
-      "promptPerMillion": 0.098,
-      "completionPerMillion": 0.294,
+      "promptPerMillion": 0.045,
+      "completionPerMillion": 0.25,
       "isFree": false,
       "created": 1792225624,
       "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
