@@ -1,3 +1,4 @@
+import { matchesPptxTask, PPTX_SLUG } from "@/lib/pptx";
 import type { Skill } from "@/data/types";
 import { LEGACY_SKILL_SLUG_LIST } from "@/data/legacy-skill-slugs";
 import { isMissingRow } from "./read-result";
@@ -185,8 +186,10 @@ export async function getSkillsWithCount(options?: {
     }
     if (options?.search) {
       const q = options.search.toLowerCase();
+      const pptx = matchesPptxTask(q);
       results = results.filter(
         (s) =>
+          (pptx && s.slug === PPTX_SLUG) ||
           s.name.toLowerCase().includes(q) ||
           s.nameZh?.includes(q) ||
           s.description.toLowerCase().includes(q),
@@ -218,8 +221,10 @@ export async function getSkillsWithCount(options?: {
     query = query.eq("is_featured", true).in("quality_tier", ["A", "B"]);
   }
   if (options?.search) {
+    const term = options.search;
+    const names = `name.ilike.%${term}%,name_zh.ilike.%${term}%`;
     query = query.or(
-      `name.ilike.%${options.search}%,name_zh.ilike.%${options.search}%`,
+      matchesPptxTask(term) ? `${names},slug.eq.${PPTX_SLUG}` : names,
     );
   }
   if (options?.limit) {

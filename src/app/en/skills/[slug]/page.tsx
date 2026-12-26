@@ -1,3 +1,5 @@
+import { PptxGuide } from "@/components/skills/pptx-guide";
+import { PPTX_SLUG, PPTX_SOURCE } from "@/lib/pptx";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -159,8 +161,11 @@ export default async function EnSkillDetailPage({ params }: PageProps) {
               skillName={skill.name}
               locale="en"
             />
-            {/* English content (original SKILL.md) */}
-            <SkillContent content={skill.content} contentZh={undefined} />
+            {skill.slug === PPTX_SLUG && skill.githubUrl === PPTX_SOURCE ? (
+              <PptxGuide locale="en" />
+            ) : (
+              <SkillContent content={skill.content} contentZh={undefined} />
+            )}
           </div>
 
           <aside className="space-y-4">

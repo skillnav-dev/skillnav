@@ -1,3 +1,5 @@
+import { PptxGuide } from "@/components/skills/pptx-guide";
+import { PPTX_SLUG, PPTX_SOURCE } from "@/lib/pptx";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
@@ -201,8 +203,11 @@ export default async function SkillDetailPage({ params }: PageProps) {
 
             {permissions && <PermissionsCard data={permissions} />}
 
-            {/* Full SKILL.md documentation */}
-            <SkillContent content={skill.content} contentZh={skill.contentZh} />
+            {skill.slug === PPTX_SLUG && skill.githubUrl === PPTX_SOURCE ? (
+              <PptxGuide />
+            ) : (
+              <SkillContent content={skill.content} contentZh={skill.contentZh} />
+            )}
 
             {/* Editorial review (only shown when data exists) */}
             {skill.editorReviewZh && (
