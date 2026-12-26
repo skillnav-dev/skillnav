@@ -99,7 +99,10 @@ export default async function McpDetailPage({ params }: PageProps) {
     showRelated
       ? getMcpServers({ category: server.category, limit: 4 })
       : Promise.resolve([]),
-    server.githubUrl ? fetchReadme(server.githubUrl) : Promise.resolve(null),
+    // The upstream README also offers unconfined, unpinned filesystem examples.
+    server.slug !== "filesystem" && server.githubUrl
+      ? fetchReadme(server.githubUrl)
+      : Promise.resolve(null),
     showRelated
       ? getSkills({ category: server.category, limit: 4 })
       : Promise.resolve([]),

@@ -3,7 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import { CopyButton } from "@/components/shared/copy-button";
 import { trackEvent } from "@/lib/track";
-import { FILE_GUIDE, fileClients } from "@/lib/filesystem-guide";
+import { FILE_GUIDE, demoPath, fileClients } from "@/lib/filesystem-guide";
 
 const clients = fileClients("/tmp/skillnav-demo");
 const check = "请只用 skillnav-demo 的 list_allowed_directories 列出允许的目录，先不要读写。";
@@ -32,8 +32,10 @@ export function FilesystemGuide() {
   const [path, setPath] = useState("");
   const initial = new URLSearchParams(query).get("client");
   const client = clients.find(c => c.id === (choice || initial)) ?? clients[0];
+  const root = demoPath(path);
   const config = fileClients(path).find(c => c.id === client.id);
-  const windowsShell = config && client.id === "claude-code" && !path.startsWith("/");
+  const windows = !!root && !root.startsWith("/");
+  const windowsShell = windows && client.id === "claude-code";
   const route = FILE_GUIDE.replace("#", "?client=" + client.id + "#");
   const origin = useSyncExternalStore(subscribe, () => window.location.origin, () => "");
 
@@ -47,7 +49,7 @@ export function FilesystemGuide() {
         </select>
         <details className="rounded-lg border px-3 py-2">
           <summary className="cursor-pointer py-1 text-primary">在手机上？复制链接到电脑继续</summary>
-          <p className="my-2">在电脑打开下方链接，保留 {client.label} 选择。目录只在电脑上填写，不随链接分享。</p>
+          <p className="my-2">复制链接，用消息发给自己，或粘贴到两台设备同步的备忘录。在电脑上打开链接，会保留 {client.label} 选择。目录只在电脑上填写，不随链接分享。</p>
           <Example label="电脑接续链接" text={origin + route} />
         </details>
       </div>
@@ -58,13 +60,15 @@ export function FilesystemGuide() {
         <label htmlFor="fs-path" className="block font-medium">测试文件夹的绝对路径</label>
         <input id="fs-path" className="w-full rounded-lg border bg-background p-3 font-mono text-base"
           placeholder="/Users/你的用户名/skillnav-demo" autoComplete="off" autoCorrect="off"
-          spellCheck={false} autoCapitalize="none" value={path} maxLength={501}
+          spellCheck={false} autoCapitalize="none" value={path} maxLength={504}
           aria-describedby="fs-note" aria-invalid={!!path && (!config || !!windowsShell)}
           onChange={e => setPath(e.target.value)} />
         <p id="fs-note" role="status" className="break-words text-muted-foreground">
-          {windowsShell ? "Claude Code 的终端示例适用于 macOS、Linux 或 WSL。请填写对应的 / 开头路径。" :
-            path && !config ? "请输入完整路径，以 skillnav-demo 结尾。中间目录可用文字、数字、空格、点、短横线和下划线，不能用隐藏目录或相对路径。" :
-            "例如 /Users/lin/skillnav-demo 或 C:\\Users\\lin\\skillnav-demo。请按本机实际路径填写。"}
+          {windowsShell ? "此命令适用于 macOS、Linux 或 WSL。请填写对应的 / 开头路径。Windows 原生环境尚未实测。" :
+            path && !config ? "请检查引号是否成对，使用以 skillnav-demo 结尾的绝对路径。不要用隐藏目录、连续斜线或上级目录。" :
+            root && root !== path ? "已去除外层引号或末尾分隔符。请核对下方配置中的目录。" :
+            "例如 /Users/lin/skillnav-demo 或 C:\\Users\\lin\\skillnav-demo。支持成对的英文引号和末尾斜线。"}
+          {!windowsShell && (windows || !path) && " Windows 客户端连接尚未实测。"}
         </p>
       </div>
       <div className="space-y-2">
