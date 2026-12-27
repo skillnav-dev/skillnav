@@ -137,7 +137,7 @@ await check("copy-failure-is-shown", {}, async (page) => {
 
 const PHONE = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
 
-for (const path of ["/", "/skills", "/mcp", "/models/free", "/articles", "/topics"]) {
+for (const path of ["/", "/skills", "/mcp", "/models/free", "/articles", "/topics", "/showcase"]) {
   await check(`phone${path === "/" ? "-home" : path.replaceAll("/", "-")}`, PHONE, async (page) => {
     const response = await open(page, path);
     expect(response.status() === 200, `status ${response.status()}`);
