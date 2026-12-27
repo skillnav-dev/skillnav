@@ -22,7 +22,7 @@ export const tasks = {
   },
   organize: {
     title: "先列整理清单，保留原文件", action: "需要操作时，先练习限定目录", href: "/mcp/filesystem#install",
-    hint: "用几个虚构文件名试问助手：「按用途列出分类、建议文件名和重名冲突，只给清单，不移动或删除文件。」",
+    hint: "先核对清单，避免误删。用几个虚构文件名试问助手：「按用途列出分类、建议文件名和重名冲突，只给清单，不移动或删除文件。」",
     done: "拿到可核对的清单就可以停。确需改动时先备份，再用副本练习。",
   },
   coding: {
@@ -91,22 +91,30 @@ export const tasks = {
 export type TaskId = keyof typeof tasks;
 
 export function sensitive(text: string) {
-  return /(?:\bsk-|gh[pousr]_|AKIA|bearer\s|password\s*[:=]|(?:api[_ -]?key|token|密码|密钥)\s*[:=：]|[a-z]:[\\/]|\/(?:users|home|private|var|etc)\/|\S+@\S+\.\S+)/i.test(text.normalize("NFKC"));
+  return /(?:\bsk-|gh[pousr]_|AKIA|bearer\s|(?:password|api[_ -]?key|token|密码|密钥|验证码)\s*(?:[:=]|是|为)|(?:\+?86[- ]?)?1[3-9]\d[- ]?\d{4}[- ]?\d{4}|[a-z]:[\\/]|\/(?:users|home|private|var|etc)\/|\S+@\S+\.\S+)/i.test(text.normalize("NFKC"));
 }
 
 export function matchingTasks(text: string): TaskId[] {
   if (sensitive(text)) return [];
   const q = text.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
+  // Offer a choice before querying the catalog for underspecified requests.
+  const goal = q.replace(/[?。!]+$/, "");
+  if (/^(?:帮我|请|我想|如何|怎么)?(?:处理|弄|搞|操作|管理)?(?:一下|我的|本地|电脑上的)?文件夹?$/.test(goal)) return ["files", "organize"];
+  if (/^(?:有无|有没有|想要|找)?免费(?:的|的吗|吗)?$/.test(goal)) return ["free", "plan"];
+  if (/^(?:ai|人工智能|怎么用ai|ai能做什么)$/.test(goal)) return ["models", "ppt", "daily"];
+
   const hits: TaskId[] = [];
-  if (/claude|克劳德/.test(q) && /额度|限额|上限|剩|余额|次数|用量|几次|恢复|重置/.test(q)) hits.push("quota");
-  if (/整理|归类|重命名|批量移动|删除文件/.test(q) && /文件|目录|下载|桌面|磁盘/.test(q)) hits.push("organize");
-  if (/ppt|powerpoint|幻灯片|演示文稿|演示稿/.test(q)) hits.push("ppt");
+  if (/claude|克劳德/.test(q) && /额度|限额|上限|剩|余额|次数|用量|几次|恢复|重置|用完|用光/.test(q)) hits.push("quota");
+  if (/整理|归类|分类|重命名|批量移动|删除文件/.test(q) && /文件|目录|下载|桌面|磁盘/.test(q)) hits.push("organize");
+  if (/ppt|powerpoint|幻灯片|演示文稿|演示稿|汇报演示/.test(q.replace(/(?:不要|不用|无需|不需要)(?:做|生成)?(?:ppt|powerpoint|幻灯片)/g, ""))) hits.push("ppt");
   if (/(?:^|[^a-z])xls(?:x|$)|excel|表格|电子表/.test(q)) hits.push("excel");
   if (/pdf/.test(q)) hits.push("pdf");
-  if (/playwright|网页测试|测试网页|测试网站|浏览器自动化|网页自动化|自动化测试|网站测试|操作浏览器/.test(q)) hits.push("test");
+  // Allow intervening words in either order without treating any mention of a site as a test.
+  const webTest = /(?:测(?:试)?|检查|验证|试试).{0,12}(?:网页|网站|页面|站点)|(?:网页|网站|页面|站点)(?:的?按钮|链接|功能|能否|怎么|如何|帮忙|帮我|自动化|做|进行){0,4}(?:测(?:试)?|检查|验证|能不能点)/;
+  if (webTest.test(q) || /playwright|浏览器自动化|网页自动化|自动化测试|操作浏览器/.test(q)) hits.push("test");
   if (/context7|查.{0,4}文档|开发文档/.test(q)) hits.push("docs");
-  if (!hits.includes("organize") && /filesystem|文件系统|读写.{0,5}文件|文件.{0,4}读写|读取.{0,4}文件|访问.{0,4}文件夹/.test(q)) hits.push("files");
-  if (!hits.includes("quota") && /免费|试用|赠金|免绑卡/.test(q) && /api|接口|额度|模型|token/.test(q)) hits.push("free");
+  if (!hits.includes("organize") && /filesystem|文件系统|读写.{0,5}文件|文件.{0,4}读写|(?:读取|修改|写入|访问|打开|帮我改).{0,8}文件/.test(q)) hits.push("files");
+  if (!hits.includes("quota") && /免费|试用|赠金|免绑卡|不花钱/.test(q) && /api|接口|额度|模型|token/.test(q)) hits.push("free");
   if (/计算器|token价格|费用估算/.test(q) || (/估算|预算|成本|多少钱|费用|花费/.test(q) && /模型|token|api|调用|大模型|推理/.test(q))) hits.push("cost");
   if (/编程套餐|codingplan|编程订阅/.test(q)) hits.push("plan");
   else if (/写代码|编程|写程序|coding|代码生成/.test(q)) hits.push("coding");

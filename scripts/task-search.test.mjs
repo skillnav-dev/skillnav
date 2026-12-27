@@ -31,3 +31,25 @@ test("ambiguous goals, safe boundaries and ordinary catalog queries", () => {
     assert.ok(task.done && task.hint);
   }
 });
+test("match actions and objects even with intervening words", () => {
+  for (const q of ["测试我的网页能不能正常用", "测试一下我的网站", "帮我测网页", "怎么自动测试我的网站",
+    "帮我检查网页按钮能不能点", "用AI测试我做的网页", "我的网站怎么做自动化测试", "这个网页帮忙测一下"]) {
+    assert.deepEqual(matchingTasks(q), ["test"], q);
+  }
+  for (const q of ["网页设计", "推荐一个网站", "不要PPT，只要文字大纲"]) {
+    assert.deepEqual(matchingTasks(q), [], q);
+  }
+  for (const [q, id] of [["网页上怎么测试模型", "models"], ["不花钱能用的API", "free"], ["做个三页的汇报演示", "ppt"],
+    ["桌面太乱了帮我分类", "organize"], ["Claude用完了怎么办", "quota"], ["让AI帮我改电脑里的文件", "files"]]) {
+    assert.deepEqual(matchingTasks(q), [id], q);
+  }
+});
+test("vague requests have local choices", () => {
+  assert.deepEqual(matchingTasks("帮我弄一下文件"), ["files", "organize"]);
+  assert.deepEqual(matchingTasks("免费"), ["free", "plan"]);
+  assert.deepEqual(matchingTasks("ＡＩ？"), ["models", "ppt", "daily"]);
+});
+test("avoid sending pasted credentials and phone numbers", () => {
+  for (const q of ["我的密码是abc", "token是abcdef", "手机号 138 0000 0000", "电话：+86-139-0000-0000"]) assert.ok(sensitive(q), q);
+  assert.equal(sensitive("帮我估算100000个token的费用"), false);
+});

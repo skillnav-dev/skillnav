@@ -48,9 +48,10 @@ export function HeroSearch() {
       input.current?.focus();
       return setAnswer({ message: "先输入要做的事，或点上方示例。" });
     }
-    if (sensitive(q)) return setAnswer({ message: "请移除密钥、邮箱或本地路径，只描述想做的事。" });
+    if (sensitive(q)) return setAnswer({ message: "请移除密码、密钥、联系方式或本地路径，只描述想做的事。" });
     input.current?.blur();
     if (!catalogOnly && area !== "articles" && isFileTask(q)) {
+      setAnswer({ message: "正在打开演示文件夹配置指南…" });
       choose("files");
       return router.push(FILE_GUIDE);
     }
@@ -118,7 +119,7 @@ export function HeroSearch() {
       <div aria-live="polite" aria-busy={answer.busy}>
         {answer.busy && <p className="py-4">正在查找工具、模型与文章…</p>}
         {answer.message && <p className="mt-3 rounded-lg bg-background px-3 py-4 text-sm">
-          {answer.message} {answer.retry && <button type="button" className="underline" onClick={() => run(query, scope)}>重试</button>}
+          {answer.message} {answer.retry && <button type="button" className="underline" onClick={() => run(query, scope, true)}>重试</button>}
         </p>}
         {answer.ids && <TaskAnswer key={attempt} ids={answer.ids} choose={choose} />}
         {answer.ids && <button type="button" className="mt-2 min-h-10 text-sm text-muted-foreground underline underline-offset-4" onClick={() => run(query, "all", true)}>

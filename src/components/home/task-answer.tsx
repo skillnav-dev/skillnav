@@ -9,9 +9,9 @@ import { trackEvent } from "@/lib/track";
 type Choose = (destination: string) => void;
 
 export function TaskAnswer({ ids, choose }: { ids: TaskId[]; choose: Choose }) {
-  const [selected, select] = useState(ids[0]);
+  const [selected, select] = useState<TaskId | null>(ids.length === 1 ? ids[0] : null);
   const [feedback, setFeedback] = useState("");
-  const task: Task = tasks[selected];
+  const task: Task | null = selected && tasks[selected];
   return (
     <div className="mt-5 text-left">
       {ids.length > 1 && (
@@ -22,7 +22,7 @@ export function TaskAnswer({ ids, choose }: { ids: TaskId[]; choose: Choose }) {
             onClick={() => { select(id); setFeedback(""); }}>{tasks[id].title}</button>)}
         </div>
       )}
-      <section className="grid gap-5 rounded-2xl bg-[#103e3a] p-5 text-white sm:grid-cols-[1.6fr_1fr] sm:p-7">
+      {selected && task && <section className="grid gap-5 rounded-2xl bg-[#103e3a] p-5 text-white sm:grid-cols-[1.6fr_1fr] sm:p-7">
         <div>
           <p className="text-xs font-medium tracking-widest text-[#cdf49d]">建议下一步</p>
           <h2 className="mt-1.5 text-xl font-semibold sm:text-2xl">{task.title}</h2>
@@ -47,7 +47,7 @@ export function TaskAnswer({ ids, choose }: { ids: TaskId[]; choose: Choose }) {
                 }}>{v}</button>)}</>}
           </div>
         </div>
-      </section>
+      </section>}
     </div>
   );
 }
