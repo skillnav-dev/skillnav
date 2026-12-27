@@ -1,5 +1,5 @@
 import { CODING_PLAN_CHANGES } from "@/data/coding-plans";
-import freeTokensJson from "@/data/free-tokens-synced.json";
+import freeTokensJson from "@/data/free-quota-reviews.json";
 import { rankModelAlternatives } from "@/data/model-alternatives-ranking";
 import type { AlternativeTarget } from "@/data/model-alternatives";
 import { BEST_JOBS, type BestJob } from "@/data/model-best-for";
@@ -46,6 +46,6 @@ export function alternativeChangedAt(target: AlternativeTarget): Date | undefine
 /** Dates kept by the data files themselves, which are only rewritten on change. */
 export const pricingChangedAt = latestDate([catalogUpdatedAt]);
 export const leaderboardChangedAt = latestDate([leaderboardData.updatedAt]);
-export const freeTokensChangedAt = latestDate([freeTokensJson.updatedAt]);
+export const freeTokensChangedAt = latestDate(freeTokensJson.map((item) => item.lastVerified));
 export const codingPlansChangedAt = latestDate(CODING_PLAN_CHANGES.map((c) => c.date));
 export const monthlyChangedAt = latestDate(getMonthlySnapshots().map((m) => m.frozenAt));

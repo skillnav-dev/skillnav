@@ -70,7 +70,7 @@ export async function GET(request: NextRequest) {
   if (tab === "free") {
     return NextResponse.json(
       {
-        updatedAt: modelsPricingData.updatedAt,
+        updatedAt: filteredFree.map(item => item.lastVerified).sort().at(-1) ?? null,
         count: filteredFree.length,
         freeTokens: filteredFree,
       },

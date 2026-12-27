@@ -24,7 +24,7 @@ SkillNav (skillnav.dev) is an editorially curated directory of AI agent tools, f
 - [Skills (English)](${siteConfig.url}/en/skills): English version of the skills directory
 - [MCP Servers](${siteConfig.url}/mcp): Hand-picked MCP (Model Context Protocol) servers
 - [MCP Servers (English)](${siteConfig.url}/en/mcp): English version of the MCP directory
-- [Models & Free APIs](${siteConfig.url}/models): Live LLM API pricing comparison and permanent free API tiers (JSON API: /api/models)
+- [Models & Free APIs](${siteConfig.url}/models): Live LLM API pricing comparison and free API tiers and trials (JSON API: /api/models)
 - [Model Leaderboard](${siteConfig.url}/models/leaderboard): Composite LLM ranking across coding, science, office, knowledge and human preference (scores from Epoch AI and LMArena, CC BY 4.0)
 - [Model Detail Pages](${siteConfig.url}/models/{slug}): One page per model with price, context window and domain scores; plain Markdown mirror at /md/models/{slug}
 - [Provider Pricing](${siteConfig.url}/models/providers/{provider}): API price pages for Chinese model makers and inference platforms (${providerSlugs})
@@ -32,7 +32,7 @@ SkillNav (skillnav.dev) is an editorially curated directory of AI agent tools, f
 - [Model Comparisons](${siteConfig.url}/models/compare): Hand-reviewed head-to-head pages (/models/compare/{a}-vs-{b})
 - [Free API Quotas](${siteConfig.url}/models/free) and [AI Coding Plans](${siteConfig.url}/models/coding-plans)
 - [Topic Hubs](${siteConfig.url}/topics): Entity pillar pages combining live API pricing, free quotas, curated Skills/MCP, articles, and FAQs (/topics/claude, /topics/openai, /topics/gemini, /topics/deepseek, /topics/qwen, /topics/glm, /topics/mcp, /topics/agent, /topics/ai-coding)
-- [Agent Integration](${siteConfig.url}/agent): One-line Agent Skill (/agent/skill.md), anonymous REST API, and RSS (/api/rss)
+- [Agent Integration](${siteConfig.url}/agent): One-line Agent Skill (/agent/skill.md), anonymous REST API, and RSS (/api/rss/daily)
 - [Articles](${siteConfig.url}/articles): AI agent news and analysis, compiled in Chinese; plain Markdown mirror at /md/articles/{slug}
 - [GitHub Projects](${siteConfig.url}/github): 50 curated open-source AI projects
 - [HN Sites Index](${siteConfig.url}/hackeragain): Curated HN-inspired sites — videos, books, papers, movies, games, places, tools, podcasts, blogs, code repos (outbound links)

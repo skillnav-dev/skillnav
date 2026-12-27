@@ -381,7 +381,7 @@ export async function getLatestBrief(
   const { data: todayBrief } = await supabase
     .from("daily_briefs" as "skills")
     .select("brief_date, content_md" as "slug")
-    .eq("status" as "slug", "published")
+    .in("status" as "slug", ["approved", "published"])
     .eq("brief_date" as "slug", today)
     .limit(1)
     .single();
@@ -394,7 +394,8 @@ export async function getLatestBrief(
     const { data: fallback } = await supabase
       .from("daily_briefs" as "skills")
       .select("brief_date, content_md" as "slug")
-      .eq("status" as "slug", "published")
+      .in("status" as "slug", ["approved", "published"])
+      .lt("brief_date" as "slug", today)
       .order("brief_date" as "created_at", { ascending: false })
       .limit(1)
       .single();

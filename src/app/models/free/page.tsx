@@ -11,20 +11,15 @@ import { siteConfig } from "@/lib/constants";
 
 export const revalidate = 86400;
 
-// Rows that are pay-as-you-go only don't belong on a free-quota page
-function getFreeOnlyItems() {
-  return getFreeTokenItems().filter((item) => !item.tags.includes("按量付费"));
-}
-
 // Editorial picks: chosen on quota terms only (permanent, no card, broad models), not on affiliate status
 const PICKS: { id: string; why: string }[] = [
   {
     id: "z-ai-zhipu-ai",
-    why: "国内直连、免绑卡，GLM Flash 轻量模型长期免费，国内开发者最省事的第一站。",
+    why: "先确认 GLM-4.7-Flash 的可用状态和计费，其他版本条件不同。",
   },
   {
     id: "google-gemini",
-    why: "海外最大方的永久免费层，Gemini Flash 系列按频率限流免费用；代价是免费层输入会被 Google 用来改进产品，别传敏感数据。",
+    why: "Gemini Flash 系列按频率限流免费用；代价是免费层输入会被 Google 用来改进产品，别传敏感数据。",
   },
   {
     id: "openrouter",
@@ -41,7 +36,7 @@ const FAQ = [
   {
     question: "国内开发者先领哪家？",
     answer:
-      "先领国内直连、免绑卡的平台，比如智谱 BigModel 的 Flash 免费模型；阿里云百炼、火山方舟等给的是新人试用额度，用完转按量计费。",
+      "先核对智谱指定型号或硅基流动免费模型的限制。阿里云百炼、火山方舟等给的是新人试用额度，用完转按量计费。",
   },
   {
     question: "免费层的数据安全吗？",
@@ -51,9 +46,9 @@ const FAQ = [
 ];
 
 export async function generateMetadata(): Promise<Metadata> {
-  const count = getFreeOnlyItems().length;
+  const count = getFreeTokenItems().length;
   const title = `免费 API 额度：${count} 家大模型平台免费 Token 汇总`;
-  const description = `${count} 家大模型平台的免费 API 额度、能用的模型、限制条件（免绑卡、需实名等）和领取入口，按国内、海外分组，每条注明核对日期和官方来源。`;
+  const description = `${count} 家大模型平台的免费 API 额度、能用的模型、限制条件（限流、试用期限等）和领取入口，按国内、海外分组，每条注明核对日期和官方来源。`;
   const url = `${siteConfig.url}/models/free`;
   return {
     title,
@@ -64,15 +59,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function FreeTierPage() {
-  const items = getFreeOnlyItems();
+  const items = getFreeTokenItems();
   const byId = new Map(items.map((item) => [item.id, item]));
-  const picks = PICKS.map((p) => ({ ...p, item: byId.get(p.id) })).filter((p) => p.item);
+  const picks = PICKS.map((p) => ({ ...p, item: byId.get(p.id) })).filter((p) => p.item && !p.item.needsReview);
   const providerPages: Record<string, string> = {};
   for (const p of ALL_PROVIDER_PAGES) {
     if (p.freeTokenId) providerPages[p.freeTokenId] = `/models/providers/${p.slug}`;
   }
   const domestic = items.filter((i) => i.region === "国内").length;
-  const noCard = items.filter((i) => i.tags.includes("免绑卡")).length;
+  const trials = items.filter((i) => i.tags.includes("试用")).length;
   const hasAffiliate = items.some((i) => i.isAffiliate);
 
   return (
@@ -98,14 +93,14 @@ export default function FreeTierPage() {
             大模型免费 API 额度汇总
           </h1>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            一句话：想零成本试模型，国内先领智谱，海外先领 Google AI Studio，想横向对比就用 OpenRouter 的免费模型。
-            本页收录 {items.length} 家平台，其中国内 {domestic} 家、免绑卡 {noCard} 家，每条都注明核对日期和官方来源。
+            免费层和限期试用分开标注。核对日期指查阅官方公开条款的时间，实际资格以账户为准。
+            本页收录 {items.length} 家平台，其中国内 {domestic} 家、含试用 {trials} 家，每条都注明核对日期和官方来源。
           </p>
         </header>
 
         <div className="space-y-10">
-          <section className="space-y-3">
-            <h2 className="text-lg font-semibold text-foreground">最值得先领的三家</h2>
+          {picks.length > 0 && <section className="space-y-3">
+            <h2 className="text-lg font-semibold text-foreground">可以先看的平台</h2>
             <ol className="space-y-2 text-sm">
               {picks.map(({ id, why, item }, i) => (
                 <li key={id} className="rounded-lg border border-border/60 px-4 py-3">
@@ -118,9 +113,9 @@ export default function FreeTierPage() {
               ))}
             </ol>
             <p className="text-xs text-muted-foreground">
-              推荐只看额度条件（是否长期、是否免绑卡、能用的模型），和是否有推广链接无关。
+              推荐只看额度条件和适用模型，和是否有推广链接无关。
             </p>
-          </section>
+          </section>}
 
           <section className="grid gap-3 text-sm sm:grid-cols-2">
             <div className="rounded-lg border border-border/60 px-4 py-3">
@@ -167,7 +162,7 @@ export default function FreeTierPage() {
           <section className="space-y-2 text-xs text-muted-foreground">
             <h2 className="text-base font-semibold text-foreground">数据来源</h2>
             <p>
-              海外和部分国内平台的数据来自开源清单{" "}
+              候选平台参考开源清单{" "}
               <a
                 href="https://github.com/mnfst/awesome-free-llm-apis"
                 target="_blank"
@@ -176,8 +171,8 @@ export default function FreeTierPage() {
               >
                 mnfst/awesome-free-llm-apis
               </a>
-              （CC0，每日同步），中文说明和限制标签由 SkillNav 整理；其余国内云厂商来自各自官方页面。
-              额度以平台官方页面为准，每条的「核对于」是最近一次核对日期。
+              （CC0，每日同步）。仅在核对厂商条款后收录，候选同步不会刷新核对日期。
+              超过 30 天标为待复核并移出首推。领取前请查看官方页。
             </p>
           </section>
 

@@ -11,10 +11,10 @@ export const revalidate = 300; // 5 min ISR
 
 export const metadata: Metadata = {
   title: "日报",
-  description: "SkillNav AI 日报 — 每日精选 AI 行业动态、工具推荐和论文导读。",
+  description: "SkillNav AI 日报 — 已发布资讯和模型价格自动汇编，另有编辑精选。",
   openGraph: {
     title: "日报 | SkillNav",
-    description: "每日精选 AI 行业动态、工具推荐和论文导读。",
+    description: "已发布资讯和模型价格自动汇编，另有编辑精选。",
     url: `${siteConfig.url}/daily`,
   },
   alternates: {
@@ -56,9 +56,14 @@ export default async function DailyPage() {
         <SectionHeader
           as="h1"
           title="日报"
-          description="每日精选 AI 行业动态、工具推荐和论文导读"
+          description="已发布资讯和模型价格自动汇编，另有编辑精选"
         />
 
+        {briefs[0] && (
+          <p className="mt-3 text-sm text-muted-foreground">
+            最近一期 · {briefs[0].brief_date}（北京时间）　<a className="underline" href="/api/rss/daily">订阅 RSS</a>
+          </p>
+        )}
         {briefs.length === 0 ? (
           <div className="mt-16 flex flex-col items-center text-center">
             <div className="flex size-16 items-center justify-center rounded-2xl bg-primary/10">

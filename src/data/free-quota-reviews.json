@@ -1,0 +1,284 @@
+[
+  {
+    "id": "google-gemini",
+    "provider": "Google AI Studio",
+    "region": "海外",
+    "models": "Gemini 指定模型",
+    "quotaAmount": "部分模型免费",
+    "quota": "按模型和项目限流。免费层输入可能用于改进产品，先查看数据使用条款。",
+    "tags": [
+      "限量"
+    ],
+    "url": "https://aistudio.google.com/app/apikey",
+    "termsUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+    "lastVerified": "2026-12-27"
+  },
+  {
+    "id": "openrouter",
+    "provider": "OpenRouter",
+    "region": "海外",
+    "models": "标注 :free 的模型",
+    "quotaAmount": "每日 50 或 1,000 次",
+    "quota": "购买额度累计不足 10 美元时每日 50 次，达到后每日 1,000 次。仅适用于免费模型。",
+    "tags": [
+      "限量"
+    ],
+    "url": "https://openrouter.ai/keys",
+    "termsUrl": "https://openrouter.ai/docs/faq",
+    "lastVerified": "2026-12-27"
+  },
+  {
+    "id": "groq",
+    "provider": "Groq",
+    "region": "海外",
+    "models": "Groq 免费计划模型",
+    "quotaAmount": "按模型限流",
+    "quota": "选择 Free Plan Limits 查看每分钟和每天的上限，组织共享限额。",
+    "tags": [
+      "限量"
+    ],
+    "url": "https://console.groq.com/keys",
+    "termsUrl": "https://console.groq.com/docs/rate-limits",
+    "lastVerified": "2026-12-27"
+  },
+  {
+    "id": "cerebras",
+    "provider": "Cerebras Inference",
+    "region": "海外",
+    "models": "Cerebras Inference",
+    "quotaAmount": "新账户试用 5 美元",
+    "quota": "验证付款方式后发放，自发放起 30 天有效。",
+    "tags": [
+      "试用",
+      "需绑卡"
+    ],
+    "url": "https://cloud.cerebras.ai/",
+    "termsUrl": "https://inference-docs.cerebras.ai/console/account-billing",
+    "lastVerified": "2026-12-27"
+  },
+  {
+    "id": "cloudflare-workers-ai",
+    "provider": "Cloudflare Workers AI",
+    "region": "海外",
+    "models": "Workers AI",
+    "quotaAmount": "每日 1 万 Neurons",
+    "quota": "不同模型消耗不同。付费计划超出每日额度后计费。",
+    "tags": [
+      "限量"
+    ],
+    "url": "https://dash.cloudflare.com/profile/api-tokens",
+    "termsUrl": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "lastVerified": "2026-12-27"
+  },
+  {
+    "id": "aliyun-bailian",
+    "provider": "阿里云百炼",
+    "region": "国内",
+    "models": "百炼指定模型",
+    "quotaAmount": "新人试用",
+    "quota": "新开通的试用额度有效期 90 天。开通前核对地域和剩余额度。",
+    "tags": [
+      "试用"
+    ],
+    "url": "https://bailian.console.aliyun.com/",
+    "termsUrl": "https://help.aliyun.com/zh/model-studio/new-free-quota-validity-adjustment/",
+    "lastVerified": "2026-12-27"
+  },
+  {
+    "id": "volcengine-ark",
+    "provider": "火山方舟（字节）",
+    "region": "国内",
+    "models": "方舟指定模型",
+    "quotaAmount": "新用户试用",
+    "quota": "仅抵扣符合条件的在线推理，插件和知识库等费用另计。",
+    "tags": [
+      "试用"
+    ],
+    "url": "https://console.volcengine.com/ark",
+    "termsUrl": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/free-inference-quota",
+    "lastVerified": "2026-12-27"
+  },
+  {
+    "id": "siliconflow",
+    "provider": "硅基流动 SiliconFlow",
+    "region": "国内",
+    "models": "硅基流动免费模型",
+    "quotaAmount": "按模型限流",
+    "quota": "仅限价格标注免费的模型。速率限制与账户等级有关。",
+    "tags": [
+      "限量"
+    ],
+    "url": "https://cloud.siliconflow.cn/account/ak",
+    "termsUrl": "https://docs.siliconflow.cn/docs/userguide/faqs/rate-limit-and-upgradation",
+    "lastVerified": "2026-12-27"
+  },
+  {
+    "id": "z-ai-zhipu-ai",
+    "provider": "智谱 BigModel",
+    "region": "国内",
+    "models": "GLM-4.7-Flash",
+    "quotaAmount": "指定 Flash 型号",
+    "quota": "发布记录列为免费版。先确认当前可用型号与计费，不适用于全部 Flash 型号。",
+    "tags": [
+      "限量"
+    ],
+    "url": "https://open.bigmodel.cn/usercenter/apikeys",
+    "termsUrl": "https://docs.bigmodel.cn/cn/update/new-releases",
+    "lastVerified": "2026-12-27"
+  },
+  {
+    "id": "tencent-hunyuan",
+    "provider": "腾讯云混元",
+    "region": "国内",
+    "models": "混元生文指定模型",
+    "quotaAmount": "首次开通体验",
+    "quota": "实名认证后在控制台查看资源包、适用范围和到期日。",
+    "tags": [
+      "试用",
+      "需实名"
+    ],
+    "url": "https://cloud.tencent.com/product/hunyuan",
+    "termsUrl": "https://cloud.tencent.com/document/product/1729/97731",
+    "lastVerified": "2026-12-27"
+  },
+  {
+    "id": "baidu-qianfan",
+    "provider": "百度千帆",
+    "region": "国内",
+    "models": "千帆预置模型",
+    "quotaAmount": "在线推理试用",
+    "quota": "仅限符合条件的在线调用，批量推理不抵扣。在模型详情页核对剩余额度。",
+    "tags": [
+      "试用"
+    ],
+    "url": "https://cloud.baidu.com/product/wenxinworkshop",
+    "termsUrl": "https://cloud.baidu.com/product/qianfan.html",
+    "lastVerified": "2026-12-27"
+  },
+  {
+    "id": "aion-labs",
+    "provider": "Aion Labs",
+    "region": "海外",
+    "models": "Aion Labs 免费计划",
+    "quotaAmount": "免费账户",
+    "quota": "每张卡只能激活一个免费账户，先查看模型限制。",
+    "tags": [
+      "需绑卡"
+    ],
+    "url": "https://www.aionlabs.ai/app/api-keys/",
+    "termsUrl": "https://api.aionlabs.ai/pricing/",
+    "lastVerified": "2026-12-27"
+  },
+  {
+    "id": "axforge",
+    "provider": "AxForge",
+    "region": "海外",
+    "models": "AxForge 指定模型",
+    "quotaAmount": "新账户 300 万 Token",
+    "quota": "每 30 天计量。试用资格及适用范围以账户显示为准。",
+    "tags": [
+      "试用"
+    ],
+    "url": "https://console.axforge.ai/",
+    "termsUrl": "https://axforge.ai/pricing/",
+    "lastVerified": "2026-12-27"
+  },
+  {
+    "id": "cl-d",
+    "provider": "CLōD",
+    "region": "海外",
+    "models": "CLōD 免费文本模型",
+    "quotaAmount": "每日 50 次、20 万 Token",
+    "quota": "同时受请求数和 Token 数约束。使用前确认模型标记。",
+    "tags": [
+      "限量"
+    ],
+    "url": "https://app.clod.io",
+    "termsUrl": "https://clod.io/docs/quickstart",
+    "lastVerified": "2026-12-27"
+  },
+  {
+    "id": "cohere",
+    "provider": "Cohere",
+    "region": "海外",
+    "models": "Cohere Trial Key",
+    "quotaAmount": "测试密钥",
+    "quota": "仅供评估，各端点分别限流。生产密钥另行计费。",
+    "tags": [
+      "试用"
+    ],
+    "url": "https://dashboard.cohere.com/api-keys",
+    "termsUrl": "https://docs.cohere.com/docs/cohere-faqs",
+    "lastVerified": "2026-12-27"
+  },
+  {
+    "id": "gonka-broker",
+    "provider": "Gonka Broker",
+    "region": "海外",
+    "models": "Gonka Broker",
+    "quotaAmount": "按月赠送",
+    "quota": "仅对已开放免费层的账户生效，先在余额页核实可用量。",
+    "tags": [
+      "限量"
+    ],
+    "url": "https://app.gonkabroker.com/signup",
+    "termsUrl": "https://docs.gonkabroker.com/support/faq/",
+    "lastVerified": "2026-12-27"
+  },
+  {
+    "id": "inpherio",
+    "provider": "Inpherio",
+    "region": "海外",
+    "models": "Inpherio 指定模型",
+    "quotaAmount": "验证后限量使用",
+    "quota": "需要验证邮箱并启用双重认证，按模型限额。",
+    "tags": [
+      "限量"
+    ],
+    "url": "https://inpherio.co.uk/register",
+    "termsUrl": "https://inpherio.co.uk/integrations",
+    "lastVerified": "2026-12-27"
+  },
+  {
+    "id": "kilo-code",
+    "provider": "Kilo Code",
+    "region": "海外",
+    "models": "Kilo 免费模型",
+    "quotaAmount": "指定模型免费",
+    "quota": "仅选择明确标注免费的模型。自带密钥、付费网关和团队订阅分别计费。",
+    "tags": [
+      "限量"
+    ],
+    "url": "https://app.kilo.ai/profile",
+    "termsUrl": "https://kilo.ai/pricing",
+    "lastVerified": "2026-12-27"
+  },
+  {
+    "id": "llm7-io",
+    "provider": "LLM7.io",
+    "region": "海外",
+    "models": "LLM7 免费密钥",
+    "quotaAmount": "每日最高 10 万 Token",
+    "quota": "另有限速，免费配额可能下调，使用前核对实时上限。",
+    "tags": [
+      "限量"
+    ],
+    "url": "https://token.llm7.io",
+    "termsUrl": "https://llm7.io/",
+    "lastVerified": "2026-12-27"
+  },
+  {
+    "id": "vaaya",
+    "provider": "Vaaya",
+    "region": "海外",
+    "models": "Vaaya 指定开放模型",
+    "quotaAmount": "每日最高 20 万 Token",
+    "quota": "仅适用于免费 API 的开放模型，商业模型另计费。",
+    "tags": [
+      "限量"
+    ],
+    "url": "https://vaaya.ai/free-llm-api/key",
+    "termsUrl": "https://vaaya.ai/llm-api",
+    "lastVerified": "2026-12-27"
+  }
+]

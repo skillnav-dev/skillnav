@@ -57,7 +57,7 @@ export async function GET() {
     <link>${siteConfig.url}</link>
     <description>每日精选 AI 工具与技术资讯，面向中文开发者</description>
     <language>zh-CN</language>
-    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+    ${briefs?.[0] ? "<lastBuildDate>" + new Date(briefs[0].brief_date).toUTCString() + "</lastBuildDate>" : ""}
     <atom:link href="${siteConfig.url}/api/rss/daily" rel="self" type="application/rss+xml"/>
 ${items}
   </channel>

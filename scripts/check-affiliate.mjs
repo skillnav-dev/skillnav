@@ -17,8 +17,7 @@ import { join, relative } from "node:path";
 
 const ROOT = join(import.meta.dirname, "..");
 const REGISTRY = join(ROOT, "src/data/affiliate-programs.ts");
-const FREE_TOKENS_TS = join(ROOT, "src/data/free-tokens.ts");
-const FREE_TOKENS_JSON = join(ROOT, "src/data/free-tokens-synced.json");
+const FREE_TOKENS_JSON = join(ROOT, "src/data/free-quota-reviews.json");
 const offline = process.argv.includes("--offline");
 
 function parsePrograms(src) {
@@ -37,8 +36,7 @@ function parsePrograms(src) {
 
 function freeTokenIds() {
   const ids = new Set();
-  for (const m of readFileSync(FREE_TOKENS_TS, "utf-8").matchAll(/\bid:\s*"([^"]+)"/g)) ids.add(m[1]);
-  for (const item of JSON.parse(readFileSync(FREE_TOKENS_JSON, "utf-8")).items ?? []) ids.add(item.id);
+  for (const item of JSON.parse(readFileSync(FREE_TOKENS_JSON, "utf-8"))) ids.add(item.id);
   return ids;
 }
 
@@ -69,7 +67,7 @@ async function main() {
   const problems = [];
 
   for (const p of programs) {
-    if (!rows.has(p.id)) problems.push(`${p.id}: no free-token row with this id, the link would show nowhere`);
+    if (p.status === "live" && !rows.has(p.id)) problems.push(`${p.id}: no free-token row with this id, the link would show nowhere`);
     if (p.status === "live" && !p.url?.startsWith("https://")) problems.push(`${p.id}: live without an https url`);
   }
 
