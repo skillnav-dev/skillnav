@@ -17,9 +17,9 @@ export function MobileNav() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
-  // 窗口拉宽到 xl（桌面导航出现、菜单按钮隐藏）时自动收起，避免焦点落回隐藏按钮
+  // 窗口拉宽到 lg（桌面导航出现、菜单按钮隐藏）时自动收起，避免焦点落回隐藏按钮
   useEffect(() => {
-    const mql = window.matchMedia("(min-width: 80rem)");
+    const mql = window.matchMedia("(min-width: 64rem)");
     const onChange = (e: MediaQueryListEvent) => {
       if (e.matches) setOpen(false);
     };
@@ -33,7 +33,7 @@ export function MobileNav() {
         <Button
           variant="ghost"
           size="icon"
-          className="xl:hidden"
+          className="lg:hidden"
         >
           <Menu className="size-5" />
           <span className="sr-only">打开菜单</span>

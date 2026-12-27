@@ -180,6 +180,28 @@ await check("unknown-skill-is-404", {}, async (page) => {
   expect(response.status() === 404, `status ${response.status()}`);
 });
 
+// Default task search works without any database or third-party model.
+for (const [device, options] of [["desktop", {}], ["mobile", PHONE]]) {
+  await check("task-search-" + device, options, async page => {
+    await open(page, "/");
+    const form = page.getByRole("search");
+    const input = form.getByRole("searchbox");
+    await input.fill("我想免费做一份可编辑的周报PPT");
+    await input.press("Enter");
+    const result = page.locator("main [aria-live]");
+    await result.getByText("怎样算完成").waitFor();
+    await result.locator('a[href="/skills/anthropic--pptx"]').waitFor();
+    await input.fill("整理文件");
+    await input.press("Enter");
+    await result.getByText(/不移动或删除/).waitFor();
+    await page.locator('header a[href="/search"]').click();
+    await page.waitForURL("**/search");
+    await page.getByRole("button", { name: "免费 API", exact: true }).click();
+    await result.locator('a[href="/models/free"]').waitFor();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "task overflow");
+  });
+}
+
 await browser.close();
 const failed = results.filter((r) => r.error).length;
 console.log(`\n${results.length - failed}/${results.length} passed. Screenshots: ${OUT}`);

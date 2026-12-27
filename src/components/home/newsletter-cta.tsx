@@ -16,7 +16,7 @@ export function NewsletterCta() {
               获取 AI 工具动态
             </h2>
             <p className="mt-3 text-muted-foreground">
-              每周精选 AI Agent 工具推荐、实战教程和生态洞察。
+              查看往期精选，获取工具推荐和实战教程。
             </p>
             <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
               <Button asChild>
@@ -29,7 +29,7 @@ export function NewsletterCta() {
                 </a>
               </Button>
               <Button variant="outline" asChild>
-                <Link href="/weekly">阅读周刊</Link>
+                <Link href="/weekly">往期周刊</Link>
               </Button>
             </div>
           </div>

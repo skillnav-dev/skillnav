@@ -22,7 +22,7 @@ export async function EditorialHighlights() {
         <div className="flex items-end justify-between">
           <SectionHeader
             title="编辑精选"
-            description="本周值得关注的工具与文章"
+            description="值得回看的工具与文章"
           />
           <Link
             href="/articles"
@@ -45,7 +45,7 @@ export async function EditorialHighlights() {
                 <Calendar className="size-3.5" />
                 {new Date(latestWeekly.publishedAt).toLocaleDateString(
                   "zh-CN",
-                  { month: "long", day: "numeric" },
+                  { year: "numeric", month: "long", day: "numeric" },
                 )}
               </div>
               <h3 className="mt-3 text-base font-semibold leading-snug transition-colors group-hover:text-primary">

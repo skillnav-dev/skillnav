@@ -68,7 +68,7 @@
 
 | ID | 功能 | 状态 | 说明 |
 |----|------|------|------|
-| UI-01 | 首页场景导航 | shipped | Hero + Stats + "你想做什么"8 场景入口 + 编辑精选 + 精选工具 + 最新文章 + X 关注 CTA |
+| UI-01 | 首页场景导航 | shipped | 目标搜索、四个常用任务、更多场景、选型、职业推荐、精选、作品和动态 |
 | UI-02 | 暗色模式 | shipped | next-themes |
 | UI-03 | 移动端适配 | shipped | 响应式 + 触控优化 |
 | UI-04 | Admin 后台 | shipped | Skills/Articles/MCP 统一管理。会话为 jose 签名 cookie，所有 server action 与 admin API 统一校验（`check:admin-guards` 在部署前检查） |
@@ -97,7 +97,7 @@
 
 | ID | 功能 | 状态 | 说明 |
 |----|------|------|------|
-| SEARCH-01 | 全站搜索（Orama → Meilisearch） | planned | |
+| SEARCH-01 | 全站任务搜索 | shipped | 首页与全站页头 /search 共用任务建议、范围选择与跨库结果。沿用公开查询，支持反馈、重试与单库检索。 |
 | USER-01 | 用户系统 | planned | |
 | PAY-01 | 付费 Skill 套件 | planned | LemonSqueezy |
 | DIST-01 | X 社交分发 | wip | @skillnav_dev 已建立，API CreditsDepleted 待解决 |

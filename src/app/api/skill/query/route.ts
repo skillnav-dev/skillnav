@@ -247,6 +247,7 @@ async function handleSearch(
   q: string,
   limit: number,
   skillsOnly = false,
+  siteView = false,
 ) {
   if (!q) {
     return errorResponse(
@@ -301,7 +302,7 @@ async function handleSearch(
     supabase
       .from("articles" as "skills")
       .select(
-        "slug, title, title_zh, summary_zh, source, reading_time_minutes, published_at" as "slug",
+        "slug, title, title_zh, summary_zh, source, reading_time, published_at" as "slug",
       )
       .eq("status" as "slug", "published")
       .or(`title.ilike.${pattern},title_zh.ilike.${pattern}` as string)
@@ -326,7 +327,7 @@ async function handleSearch(
     title_zh: string | null;
     summary_zh: string | null;
     source: string | null;
-    reading_time_minutes: number | null;
+    reading_time: number | null;
     published_at: string | null;
   };
 
@@ -366,9 +367,23 @@ async function handleSearch(
     title_zh: r.title_zh ?? r.title,
     summary_zh: r.summary_zh,
     source: r.source,
-    reading_time: r.reading_time_minutes,
+    reading_time: r.reading_time,
     url: `https://skillnav.dev/articles/${r.slug}`,
   }));
+
+  // Balance sections for the website without changing the Agent response contract.
+  if (siteView && !skillsOnly) {
+    const { siteMatches } = await import("@/lib/site-matches");
+    const groups = [
+      ...siteMatches(q),
+      { label: "MCP", items: mcpResults.map(r => ({ title: r.name_zh || r.name, href: new URL(r.url).pathname })) },
+      { label: "Skills", items: skillResults.map(r => ({ title: r.name_zh || r.name, href: new URL(r.url).pathname })) },
+      { label: "文章", items: articleResults.map(r => ({ title: r.title_zh, href: new URL(r.url).pathname })) },
+      { label: "概念", items: concepts.map(r => ({ title: r.zh || r.term, href: new URL(r.url).pathname })) },
+    ].filter(g => g.items.length).map(g => ({ ...g, items: g.items.slice(0, 3) }));
+    const partial = Boolean(mcpRes.error || skillRes.error || articleRes.error);
+    return NextResponse.json({ groups, partial });
+  }
 
   // Merge: concept > mcp > skill > article
   const results = skillsOnly ? skillResults : [
@@ -438,7 +453,7 @@ export async function GET(request: NextRequest) {
         break;
       case "skill":
       case "search":
-        response = await handleSearch(supabase, q, limit, type === "skill");
+        response = await handleSearch(supabase, q, limit, type === "skill", searchParams.get("view") === "site");
         break;
       default:
         return errorResponse("INVALID_TYPE", "Unknown type.", 400);
@@ -451,7 +466,7 @@ export async function GET(request: NextRequest) {
     }
     return NextResponse.json(body, {
       status: response.status,
-      headers: response.ok ? PUBLIC_HEADERS : CORS_HEADERS,
+      headers: response.ok && !body.partial ? PUBLIC_HEADERS : CORS_HEADERS,
     });
   } catch (err) {
     console.error("[skill/query]", err);
