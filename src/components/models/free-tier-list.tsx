@@ -51,7 +51,7 @@ export function FreeTierList({ items, providerPages }: FreeTierListProps) {
     <div className="space-y-5">
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-1.5">
-          {REGIONS.map((r) => (
+          {REGIONS.filter(({key}) => key === "全部" || items.some(item => item.region === key)).map((r) => (
             <button
               key={r.key}
               type="button"
@@ -95,7 +95,7 @@ export function FreeTierList({ items, providerPages }: FreeTierListProps) {
           </h3>
           <ul className="divide-y divide-border/40 rounded-lg border border-border/60">
             {group.rows.map((item) => (
-              <li key={item.id} className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-start sm:justify-between">
+              <li key={item.id} data-quota-id={item.id} className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-1.5 text-sm font-medium text-foreground">
                     {providerPages[item.id] ? (

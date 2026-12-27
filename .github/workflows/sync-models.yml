@@ -29,6 +29,9 @@ jobs:
       - name: Sync model pricing & check free-token links
         run: node scripts/sync-models.mjs --check-links
 
+      - name: Check reviewed offers separately from discovery
+        run: node scripts/check-quota-reviews.mjs
+
       # Referral links and their free-token rows (an upstream sync can drop a
       # row and silently hide its link). Reported only; never blocks the sync.
       - name: Check affiliate links

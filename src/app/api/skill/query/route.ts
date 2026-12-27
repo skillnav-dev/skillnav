@@ -15,7 +15,7 @@ import { LEARN_CONCEPTS } from "@/data/learn";
 export const revalidate = 300; // 5 min ISR cache
 
 // Public read-only API (docs: /docs/api): open CORS, short edge cache.
-const CORS_HEADERS = { "Access-Control-Allow-Origin": "*" };
+const CORS_HEADERS = { "Access-Control-Allow-Origin": "*", "Content-Type": "application/json; charset=utf-8" };
 const PUBLIC_HEADERS = {
   ...CORS_HEADERS,
   "Cache-Control": "public, max-age=60, s-maxage=300",
@@ -55,7 +55,7 @@ async function handleBrief(
   if (!brief) {
     return errorResponse("NO_BRIEF", "No published brief available.", 404);
   }
-  return NextResponse.json(brief);
+  return NextResponse.json({ ...brief, freshness: brief.is_fallback ? "previous_issue" : "today" });
 }
 
 async function handleMcp(
@@ -246,6 +246,7 @@ async function handleSearch(
   supabase: ReturnType<typeof createStaticClient>,
   q: string,
   limit: number,
+  skillsOnly = false,
 ) {
   if (!q) {
     return errorResponse(
@@ -343,6 +344,8 @@ async function handleSearch(
   const skillResults = ((skillRes.data as unknown as SkillRow[]) ?? []).map(
     (r) => ({
       result_type: "skill" as const,
+      slug: r.slug,
+      github_url: r.github_url,
       name: r.name,
       name_zh: r.name_zh,
       description_zh: r.description_zh,
@@ -368,7 +371,7 @@ async function handleSearch(
   }));
 
   // Merge: concept > mcp > skill > article
-  const results = [
+  const results = skillsOnly ? skillResults : [
     ...concepts,
     ...mcpResults,
     ...skillResults,
@@ -376,7 +379,7 @@ async function handleSearch(
   ].slice(0, limit);
 
   return NextResponse.json({
-    type: "search",
+    type: skillsOnly ? "skill" : "search",
     query: q,
     returned: results.length,
     results,
@@ -397,7 +400,7 @@ export async function GET(request: NextRequest) {
     ? 5
     : Math.min(Math.max(rawLimit, 1), 20);
 
-  const validTypes = ["brief", "mcp", "trending", "paper", "search"];
+  const validTypes = ["brief", "daily", "mcp", "trending", "paper", "search", "skill"];
   if (!type || !validTypes.includes(type)) {
     return errorResponse(
       "INVALID_TYPE",
@@ -412,6 +415,7 @@ export async function GET(request: NextRequest) {
     let response: NextResponse;
 
     switch (type) {
+      case "daily":
       case "brief":
         response = await handleBrief(
           supabase,
@@ -432,8 +436,9 @@ export async function GET(request: NextRequest) {
           limit,
         );
         break;
+      case "skill":
       case "search":
-        response = await handleSearch(supabase, q, limit);
+        response = await handleSearch(supabase, q, limit, type === "skill");
         break;
       default:
         return errorResponse("INVALID_TYPE", "Unknown type.", 400);

@@ -13,11 +13,15 @@ const INSTALL_PROMPT = `请安装 SkillNav Skill：https://skillnav.dev/agent/sk
 const SAMPLE_PROMPTS = [
   "帮我在 SkillNav 上找几个处理 PDF 或浏览器自动化的 MCP Server",
   "查一下 SkillNav 上目前最便宜的推理模型和上下文长度",
-  "列出 SkillNav 上免绑卡、可当 API 调的免费大模型额度",
-  "给我今天的 SkillNav AI 日报要点",
+  "列出 SkillNav 上有公开核对依据的免费大模型额度",
+  "查询 SkillNav 最新日报，注明实际日期",
 ];
 
 const API_EXAMPLES = [
+  ...[["brief", "最新日报与日期"], ["skill&q=pptx", "查找 PPT 技能"]].map(([query, label]) => {
+    const endpoint = "https://skillnav.dev/api/skill/query?type=" + query;
+    return { id: query, label, endpoint, method: "GET", curl: 'curl -s "' + endpoint + '"' };
+  }),
   {
     id: "query-mcp",
     label: "搜索精选 MCP / Skills / 日报 / 论文",
@@ -34,7 +38,7 @@ const API_EXAMPLES = [
   },
   {
     id: "models-free",
-    label: "查询可调 API 的永久免费模型额度",
+    label: "查询免费 API 与试用条件",
     method: "GET",
     endpoint: "https://skillnav.dev/api/models?tab=free",
     curl: `curl -s "https://skillnav.dev/api/models?tab=free"`,
@@ -58,7 +62,7 @@ const FEED_LINKS = [
     id: "rss",
     label: "RSS 订阅",
     desc: "Reeder / Folo / Inoreader / n8n 自动化接入",
-    url: "https://skillnav.dev/api/rss",
+    url: "https://skillnav.dev/api/rss/daily",
   },
 ];
 

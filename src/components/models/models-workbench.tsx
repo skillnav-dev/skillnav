@@ -31,7 +31,7 @@ interface ModelsWorkbenchProps {
 type TabKey = "pricing" | "free";
 type SortKey = "created" | "prompt" | "completion" | "context";
 type Currency = "USD" | "RMB";
-type RegionFilter = "全部" | "国内" | "海外" | "免绑卡";
+type RegionFilter = "全部" | "国内" | "海外" | "试用";
 
 const USD_TO_RMB = 7.25;
 const CLAIMED_STORAGE_KEY = "skillnav:claimed-free-tokens:v1";
@@ -118,10 +118,10 @@ export function ModelsWorkbench({
 
   const filteredFreeItems = useMemo(() => {
     if (regionFilter === "全部") return freeItems;
-    if (regionFilter === "免绑卡") {
+    if (regionFilter === "试用") {
       return freeItems.filter(
         (item) =>
-          item.tags.includes("免绑卡") || item.tags.includes("免注册")
+          item.tags.includes("试用")
       );
     }
     return freeItems.filter(
@@ -223,7 +223,7 @@ export function ModelsWorkbench({
               ))}
             </div>
           )}
-          {formattedDate && (
+          {tab === "pricing" && formattedDate && (
             <span className="font-mono tabular-nums">更新 {formattedDate}</span>
           )}
         </div>
@@ -394,7 +394,7 @@ export function ModelsWorkbench({
                   { key: "全部", label: "全部" },
                   { key: "国内", label: "国内直连" },
                   { key: "海外", label: "海外" },
-                  { key: "免绑卡", label: "免绑卡" },
+                  { key: "试用", label: "试用" },
                 ] as const
               ).map((r) => (
                 <button
@@ -494,7 +494,8 @@ export function ModelsWorkbench({
                         </div>
                       </td>
                       <td className="whitespace-nowrap px-3 py-3 align-top font-mono text-xs tabular-nums text-muted-foreground">
-                        {item.lastVerified}
+                        {item.termsUrl ? <a href={item.termsUrl} target="_blank" rel="noopener noreferrer" className="underline">{item.lastVerified}</a> : item.lastVerified}
+                        {item.needsReview && <div>待复核</div>}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3 text-right align-top">
                         <a

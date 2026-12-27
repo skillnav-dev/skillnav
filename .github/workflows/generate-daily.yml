@@ -1,12 +1,9 @@
 name: Generate Daily Brief
 
-# Paused 2026-12-24: manual runs only. Drafts piled up with nobody approving them.
-# To resume, add this back under `on:`:
-#   workflow_run:
-#     workflows: ["Sync Articles", "Scrape Community Signals"]
-#     types: [completed]
-# and skip cancelled upstream runs with a job-level `if`.
+# Editorial generation stays manual. Only previously public content enters the scheduled digest.
 on:
+  schedule:
+    - cron: "20 3 * * *" # 11:20 Beijing
   workflow_dispatch:
     inputs:
       hours:
@@ -26,7 +23,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  digest:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci --ignore-scripts
+      - run: node scripts/site-digest.mjs --publish
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
   generate:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:

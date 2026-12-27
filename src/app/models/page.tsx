@@ -15,7 +15,7 @@ import { CN_MODEL_PROVIDERS, MODEL_HOSTS } from "@/data/model-providers";
 export const metadata: Metadata = {
   title: "模型价格与免费额度",
   description:
-    "主流大模型 API 输入输出单价、上下文窗口每日自动同步对比，以及常青免费 Token 额度入口汇总。",
+    "主流大模型 API 输入输出单价、上下文窗口每日自动同步对比，以及免费和试用 Token 额度入口汇总。",
   alternates: { canonical: `${siteConfig.url}/models` },
 };
 
