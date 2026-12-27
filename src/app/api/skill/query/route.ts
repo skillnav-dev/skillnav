@@ -15,7 +15,7 @@ import { LEARN_CONCEPTS } from "@/data/learn";
 export const revalidate = 300; // 5 min ISR cache
 
 // Public read-only API (docs: /docs/api): open CORS, short edge cache.
-const CORS_HEADERS = { "Access-Control-Allow-Origin": "*" };
+const CORS_HEADERS = { "Access-Control-Allow-Origin": "*", "Content-Type": "application/json; charset=utf-8" };
 const PUBLIC_HEADERS = {
   ...CORS_HEADERS,
   "Cache-Control": "public, max-age=60, s-maxage=300",

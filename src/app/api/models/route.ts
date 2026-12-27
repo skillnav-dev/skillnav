@@ -12,6 +12,7 @@ import {
 const ATTRIBUTION = { attribution: MODEL_DATA_ATTRIBUTION, sources: MODEL_DATA_SOURCES };
 
 const CORS_HEADERS = {
+  "Content-Type": "application/json; charset=utf-8",
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, OPTIONS",
   "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
