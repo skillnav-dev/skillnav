@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DestinationLink } from "@/components/shared/destination-link";
 import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 import { BreadcrumbJsonLd, FAQJsonLd } from "@/components/shared/json-ld";
 import { CodingPlanCard } from "@/components/models/coding-plan-card";
@@ -118,9 +119,9 @@ export default function CodingPlansPage() {
                   模型价格表
                 </Link>
                 和
-                <Link href="/models/free" className="px-1 text-foreground underline-offset-4 hover:underline">
+                <DestinationLink href="/models/free" className="px-1 text-foreground underline-offset-4 hover:underline">
                   免费额度
-                </Link>
+                </DestinationLink>
                 。
               </p>
             </div>

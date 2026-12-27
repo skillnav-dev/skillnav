@@ -228,6 +228,26 @@ await check("narrow-task-search", { ...PHONE, viewport: { width: 320, height: 64
   }
 });
 
+// Simulate an unavailable RSC segment. The quota page must load a full
+// document, then return to search.
+for (const [device, options] of [["desktop", {}], ["mobile", PHONE]]) {
+  await check("quota-document-" + device, options, async page => {
+    await page.route("**/models/free*", route => {
+      if (route.request().headers().rsc) return route.abort();
+      return route.continue();
+    });
+    await open(page, "/search");
+    await page.getByRole("button", { name: "免费 API", exact: true }).click();
+    const response = page.waitForResponse(r => r.request().isNavigationRequest() &&
+      new URL(r.url()).pathname === "/models/free", { timeout: 15000 });
+    await page.locator('main [aria-live] a[href="/models/free"]').click();
+    expect((await response).ok(), "missing quota document");
+    await page.locator("[data-quota-id]").first().waitFor();
+    await page.locator('header a[href="/search"]').click();
+    await page.getByRole("searchbox").waitFor();
+  });
+}
+
 await browser.close();
 const failed = results.filter((r) => r.error).length;
 console.log(`\n${results.length - failed}/${results.length} passed. Screenshots: ${OUT}`);

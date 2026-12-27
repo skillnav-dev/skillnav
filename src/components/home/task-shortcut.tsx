@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { DestinationLink } from "@/components/shared/destination-link";
 import { useEffect, useRef, type ReactNode } from "react";
 import { trackEvent } from "@/lib/track";
 
@@ -8,8 +8,8 @@ export function TaskShortcut({ href, className, children }: { href: string; clas
   const start = useRef(0);
   useEffect(() => { start.current = performance.now(); }, []);
   return (
-    <Link href={href} className={className} onClick={() => trackEvent("task_next", {
+    <DestinationLink href={href} className={className} onClick={() => trackEvent("task_next", {
       destination: href, scope: "shortcut", seconds: Math.ceil((performance.now() - start.current) / 1000),
-    })}>{children}</Link>
+    })}>{children}</DestinationLink>
   );
 }

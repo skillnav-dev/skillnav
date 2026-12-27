@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DestinationLink } from "@/components/shared/destination-link";
 import { notFound } from "next/navigation";
 import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
@@ -136,12 +137,12 @@ export default async function ProviderPage({ params }: PageProps) {
                   {p.shortName}
                 </Link>
               ))}
-              <Link
+              <DestinationLink
                 href="/models/free"
                 className="rounded-md border border-border/60 px-3 py-1.5 text-foreground transition-colors hover:bg-muted/30"
               >
                 全部免费额度
-              </Link>
+              </DestinationLink>
               <Link
                 href="/models/coding-plans"
                 className="rounded-md border border-border/60 px-3 py-1.5 text-foreground transition-colors hover:bg-muted/30"
