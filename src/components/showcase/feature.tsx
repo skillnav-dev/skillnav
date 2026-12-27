@@ -39,7 +39,7 @@ export function Feature() {
             className="flex min-h-11 items-center gap-1.5 text-sm tracking-wide text-[#fff2d4] hover:underline hover:underline-offset-4"
             href="#process"
           >
-            创作幕后 <ArrowDown className="size-4" />
+            创作手记 <ArrowDown className="size-4" />
           </a>
         </div>
       </div>
@@ -65,10 +65,10 @@ export function ShowcaseEntry() {
             <Wordmark compact />
           </h3>
           <p className="mt-3 font-serif leading-7 tracking-wide">
-            一座可以听你读经的数字书斋。
+            一间随身书斋。读给自己听，写给惦念的人。
           </p>
           <span className="mt-5 inline-flex items-center gap-2 text-sm text-[#ffdb94]">
-            看作品与创作幕后{" "}
+            看作品与创作手记{" "}
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </span>
         </div>

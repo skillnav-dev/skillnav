@@ -5,25 +5,15 @@ import { Pause, Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-// First seven partial transcripts from a synthetic Mandarin reading of chapter one.
-// Replay only the text. The portfolio never initializes audio capture or inference.
-const transcript = [
-  "道",
-  "道可到",
-  "道可到非常",
-  "道可到非常到",
-  "道可到非常到明可明",
-  "道可到非常到明可明非常",
-  "道可到非常到明可明非常明",
-];
+// Character positions from chapter one, replayed without microphone access.
+const positions = [0, 3, 5, 6, 9, 11, 12];
 const source = ["道可道", "非常道", "名可名", "非常名"];
 
 export function ReadingReplay() {
   const [step, setStep] = useState(1);
   const [playing, setPlaying] = useState(false);
-  const last = transcript.length - 1;
-  const heard = transcript[step];
-  const position = step ? heard.length : 0;
+  const last = positions.length - 1;
+  const position = positions[step];
 
   useEffect(() => {
     if (!playing) return;
@@ -39,10 +29,9 @@ export function ReadingReplay() {
     <figure className="my-8 rounded-2xl border bg-card p-5 text-card-foreground sm:p-8">
       <div className="flex items-center justify-between gap-3 text-xs text-muted-foreground">
         <span>《道德经》第一章</span>
-        <span>合成朗读 · 文字回放</span>
+        <span>跟读预览 · 无声</span>
       </div>
-      <div className="mt-7 flex min-h-24 flex-col justify-center gap-3 text-center">
-        <div className="text-sm text-muted-foreground">识别结果　{heard}</div>
+      <div className="mt-5 flex min-h-16 flex-col justify-center gap-3 text-center">
         <div className="font-serif text-[21px] leading-relaxed min-[365px]:text-2xl font-semibold tracking-wider text-muted-foreground md:text-[26px]">
           {source.map((part, i) => (
             <span key={part} className="inline-block">
@@ -89,7 +78,7 @@ export function ReadingReplay() {
           max={last}
           value={step}
           aria-label="追字演示进度"
-          aria-valuetext={heard}
+          aria-valuetext={position + " / 12 字"}
           onChange={(e) => {
             setPlaying(false);
             setStep(Number(e.target.value));
@@ -97,7 +86,7 @@ export function ReadingReplay() {
         />
       </div>
       <figcaption className="mt-3 text-xs leading-6 text-muted-foreground">
-        拖动进度条，对照识别结果和原文。此处为无声演示，不使用麦克风。
+        点播放，跟着金色的字读一遍。也可以拖动进度条，停在喜欢的地方。
       </figcaption>
     </figure>
   );

@@ -8,7 +8,7 @@ import { ReadingReplay } from "@/components/showcase/reading-replay";
 export const metadata: Metadata = {
   title: "AI 作品集 · 静读",
   description:
-    "体验我们用 AI 做的作品。第一件作品是静读，一座能在浏览器里听你读经的数字书斋。",
+    "静读是一间随身书斋。翻开一本经典，照自己的节奏读出声，或为惦念的人亲手抄一卷经。",
   alternates: { canonical: "/showcase" },
 };
 
@@ -53,11 +53,11 @@ export default function ShowcasePage() {
       >
         <header>
           <p className="font-mono text-xs tracking-[0.19em] text-primary">
-            BEHIND THE BUILD
+            STUDIO NOTES
           </p>
-          <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">创作幕后</h2>
+          <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">创作手记</h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">
-            静读 <span className="mx-1 text-border">/</span> 本机语音跟读
+            静读 <span className="mx-1 text-border">/</span> 随身书斋
           </p>
           <a
             href={jingdu + "/follow"}
@@ -78,41 +78,66 @@ export default function ShowcasePage() {
         </header>
         <div className="min-w-0 max-w-[680px] text-base leading-[1.95] text-foreground/80">
           <h3 className="mb-5 font-serif text-[25px] leading-snug font-semibold text-foreground sm:text-[32px]">
-            把「道」听成「到」，怎么办？
+            这一卷，为谁而抄？
           </h3>
           <p>
-            我们用合成语音读《道德经》。开头三个字，模型听成了「道可到」。读音对了，字却错了。可跟读时，读者想知道的是自己读到了哪里。
-          </p>
-          <ReadingReplay />
-          <h3 className="mt-10 mb-3 font-serif text-2xl font-semibold text-foreground">
-            让模型听，让原文留在原处
-          </h3>
-          <p>
-            静读把最近听见的几个字转成读音，与当前位置附近的经文比较。即使「名」被听成「明」，页面也只移动金色高亮。开口时先等几个字对上，尽量让身旁的闲聊少打断你。
-          </p>
-          <h3 className="mt-10 mb-3 font-serif text-2xl font-semibold text-foreground">
-            从一部《心经》，到十四部经典
-          </h3>
-          <p>
-            我们用 Codex 写了一个脚本，从书库原文生成跟读索引。每次更新都能核对
-            915
-            个段落的起点。为了试试长篇中途起读的效果，我们又从每本书的开头和中段各取了一段。28
-            段合成朗读都带动了高亮，其中 4
-            段停在倒数第二个字。遇到重复的句子，你可以轻点一句，告诉静读从哪里接着听。
+            打开静读的「手抄一卷」，选好《心经》。纸已经铺好，落下第一笔之前，屏幕上有这样一问。
           </p>
           <p className="mt-4">
-            跟读用的是 sherpa-onnx。它通过 WebAssembly
-            在你的浏览器里运行识别模型。首次准备约需下载 24
-            MB，起诵后才需要麦克风。声音留在设备上。
+            也许你会选「母亲」。每次通电话，她总要问你吃得好不好，睡得够不够。你想让她放心，说来说去，也就是一句「别老惦记我」。
+          </p>
+          <p className="mt-4">
+            《心经》有二百六十个字。今晚写下「观自在」，明晚再接着写。等写到「心无挂碍」，忽然觉得，想对她说的话就在这四个字里。
           </p>
           <a
-            className="mt-7 inline-flex min-h-11 items-center gap-2 font-medium text-primary underline decoration-primary/30 underline-offset-8 hover:decoration-primary"
-            href={jingdu + "/follow?book=daodejing"}
+            className="mt-4 inline-flex min-h-11 items-center gap-2 font-medium text-primary underline decoration-primary/30 underline-offset-8 hover:decoration-primary"
+            href={jingdu + "/juan"}
             target="_blank"
             rel="noopener noreferrer"
           >
-            亲自读一段《道德经》 <ArrowUpRight className="size-4" />
+            为一个人抄一卷 <ArrowUpRight className="size-4" />
           </a>
+          <h3 className="mt-10 mb-3 font-serif text-2xl font-semibold text-foreground">
+            一根手指，两种速度
+          </h3>
+          <p>
+            在手机上，手指轻轻一划，就能翻过一整页。用同一根手指写一个「心」，得停下来，先点一笔，写一道卧钩，再落两点。
+          </p>
+          <p className="mt-4">
+            做静读时，我们想把这份从容也留给朗读的人。你念一句，金色的字就跟着亮起来。喜欢哪一句，轻点一下，再念一遍。至于两句之间要留多久，听你的。
+          </p>
+          <ReadingReplay />
+          <p>十四部经典里，挑一本你一直想读的。今晚，读一句也好。</p>
+          <a
+            className="mt-4 inline-flex min-h-11 items-center gap-2 font-medium text-primary underline decoration-primary/30 underline-offset-8 hover:decoration-primary"
+            href={jingdu + "/#shelf"}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            去书架挑一本 <ArrowUpRight className="size-4" />
+          </a>
+          <details className="mt-9 border-t pt-3 text-sm leading-7 text-muted-foreground">
+            <summary className="cursor-pointer py-3 font-medium text-foreground">
+              制作笔记 · AI 在静读里做了什么？
+            </summary>
+            <p>
+              我们用 Codex
+              把十四部经典的每个阅读段落和跟读位置一一对应。这样，哪怕从一本书的半途中打开跟读，也能从眼前这一段开始。
+            </p>
+            <p className="mt-3">
+              朗读时，AI
+              听你的声音，静读根据读音找到书上的位置。即使把「道」听成「到」，书上的字也不会改。首次准备跟读约需下载
+              24 MB，之后由浏览器在本机识别，声音不上传。
+            </p>
+            <a
+              className="mt-3 inline-flex min-h-11 items-center gap-2 text-primary hover:underline"
+              href={jingdu + "/follow?book=daodejing"}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              试读《道德经》 <ArrowUpRight className="size-4" />
+            </a>
+          </details>
         </div>
       </article>
     </div>
