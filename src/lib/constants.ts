@@ -27,6 +27,7 @@ export const navItems = [
   { title: "论文", href: "/papers" },
   { title: "学习", href: "/learn" },
   { title: "Agent", href: "/agent" },
+  { title: "作品集", href: "/showcase" },
   { title: "关于", href: "/about" },
 ] as const;
 
@@ -60,6 +61,7 @@ export const footerLinks = {
   about: {
     title: "关于",
     links: [
+      { title: "AI 作品集", href: "/showcase" },
       { title: "关于我们", href: "/about" },
       { title: "推广链接说明", href: "/about/affiliate" },
       { title: "隐私政策", href: "/privacy" },

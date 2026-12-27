@@ -10,6 +10,7 @@ import { RolePicks } from "@/components/home/role-picks";
 import { EditorialHighlights } from "@/components/home/editorial-highlights";
 import { FeaturedTools } from "@/components/home/featured-tools";
 import { LatestArticles } from "@/components/home/latest-articles";
+import { ShowcaseEntry } from "@/components/showcase/feature";
 import { ModelsHub } from "@/components/home/models-hub";
 import { NewsletterCta } from "@/components/home/newsletter-cta";
 import { WebsiteJsonLd } from "@/components/shared/json-ld";
@@ -63,6 +64,7 @@ export default async function Home() {
       <ModelsHub />
       <EditorialHighlights />
       <FeaturedTools skills={mixSources(skills, 10)} mcpServers={mcpServers} />
+      <ShowcaseEntry />
       <LatestArticles />
       <NewsletterCta />
     </>
