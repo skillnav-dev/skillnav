@@ -2,9 +2,9 @@ export const SKILL_VERSION = "2.0.0";
 
 export const siteConfig = {
   name: "SkillNav",
-  nameZh: "SkillNav - 中文开发者的 AI 智能体工具站",
+  nameZh: "SkillNav - AI 模型选择与实战指南",
   description:
-    "中文开发者的 AI 智能体工具站 — Skills · MCP · 实战资讯，发现最好用的 AI Agent 工具。",
+    "按任务选 AI 模型、查免费额度和使用条件，找到 Skills、MCP 工具与实战步骤。",
   url: "https://skillnav.dev",
   ogImage: "https://skillnav.dev/opengraph-image",
   links: {

@@ -20,7 +20,7 @@ export function SiteFooter() {
               </span>
             </Link>
             <p className="mt-3 text-sm text-muted-foreground">
-              中文开发者的 AI 智能体工具站
+              AI 模型选择与实战指南
             </p>
           </div>
           {linkGroups.map((group) => (

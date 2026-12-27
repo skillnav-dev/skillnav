@@ -1,3 +1,4 @@
+import { TaskRecovery } from "@/components/shared/task-recovery";
 import { SearchX } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -22,6 +23,7 @@ export function ArticlesEmpty({ search, category }: ArticlesEmptyProps) {
       <p className="mt-1 text-sm text-muted-foreground">
         试试其他关键词或浏览全部文章
       </p>
+      <TaskRecovery query={search} />
       <Button variant="outline" className="mt-6" asChild>
         <Link href="/articles">浏览全部文章</Link>
       </Button>

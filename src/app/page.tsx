@@ -54,14 +54,14 @@ export default async function Home() {
       <WebsiteJsonLd />
       <HeroSection />
       <section className="border-b border-border/40 bg-muted/30">
-        <StatsBar />
+        <ScenarioShortcuts />
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="border-t border-border/40" />
         </div>
-        <ScenarioShortcuts />
-        <RolePicks />
+        <StatsBar />
       </section>
       <ModelsHub />
+      <RolePicks />
       <EditorialHighlights />
       <FeaturedTools skills={mixSources(skills, 10)} mcpServers={mcpServers} />
       <ShowcaseEntry />

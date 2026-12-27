@@ -13,7 +13,7 @@ const HUBS = [
   },
   {
     label: "免费 API 额度",
-    description: "国内外永久免费层与注册赠送",
+    description: "免费层、试用与领取条件",
     href: "/models/free",
   },
   {
@@ -64,7 +64,7 @@ export function ModelsHub() {
         <div className="flex items-end justify-between">
           <SectionHeader
             title="模型价格与选型"
-            description="实时 API 价格、免费额度和第三方评测汇总，每日更新"
+            description="API 价格、免费额度与评测，更新时间见各明细页"
           />
           <Link
             href="/models"
