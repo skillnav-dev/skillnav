@@ -20,8 +20,8 @@ export function SiteHeader() {
         </Link>
         <NavLinks />
         <div className="ml-auto flex items-center gap-2">
-          <Link href="/search" className="inline-flex min-h-10 items-center gap-1.5 rounded-full border bg-background px-3 text-sm font-medium hover:bg-muted">
-            <Search className="size-4" />任务搜索
+          <Link href="/search" aria-label="任务搜索" className="inline-flex min-h-10 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border bg-background px-3 text-sm font-medium hover:bg-muted">
+            <Search className="size-4" /><span><span className="max-[360px]:hidden">任务</span>搜索</span>
           </Link>
           <ThemeToggle />
         </div>

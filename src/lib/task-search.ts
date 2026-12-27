@@ -9,6 +9,27 @@ export type Task = {
 };
 
 export const tasks = {
+  token: {
+    title: "Token 是模型处理文本的单位", action: "了解上下文窗口", href: "/learn/what-is-context-window",
+    hint: "模型把文字切成小段，每段算一个 Token。一个词可能拆成多段。输入的问题和输出的回答通常分开计费。",
+    done: "在一次对话的用量记录里，分别找到输入和输出的 Token 数。",
+    other: ["估算调用费用", "/tools/cost-calculator"],
+  },
+  key: {
+    title: "API Key 是调用接口的凭据", action: "看免密钥调用示例", href: "/agent",
+    hint: "服务商用它识别调用方、核对权限和用量。请像保管密码一样保管它，别粘贴到搜索框、聊天或公开代码里。",
+    done: "能分清接口地址和密钥。可以先看本站的公开接口示例，无需提交任何密钥。",
+  },
+  copy: {
+    title: "检查网页文案", action: "学习写校对提示词", href: "/learn/what-is-prompt-engineering",
+    hint: "把公开文案发给助手，请它按「原句、问题、建议」列出错字、歧义和前后不一致的用词，保留原始数字与事实。",
+    done: "逐条核对修改理由，确认标题、正文和按钮传达的意思一致。",
+  },
+  seo: {
+    title: "检查网页的搜索优化", action: "查看 SEO 审查工具", href: "/skills/agricidaniel--claude-seo",
+    hint: "先选一个公开页面，核对标题和摘要能否准确描述内容，再检查页面是否允许搜索引擎收录。",
+    done: "列出具体页面、问题和修改建议，改后复查。通过检查不保证排名提升。",
+  },
   ppt: {
     title: "做一份可编辑的 PPT", action: "看三页周报示例", href: "/skills/anthropic--pptx",
     hint: "先用一页样稿确认手头的聊天产品能否免费导出。已有本地助手？打开示例，选择「新建」。免费 API 不保证免费导出。",
@@ -90,11 +111,22 @@ export const tasks = {
 
 export type TaskId = keyof typeof tasks;
 
+// Only a complete definition question may bypass the assignment guard.
+// Extra text (including a second sentence or a secret) must still be checked.
+function definition(text: string): "key" | "token" | undefined {
+  const q = text.normalize("NFKC").toLowerCase().replace(/\s+/g, "").replace(/[?。!]+$/, "");
+  const match = /^(?:请问|想知道|我想知道)?(?:(?:什么是|啥是)(token|api[-_]?key|api密钥)|(token|api[-_]?key|api密钥)(?:是(?:什么|啥)(?:意思|含义|东西)?|什么意思|怎么理解))$/.exec(q);
+  if (match) return (match[1] ?? match[2]) === "token" ? "token" : "key";
+}
+
 export function sensitive(text: string) {
+  if (definition(text)) return false;
   return /(?:\bsk-|gh[pousr]_|AKIA|bearer\s|(?:password|api[_ -]?key|token|密码|密钥|验证码)\s*(?:[:=]|是|为)|(?:\+?86[- ]?)?1[3-9]\d[- ]?\d{4}[- ]?\d{4}|[a-z]:[\\/]|\/(?:users|home|private|var|etc)\/|\S+@\S+\.\S+)/i.test(text.normalize("NFKC"));
 }
 
 export function matchingTasks(text: string): TaskId[] {
+  const concept = definition(text);
+  if (concept) return [concept];
   if (sensitive(text)) return [];
   const q = text.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
   // Offer a choice before querying the catalog for underspecified requests.
@@ -104,14 +136,23 @@ export function matchingTasks(text: string): TaskId[] {
   if (/^(?:ai|人工智能|怎么用ai|ai能做什么)$/.test(goal)) return ["models", "ppt", "daily"];
 
   const hits: TaskId[] = [];
-  if (/claude|克劳德/.test(q) && /额度|限额|上限|剩|余额|次数|用量|几次|恢复|重置|用完|用光/.test(q)) hits.push("quota");
-  if (/整理|归类|分类|重命名|批量移动|删除文件/.test(q) && /文件|目录|下载|桌面|磁盘/.test(q)) hits.push("organize");
+  if (/claude|克劳德/.test(q) && /额度|限额|上限|剩|余额|次数|用量|几次|多少次|还能用(?:吗|多久|多少|[?。!]|$)|恢复|重置|用完|用光/.test(q)) hits.push("quota");
+  if (/整理|清理|归类|分类|重命名|批量移动|删除文件/.test(q) && /文件|目录|下载|桌面|磁盘/.test(q)) hits.push("organize");
   if (/ppt|powerpoint|幻灯片|演示文稿|演示稿|汇报演示/.test(q.replace(/(?:不要|不用|无需|不需要)(?:做|生成)?(?:ppt|powerpoint|幻灯片)/g, ""))) hits.push("ppt");
   if (/(?:^|[^a-z])xls(?:x|$)|excel|表格|电子表/.test(q)) hits.push("excel");
   if (/pdf/.test(q)) hits.push("pdf");
   // Allow intervening words in either order without treating any mention of a site as a test.
   const webTest = /(?:测(?:试)?|检查|验证|试试).{0,12}(?:网页|网站|页面|站点)|(?:网页|网站|页面|站点)(?:的?按钮|链接|功能|能否|怎么|如何|帮忙|帮我|自动化|做|进行){0,4}(?:测(?:试)?|检查|验证|能不能点)/;
-  if (webTest.test(q) || /playwright|浏览器自动化|网页自动化|自动化测试|操作浏览器/.test(q)) hits.push("test");
+  // Evaluate separate requests independently ("检查网站 SEO，再测试网页按钮").
+  for (const part of q.split(/[,;。!?、\n]|然后|并且/)) {
+    const page = /网页|网站|页面|站点/.test(part);
+    const seo = page && /seo|搜索引擎优化|收录情况/.test(part);
+    const copy = page && /文案|错别字|错字|措辞|语病/.test(part);
+    if (seo && !hits.includes("seo")) hits.push("seo");
+    if (copy && !hits.includes("copy")) hits.push("copy");
+    const explicit = /playwright|浏览器自动化|网页自动化|自动化测试|操作浏览器|按钮.{0,6}(?:点击|能不能点)/.test(part);
+    if ((explicit || (!copy && !seo && webTest.test(part))) && !hits.includes("test")) hits.push("test");
+  }
   if (/context7|查.{0,4}文档|开发文档/.test(q)) hits.push("docs");
   if (!hits.includes("organize") && /filesystem|文件系统|读写.{0,5}文件|文件.{0,4}读写|(?:读取|修改|写入|访问|打开|帮我改).{0,8}文件/.test(q)) hits.push("files");
   if (!hits.includes("quota") && /免费|试用|赠金|免绑卡|不花钱/.test(q) && /api|接口|额度|模型|token/.test(q)) hits.push("free");

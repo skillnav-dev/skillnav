@@ -202,6 +202,32 @@ for (const [device, options] of [["desktop", {}], ["mobile", PHONE]]) {
   });
 }
 
+await check("search-before-hydration", { ...PHONE, javaScriptEnabled: false }, async page => {
+  await open(page, "/");
+  for (const selector of ["#hero-search-scope", "form[role=search] input", "form[role=search] button[type=submit]"]) {
+    expect(await page.locator(selector).isDisabled(), "search must not reload before hydration");
+  }
+  expect(await page.getByRole("button", { name: "免费 API", exact: true }).isDisabled(), "samples need hydration");
+  expect(await page.locator('nav[aria-label="常用任务"] a').count() === 4, "direct links stay available");
+});
+
+await check("narrow-task-search", { ...PHONE, viewport: { width: 320, height: 640 } }, async page => {
+  await open(page, "/");
+  const link = page.getByRole("link", { name: "任务搜索", exact: true }).first();
+  expect(await link.evaluate(el => el.offsetHeight <= 44 && document.documentElement.scrollWidth <= innerWidth &&
+    el.innerText.trim() === "搜索"), "narrow header must keep the search label on one line");
+  await link.click();
+  await page.waitForURL("**/search");
+  const input = page.getByRole("searchbox");
+  for (const [q, expected] of [["token是什么意思", "了解上下文窗口"], ["API key是什么", "看免密钥调用示例"],
+    ["检查网站SEO", "查看 SEO 审查工具"], ["检查网页文案", "学习写校对提示词"],
+    ["我的Claude还能用多少次", "看 Claude 使用资料"], ["帮我清理一下桌面文件", "先列整理清单"]]) {
+    await input.fill(q);
+    await input.press("Enter");
+    await page.locator("main [aria-live]").getByText(expected, { exact: false }).waitFor();
+  }
+});
+
 await browser.close();
 const failed = results.filter((r) => r.error).length;
 console.log(`\n${results.length - failed}/${results.length} passed. Screenshots: ${OUT}`);
