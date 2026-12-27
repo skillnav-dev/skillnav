@@ -45,10 +45,32 @@ export function buildDigest(now, articles, snapshot) {
   };
 }
 
-async function main() {
-  const now = new Date();
-  const client = createAdminClient();
-  const date = day(now);
+// Match both public states used by the daily pages. Never overwrite editorial work.
+async function alreadyPublic(client, date) {
+  const { data, error } = await client.from("daily_briefs")
+    .select("status").eq("brief_date", date).maybeSingle();
+  if (error) throw error;
+  if (!data) return false;
+  if (!["published", "approved"].includes(data.status)) {
+    throw Error("Editorial review pending for " + date);
+  }
+  console.log("Already public", date, data.status);
+  return true;
+}
+
+export async function publishOnce(client, date, build) {
+  // Resolve the date before requiring any fresh material.
+  if (await alreadyPublic(client, date)) return;
+  const digest = await build();
+  if (!digest || digest.brief_date !== date) throw Error("Missing or mismatched digest for " + date);
+  const { error } = await client.from("daily_briefs").insert(digest);
+  // Someone may have published or started a draft since the initial read.
+  if (error?.code === "23505" && await alreadyPublic(client, date)) return;
+  if (error) throw error;
+  console.log("Published website digest", date, digest.summary);
+}
+
+async function loadDigest(client, now, date) {
   const {data, error} = await client.from("articles")
     .select("id,slug,status,title_zh,summary_zh,published_at")
     .eq("status","published")
@@ -64,15 +86,15 @@ async function main() {
   const digest = buildDigest(now, data.filter(a => !seen.has(a.id)), JSON.parse(readFileSync(
     new URL("../src/data/models-pricing.json",import.meta.url),"utf8")));
   if (!digest) throw Error("No timely public material. Check article and pricing sync.");
-  if (!process.argv.includes("--publish")) return console.log(JSON.stringify(digest));
-  // The unique date constraint protects editorial work, including unpublished rows.
-  const {error: insertError} = await client.from("daily_briefs").insert(digest);
-  if (insertError?.code === "23505") {
-    const {data: existing,error: lookupError} = await client.from("daily_briefs")
-      .select("status").eq("brief_date", date).single();
-    if (lookupError || existing?.status !== "published") throw Error("Editorial review pending for " + date);
-    console.log("Already published",date);
-  } else if (insertError) throw insertError;
-  else console.log("Published website digest",date,digest.summary);
+  return digest;
+}
+
+async function main() {
+  const now = new Date();
+  const client = createAdminClient();
+  const date = day(now);
+  const build = () => loadDigest(client, now, date);
+  if (!process.argv.includes("--publish")) return console.log(JSON.stringify(await build()));
+  await publishOnce(client, date, build);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

@@ -37,6 +37,28 @@ jobs:
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+  notify-digest-failure:
+    needs: digest
+    if: always() && github.event_name == 'schedule' && (needs.digest.result == 'failure' || needs.digest.result == 'cancelled')
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 2
+    steps:
+      - name: Alert operations about the scheduled digest
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RESULT: ${{ needs.digest.result }}
+        run: |
+          if [ -z "$SLACK_WEBHOOK_URL" ]; then
+            echo "::error::Missing Slack webhook for daily digest alerts"
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 20 -o /dev/null \
+            -H 'Content-Type: application/json' \
+            --data "{\"text\":\"SkillNav 日报定时任务异常（$RESULT）。请核对当日稿件和数据同步。<$RUN_URL|查看运行记录>\"}" \
+            "$SLACK_WEBHOOK_URL"
+
   generate:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
