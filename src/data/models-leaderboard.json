@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T07:37:44.517Z",
+  "updatedAt": "2026-12-27T07:32:04.010Z",
   "methodVersion": "2026.12-v1",
   "domains": [
     {
@@ -553,7 +553,7 @@
       },
       "rank": 1,
       "unrankedReason": null,
-      "valueIndex": 0.8
+      "valueIndex": 0.9
     },
     {
       "key": "gemini4carbon",
@@ -664,7 +664,7 @@
       },
       "rank": 2,
       "unrankedReason": null,
-      "valueIndex": 1.5
+      "valueIndex": 1.7
     },
     {
       "key": "gemini4neon",
@@ -771,7 +771,7 @@
       },
       "rank": 3,
       "unrankedReason": null,
-      "valueIndex": 2
+      "valueIndex": 2.2
     },
     {
       "key": "gpt62astra",
@@ -1028,7 +1028,7 @@
       },
       "rank": 5,
       "unrankedReason": null,
-      "valueIndex": 3
+      "valueIndex": 3.2
     },
     {
       "key": "claudeopus55",
@@ -1147,7 +1147,7 @@
       },
       "rank": 6,
       "unrankedReason": null,
-      "valueIndex": 1.5
+      "valueIndex": 1.6
     },
     {
       "key": "geminihelium",
@@ -1472,7 +1472,7 @@
       },
       "rank": 8,
       "unrankedReason": null,
-      "valueIndex": 1.4
+      "valueIndex": 1.6
     },
     {
       "key": "claudefable51",
@@ -1706,7 +1706,7 @@
       },
       "rank": 10,
       "unrankedReason": null,
-      "valueIndex": 2.8
+      "valueIndex": 3.1
     },
     {
       "key": "claudesonnet55",
@@ -1821,7 +1821,7 @@
       },
       "rank": 11,
       "unrankedReason": null,
-      "valueIndex": 2.8
+      "valueIndex": 3.1
     },
     {
       "key": "gemini4hydrogen",
@@ -1928,7 +1928,7 @@
       },
       "rank": 12,
       "unrankedReason": null,
-      "valueIndex": 3.7
+      "valueIndex": 4.1
     },
     {
       "key": "claudeopus5",
@@ -2047,7 +2047,7 @@
       },
       "rank": 13,
       "unrankedReason": null,
-      "valueIndex": 1.1
+      "valueIndex": 1.2
     },
     {
       "key": "gpt61terra",
@@ -2150,7 +2150,7 @@
       },
       "rank": 14,
       "unrankedReason": null,
-      "valueIndex": 5.4
+      "valueIndex": 5.9
     },
     {
       "key": "gpt55pro",
@@ -2435,7 +2435,7 @@
       },
       "rank": 15,
       "unrankedReason": null,
-      "valueIndex": 0.5
+      "valueIndex": 0.6
     },
     {
       "key": "gpt56sol",
@@ -2550,7 +2550,7 @@
       },
       "rank": 16,
       "unrankedReason": null,
-      "valueIndex": 0.8
+      "valueIndex": 0.9
     },
     {
       "key": "gpt6sol",
@@ -2665,7 +2665,7 @@
       },
       "rank": 17,
       "unrankedReason": null,
-      "valueIndex": 2.5
+      "valueIndex": 2.8
     },
     {
       "key": "kimik31pro",
@@ -2772,7 +2772,7 @@
       },
       "rank": 18,
       "unrankedReason": null,
-      "valueIndex": 4.5
+      "valueIndex": 4.9
     },
     {
       "key": "gpt54pro",
@@ -2926,7 +2926,7 @@
       },
       "rank": 19,
       "unrankedReason": null,
-      "valueIndex": 4.6
+      "valueIndex": 5
     },
     {
       "key": "musespark13",
@@ -3229,9 +3229,9 @@
       ],
       "price": {
         "openrouterId": "deepseek/deepseek-v4.1-flash-1017",
-        "prompt": 0.045,
-        "completion": 0.25,
-        "cacheRead": 0.0025
+        "prompt": 0.04,
+        "completion": 0.3,
+        "cacheRead": 0.0111
       },
       "rank": 21,
       "unrankedReason": null,
@@ -3350,7 +3350,7 @@
       },
       "rank": 22,
       "unrankedReason": null,
-      "valueIndex": 6.4
+      "valueIndex": 6.9
     },
     {
       "key": "gemini38flash",
@@ -3477,7 +3477,7 @@
       },
       "rank": 23,
       "unrankedReason": null,
-      "valueIndex": 5.8
+      "valueIndex": 6.3
     },
     {
       "key": "gpt56terra",
@@ -3584,7 +3584,7 @@
       },
       "rank": 24,
       "unrankedReason": null,
-      "valueIndex": 2.1
+      "valueIndex": 2.3
     },
     {
       "key": "mimov26pro",
@@ -3770,7 +3770,7 @@
       },
       "rank": 25,
       "unrankedReason": null,
-      "valueIndex": 0.9
+      "valueIndex": 1
     },
     {
       "key": "grok47",
@@ -3893,7 +3893,7 @@
       },
       "rank": 26,
       "unrankedReason": null,
-      "valueIndex": 3.1
+      "valueIndex": 3.4
     },
     {
       "key": "grok46",
@@ -4008,7 +4008,7 @@
       },
       "rank": 27,
       "unrankedReason": null,
-      "valueIndex": 3.1
+      "valueIndex": 3.4
     },
     {
       "key": "kimik3",
@@ -4131,7 +4131,7 @@
       },
       "rank": 28,
       "unrankedReason": null,
-      "valueIndex": 2.2
+      "valueIndex": 2.4
     },
     {
       "key": "claudehaiku55",
@@ -4250,7 +4250,7 @@
       },
       "rank": 29,
       "unrankedReason": null,
-      "valueIndex": 45.1
+      "valueIndex": 49.2
     },
     {
       "key": "gpt54",
@@ -4357,7 +4357,7 @@
       },
       "rank": 30,
       "unrankedReason": null,
-      "valueIndex": 1.6
+      "valueIndex": 1.7
     },
     {
       "key": "claudeopus47",
@@ -4468,7 +4468,7 @@
       },
       "rank": 31,
       "unrankedReason": null,
-      "valueIndex": 0.9
+      "valueIndex": 1
     },
     {
       "key": "glm53",
@@ -4579,7 +4579,7 @@
       },
       "rank": 32,
       "unrankedReason": null,
-      "valueIndex": 10.6
+      "valueIndex": 11.6
     },
     {
       "key": "claudesonnet5",
@@ -4686,7 +4686,7 @@
       },
       "rank": 33,
       "unrankedReason": null,
-      "valueIndex": 2.2
+      "valueIndex": 2.4
     },
     {
       "key": "musespark12",
@@ -4765,7 +4765,7 @@
       },
       "rank": 34,
       "unrankedReason": null,
-      "valueIndex": 4.4
+      "valueIndex": 4.8
     },
     {
       "key": "grok45",
@@ -4872,7 +4872,7 @@
       },
       "rank": 35,
       "unrankedReason": null,
-      "valueIndex": 2.9
+      "valueIndex": 3.2
     },
     {
       "key": "deepseekv41flash",
@@ -4973,13 +4973,13 @@
       ],
       "price": {
         "openrouterId": "deepseek/deepseek-v4.1-flash",
-        "prompt": 0.13,
-        "completion": 0.59,
-        "cacheRead": 0.002
+        "prompt": 0.05,
+        "completion": 0.24,
+        "cacheRead": 0.018
       },
       "rank": 36,
       "unrankedReason": null,
-      "valueIndex": 35.2
+      "valueIndex": 96.6
     },
     {
       "key": "musesparkopen",
@@ -5062,7 +5062,7 @@
       },
       "rank": 37,
       "unrankedReason": null,
-      "valueIndex": 4.3
+      "valueIndex": 4.7
     },
     {
       "key": "gpt56luna",
@@ -5173,7 +5173,7 @@
       },
       "rank": 38,
       "unrankedReason": null,
-      "valueIndex": 18.8
+      "valueIndex": 20.5
     },
     {
       "key": "deepseekv4pro0813",
@@ -5280,7 +5280,7 @@
       },
       "rank": 39,
       "unrankedReason": null,
-      "valueIndex": 4.3
+      "valueIndex": 4.7
     },
     {
       "key": "gemini36flash",
@@ -5387,7 +5387,7 @@
       },
       "rank": 40,
       "unrankedReason": null,
-      "valueIndex": 5.6
+      "valueIndex": 6.1
     },
     {
       "key": "gpt6luna",
@@ -5498,7 +5498,7 @@
       },
       "rank": 41,
       "unrankedReason": null,
-      "valueIndex": 41.3
+      "valueIndex": 45
     },
     {
       "key": "claudeopus46",
@@ -5605,7 +5605,7 @@
       },
       "rank": 42,
       "unrankedReason": null,
-      "valueIndex": 0.8
+      "valueIndex": 0.9
     },
     {
       "key": "gemini35flash",
@@ -5708,7 +5708,7 @@
       },
       "rank": 43,
       "unrankedReason": null,
-      "valueIndex": 2.4
+      "valueIndex": 2.7
     },
     {
       "key": "glm52",
@@ -5819,7 +5819,7 @@
       },
       "rank": 44,
       "unrankedReason": null,
-      "valueIndex": 7.5
+      "valueIndex": 8.2
     },
     {
       "key": "kimik26",
@@ -5914,7 +5914,7 @@
       },
       "rank": 45,
       "unrankedReason": null,
-      "valueIndex": 5.9
+      "valueIndex": 6.4
     },
     {
       "key": "gpt52",
@@ -6017,7 +6017,7 @@
       },
       "rank": 46,
       "unrankedReason": null,
-      "valueIndex": 1.6
+      "valueIndex": 1.8
     },
     {
       "key": "glm53flash",
@@ -6120,7 +6120,7 @@
       },
       "rank": 47,
       "unrankedReason": null,
-      "valueIndex": 65.7
+      "valueIndex": 71.6
     },
     {
       "key": "mistrallarge4preview",
@@ -6317,7 +6317,7 @@
       },
       "rank": 49,
       "unrankedReason": null,
-      "valueIndex": 1.3
+      "valueIndex": 1.4
     },
     {
       "key": "claudeopus45",
@@ -6420,7 +6420,7 @@
       },
       "rank": 50,
       "unrankedReason": null,
-      "valueIndex": 0.7
+      "valueIndex": 0.8
     },
     {
       "key": "deepseekv4pro",
@@ -6519,7 +6519,7 @@
       },
       "rank": 51,
       "unrankedReason": null,
-      "valueIndex": 7
+      "valueIndex": 7.7
     },
     {
       "key": "kimik27code",
@@ -6610,7 +6610,7 @@
       },
       "rank": 52,
       "unrankedReason": null,
-      "valueIndex": 5.3
+      "valueIndex": 5.8
     },
     {
       "key": "gpt51",
@@ -6697,7 +6697,7 @@
       },
       "rank": 53,
       "unrankedReason": null,
-      "valueIndex": 2
+      "valueIndex": 2.2
     },
     {
       "key": "glm51",
@@ -6782,13 +6782,13 @@
       ],
       "price": {
         "openrouterId": "z-ai/glm-5.1",
-        "prompt": 0.966,
-        "completion": 3.036,
-        "cacheRead": 0.1794
+        "prompt": 1.95,
+        "completion": 6.2,
+        "cacheRead": 0.312
       },
       "rank": 54,
       "unrankedReason": null,
-      "valueIndex": 4.7
+      "valueIndex": 2.5
     },
     {
       "key": "kimik25",
@@ -6867,7 +6867,7 @@
       },
       "rank": 55,
       "unrankedReason": null,
-      "valueIndex": 5.5
+      "valueIndex": 6.1
     },
     {
       "key": "gpt5",
@@ -6970,7 +6970,7 @@
       },
       "rank": 56,
       "unrankedReason": null,
-      "valueIndex": 1.9
+      "valueIndex": 2.1
     },
     {
       "key": "minimaxm3",
@@ -7061,7 +7061,7 @@
       },
       "rank": 57,
       "unrankedReason": null,
-      "valueIndex": 12.4
+      "valueIndex": 13.5
     },
     {
       "key": "inkling",
@@ -7168,7 +7168,7 @@
       },
       "rank": 58,
       "unrankedReason": null,
-      "valueIndex": 3
+      "valueIndex": 3.3
     },
     {
       "key": "qwen36plus",
@@ -7255,7 +7255,7 @@
       },
       "rank": 59,
       "unrankedReason": null,
-      "valueIndex": 8.7
+      "valueIndex": 9.5
     },
     {
       "key": "claudesonnet45",
@@ -7350,7 +7350,7 @@
       },
       "rank": 60,
       "unrankedReason": null,
-      "valueIndex": 1
+      "valueIndex": 1.1
     },
     {
       "key": "glm47",
@@ -7433,7 +7433,7 @@
       },
       "rank": 61,
       "unrankedReason": null,
-      "valueIndex": 8.2
+      "valueIndex": 8.9
     },
     {
       "key": "gemini35flashlite",
@@ -7528,7 +7528,7 @@
       },
       "rank": 62,
       "unrankedReason": null,
-      "valueIndex": 6.5
+      "valueIndex": 7.1
     },
     {
       "key": "nemotron3ultra",
@@ -7599,7 +7599,7 @@
       },
       "rank": 63,
       "unrankedReason": null,
-      "valueIndex": 10
+      "valueIndex": 10.9
     },
     {
       "key": "claudehaiku45",
@@ -7674,7 +7674,7 @@
       },
       "rank": 64,
       "unrankedReason": null,
-      "valueIndex": 2.3
+      "valueIndex": 2.6
     },
     {
       "key": "gpt5mini",
@@ -7769,7 +7769,7 @@
       },
       "rank": 65,
       "unrankedReason": null,
-      "valueIndex": 5
+      "valueIndex": 5.5
     },
     {
       "key": "gptoss120b",
@@ -7844,7 +7844,7 @@
       },
       "rank": 66,
       "unrankedReason": null,
-      "valueIndex": 14.8
+      "valueIndex": 16.2
     }
   ]
 }
