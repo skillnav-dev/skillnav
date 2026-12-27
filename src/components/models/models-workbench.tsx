@@ -4,6 +4,7 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ArrowUpDown, Check, ExternalLink, Search } from "lucide-react";
 import { trackEvent } from "@/lib/track";
+import { useReviewedQuotas } from "./use-reviewed-quotas";
 import type { FreeTokenItem } from "@/data/free-tokens";
 
 export interface ModelPricingItem {
@@ -79,9 +80,10 @@ function formatPrice(usd: number, currency: Currency): string {
 export function ModelsWorkbench({
   models,
   updatedAt,
-  freeItems,
+  freeItems: initialItems,
   detailSlugs = {},
 }: ModelsWorkbenchProps) {
+  const freeItems = useReviewedQuotas(initialItems);
   const [tab, setTab] = useState<TabKey>("pricing");
   const [query, setQuery] = useState("");
   const [provider, setProvider] = useState<string>("全部");
