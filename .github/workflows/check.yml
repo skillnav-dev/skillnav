@@ -35,7 +35,7 @@ jobs:
 
       - name: Public data checks
         run: |
-          node --test scripts/site-digest.test.mjs
+          node --experimental-strip-types --test scripts/site-digest.test.mjs scripts/quota-review.test.mjs
           node scripts/check-quota-reviews.mjs
           node scripts/check-affiliate.mjs --offline
 

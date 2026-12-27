@@ -18,6 +18,9 @@ const CORS_HEADERS = {
   "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
 };
 
+// Do not reuse a quota response after the Beijing review date rolls over.
+const QUOTA_HEADERS = { ...CORS_HEADERS, "Cache-Control": "no-store" };
+
 export async function OPTIONS() {
   return new NextResponse(null, { status: 204, headers: CORS_HEADERS });
 }
@@ -75,7 +78,7 @@ export async function GET(request: NextRequest) {
         count: filteredFree.length,
         freeTokens: filteredFree,
       },
-      { headers: CORS_HEADERS }
+      { headers: QUOTA_HEADERS }
     );
   }
 
@@ -102,6 +105,6 @@ export async function GET(request: NextRequest) {
       models: filteredModels,
       freeTokens: filteredFree,
     },
-    { headers: CORS_HEADERS }
+    { headers: QUOTA_HEADERS }
   );
 }

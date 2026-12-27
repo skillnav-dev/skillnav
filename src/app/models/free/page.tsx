@@ -2,30 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 import { BreadcrumbJsonLd, FAQJsonLd } from "@/components/shared/json-ld";
-import { FreeTierList } from "@/components/models/free-tier-list";
+import { FreeTierList, FreeTierPicks } from "@/components/models/free-tier-list";
 import { OwnedProductCard } from "@/components/shared/owned-product-card";
 import { getFreeTokenItems } from "@/data/free-tokens";
 import { XTEM_RELAY, isOwnedProductLive } from "@/data/owned-products";
 import { ALL_PROVIDER_PAGES } from "@/data/model-providers";
 import { siteConfig } from "@/lib/constants";
 
-export const revalidate = 86400;
-
-// Editorial picks: chosen on quota terms only (permanent, no card, broad models), not on affiliate status
-const PICKS: { id: string; why: string }[] = [
-  {
-    id: "z-ai-zhipu-ai",
-    why: "先确认 GLM-4.7-Flash 的可用状态和计费，其他版本条件不同。",
-  },
-  {
-    id: "google-gemini",
-    why: "Gemini Flash 系列按频率限流免费用；代价是免费层输入会被 Google 用来改进产品，别传敏感数据。",
-  },
-  {
-    id: "openrouter",
-    why: "一个 Key 调多家开源模型的 :free 版本，适合先横向试一圈再决定付费给谁。",
-  },
-];
+export const revalidate = 300;
 
 const FAQ = [
   {
@@ -60,8 +44,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function FreeTierPage() {
   const items = getFreeTokenItems();
-  const byId = new Map(items.map((item) => [item.id, item]));
-  const picks = PICKS.map((p) => ({ ...p, item: byId.get(p.id) })).filter((p) => p.item && !p.item.needsReview);
   const providerPages: Record<string, string> = {};
   for (const p of ALL_PROVIDER_PAGES) {
     if (p.freeTokenId) providerPages[p.freeTokenId] = `/models/providers/${p.slug}`;
@@ -99,23 +81,7 @@ export default function FreeTierPage() {
         </header>
 
         <div className="space-y-10">
-          {picks.length > 0 && <section className="space-y-3">
-            <h2 className="text-lg font-semibold text-foreground">可以先看的平台</h2>
-            <ol className="space-y-2 text-sm">
-              {picks.map(({ id, why, item }, i) => (
-                <li key={id} className="rounded-lg border border-border/60 px-4 py-3">
-                  <div className="flex flex-wrap items-center gap-1.5 font-medium text-foreground">
-                    {i + 1}. {item!.provider}
-                    <span className="text-xs font-normal text-muted-foreground">{item!.quotaAmount}</span>
-                  </div>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{why}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="text-xs text-muted-foreground">
-              推荐只看额度条件和适用模型，和是否有推广链接无关。
-            </p>
-          </section>}
+          <FreeTierPicks items={items} />
 
           <section className="grid gap-3 text-sm sm:grid-cols-2">
             <div className="rounded-lg border border-border/60 px-4 py-3">
@@ -172,7 +138,7 @@ export default function FreeTierPage() {
                 mnfst/awesome-free-llm-apis
               </a>
               （CC0，每日同步）。仅在核对厂商条款后收录，候选同步不会刷新核对日期。
-              超过 30 天标为待复核并移出首推。领取前请查看官方页。
+              满 30 天标为待复核并移出首推。领取前请查看官方页。
             </p>
           </section>
 

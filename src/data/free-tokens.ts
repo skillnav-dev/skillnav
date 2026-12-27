@@ -1,3 +1,4 @@
+import { applyQuotaReview } from "@/lib/quota-review";
 import reviews from "./free-quota-reviews.json";
 import { AFFILIATE_OVERRIDES } from "./affiliate-programs";
 
@@ -36,14 +37,15 @@ export { AFFILIATE_OVERRIDES };
 export function getFreeTokenItems(now = Date.now()): FreeTokenItem[] {
   return reviews.map((item) => {
     const affiliate = AFFILIATE_OVERRIDES[item.id];
-    const needsReview = now >= Date.parse(item.lastVerified + "T00:00:00+08:00") + 30 * 86400000;
-    return {
+    const reviewed = applyQuotaReview({
       ...item,
       region: item.region as FreeTokenItem["region"],
       officialUrl: item.termsUrl,
-      needsReview,
-      dataSource: needsReview ? "待复核，请先查看官方条件" : "官方公开条款",
-      ...(affiliate && !needsReview ? { url: affiliate, isAffiliate: true } : {}),
-    };
+      needsReview: false,
+      dataSource: "官方公开条款",
+    }, now);
+    return affiliate && !reviewed.needsReview
+      ? { ...reviewed, url: affiliate, isAffiliate: true }
+      : reviewed;
   });
 }

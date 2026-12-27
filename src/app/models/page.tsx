@@ -12,6 +12,8 @@ import { getDetailSlugMap } from "@/data/model-catalog";
 import { siteConfig } from "@/lib/constants";
 import { CN_MODEL_PROVIDERS, MODEL_HOSTS } from "@/data/model-providers";
 
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "模型价格与免费额度",
   description:
