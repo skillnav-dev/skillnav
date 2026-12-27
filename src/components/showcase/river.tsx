@@ -83,3 +83,21 @@ export function Wordmark({ compact = false }: { compact?: boolean }) {
     </span>
   );
 }
+
+export function NoteSignature() {
+  return (
+    <p className="my-8 text-center leading-none sm:my-12">
+      <strong
+        className={cn(
+          brush.className,
+          "text-[52px] font-normal tracking-[0.08em] sm:text-[62px]",
+        )}
+      >
+        静读
+        <span className="absolute mt-[0.85em] font-serif text-[0.52em] text-[#a63b24] dark:text-[#ecad88]">
+          。
+        </span>
+      </strong>
+    </p>
+  );
+}
