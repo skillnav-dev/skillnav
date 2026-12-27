@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, ChevronDown, Search } from "lucide-react";
@@ -15,7 +15,10 @@ const samples = ["免费 API", "编程用哪个模型", "做周报 PPT", "整理
 type Group = { label: string; items: { title: string; href: string }[] };
 type Answer = { ids?: TaskId[]; groups?: Group[]; message?: string; retry?: boolean; busy?: boolean };
 
+// A native form submission before hydration reloads the page and loses the query.
+const subscribe = () => () => {};
 export function HeroSearch() {
+  const ready = useSyncExternalStore(subscribe, () => true, () => false);
   const [query, setQuery] = useState("");
   const [scope, setScope] = useState("all");
   const [attempt, setAttempt] = useState(0);
@@ -93,27 +96,27 @@ export function HeroSearch() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <form role="search" onSubmit={e => { e.preventDefault(); void run(query, scope); }}
+      <form role="search" aria-busy={!ready} onSubmit={e => { e.preventDefault(); void run(query, scope); }}
         className="flex min-h-14 items-center rounded-xl border border-emerald-900/30 bg-background p-1.5 text-foreground shadow-[0_6px_24px_-10px_#10443f36] focus-within:ring-2 focus-within:ring-emerald-600 dark:border-emerald-200/40 sm:min-h-16">
         <div className="relative border-r">
           <label htmlFor="hero-search-scope" className="sr-only">搜索范围</label>
-          <select id="hero-search-scope" value={scope} onChange={e => { reset(); setScope(e.target.value); }}
+          <select disabled={!ready} id="hero-search-scope" value={scope} onChange={e => { reset(); setScope(e.target.value); }}
             className="h-11 cursor-pointer appearance-none bg-background pr-6 pl-2 text-sm font-medium sm:pr-8 sm:pl-4">
             {scopes.map(([id, title]) => <option key={id} value={id}>{title}</option>)}
           </select>
           <ChevronDown className="pointer-events-none absolute top-1/2 right-1.5 size-4 -translate-y-1/2 sm:right-3" />
         </div>
-        <Input type="search" ref={input} value={query} autoComplete="off" enterKeyHint="search"
+        <Input disabled={!ready} type="search" ref={input} value={query} autoComplete="off" enterKeyHint="search"
           aria-label={scope === "all" ? "全站任务搜索" : "搜索" + scopes.find(s => s[0] === scope)?.[1]}
-          placeholder={scope === "all" ? "输入任务或工具名" : "输入关键词"}
+          placeholder={!ready ? "正在准备搜索…" : scope === "all" ? "输入任务或工具名" : "输入关键词"}
           onChange={e => { reset(); setQuery(e.target.value); }}
           className="h-11 min-w-0 flex-1 border-0 px-3 text-base shadow-none focus-visible:ring-0 md:text-base dark:bg-transparent" />
-        <button type="submit" aria-label="搜索" className="flex size-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#10443f] text-white hover:bg-[#1a5b53] sm:w-24 dark:bg-[#d4fa99] dark:text-[#103e3a]">
+        <button disabled={!ready} type="submit" aria-label="搜索" className="flex size-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#10443f] text-white hover:bg-[#1a5b53] sm:w-24 dark:bg-[#d4fa99] dark:text-[#103e3a]">
           <Search className="size-5" /><span className="hidden text-sm font-semibold sm:inline">搜索</span>
         </button>
       </form>
       <div className="mt-2 flex flex-wrap justify-center gap-x-4 text-sm text-muted-foreground">
-        {samples.map(term => <button key={term} type="button" className="min-h-10 hover:text-foreground hover:underline"
+        {samples.map(term => <button disabled={!ready} key={term} type="button" className="min-h-10 hover:text-foreground hover:underline"
           onClick={() => { setScope("all"); setQuery(term); void run(term, "all"); }}>{term}</button>)}
       </div>
       <div aria-live="polite" aria-busy={answer.busy}>

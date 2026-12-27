@@ -202,6 +202,15 @@ for (const [device, options] of [["desktop", {}], ["mobile", PHONE]]) {
   });
 }
 
+await check("search-before-hydration", { ...PHONE, javaScriptEnabled: false }, async page => {
+  await open(page, "/");
+  for (const selector of ["#hero-search-scope", "form[role=search] input", "form[role=search] button[type=submit]"]) {
+    expect(await page.locator(selector).isDisabled(), "search must not reload before hydration");
+  }
+  expect(await page.getByRole("button", { name: "免费 API", exact: true }).isDisabled(), "samples need hydration");
+  expect(await page.locator('nav[aria-label="常用任务"] a').count() === 4, "direct links stay available");
+});
+
 await check("narrow-task-search", { ...PHONE, viewport: { width: 320, height: 640 } }, async page => {
   await open(page, "/");
   const link = page.getByRole("link", { name: "任务搜索", exact: true }).first();
