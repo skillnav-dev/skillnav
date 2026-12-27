@@ -53,3 +53,28 @@ test("avoid sending pasted credentials and phone numbers", () => {
   for (const q of ["我的密码是abc", "token是abcdef", "手机号 138 0000 0000", "电话：+86-139-0000-0000"]) assert.ok(sensitive(q), q);
   assert.equal(sensitive("帮我估算100000个token的费用"), false);
 });
+
+test("concept questions stay local without exempting pasted secrets", () => {
+  for (const [q, id] of [["token是什么意思", "token"], ["请问 Token 是什么？", "token"],
+    ["什么是 token", "token"], ["API key是什么", "key"], ["API_KEY 是什么意思？", "key"], ["什么是 API 密钥", "key"]]) {
+    assert.equal(sensitive(q), false, q);
+    assert.deepEqual(matchingTasks(q), [id], q);
+  }
+  for (const q of ["token是abcdef", "token是什么abc", "api key是sk-test", "token是什么？密码是abc",
+    "API key是什么？我的密钥=demo", "TOKEN：123", "API_KEY 为 demo", "token 是 什么 demo"]) {
+    assert.equal(sensitive(q), true, q);
+    assert.deepEqual(matchingTasks(q), [], q);
+  }
+});
+
+test("distinguish reviewing page content from testing interaction", () => {
+  for (const [q, id] of [["检查网页文案", "copy"], ["帮我检查一下网站的错别字", "copy"],
+    ["检查网站SEO", "seo"], ["网站的 SEO 怎么检查", "seo"], ["检查网页按钮能不能点", "test"],
+    ["我的Claude还能用多少次", "quota"], ["Claude还能用吗", "quota"], ["帮我清理一下桌面文件", "organize"]]) {
+    assert.deepEqual(matchingTasks(q), [id], q);
+  }
+  assert.deepEqual(matchingTasks("检查网站SEO，再测试网页按钮能否点击"), ["seo","test"]);
+  assert.deepEqual(matchingTasks("清理浏览器缓存"), []);
+  assert.deepEqual(matchingTasks("Claude还能用来写代码吗"), ["coding"]);
+  assert.deepEqual(matchingTasks("清理一下桌面文件，先别删除"), ["organize"]);
+});
