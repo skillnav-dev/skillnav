@@ -165,7 +165,7 @@ async function loadRawEntities(): Promise<{
 function filterModelsForTopic(topic: TopicConfig): ModelPricingItem[] {
   const allModels = (modelsPricingData.models ?? []) as ModelPricingItem[];
   if (topic.modelProviders.length === 0) return [];
-  return allModels.filter((m) => topic.modelProviders.includes(m.provider));
+  return allModels.filter((m) => !("requestUsd" in m) && topic.modelProviders.includes(m.provider));
 }
 
 function filterFreeTokensForTopic(topic: TopicConfig): FreeTokenItem[] {

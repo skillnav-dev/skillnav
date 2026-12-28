@@ -15,6 +15,7 @@ export interface ModelPricingItem {
   contextLength: number;
   promptPerMillion: number;
   completionPerMillion: number;
+  requestUsd?: number;
   isFree: boolean;
   created: number;
   url: string;
@@ -69,7 +70,7 @@ function formatContext(len: number): string {
 }
 
 function formatPrice(usd: number, currency: Currency): string {
-  if (usd === 0) return "免费";
+  if (usd === 0) return "0";
   const val = currency === "RMB" ? usd * USD_TO_RMB : usd;
   const symbol = currency === "RMB" ? "¥" : "$";
   if (val < 0.01) return `${symbol}${val.toFixed(4)}`;
@@ -150,6 +151,7 @@ export function ModelsWorkbench({
 
     const sorted = [...list].sort((a, b) => {
       let diff = 0;
+      if ((sortKey === "prompt" || sortKey === "completion") && (a.requestUsd || b.requestUsd)) return Number(!!a.requestUsd) - Number(!!b.requestUsd);
       if (sortKey === "prompt") diff = a.promptPerMillion - b.promptPerMillion;
       else if (sortKey === "completion")
         diff = a.completionPerMillion - b.completionPerMillion;
@@ -325,6 +327,7 @@ export function ModelsWorkbench({
                       </div>
                       <div className="font-mono text-xs text-muted-foreground">
                         {m.id}
+                        {m.requestUsd && <div className="text-foreground">按次计费 · {formatPrice(m.requestUsd, currency)} / 次</div>}
                       </div>
                     </td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-xs text-muted-foreground">
@@ -334,7 +337,7 @@ export function ModelsWorkbench({
                       {formatContext(m.contextLength)}
                     </td>
                     <td className="whitespace-nowrap px-3 py-2.5 font-mono text-xs tabular-nums">
-                      {m.isFree ? (
+                      {m.requestUsd ? "—" : m.isFree ? (
                         <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-emerald-600 dark:text-emerald-400">
                           免费
                         </span>
@@ -343,7 +346,7 @@ export function ModelsWorkbench({
                       )}
                     </td>
                     <td className="whitespace-nowrap px-3 py-2.5 font-mono text-xs tabular-nums">
-                      {m.isFree ? (
+                      {m.requestUsd ? "—" : m.isFree ? (
                         <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-emerald-600 dark:text-emerald-400">
                           免费
                         </span>

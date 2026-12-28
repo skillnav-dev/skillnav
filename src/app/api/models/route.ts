@@ -91,7 +91,7 @@ export async function GET(request: NextRequest) {
         count: filteredModels.length,
         models: filteredModels,
       },
-      { headers: CORS_HEADERS }
+      { headers: QUOTA_HEADERS }
     );
   }
 

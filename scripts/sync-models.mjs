@@ -12,6 +12,7 @@
  */
 
 import { rankedModelIds, selectModels } from "./lib/select-models.mjs";
+import { billing, extendHistory, priceDay } from "./lib/price-window.mjs";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -66,12 +67,6 @@ function slugify(str) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
-}
-
-function toPerMillion(perTokenStr) {
-  const n = Number(perTokenStr);
-  if (!Number.isFinite(n) || n < 0) return null;
-  return Math.round(n * 1_000_000 * 10000) / 10000;
 }
 
 function cleanName(rawName) {
@@ -132,14 +127,13 @@ async function fetchModels() {
     const meta = PROVIDER_META[providerSlug];
     if (!meta) continue;
 
-    const promptPerMillion = toPerMillion(m.pricing?.prompt);
-    const completionPerMillion = toPerMillion(m.pricing?.completion);
-    if (promptPerMillion === null || completionPerMillion === null) continue;
+    const price = billing(m.pricing);
+    if (!price) continue;
 
     const contextLength = Number(m.context_length) || 0;
     if (contextLength <= 0) continue;
 
-    const isFree = promptPerMillion === 0 && completionPerMillion === 0;
+    const { isFree } = price;
     const isDatedSnapshot = /-\d{4}-\d{2}-\d{2}$/.test(id);
     if (isDatedSnapshot && !isFree && !rankedIds.has(id)) continue;
 
@@ -149,9 +143,7 @@ async function fetchModels() {
       provider: meta.label,
       providerSlug,
       contextLength,
-      promptPerMillion,
-      completionPerMillion,
-      isFree,
+      ...price,
       created: Number(m.created) || 0,
       url: `https://openrouter.ai/${id}`,
       officialPricingUrl: meta.url,
@@ -239,7 +231,11 @@ async function checkExtraLinks() {
 async function main() {
   const [models, freeData] = await Promise.all([
     fetchModels(),
-    fetchFreeTokenProviders(),
+    fetchFreeTokenProviders().catch(async () => {
+      console.warn("[sync-models] Free quota discovery failed, retrying once.");
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      return fetchFreeTokenProviders();
+    }),
   ]);
 
   if (models.length === 0) {
@@ -249,12 +245,19 @@ async function main() {
     throw new Error("Fetched 0 providers from mnfst/awesome-free-llm-apis — aborting.");
   }
 
-  const modelsChanged = writeJsonIfChanged(MODELS_OUTPUT_PATH, "models", {
+  const before = JSON.parse(readFileSync(MODELS_OUTPUT_PATH, "utf8"));
+  const historyFile = join(ROOT, "src/data/price-history.json");
+  const history = JSON.parse(readFileSync(historyFile, "utf8"));
+  const next = {
     updatedAt: new Date().toISOString(),
     source: "openrouter",
     count: models.length,
     models,
-  });
+  };
+  const updated = extendHistory(history, before, next);
+  if (updated !== history) writeFileSync(historyFile, JSON.stringify(updated) + "\n");
+  // Even an unchanged list proves the daily check happened.
+  const modelsChanged = writeJsonIfChanged(MODELS_OUTPUT_PATH, priceDay(before.updatedAt) !== priceDay(next.updatedAt) ? "updatedAt" : "models", next);
   console.log(
     modelsChanged
       ? `[sync-models] Updated ${MODELS_OUTPUT_PATH} (${models.length} models).`

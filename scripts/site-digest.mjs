@@ -1,4 +1,5 @@
 // Build a website-only index of already public material. Never promote drafts.
+import { priceSection } from "../src/lib/price-brief.mjs";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { createAdminClient } from "./lib/supabase-admin.mjs";
@@ -6,7 +7,7 @@ import { createAdminClient } from "./lib/supabase-admin.mjs";
 const day = (d) => new Date(+new Date(d) + 8 * 3600000).toISOString().slice(0, 10);
 const clean = (text) => String(text ?? "").replace(/[<>\[\]()*_`\\#~|&]/g, " ").replace(/\s+/g, " ").trim();
 
-export function buildDigest(now, articles, snapshot) {
+export function buildDigest(now, articles, snapshot, history = []) {
   const date = day(now);
   const previous = day(+now - 86400000);
   const earliest = day(+now - 3 * 86400000);
@@ -21,14 +22,7 @@ export function buildDigest(now, articles, snapshot) {
   }));
   if (snapshot.models?.length && [previous, date].includes(day(snapshot.updatedAt)) &&
       new Date(snapshot.updatedAt) <= now) {
-    const models = snapshot.models.filter(m => m.isFree === true);
-    sections.push({
-      title: "模型价格速览",
-      href: "/models",
-      source: "OpenRouter · " + day(snapshot.updatedAt) + " 站内快照",
-      summary: "本次收录 " + snapshot.models.length + " 个模型条目，其中 " + models.length +
-        " 个标为免费。试用前请核对限流和实际可用范围，价格页会随同步更新。",
-    });
+    sections.push(priceSection(day(snapshot.updatedAt), history));
   }
   if (!sections.length) return null;
   const title = sections[0].title;
@@ -37,7 +31,7 @@ export function buildDigest(now, articles, snapshot) {
   return {
     brief_date: date, status: "published", title, summary,
     article_ids: entries.map(a => a.id),
-    content_md: ["> 自动汇编 · " + summary, "## 🚀 头条", ...sections.slice(0,1).map(
+    content_md: [...(entries.length ? ["> 自动汇编 · " + summary, "## 🚀 头条"] : []), ...sections.slice(0,1).map(
       s => "### [" + s.title + "](" + s.href + ")\n\n*" + s.source + "*\n\n" + s.summary
     ) , ...(sections.length > 1 ? ["## 📋 值得关注", sections.slice(1).map(s =>
       "- [" + s.title + "](" + s.href + ") — " + s.source + " · " + s.summary
@@ -84,7 +78,7 @@ async function loadDigest(client, now, date) {
   if (priorError) throw priorError;
   const seen = new Set(prior.flatMap(row => row.article_ids ?? []));
   const digest = buildDigest(now, data.filter(a => !seen.has(a.id)), JSON.parse(readFileSync(
-    new URL("../src/data/models-pricing.json",import.meta.url),"utf8")));
+    new URL("../src/data/models-pricing.json",import.meta.url),"utf8")), JSON.parse(readFileSync(new URL("../src/data/price-history.json", import.meta.url),"utf8")));
   if (!digest) throw Error("No timely public material. Check article and pricing sync.");
   return digest;
 }

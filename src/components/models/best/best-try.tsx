@@ -12,11 +12,11 @@ interface TryLink {
 
 // Free quota first (may be a referral link), then the official price page, then OpenRouter.
 function tryLink(row: BestRow): TryLink | null {
-  const free = getModelFreeTier(row.model);
+  const free = row.model.requestUsd ? null : getModelFreeTier(row.model);
   if (free) {
     return {
       row,
-      label: `${free.provider} 领免费额度`,
+      label: `${free.provider} 核对平台额度与适用型号`,
       href: free.url,
       provider: row.model.providerSlug,
       isAffiliate: Boolean(free.isAffiliate),

@@ -24,7 +24,7 @@ export interface BestJobFilter {
   open?: boolean;
   /** Minimum context window in tokens */
   minContext?: number;
-  /** Maker offers a free API quota (free-tokens.ts) */
+  /** Exact free route, not a provider-wide quota */
   freeTier?: boolean;
   /** Minimum overall score, to keep weak models off price/value lists */
   minScore?: number;
@@ -179,11 +179,11 @@ export const BEST_JOBS: BestJob[] = [
   {
     slug: "free",
     name: "免费可用",
-    question: "免费可用的大模型 API 哪个最强",
+    question: "哪些模型有免费 API 版本",
     metric: { kind: "overall" },
     filter: { freeTier: true },
-    rule: "只看厂商官方提供免费 API 额度的模型，按综合分排序。免费额度不一定覆盖榜上每个型号，以厂商页面为准。",
-    take: "免费额度够个人学习和做原型，正式上线要按量付费。不同平台限速差别很大，额度细则看免费 API 额度汇总。",
+    rule: "仅列 OpenRouter 明确标价为零的完整型号。平台赠金和限期试用另列。",
+    take: "实际可用性取决于地区、限流和账户条件。",
     fitFor: ["学生、个人开发者做原型", "想先试再付费的人"],
     notFor: ["要稳定吞吐的线上服务"],
   },

@@ -1,3 +1,4 @@
+import { FreeRoutes } from "@/components/models/free-routes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DestinationLink } from "@/components/shared/destination-link";
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const job = getBestJob(slug);
   if (!job) return {};
   const title = `${job.question}？（${MONTH}）`;
-  const description = `${verdictText(job, rankJob(job))}${job.rule}`.slice(0, 160);
+  const description = job.slug === "free" ? job.rule : `${verdictText(job, rankJob(job))}${job.rule}`.slice(0, 160);
   const url = `${siteConfig.url}/models/best/${job.slug}`;
   return {
     title,
@@ -47,6 +48,7 @@ export default async function BestJobPage({ params }: PageProps) {
   const job = getBestJob(slug);
   if (!job) notFound();
 
+  if (slug === "free") return <FreeRoutes />;
   const rows = rankJob(job);
   const top = rows.slice(0, 5);
   const verdict = verdictText(job, rows);
