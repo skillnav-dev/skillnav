@@ -118,11 +118,11 @@ export default function CostCalculatorPage() {
           ))}
           <p className="text-xs">
             价格来源：OpenRouter 公开 API；综合分来自 SkillNav
-            <Link href="/models/leaderboard" className="px-1 text-foreground underline-offset-4 hover:underline">
+            <Link prefetch={false} href="/models/leaderboard" className="px-1 text-foreground underline-offset-4 hover:underline">
               综合榜
             </Link>
             （Epoch AI、LMArena 数据，CC BY 4.0）。标「广告」的是推广链接，
-            <Link href="/about/affiliate" className="px-1 text-foreground underline-offset-4 hover:underline">
+            <Link prefetch={false} href="/about/affiliate" className="px-1 text-foreground underline-offset-4 hover:underline">
               推广链接说明
             </Link>
             。

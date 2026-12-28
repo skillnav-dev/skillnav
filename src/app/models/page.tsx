@@ -43,6 +43,7 @@ export default function ModelsPage() {
             <span>国产模型 API 价格：</span>
             {CN_MODEL_PROVIDERS.map((p) => (
               <Link
+                prefetch={false}
                 key={p.slug}
                 href={`/models/providers/${p.slug}`}
                 className="text-foreground underline-offset-4 hover:underline"
@@ -54,6 +55,7 @@ export default function ModelsPage() {
             <span>推理平台：</span>
             {MODEL_HOSTS.map((p) => (
               <Link
+                prefetch={false}
                 key={p.slug}
                 href={`/models/providers/${p.slug}`}
                 className="text-foreground underline-offset-4 hover:underline"
@@ -66,27 +68,27 @@ export default function ModelsPage() {
               免费 API 额度汇总
             </DestinationLink>
             <span aria-hidden>·</span>
-            <Link href="/models/coding-plans" className="text-foreground underline-offset-4 hover:underline">
+            <Link prefetch={false} href="/models/coding-plans" className="text-foreground underline-offset-4 hover:underline">
               编程套餐对比
             </Link>
             <span aria-hidden>·</span>
-            <Link href="/models/best" className="text-foreground underline-offset-4 hover:underline">
+            <Link prefetch={false} href="/models/best" className="text-foreground underline-offset-4 hover:underline">
               按任务选模型
             </Link>
             <span aria-hidden>·</span>
-            <Link href="/models/compare" className="text-foreground underline-offset-4 hover:underline">
+            <Link prefetch={false} href="/models/compare" className="text-foreground underline-offset-4 hover:underline">
               热门模型对比
             </Link>
             <span aria-hidden>·</span>
-            <Link href="/tools/cost-calculator" className="text-foreground underline-offset-4 hover:underline">
+            <Link prefetch={false} href="/tools/cost-calculator" className="text-foreground underline-offset-4 hover:underline">
               API 费用计算器
             </Link>
             <span aria-hidden>·</span>
-            <Link href="/models/alternatives" className="text-foreground underline-offset-4 hover:underline">
+            <Link prefetch={false} href="/models/alternatives" className="text-foreground underline-offset-4 hover:underline">
               国内替代品
             </Link>
             <span aria-hidden>·</span>
-            <Link href="/models/monthly" className="text-foreground underline-offset-4 hover:underline">
+            <Link prefetch={false} href="/models/monthly" className="text-foreground underline-offset-4 hover:underline">
               月榜
             </Link>
           </nav>

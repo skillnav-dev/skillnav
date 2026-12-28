@@ -18,7 +18,7 @@ export function NavLinks() {
   return (
     <nav aria-label="主导航" className="hidden items-center gap-1 lg:flex">
       {[...main].map(([href, title]) => (
-        <Link key={href} href={href} aria-current={active(href) ? "page" : undefined}
+        <Link prefetch={false} key={href} href={href} aria-current={active(href) ? "page" : undefined}
           className="rounded-md px-3 py-2 text-sm whitespace-nowrap text-muted-foreground hover:bg-muted hover:text-foreground aria-current:font-semibold aria-current:text-foreground">
           {title}
         </Link>
@@ -29,7 +29,7 @@ export function NavLinks() {
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-44">
           {more.map(item => <DropdownMenuItem asChild key={item.href}>
-            <Link href={item.href} aria-current={active(item.href) ? "page" : undefined}>{item.title}</Link>
+            <Link prefetch={false} href={item.href} aria-current={active(item.href) ? "page" : undefined}>{item.title}</Link>
           </DropdownMenuItem>)}
         </DropdownMenuContent>
       </DropdownMenu>

@@ -104,7 +104,7 @@ export default function FreeTierPage() {
             {hasAffiliate && (
               <p className="text-xs text-muted-foreground">
                 标「广告」的是推广链接，打开的是平台官方页面，你通过它开通我们可能拿到返佣，排序不受影响。
-                <Link href="/about/affiliate" className="pl-1 text-foreground underline-offset-4 hover:underline">
+                <Link prefetch={false} href="/about/affiliate" className="pl-1 text-foreground underline-offset-4 hover:underline">
                   推广链接说明
                 </Link>
               </p>
@@ -146,12 +146,14 @@ export default function FreeTierPage() {
             <h2 className="text-base font-semibold text-foreground">接着看</h2>
             <div className="flex flex-wrap gap-2 text-sm">
               <Link
+                prefetch={false}
                 href="/models"
                 className="rounded-md border border-border/60 px-3 py-1.5 text-foreground transition-colors hover:bg-muted/30"
               >
                 模型价格表
               </Link>
               <Link
+                prefetch={false}
                 href="/models/leaderboard"
                 className="rounded-md border border-border/60 px-3 py-1.5 text-foreground transition-colors hover:bg-muted/30"
               >
@@ -159,6 +161,7 @@ export default function FreeTierPage() {
               </Link>
               {ALL_PROVIDER_PAGES.map((p) => (
                 <Link
+                  prefetch={false}
                   key={p.slug}
                   href={`/models/providers/${p.slug}`}
                   className="rounded-md border border-border/60 px-3 py-1.5 text-foreground transition-colors hover:bg-muted/30"

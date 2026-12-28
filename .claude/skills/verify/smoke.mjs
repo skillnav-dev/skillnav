@@ -248,6 +248,35 @@ for (const [device, options] of [["desktop", {}], ["mobile", PHONE]]) {
   });
 }
 
+// No external scripts: verify next-themes applies the saved choice before
+// React can mask an error in the inline bootstrap. Also run on a local Worker.
+await check("theme-bootstrap", { colorScheme: "light" }, async (page) => {
+  await page.addInitScript(() => localStorage.setItem("theme", "dark"));
+  await page.route("**/*", (route) => route.request().resourceType() === "script"
+    ? route.abort() : route.fallback());
+  await page.goto(BASE + "/models/free", { waitUntil: "domcontentloaded" });
+  expect(await page.locator("html.dark").count(), "missing dark theme before hydration");
+});
+
+await check("theme-and-free-route", { colorScheme: "dark" }, async (page) => {
+  const prefetch = [];
+  page.on("request", (request) => {
+    if (request.headers()["next-router-prefetch"]) prefetch.push(request.url());
+  });
+  await open(page, "/models/best/free");
+  expect(!prefetch.length, "unexpected prefetch " + prefetch[0]);
+  await page.locator("html.dark").waitFor();
+  await page.getByRole("button", { name: "切换主题" }).click();
+  await page.locator("html.light").waitFor({ timeout: 3000 });
+  const [response] = await Promise.all([
+    page.waitForResponse(r => r.request().resourceType() === "document" &&
+      new URL(r.url()).pathname === "/models/free", { timeout: 10000 }),
+    page.locator('main a[href="/models/free"]').click(),
+  ]);
+  expect(response.ok(), "missing quota document");
+  await page.locator("html.light [data-quota-id]").first().waitFor();
+});
+
 await browser.close();
 const failed = results.filter((r) => r.error).length;
 console.log(`\n${results.length - failed}/${results.length} passed. Screenshots: ${OUT}`);

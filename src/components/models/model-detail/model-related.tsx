@@ -11,6 +11,7 @@ function ModelLinkList({ title, models }: { title: string; models: CatalogModel[
         {models.map((m) => (
           <li key={m.slug}>
             <Link
+              prefetch={false}
               href={`/models/${m.slug}`}
               className="flex items-baseline justify-between gap-2 px-3 py-2 transition-colors hover:bg-muted/20"
             >

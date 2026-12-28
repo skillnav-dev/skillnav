@@ -201,6 +201,7 @@ export function ModelsWorkbench({
             免费额度 ({freeItems.length})
           </button>
           <Link
+            prefetch={false}
             href="/models/leaderboard"
             className="rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
@@ -316,6 +317,7 @@ export function ModelsWorkbench({
                       <div className="font-medium text-foreground">
                         {detailSlugs[m.id] ? (
                           <Link
+                            prefetch={false}
                             href={`/models/${detailSlugs[m.id]}`}
                             className="underline-offset-4 hover:underline"
                           >

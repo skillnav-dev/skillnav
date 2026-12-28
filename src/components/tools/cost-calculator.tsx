@@ -118,7 +118,7 @@ export function CostCalculator({ models, defaultSlugs }: CostCalculatorProps) {
                 {rows.map(({ model, cost }) => (
                   <tr key={model.slug} className="border-t border-border/40 align-top">
                     <td className="px-3 py-2.5">
-                      <Link href={`/models/${model.slug}`} className="font-medium text-foreground underline-offset-4 hover:underline">
+                      <Link prefetch={false} href={`/models/${model.slug}`} className="font-medium text-foreground underline-offset-4 hover:underline">
                         {model.name}
                       </Link>
                       <div className="text-xs text-muted-foreground">每次约 {money(cost.perRequest)}</div>
@@ -164,7 +164,7 @@ export function CostCalculator({ models, defaultSlugs }: CostCalculatorProps) {
             <ol className="divide-y divide-border/40 rounded-lg border border-border/60 text-sm">
               {alternatives.map(({ model, cost, saving }) => (
                 <li key={model.slug} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
-                  <Link href={`/models/${model.slug}`} className="text-foreground underline-offset-4 hover:underline">
+                  <Link prefetch={false} href={`/models/${model.slug}`} className="text-foreground underline-offset-4 hover:underline">
                     {model.name}
                     <span className="pl-2 text-xs text-muted-foreground">综合分 {model.score?.toFixed(1)}</span>
                   </Link>

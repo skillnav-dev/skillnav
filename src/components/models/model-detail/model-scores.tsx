@@ -17,6 +17,7 @@ export function ModelScores({
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-lg font-semibold text-foreground">分领域成绩</h2>
         <Link
+          prefetch={false}
           href="/models/leaderboard"
           className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
         >

@@ -143,7 +143,7 @@ export function FreeTierList({ items: initialItems, providerPages }: FreeTierLis
                 <div className="min-w-0 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-1.5 text-sm font-medium text-foreground">
                     {providerPages[item.id] ? (
-                      <Link href={providerPages[item.id]} className="underline-offset-4 hover:underline">
+                      <Link prefetch={false} href={providerPages[item.id]} className="underline-offset-4 hover:underline">
                         {item.provider}
                       </Link>
                     ) : (

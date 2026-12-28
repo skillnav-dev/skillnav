@@ -46,6 +46,7 @@ export function MobileNav() {
       >
         <SheetTitle className="shrink-0 px-4">
           <Link
+            prefetch={false}
             href="/"
             className="text-lg font-bold text-primary"
             onClick={() => setOpen(false)}
@@ -62,6 +63,7 @@ export function MobileNav() {
               pathname === item.href || pathname.startsWith(item.href + "/");
             return (
               <Link
+                prefetch={false}
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}

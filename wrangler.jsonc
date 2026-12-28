@@ -2,6 +2,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "skillnav",
   "main": "worker.mjs",
+  // next-themes serializes its initializer for the browser. Keeping function
+  // names injects a Worker-only __name helper into that inline script.
+  "keep_names": false,
   "analytics_engine_datasets": [{ "binding": "TRAFFIC", "dataset": "skillnav_traffic_v1" }],
   "compatibility_date": "2025-05-05",
   "compatibility_flags": ["nodejs_compat"],
