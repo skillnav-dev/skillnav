@@ -30,6 +30,8 @@ export interface CatalogModel {
   isOpen: boolean | null;
   /** YYYY-MM-DD, from the leaderboard or the OpenRouter listing date */
   releaseDate: string | null;
+  requestId?: string;
+  requestUsd?: number;
   pricing: CatalogPricing | null;
   /** Other billing modes of the same model, e.g. batch or TEE */
   variants: CatalogPricing[];
@@ -47,6 +49,7 @@ interface PricingRow {
   promptPerMillion: number;
   completionPerMillion: number;
   isFree: boolean;
+  requestUsd?: number;
   created: number;
   url: string;
   officialPricingUrl?: string;
@@ -145,8 +148,10 @@ function buildCatalog(): CatalogModel[] {
       isChinese: lb?.isChinese ?? CHINESE_PROVIDERS.has(row.providerSlug),
       isOpen: lb?.isOpen ?? null,
       releaseDate: lb?.releaseDate ?? new Date(row.created * 1000).toISOString().slice(0, 10),
-      pricing,
-      variants: variantRows.filter((v) => v.id.split(":")[0] === row.id).map(toPricing),
+      requestId: row.requestUsd ? row.id : undefined,
+      requestUsd: row.requestUsd,
+      pricing: row.requestUsd ? null : pricing,
+      variants: variantRows.filter((v) => !v.requestUsd && v.id.split(":")[0] === row.id).map(toPricing),
       leaderboard: lb,
       officialPricingUrl: row.officialPricingUrl ?? null,
       openrouterUrl: row.url,
@@ -216,6 +221,7 @@ export function getModelsByProvider(providerSlug: string): CatalogModel[] {
 export function getDetailSlugMap(): Record<string, string> {
   const map: Record<string, string> = {};
   for (const m of getModelCatalog()) {
+    if (m.requestId) map[m.requestId] = m.slug;
     if (m.pricing) map[m.pricing.id] = m.slug;
     for (const v of m.variants) map[v.id] = m.slug;
   }

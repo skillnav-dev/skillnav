@@ -20,6 +20,7 @@ export function ModelKeyFacts({
 }) {
   const p = model.pricing;
   const lb = model.leaderboard;
+  if (model.requestUsd) return <Fact label="OpenRouter · 每次请求（美元）" value={formatUsd(model.requestUsd)} sub="请在调用前核对当前报价与额外计费项" />;
 
   return (
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">

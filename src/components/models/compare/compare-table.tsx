@@ -132,12 +132,12 @@ export function CompareTable({
             ))}
           </tr>
           <tr className="border-t border-border/40">
-            <td className="px-3 py-2 text-muted-foreground">免费额度</td>
+            <td className="px-3 py-2 text-muted-foreground">平台额度（需核对型号）</td>
             {models.map((m) => {
               const free = getModelFreeTier(m);
               return (
                 <td key={m.slug} className="px-3 py-2 text-right text-xs text-foreground">
-                  {m.pricing?.isFree ? "OpenRouter 免费调用" : free ? `${free.provider}：${free.quotaAmount}` : "无"}
+                  {m.pricing?.isFree ? "OpenRouter 零价版本" : free ? `${free.provider}：${free.quotaAmount}` : "无"}
                 </td>
               );
             })}

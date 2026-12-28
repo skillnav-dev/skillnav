@@ -40,8 +40,10 @@ export function describeModel(model: CatalogModel, rankedCount: number): string 
   }
 
   const p = model.pricing;
-  if (p?.isFree) {
-    parts.push("在 OpenRouter 上可以免费调用");
+  if (model.requestUsd) {
+    parts.push(`OpenRouter 按次计费，每次 $${model.requestUsd}，不适用纯 Token 估算`);
+  } else if (p?.isFree) {
+    parts.push("此 OpenRouter 版本的输入和输出标价为零，仍受限流及账户条件约束");
   } else if (p) {
     parts.push(
       `API 输入每百万 token ${formatUsd(p.prompt)}（约 ${formatRmb(p.prompt)}），输出 ${formatUsd(p.completion)}（约 ${formatRmb(p.completion)}）`,

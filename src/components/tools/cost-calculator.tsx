@@ -111,7 +111,7 @@ export function CostCalculator({ models, defaultSlugs }: CostCalculatorProps) {
                   <th className="px-3 py-2 text-right font-medium">输入</th>
                   <th className="px-3 py-2 text-right font-medium">输出</th>
                   <th className="px-3 py-2 text-right font-medium">每月合计</th>
-                  <th className="px-3 py-2 text-left font-medium">免费额度 / 开通</th>
+                  <th className="px-3 py-2 text-left font-medium">平台额度 / 开通（需核对型号）</th>
                 </tr>
               </thead>
               <tbody>

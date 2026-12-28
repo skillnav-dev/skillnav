@@ -12,7 +12,7 @@ test("Beijing rollover, public records only, protect Markdown", () => {
   assert.equal(d.brief_date,"2026-12-27");
   assert.deepEqual(d.article_ids,["a","b"]);
   assert.doesNotMatch(d.content_md,/\[bad\]|<script>/);
-  assert.match(d.content_md,/其中 1 个/);
+  assert.match(d.content_md,/缺少相邻日期/);
 });
 test("no stale, future or empty snapshots when articles are absent", () => {
   assert.equal(buildDigest(now,[],{}),null);

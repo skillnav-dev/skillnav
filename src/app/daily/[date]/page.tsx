@@ -1,3 +1,6 @@
+import { correctedBrief } from "@/lib/price-brief.mjs";
+import priceHistory from "@/data/price-history.json";
+import { PriceImpact } from "@/components/price-impact";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -33,7 +36,7 @@ async function getBriefByDate(date: string): Promise<BriefRow | null> {
     .limit(1)
     .single();
 
-  return (data as unknown as BriefRow) ?? null;
+  return data ? correctedBrief(data, priceHistory) : null;
 }
 
 async function getAdjacentDates(
@@ -111,6 +114,10 @@ export default async function DailyDetailPage({ params }: PageProps) {
     getBriefCoverage([date]),
   ]);
   const coverage = coverageMap.get(date);
+  const day = brief.content_md.match(/OpenRouter · (\d{4}-\d{2}-\d{2}) 站内快照/)?.[1];
+  const point = priceHistory.find(h => h.to === day);
+  const week = point ? priceHistory.filter(h => h.to <= point.to).slice(-7)
+    .map(h => ({ date: h.to, count: h.changes.length })) : [];
 
   return (
     <>
@@ -145,6 +152,7 @@ export default async function DailyDetailPage({ params }: PageProps) {
         </div>
         {coverage && <CoverageLine coverage={coverage} />}
 
+        {point && <PriceImpact point={point} week={week} />}
         <div className="mt-8">
           <ArticleContent content={brief.content_md} />
         </div>

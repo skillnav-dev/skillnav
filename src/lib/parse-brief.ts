@@ -1,3 +1,5 @@
+import { correctedBrief } from "@/lib/price-brief.mjs";
+import priceHistory from "@/data/price-history.json";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "./supabase/types";
 
@@ -71,6 +73,7 @@ function parseEntry(block: string): BriefHighlight | null {
   let afterSource = false;
 
   for (const line of lines) {
+    if (line.startsWith("## ")) break;
     if (line.startsWith("###")) continue;
     // Source line: *source* (italic, not bold)
     if (/^\*[^*]/.test(line) && line.trimEnd().endsWith("*")) {
@@ -406,7 +409,7 @@ export async function getLatestBrief(
   }
 
   const { headline, highlights, papers, tools } = parseContentMd(
-    brief.content_md,
+    correctedBrief(brief, priceHistory).content_md,
   );
 
   // Filter by section if requested

@@ -1,3 +1,5 @@
+import { correctedBrief } from "@/lib/price-brief.mjs";
+import priceHistory from "@/data/price-history.json";
 import { createServerClient } from "@/lib/supabase/server";
 import { siteConfig } from "@/lib/constants";
 import type { DailyBriefRow } from "@/lib/supabase/types";
@@ -36,6 +38,7 @@ export async function GET() {
   }
 
   const items = (briefs || [])
+    .map(row => correctedBrief(row, priceHistory))
     .map((brief) => {
       const pubDate = new Date(brief.brief_date).toUTCString();
       const link = `${siteConfig.url}/daily/${brief.brief_date}`;

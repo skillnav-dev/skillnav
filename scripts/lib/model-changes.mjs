@@ -41,7 +41,7 @@ export function snapshotModels(pricingModels, leaderboardModels) {
   const at = (key) => (snapshots[key] ??= { prices: {}, evals: {} });
 
   for (const row of pricingModels) {
-    at(baseId(row.id)).prices[row.id] = [row.promptPerMillion, row.completionPerMillion];
+    at(baseId(row.id)).prices[row.id] = [row.promptPerMillion, row.completionPerMillion, ...(row.requestUsd ? [null, row.requestUsd] : [])];
   }
   for (const m of leaderboardModels) {
     const snapshot = at(m.price ? baseId(m.price.openrouterId) : m.key);
@@ -69,7 +69,8 @@ function isSame(prev, next, arenaIds) {
   // Off the leaderboard: evals and the cache price that comes with them are
   // missing, not changed. Compare the input and output prices only.
   if (Object.keys(next.evals).length === 0) {
-    return ids.every((id) => samePrice(next.prices[id].slice(0, 2), prev.prices[id].slice(0, 2)));
+    return ids.every((id) => next.prices[id][3] === prev.prices[id][3] &&
+      samePrice(next.prices[id].slice(0, 2), prev.prices[id].slice(0, 2)));
   }
 
   return (
