@@ -3,9 +3,13 @@ name: Generate Daily Brief
 # Editorial generation stays manual. Only previously public content enters the scheduled digest.
 on:
   schedule:
-    - cron: "20 3 * * *" # 11:20 Beijing
+    - cron: "35 3 * * *" # 11:35 Beijing fallback
   workflow_dispatch:
     inputs:
+      digest_date:
+        description: "Website digest only (YYYY-MM-DD Beijing). Leave empty for editorial."
+        type: string
+        default: ""
       hours:
         description: "Look back hours (default 24)"
         required: false
@@ -24,7 +28,7 @@ concurrency:
 
 jobs:
   digest:
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'schedule' || inputs.digest_date != ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -33,13 +37,26 @@ jobs:
         with:
           node-version: "22"
       - run: npm ci --ignore-scripts
-      - run: node scripts/site-digest.mjs --publish
+      - name: Run website digest
+        run: |
+          if [[ -n "$TARGET" && "$TARGET" != "$(TZ=Asia/Shanghai date +%F)" ]]; then
+            echo "::error::Stale or invalid digest date"
+            exit 1
+          fi
+          if [[ "$PREVIEW" == true ]]; then
+            node scripts/site-digest.mjs
+          else
+            test "$GITHUB_REF" = refs/heads/main
+            node scripts/site-digest.mjs --publish
+          fi
         env:
+          TARGET: ${{ inputs.digest_date }}
+          PREVIEW: ${{ inputs.dry_run }}
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
   notify-digest-failure:
     needs: digest
-    if: always() && github.event_name == 'schedule' && (needs.digest.result == 'failure' || needs.digest.result == 'cancelled')
+    if: always() && (needs.digest.result == 'failure' || needs.digest.result == 'cancelled')
     runs-on: ubuntu-latest
     permissions: {}
     timeout-minutes: 2
@@ -60,7 +77,7 @@ jobs:
             "$SLACK_WEBHOOK_URL"
 
   generate:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.digest_date == ''
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:

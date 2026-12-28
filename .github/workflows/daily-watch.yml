@@ -1,0 +1,21 @@
+name: Verify public daily brief
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '55 3 * * *'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 ops/daily/check.py || (sleep 60 && python3 ops/daily/check.py)
+      - if: failure()
+        env:
+          WEBHOOK: ${{ secrets.SLACK_WEBHOOK_URL }}
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          curl -fsS --max-time 20 -H 'Content-Type: application/json' \
+            --data "{\"text\":\"SkillNav 日报公开状态校验失败，请检查四个入口及调度。<$URL|查看记录>\"}" "$WEBHOOK"
