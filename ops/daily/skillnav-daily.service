@@ -1,0 +1,7 @@
+[Unit]
+Description=SkillNav daily publication and public checks
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -B %h/.local/share/skillnav-daily/trigger.py
+TimeoutStartSec=30min
+NoNewPrivileges=true
