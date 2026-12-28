@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T05:06:38.356Z",
+  "updatedAt": "2026-12-28T08:31:34.405Z",
   "source": "openrouter",
   "count": 182,
   "models": [
@@ -270,8 +270,8 @@
       "provider": "Qwen",
       "providerSlug": "qwen",
       "contextLength": 1048576,
-      "promptPerMillion": 0.06,
-      "completionPerMillion": 0.36,
+      "promptPerMillion": 0.02,
+      "completionPerMillion": 0.15,
       "isFree": false,
       "created": 1796350868,
       "url": "https://openrouter.ai/qwen/qwen4-35b-a3b",
