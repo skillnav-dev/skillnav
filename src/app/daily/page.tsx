@@ -82,6 +82,7 @@ export default async function DailyPage() {
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {briefs.map((brief) => (
               <Link
+                prefetch={false}
                 key={brief.brief_date}
                 href={`/daily/${brief.brief_date}`}
                 className="group rounded-xl ring-1 ring-gray-950/10 dark:ring-gray-50/10 p-6 transition-all hover:ring-primary/40 hover:bg-muted/30 hover:shadow-md"

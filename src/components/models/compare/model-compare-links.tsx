@@ -13,6 +13,7 @@ export function ModelCompareLinks({ modelSlug, pairs }: { modelSlug: string; pai
           return (
             <li key={p.slug}>
               <Link
+                prefetch={false}
                 href={`/models/compare/${p.slug}`}
                 className="inline-block rounded-md border border-border/60 px-3 py-1.5 text-sm text-foreground transition-colors hover:bg-muted/30"
               >

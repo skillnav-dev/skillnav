@@ -142,13 +142,13 @@ export default async function DailyDetailPage({ params }: PageProps) {
         <div className="mt-4 flex items-center gap-3 text-sm text-muted-foreground">
           <time dateTime={date}>{formatDate(date)}</time>
           <span className="text-border">|</span>
-          <Link
+          <a
             href="/api/rss/daily"
             className="inline-flex items-center gap-1 hover:text-primary"
           >
             <Rss className="size-3.5" />
             RSS
-          </Link>
+          </a>
         </div>
         {coverage && <CoverageLine coverage={coverage} />}
 
@@ -161,6 +161,7 @@ export default async function DailyDetailPage({ params }: PageProps) {
         <nav className="mt-12 grid grid-cols-2 gap-4 border-t border-border/40 pt-8">
           {older ? (
             <Link
+              prefetch={false}
               href={`/daily/${older}`}
               className="group flex items-start gap-2 rounded-lg ring-1 ring-gray-950/10 dark:ring-gray-50/10 p-4 transition-colors hover:ring-primary/40"
             >
@@ -177,6 +178,7 @@ export default async function DailyDetailPage({ params }: PageProps) {
           )}
           {newer ? (
             <Link
+              prefetch={false}
               href={`/daily/${newer}`}
               className="group flex items-end gap-2 rounded-lg ring-1 ring-gray-950/10 dark:ring-gray-50/10 p-4 text-right transition-colors hover:ring-primary/40"
             >

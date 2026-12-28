@@ -21,6 +21,7 @@ export function TopicLinks({
       <span className="text-xs text-muted-foreground">{label}</span>
       {topics.map((t) => (
         <Link
+          prefetch={false}
           key={t.slug}
           href={`/topics/${t.slug}`}
           className="rounded-md bg-muted/50 px-2 py-1 text-xs text-foreground hover:bg-muted"

@@ -34,7 +34,7 @@ export function PageBreadcrumb({ items }: PageBreadcrumbProps) {
                   </BreadcrumbPage>
                 ) : (
                   <BreadcrumbLink asChild>
-                    <Link href={item.href ?? "/"}>{item.label}</Link>
+                    <Link prefetch={false} href={item.href ?? "/"}>{item.label}</Link>
                   </BreadcrumbLink>
                 )}
               </BreadcrumbItem>

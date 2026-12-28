@@ -66,7 +66,7 @@ export function ModelAccess({ model, provider, freeTier }: ModelAccessProps) {
       {provider && (
         <p className="text-xs text-muted-foreground">
           {provider.shortName} 全系列价格和免费额度见
-          <Link href={`/models/providers/${provider.slug}`} className="px-1 text-foreground underline-offset-4 hover:underline">
+          <Link prefetch={false} href={`/models/providers/${provider.slug}`} className="px-1 text-foreground underline-offset-4 hover:underline">
             {provider.shortName} API 价格
           </Link>
           。
@@ -75,7 +75,7 @@ export function ModelAccess({ model, provider, freeTier }: ModelAccessProps) {
       {freeTier?.isAffiliate && (
         <p className="text-xs text-muted-foreground">
           标「广告」的是推广链接，打开的是平台官方页面，你通过它开通我们可能拿到返佣，排名不受影响。
-          <Link href="/about/affiliate" className="pl-1 text-foreground underline-offset-4 hover:underline">
+          <Link prefetch={false} href="/about/affiliate" className="pl-1 text-foreground underline-offset-4 hover:underline">
             推广链接说明
           </Link>
         </p>

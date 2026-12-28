@@ -10,7 +10,7 @@ export function ModelArticles({ modelName, articles }: { modelName: string; arti
       <ul className="divide-y divide-border/40 rounded-lg border border-border/60 text-sm">
         {articles.map((a) => (
           <li key={a.slug} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
-            <Link href={`/articles/${a.slug}`} className="text-foreground underline-offset-4 hover:underline">
+            <Link prefetch={false} href={`/articles/${a.slug}`} className="text-foreground underline-offset-4 hover:underline">
               {a.title}
             </Link>
             {a.publishedAt && (

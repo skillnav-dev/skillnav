@@ -75,7 +75,7 @@ export function PriceImpact({ point, week }: {
             <a href={`https://openrouter.ai/${row.id}`} className="inline-block py-1 text-sm underline underline-offset-4">核对 OpenRouter 当前报价 ↗</a>
           </div>
         </div>
-        <p className="text-xs leading-5 text-muted-foreground">按两次历史报价估算，仅在本机计算。未计缓存、阶梯优惠和其他费用。实际账单以渠道为准。<Link className="underline" href="/tools/cost-calculator">比较多个模型</Link></p>
+        <p className="text-xs leading-5 text-muted-foreground">按两次历史报价估算，仅在本机计算。未计缓存、阶梯优惠和其他费用。实际账单以渠道为准。<Link prefetch={false} className="underline" href="/tools/cost-calculator">比较多个模型</Link></p>
       </>}
       <div className="rounded-2xl border p-4">
         <h2 className="font-semibold">近期有多少条报价变化？</h2>
