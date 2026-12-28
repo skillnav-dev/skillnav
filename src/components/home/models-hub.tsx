@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DestinationLink } from "@/components/shared/destination-link";
 import { ArrowRight } from "lucide-react";
 import { SectionHeader } from "@/components/shared/section-header";
 import { TopicLinks } from "@/components/topics/topic-links";
@@ -76,7 +77,7 @@ export function ModelsHub() {
         </div>
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {HUBS.map((hub) => (
-            <Link
+            <DestinationLink
               key={hub.href}
               href={hub.href}
               className="rounded-xl p-3 ring-1 ring-border/40 transition-all hover:bg-muted/30 hover:ring-primary/40"
@@ -87,7 +88,7 @@ export function ModelsHub() {
               <div className="mt-0.5 text-xs text-muted-foreground">
                 {hub.description}
               </div>
-            </Link>
+            </DestinationLink>
           ))}
         </div>
         <div className="mt-6 space-y-3 text-sm">

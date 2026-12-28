@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DestinationLink } from "@/components/shared/destination-link";
 import { notFound } from "next/navigation";
 import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 import { BreadcrumbJsonLd, FAQJsonLd } from "@/components/shared/json-ld";
@@ -139,9 +140,9 @@ export default async function BestJobPage({ params }: PageProps) {
                   {j.name}
                 </Link>
               ))}
-              <Link href="/models/free" className="text-foreground underline-offset-4 hover:underline">
+              <DestinationLink href="/models/free" className="text-foreground underline-offset-4 hover:underline">
                 免费 API 额度
-              </Link>
+              </DestinationLink>
               <Link href="/models/coding-plans" className="text-foreground underline-offset-4 hover:underline">
                 编程套餐对比
               </Link>

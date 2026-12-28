@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { DestinationLink } from "@/components/shared/destination-link";
 import { useState } from "react";
 import { ArrowRight, Check, Flag } from "lucide-react";
 import { tasks, type TaskId, type Task } from "@/lib/task-search";
@@ -28,10 +28,10 @@ export function TaskAnswer({ ids, choose }: { ids: TaskId[]; choose: Choose }) {
           <h2 className="mt-1.5 text-xl font-semibold sm:text-2xl">{task.title}</h2>
           <p className="mt-2 text-sm leading-6 text-emerald-50">{task.hint}</p>
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-            <Link href={task.href} onClick={() => choose(selected)} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#d4fa99] px-4 font-semibold text-[#103e3a] hover:bg-white">
+            <DestinationLink href={task.href} onClick={() => choose(selected)} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#d4fa99] px-4 font-semibold text-[#103e3a] hover:bg-white">
               {task.action}<ArrowRight className="size-4 shrink-0" />
-            </Link>
-            {task.other && <Link href={task.other[1]} onClick={() => choose(selected + "-alt")} className="py-2 underline underline-offset-4">{task.other[0]}</Link>}
+            </DestinationLink>
+            {task.other && <DestinationLink href={task.other[1]} onClick={() => choose(selected + "-alt")} className="py-2 underline underline-offset-4">{task.other[0]}</DestinationLink>}
           </div>
         </div>
         <div className="border-t border-white/25 pt-4 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5">
