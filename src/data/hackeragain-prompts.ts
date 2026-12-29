@@ -24,11 +24,6 @@ export const HACKERAGAIN_PROMPTS: Record<string, string> = {
 2. UI: Clean topic sidebar + dense paper cards showing year, one-line takeaway, arXiv PDF link, and BibTeX one-click copy.
 3. Guardrails: Static JSON synced weekly via GitHub Actions, fast client-side search, zero auth.`,
 
-  "qiaomu-hacker-papers": `Build a Chinese-language "HN / Hacker Papers" digest site (Next.js + Tailwind CSS).
-1. Data pipeline: Daily Node script fetching arXiv URLs from HN Algolia API (query=arxiv.org, points>30), pulling abstracts from arXiv API, and compiling faithful Chinese titles + 3-bullet key takeaways via LLM with hash-based caching.
-2. UI: Clean reading feed with topic filters, side-by-side arXiv original link + HN discussion link, and reading-time badges.
-3. Guardrails: Cache LLM translations by arXiv ID so each paper is compiled once; static JSON, zero DB.`,
-
   hackerpapers: `Build a minimalist "HackerPapers" index (Next.js + Tailwind CSS) ranking arXiv papers by Hacker News community engagement.
 1. Data pipeline: Query HN Algolia API for arxiv.org/abs/ and arxiv.org/pdf/ submissions, normalize arXiv IDs, aggregate total HN points and unique commenters per paper, and enrich title/authors/published date from arXiv API.
 2. UI: Sortable table (Top Score / Most Commenters / Newest) with instant keyword filter and direct links to both arXiv and the HN thread.
