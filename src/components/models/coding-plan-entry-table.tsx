@@ -45,7 +45,7 @@ export function CodingPlanEntryTable() {
         </table>
       </div>
       <p className="text-xs text-muted-foreground">
-        只按官网标价排序，不算首月优惠和包年折扣。各家用量单位不同（请求数、积分、燃料值、倍数），不能直接相比。
+        只按官网标价排序，不算限时优惠和包年折扣，优惠写在下面各家的表里。各家用量单位不同（请求数、积分、燃料值、倍数），不能直接相比。
       </p>
     </section>
   );

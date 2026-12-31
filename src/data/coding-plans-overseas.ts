@@ -120,7 +120,7 @@ export const OVERSEAS_CODING_PLANS: CodingPlanProduct[] = [
     id: "github-copilot",
     name: "GitHub Copilot",
     region: "海外",
-    summary: "海外付费档里最便宜，补全不限量，适合主要在 IDE 里写代码的人。",
+    summary: "付费档 $10/月起，补全不限量，适合主要在 IDE 里写代码的人。",
     cnPayment: NOT_STATED,
     officialUrl: "https://github.com/features/copilot/plans",
     sourceUrl: "https://github.com/features/copilot/plans",

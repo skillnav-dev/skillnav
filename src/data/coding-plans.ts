@@ -50,7 +50,7 @@ export interface CodingPlanChange {
 export const CODING_PLAN_CHANGES: CodingPlanChange[] = [
   {
     date: "2026-12-31",
-    text: "补上智谱 GLM Coding Plan（¥118 / ¥538 / ¥1,078）和 MiniMax M Plan（¥49 起）的月价，新增火山方舟 Agent Plan；Claude、ChatGPT、Grok、百炼、Kimi 重新核对，价格没变。",
+    text: "补上智谱 GLM Coding Plan（¥118 / ¥538 / ¥1,078）和 MiniMax M Plan（¥49 起）的月价，新增火山方舟 Agent Plan（Small、Medium 前两个月有限量优惠）；Claude、ChatGPT、Grok、百炼、Kimi 重新核对，价格没变。",
   },
   { date: "2026-12-11", text: "首次收录 9 个产品，价格逐家按官网核对。" },
   { date: "2026-10-30", text: "Anthropic 把 Max 20x 改名为 Ultra，价格不变（官方 changelog）。" },
