@@ -1,3 +1,4 @@
+import { TaskRecovery } from "@/components/shared/task-recovery";
 import { MCPCard } from "@/components/mcp/mcp-card";
 import type { getMcpServersWithCount } from "@/lib/data";
 import { MCP_PAGE_SIZE } from "@/lib/mcp-search-params";
@@ -25,6 +26,8 @@ export function MCPGrid({ result, q, category, sort, tier, page }: MCPGridProps)
         <p className="mt-2 max-w-[40ch] text-sm text-muted-foreground">
           试试其他关键词或浏览全部 MCP Server
         </p>
+        <TaskRecovery query={q} />
+        <Link className="mt-3 text-sm underline" href="/mcp">清除筛选</Link>
       </div>
     );
   }

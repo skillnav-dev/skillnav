@@ -15,7 +15,7 @@ import { LEARN_CONCEPTS } from "@/data/learn";
 export const revalidate = 300; // 5 min ISR cache
 
 // Public read-only API (docs: /docs/api): open CORS, short edge cache.
-const CORS_HEADERS = { "Access-Control-Allow-Origin": "*" };
+const CORS_HEADERS = { "Access-Control-Allow-Origin": "*", "Content-Type": "application/json; charset=utf-8" };
 const PUBLIC_HEADERS = {
   ...CORS_HEADERS,
   "Cache-Control": "public, max-age=60, s-maxage=300",
@@ -55,7 +55,7 @@ async function handleBrief(
   if (!brief) {
     return errorResponse("NO_BRIEF", "No published brief available.", 404);
   }
-  return NextResponse.json(brief);
+  return NextResponse.json({ ...brief, freshness: brief.is_fallback ? "previous_issue" : "today" });
 }
 
 async function handleMcp(
@@ -246,6 +246,8 @@ async function handleSearch(
   supabase: ReturnType<typeof createStaticClient>,
   q: string,
   limit: number,
+  skillsOnly = false,
+  siteView = false,
 ) {
   if (!q) {
     return errorResponse(
@@ -300,7 +302,7 @@ async function handleSearch(
     supabase
       .from("articles" as "skills")
       .select(
-        "slug, title, title_zh, summary_zh, source, reading_time_minutes, published_at" as "slug",
+        "slug, title, title_zh, summary_zh, source, reading_time, published_at" as "slug",
       )
       .eq("status" as "slug", "published")
       .or(`title.ilike.${pattern},title_zh.ilike.${pattern}` as string)
@@ -325,7 +327,7 @@ async function handleSearch(
     title_zh: string | null;
     summary_zh: string | null;
     source: string | null;
-    reading_time_minutes: number | null;
+    reading_time: number | null;
     published_at: string | null;
   };
 
@@ -343,6 +345,8 @@ async function handleSearch(
   const skillResults = ((skillRes.data as unknown as SkillRow[]) ?? []).map(
     (r) => ({
       result_type: "skill" as const,
+      slug: r.slug,
+      github_url: r.github_url,
       name: r.name,
       name_zh: r.name_zh,
       description_zh: r.description_zh,
@@ -363,12 +367,26 @@ async function handleSearch(
     title_zh: r.title_zh ?? r.title,
     summary_zh: r.summary_zh,
     source: r.source,
-    reading_time: r.reading_time_minutes,
+    reading_time: r.reading_time,
     url: `https://skillnav.dev/articles/${r.slug}`,
   }));
 
+  // Balance sections for the website without changing the Agent response contract.
+  if (siteView && !skillsOnly) {
+    const { siteMatches } = await import("@/lib/site-matches");
+    const groups = [
+      ...siteMatches(q),
+      { label: "MCP", items: mcpResults.map(r => ({ title: r.name_zh || r.name, href: new URL(r.url).pathname })) },
+      { label: "Skills", items: skillResults.map(r => ({ title: r.name_zh || r.name, href: new URL(r.url).pathname })) },
+      { label: "文章", items: articleResults.map(r => ({ title: r.title_zh, href: new URL(r.url).pathname })) },
+      { label: "概念", items: concepts.map(r => ({ title: r.zh || r.term, href: new URL(r.url).pathname })) },
+    ].filter(g => g.items.length).map(g => ({ ...g, items: g.items.slice(0, 3) }));
+    const partial = Boolean(mcpRes.error || skillRes.error || articleRes.error);
+    return NextResponse.json({ groups, partial });
+  }
+
   // Merge: concept > mcp > skill > article
-  const results = [
+  const results = skillsOnly ? skillResults : [
     ...concepts,
     ...mcpResults,
     ...skillResults,
@@ -376,7 +394,7 @@ async function handleSearch(
   ].slice(0, limit);
 
   return NextResponse.json({
-    type: "search",
+    type: skillsOnly ? "skill" : "search",
     query: q,
     returned: results.length,
     results,
@@ -397,7 +415,7 @@ export async function GET(request: NextRequest) {
     ? 5
     : Math.min(Math.max(rawLimit, 1), 20);
 
-  const validTypes = ["brief", "mcp", "trending", "paper", "search"];
+  const validTypes = ["brief", "daily", "mcp", "trending", "paper", "search", "skill"];
   if (!type || !validTypes.includes(type)) {
     return errorResponse(
       "INVALID_TYPE",
@@ -412,6 +430,7 @@ export async function GET(request: NextRequest) {
     let response: NextResponse;
 
     switch (type) {
+      case "daily":
       case "brief":
         response = await handleBrief(
           supabase,
@@ -432,8 +451,9 @@ export async function GET(request: NextRequest) {
           limit,
         );
         break;
+      case "skill":
       case "search":
-        response = await handleSearch(supabase, q, limit);
+        response = await handleSearch(supabase, q, limit, type === "skill", searchParams.get("view") === "site");
         break;
       default:
         return errorResponse("INVALID_TYPE", "Unknown type.", 400);
@@ -446,7 +466,7 @@ export async function GET(request: NextRequest) {
     }
     return NextResponse.json(body, {
       status: response.status,
-      headers: response.ok ? PUBLIC_HEADERS : CORS_HEADERS,
+      headers: response.ok && !body.partial ? PUBLIC_HEADERS : CORS_HEADERS,
     });
   } catch (err) {
     console.error("[skill/query]", err);

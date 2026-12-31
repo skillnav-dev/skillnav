@@ -1,5 +1,7 @@
+import { FreeRoutes } from "@/components/models/free-routes";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DestinationLink } from "@/components/shared/destination-link";
 import { notFound } from "next/navigation";
 import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 import { BreadcrumbJsonLd, FAQJsonLd } from "@/components/shared/json-ld";
@@ -31,7 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const job = getBestJob(slug);
   if (!job) return {};
   const title = `${job.question}？（${MONTH}）`;
-  const description = `${verdictText(job, rankJob(job))}${job.rule}`.slice(0, 160);
+  const description = job.slug === "free" ? job.rule : `${verdictText(job, rankJob(job))}${job.rule}`.slice(0, 160);
   const url = `${siteConfig.url}/models/best/${job.slug}`;
   return {
     title,
@@ -46,6 +48,7 @@ export default async function BestJobPage({ params }: PageProps) {
   const job = getBestJob(slug);
   if (!job) notFound();
 
+  if (slug === "free") return <FreeRoutes />;
   const rows = rankJob(job);
   const top = rows.slice(0, 5);
   const verdict = verdictText(job, rows);
@@ -139,9 +142,9 @@ export default async function BestJobPage({ params }: PageProps) {
                   {j.name}
                 </Link>
               ))}
-              <Link href="/models/free" className="text-foreground underline-offset-4 hover:underline">
+              <DestinationLink href="/models/free" className="text-foreground underline-offset-4 hover:underline">
                 免费 API 额度
-              </Link>
+              </DestinationLink>
               <Link href="/models/coding-plans" className="text-foreground underline-offset-4 hover:underline">
                 编程套餐对比
               </Link>

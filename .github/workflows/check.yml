@@ -33,6 +33,13 @@ jobs:
       - name: Admin auth guard check
         run: npm run check:admin-guards
 
+      - run: python3 -B -m unittest discover -s ops/daily
+      - name: Public data checks
+        run: |
+          node --experimental-strip-types --test scripts/site-digest.test.mjs scripts/price-window.test.mjs scripts/quota-review.test.mjs scripts/task-search.test.mjs
+          node scripts/check-quota-reviews.mjs
+          node scripts/check-affiliate.mjs --offline
+
       # Pinned and installed outside the repo, so it is not a project dependency.
       - name: Install browser driver
         run: npm i --no-audit --no-fund --prefix /tmp/skillnav-verify playwright-core@1.66.1

@@ -1,14 +1,15 @@
 name: Generate Daily Brief
 
-# Paused 2026-12-24: manual runs only. Drafts piled up with nobody approving them.
-# To resume, add this back under `on:`:
-#   workflow_run:
-#     workflows: ["Sync Articles", "Scrape Community Signals"]
-#     types: [completed]
-# and skip cancelled upstream runs with a job-level `if`.
+# Editorial generation stays manual. Only previously public content enters the scheduled digest.
 on:
+  schedule:
+    - cron: "35 3 * * *" # 11:35 Beijing fallback
   workflow_dispatch:
     inputs:
+      digest_date:
+        description: "Website digest only (YYYY-MM-DD Beijing). Leave empty for editorial."
+        type: string
+        default: ""
       hours:
         description: "Look back hours (default 24)"
         required: false
@@ -26,7 +27,57 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  digest:
+    if: github.event_name == 'schedule' || inputs.digest_date != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci --ignore-scripts
+      - name: Run website digest
+        run: |
+          if [[ -n "$TARGET" && "$TARGET" != "$(TZ=Asia/Shanghai date +%F)" ]]; then
+            echo "::error::Stale or invalid digest date"
+            exit 1
+          fi
+          if [[ "$PREVIEW" == true ]]; then
+            node scripts/site-digest.mjs
+          else
+            test "$GITHUB_REF" = refs/heads/main
+            node scripts/site-digest.mjs --publish
+          fi
+        env:
+          TARGET: ${{ inputs.digest_date }}
+          PREVIEW: ${{ inputs.dry_run }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+  notify-digest-failure:
+    needs: digest
+    if: always() && (needs.digest.result == 'failure' || needs.digest.result == 'cancelled')
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 2
+    steps:
+      - name: Alert operations about the scheduled digest
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RESULT: ${{ needs.digest.result }}
+        run: |
+          if [ -z "$SLACK_WEBHOOK_URL" ]; then
+            echo "::error::Missing Slack webhook for daily digest alerts"
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 20 -o /dev/null \
+            -H 'Content-Type: application/json' \
+            --data "{\"text\":\"SkillNav 日报定时任务异常（$RESULT）。请核对当日稿件和数据同步。<$RUN_URL|查看运行记录>\"}" \
+            "$SLACK_WEBHOOK_URL"
+
   generate:
+    if: github.event_name == 'workflow_dispatch' && inputs.digest_date == ''
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:

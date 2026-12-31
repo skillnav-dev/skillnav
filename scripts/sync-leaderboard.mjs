@@ -13,6 +13,7 @@
  *                           --dry-run (print summary, don't write)
  */
 
+import { billing } from "./lib/price-window.mjs";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -89,6 +90,8 @@ function buildPriceIndex(openrouterModels, config) {
   const byKey = new Map();
   for (const m of openrouterModels) {
     if (!m.id || m.id.includes(":")) continue;
+    const price = billing(m.pricing);
+    if (!price || price.requestUsd) continue;
     const prompt = Number(m.pricing?.prompt);
     const completion = Number(m.pricing?.completion);
     if (!Number.isFinite(prompt) || !Number.isFinite(completion) || prompt < 0) continue;

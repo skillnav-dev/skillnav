@@ -4,6 +4,7 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ArrowUpDown, Check, ExternalLink, Search } from "lucide-react";
 import { trackEvent } from "@/lib/track";
+import { useReviewedQuotas } from "./use-reviewed-quotas";
 import type { FreeTokenItem } from "@/data/free-tokens";
 
 export interface ModelPricingItem {
@@ -14,6 +15,7 @@ export interface ModelPricingItem {
   contextLength: number;
   promptPerMillion: number;
   completionPerMillion: number;
+  requestUsd?: number;
   isFree: boolean;
   created: number;
   url: string;
@@ -31,7 +33,7 @@ interface ModelsWorkbenchProps {
 type TabKey = "pricing" | "free";
 type SortKey = "created" | "prompt" | "completion" | "context";
 type Currency = "USD" | "RMB";
-type RegionFilter = "全部" | "国内" | "海外" | "免绑卡";
+type RegionFilter = "全部" | "国内" | "海外" | "试用";
 
 const USD_TO_RMB = 7.25;
 const CLAIMED_STORAGE_KEY = "skillnav:claimed-free-tokens:v1";
@@ -68,7 +70,7 @@ function formatContext(len: number): string {
 }
 
 function formatPrice(usd: number, currency: Currency): string {
-  if (usd === 0) return "免费";
+  if (usd === 0) return "0";
   const val = currency === "RMB" ? usd * USD_TO_RMB : usd;
   const symbol = currency === "RMB" ? "¥" : "$";
   if (val < 0.01) return `${symbol}${val.toFixed(4)}`;
@@ -79,9 +81,10 @@ function formatPrice(usd: number, currency: Currency): string {
 export function ModelsWorkbench({
   models,
   updatedAt,
-  freeItems,
+  freeItems: initialItems,
   detailSlugs = {},
 }: ModelsWorkbenchProps) {
+  const freeItems = useReviewedQuotas(initialItems);
   const [tab, setTab] = useState<TabKey>("pricing");
   const [query, setQuery] = useState("");
   const [provider, setProvider] = useState<string>("全部");
@@ -118,10 +121,10 @@ export function ModelsWorkbench({
 
   const filteredFreeItems = useMemo(() => {
     if (regionFilter === "全部") return freeItems;
-    if (regionFilter === "免绑卡") {
+    if (regionFilter === "试用") {
       return freeItems.filter(
         (item) =>
-          item.tags.includes("免绑卡") || item.tags.includes("免注册")
+          item.tags.includes("试用")
       );
     }
     return freeItems.filter(
@@ -148,6 +151,7 @@ export function ModelsWorkbench({
 
     const sorted = [...list].sort((a, b) => {
       let diff = 0;
+      if ((sortKey === "prompt" || sortKey === "completion") && (a.requestUsd || b.requestUsd)) return Number(!!a.requestUsd) - Number(!!b.requestUsd);
       if (sortKey === "prompt") diff = a.promptPerMillion - b.promptPerMillion;
       else if (sortKey === "completion")
         diff = a.completionPerMillion - b.completionPerMillion;
@@ -197,6 +201,7 @@ export function ModelsWorkbench({
             免费额度 ({freeItems.length})
           </button>
           <Link
+            prefetch={false}
             href="/models/leaderboard"
             className="rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
@@ -223,7 +228,7 @@ export function ModelsWorkbench({
               ))}
             </div>
           )}
-          {formattedDate && (
+          {tab === "pricing" && formattedDate && (
             <span className="font-mono tabular-nums">更新 {formattedDate}</span>
           )}
         </div>
@@ -312,6 +317,7 @@ export function ModelsWorkbench({
                       <div className="font-medium text-foreground">
                         {detailSlugs[m.id] ? (
                           <Link
+                            prefetch={false}
                             href={`/models/${detailSlugs[m.id]}`}
                             className="underline-offset-4 hover:underline"
                           >
@@ -323,6 +329,7 @@ export function ModelsWorkbench({
                       </div>
                       <div className="font-mono text-xs text-muted-foreground">
                         {m.id}
+                        {m.requestUsd && <div className="text-foreground">按次计费 · {formatPrice(m.requestUsd, currency)} / 次</div>}
                       </div>
                     </td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-xs text-muted-foreground">
@@ -332,7 +339,7 @@ export function ModelsWorkbench({
                       {formatContext(m.contextLength)}
                     </td>
                     <td className="whitespace-nowrap px-3 py-2.5 font-mono text-xs tabular-nums">
-                      {m.isFree ? (
+                      {m.requestUsd ? "—" : m.isFree ? (
                         <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-emerald-600 dark:text-emerald-400">
                           免费
                         </span>
@@ -341,7 +348,7 @@ export function ModelsWorkbench({
                       )}
                     </td>
                     <td className="whitespace-nowrap px-3 py-2.5 font-mono text-xs tabular-nums">
-                      {m.isFree ? (
+                      {m.requestUsd ? "—" : m.isFree ? (
                         <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-emerald-600 dark:text-emerald-400">
                           免费
                         </span>
@@ -394,7 +401,7 @@ export function ModelsWorkbench({
                   { key: "全部", label: "全部" },
                   { key: "国内", label: "国内直连" },
                   { key: "海外", label: "海外" },
-                  { key: "免绑卡", label: "免绑卡" },
+                  { key: "试用", label: "试用" },
                 ] as const
               ).map((r) => (
                 <button
@@ -494,7 +501,8 @@ export function ModelsWorkbench({
                         </div>
                       </td>
                       <td className="whitespace-nowrap px-3 py-3 align-top font-mono text-xs tabular-nums text-muted-foreground">
-                        {item.lastVerified}
+                        {item.termsUrl ? <a href={item.termsUrl} target="_blank" rel="noopener noreferrer" className="underline">{item.lastVerified}</a> : item.lastVerified}
+                        {item.needsReview && <div>待复核</div>}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3 text-right align-top">
                         <a

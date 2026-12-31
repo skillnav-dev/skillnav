@@ -1,0 +1,7 @@
+[Unit]
+Description=SkillNav daily Beijing 11:20
+[Timer]
+OnCalendar=*-*-* 11:20:00 Asia/Shanghai
+AccuracySec=1s
+[Install]
+WantedBy=timers.target

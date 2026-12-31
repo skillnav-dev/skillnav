@@ -19,13 +19,13 @@ const SCENARIOS = [
   },
   {
     label: "让 AI 读写文件",
-    description: "Filesystem · Google Drive · S3",
-    href: "/mcp?category=数据与存储&q=file",
+    description: "本地文件夹 · 配置与验证",
+    href: "/mcp/filesystem#install",
     icon: FolderOpen,
   },
   {
     label: "让 AI 搜索互联网",
-    description: "Exa · Brave Search · Tavily",
+    description: "搜索引擎与网页检索",
     href: "/mcp?category=搜索与获取",
     icon: Search,
   },
@@ -54,8 +54,8 @@ const SCENARIOS = [
     icon: BookOpen,
   },
   {
-    label: "本周有什么新工具",
-    description: "每周一更新",
+    label: "往期工具周刊",
+    description: "按期浏览编辑精选",
     href: "/weekly",
     icon: Newspaper,
   },
@@ -65,7 +65,7 @@ export function ScenarioShortcuts() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <p className="mb-4 text-center text-sm font-medium text-muted-foreground">
-        你想做什么？
+        更多使用场景
       </p>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {SCENARIOS.map(({ label, description, href, icon: Icon }) => (
@@ -74,10 +74,10 @@ export function ScenarioShortcuts() {
             href={href}
             className="group flex items-start gap-3 rounded-xl ring-1 ring-border/40 p-3 transition-all hover:ring-primary/40 hover:bg-muted/30 hover:shadow-sm"
           >
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 transition-colors group-hover:bg-primary/20">
+            <div className="hidden size-9 sm:flex shrink-0 items-center justify-center rounded-lg bg-primary/10 transition-colors group-hover:bg-primary/20">
               <Icon className="size-4.5 text-primary" />
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 wrap-anywhere">
               <p className="text-sm font-medium leading-tight group-hover:text-primary">
                 {label}
               </p>

@@ -12,10 +12,14 @@ import {
 const ATTRIBUTION = { attribution: MODEL_DATA_ATTRIBUTION, sources: MODEL_DATA_SOURCES };
 
 const CORS_HEADERS = {
+  "Content-Type": "application/json; charset=utf-8",
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, OPTIONS",
   "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
 };
+
+// Do not reuse a quota response after the Beijing review date rolls over.
+const QUOTA_HEADERS = { ...CORS_HEADERS, "Cache-Control": "no-store" };
 
 export async function OPTIONS() {
   return new NextResponse(null, { status: 204, headers: CORS_HEADERS });
@@ -70,11 +74,11 @@ export async function GET(request: NextRequest) {
   if (tab === "free") {
     return NextResponse.json(
       {
-        updatedAt: modelsPricingData.updatedAt,
+        updatedAt: filteredFree.map(item => item.lastVerified).sort().at(-1) ?? null,
         count: filteredFree.length,
         freeTokens: filteredFree,
       },
-      { headers: CORS_HEADERS }
+      { headers: QUOTA_HEADERS }
     );
   }
 
@@ -87,7 +91,7 @@ export async function GET(request: NextRequest) {
         count: filteredModels.length,
         models: filteredModels,
       },
-      { headers: CORS_HEADERS }
+      { headers: QUOTA_HEADERS }
     );
   }
 
@@ -101,6 +105,6 @@ export async function GET(request: NextRequest) {
       models: filteredModels,
       freeTokens: filteredFree,
     },
-    { headers: CORS_HEADERS }
+    { headers: QUOTA_HEADERS }
   );
 }

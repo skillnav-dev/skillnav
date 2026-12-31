@@ -1,3 +1,4 @@
+import { TaskRecovery } from "@/components/shared/task-recovery";
 import { SearchX } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,7 @@ export function SkillsEmpty({ search, category }: SkillsEmptyProps) {
             ? `没有找到包含「${search}」的 Skills。`
             : `没有找到分类为「${category}」的 Skills。`}
       </p>
+      <TaskRecovery query={search} />
       <Button variant="outline" className="mt-6" asChild>
         <Link href="/skills">清除筛选</Link>
       </Button>

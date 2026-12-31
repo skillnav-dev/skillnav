@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Wrench, FileText, Server, RefreshCw } from "lucide-react";
+import { Wrench, FileText, Server, Newspaper } from "lucide-react";
 import {
   getSkillsCount,
   getMcpServersCount,
@@ -46,10 +46,10 @@ export async function StatsBar() {
       href: "/articles",
     },
     {
-      label: "更新频率",
-      value: "每日",
-      icon: RefreshCw,
-      href: "/articles",
+      label: "最近一期",
+      value: "AI 日报",
+      icon: Newspaper,
+      href: "/daily",
     },
   ];
 

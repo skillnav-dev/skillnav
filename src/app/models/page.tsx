@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DestinationLink } from "@/components/shared/destination-link";
 import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import {
   ModelsWorkbench,
@@ -12,10 +13,12 @@ import { getDetailSlugMap } from "@/data/model-catalog";
 import { siteConfig } from "@/lib/constants";
 import { CN_MODEL_PROVIDERS, MODEL_HOSTS } from "@/data/model-providers";
 
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "模型价格与免费额度",
   description:
-    "主流大模型 API 输入输出单价、上下文窗口每日自动同步对比，以及常青免费 Token 额度入口汇总。",
+    "主流大模型 API 输入输出单价、上下文窗口每日自动同步对比，以及免费和试用 Token 额度入口汇总。",
   alternates: { canonical: `${siteConfig.url}/models` },
 };
 
@@ -40,6 +43,7 @@ export default function ModelsPage() {
             <span>国产模型 API 价格：</span>
             {CN_MODEL_PROVIDERS.map((p) => (
               <Link
+                prefetch={false}
                 key={p.slug}
                 href={`/models/providers/${p.slug}`}
                 className="text-foreground underline-offset-4 hover:underline"
@@ -51,6 +55,7 @@ export default function ModelsPage() {
             <span>推理平台：</span>
             {MODEL_HOSTS.map((p) => (
               <Link
+                prefetch={false}
                 key={p.slug}
                 href={`/models/providers/${p.slug}`}
                 className="text-foreground underline-offset-4 hover:underline"
@@ -59,31 +64,31 @@ export default function ModelsPage() {
               </Link>
             ))}
             <span aria-hidden>·</span>
-            <Link href="/models/free" className="text-foreground underline-offset-4 hover:underline">
+            <DestinationLink href="/models/free" className="text-foreground underline-offset-4 hover:underline">
               免费 API 额度汇总
-            </Link>
+            </DestinationLink>
             <span aria-hidden>·</span>
-            <Link href="/models/coding-plans" className="text-foreground underline-offset-4 hover:underline">
+            <Link prefetch={false} href="/models/coding-plans" className="text-foreground underline-offset-4 hover:underline">
               编程套餐对比
             </Link>
             <span aria-hidden>·</span>
-            <Link href="/models/best" className="text-foreground underline-offset-4 hover:underline">
+            <Link prefetch={false} href="/models/best" className="text-foreground underline-offset-4 hover:underline">
               按任务选模型
             </Link>
             <span aria-hidden>·</span>
-            <Link href="/models/compare" className="text-foreground underline-offset-4 hover:underline">
+            <Link prefetch={false} href="/models/compare" className="text-foreground underline-offset-4 hover:underline">
               热门模型对比
             </Link>
             <span aria-hidden>·</span>
-            <Link href="/tools/cost-calculator" className="text-foreground underline-offset-4 hover:underline">
+            <Link prefetch={false} href="/tools/cost-calculator" className="text-foreground underline-offset-4 hover:underline">
               API 费用计算器
             </Link>
             <span aria-hidden>·</span>
-            <Link href="/models/alternatives" className="text-foreground underline-offset-4 hover:underline">
+            <Link prefetch={false} href="/models/alternatives" className="text-foreground underline-offset-4 hover:underline">
               国内替代品
             </Link>
             <span aria-hidden>·</span>
-            <Link href="/models/monthly" className="text-foreground underline-offset-4 hover:underline">
+            <Link prefetch={false} href="/models/monthly" className="text-foreground underline-offset-4 hover:underline">
               月榜
             </Link>
           </nav>

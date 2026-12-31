@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-23T07:33:57.087Z",
+  "updatedAt": "2026-12-31T08:15:02.762Z",
   "upstreamLastUpdated": "2026-11-15",
   "source": "mnfst/awesome-free-llm-apis",
   "license": "CC0-1.0",
-  "count": 19,
+  "count": 22,
   "items": [
     {
       "id": "aion-labs",
@@ -87,6 +87,42 @@
       "url": "https://dash.cloudflare.com/profile/api-tokens",
       "baseUrl": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run",
       "modelCount": 7,
+      "source": "mnfst/awesome-free-llm-apis"
+    },
+    {
+      "id": "flopmesh",
+      "provider": "FLOPMesh",
+      "models": "qwen3-14b / qwen3-32b-fp8 / qwen2.5-14b-instruct 等 4 款",
+      "quota": "Free tier served across calibrated GPUs on the FLOP decentralized network. No credit card, phone, or email required — mint a key directly via `POST https://api.flopmesh.com/v1/free/keys` (up to 3 keys/24h per IP). 30 RPM and 4 concurrent requests per key. Model lineup follows live network capacity — current list at `/v1/models`.",
+      "region": "海外",
+      "lastVerified": "2026-11-15",
+      "url": "https://flopmesh.com/broker",
+      "baseUrl": "https://api.flopmesh.com/v1",
+      "modelCount": 4,
+      "source": "mnfst/awesome-free-llm-apis"
+    },
+    {
+      "id": "derouter",
+      "provider": "deRouter",
+      "models": "gemma-4-31B-it-heretic-TEE",
+      "quota": "Free messages with no key, no account and no card: 10 a day and 6 a minute per IP address, on the default model only, with answers up to 1,024 tokens. All visitors without a key share one daily budget, so the free messages can run out earlier. A router for about 560 models of other suppliers; the free model is an open-weight Gemma 4 31B build that deRouter pays Chutes to serve. OpenAI SDK-compatible.",
+      "region": "海外",
+      "lastVerified": "2026-11-15",
+      "url": "https://derouter.app/app/#/keys",
+      "baseUrl": "https://api.derouter.app/v1",
+      "modelCount": 1,
+      "source": "mnfst/awesome-free-llm-apis"
+    },
+    {
+      "id": "dl-new",
+      "provider": "dl.new",
+      "models": "deepseek-v4.1-flash-1214",
+      "quota": "Permanent free tier, no credit card: 10M DeepSeek V4.1 Flash tokens/week (95.5% caching applied) with a GitHub sign-in (account-age check, one free account per person). Flat-rate router for coding agents; the same key works on OpenAI- and Anthropic-compatible endpoints.",
+      "region": "海外",
+      "lastVerified": "2026-11-15",
+      "url": "https://dl.new/keys",
+      "baseUrl": "https://api.dl.new/v1",
+      "modelCount": 1,
       "source": "mnfst/awesome-free-llm-apis"
     },
     {

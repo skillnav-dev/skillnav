@@ -137,7 +137,7 @@ await check("copy-failure-is-shown", {}, async (page) => {
 
 const PHONE = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
 
-for (const path of ["/", "/skills", "/mcp", "/models/free", "/articles", "/topics"]) {
+for (const path of ["/", "/skills", "/mcp", "/models/free", "/articles", "/topics", "/showcase"]) {
   await check(`phone${path === "/" ? "-home" : path.replaceAll("/", "-")}`, PHONE, async (page) => {
     const response = await open(page, path);
     expect(response.status() === 200, `status ${response.status()}`);
@@ -178,6 +178,103 @@ await check("phone-menu", PHONE, async (page) => {
 await check("unknown-skill-is-404", {}, async (page) => {
   const response = await open(page, "/skills/no-such-skill-xyz");
   expect(response.status() === 404, `status ${response.status()}`);
+});
+
+// Default task search works without any database or third-party model.
+for (const [device, options] of [["desktop", {}], ["mobile", PHONE]]) {
+  await check("task-search-" + device, options, async page => {
+    await open(page, "/");
+    const form = page.getByRole("search");
+    const input = form.getByRole("searchbox");
+    await input.fill("我想免费做一份可编辑的周报PPT");
+    await input.press("Enter");
+    const result = page.locator("main [aria-live]");
+    await result.getByText("怎样算完成").waitFor();
+    await result.locator('a[href="/skills/anthropic--pptx"]').waitFor();
+    await input.fill("整理文件");
+    await input.press("Enter");
+    await result.getByText(/不移动或删除/).waitFor();
+    await page.locator('header a[href="/search"]').click();
+    await page.waitForURL("**/search");
+    await page.getByRole("button", { name: "免费 API", exact: true }).click();
+    await result.locator('a[href="/models/free"]').waitFor();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "task overflow");
+  });
+}
+
+await check("search-before-hydration", { ...PHONE, javaScriptEnabled: false }, async page => {
+  await open(page, "/");
+  for (const selector of ["#hero-search-scope", "form[role=search] input", "form[role=search] button[type=submit]"]) {
+    expect(await page.locator(selector).isDisabled(), "search must not reload before hydration");
+  }
+  expect(await page.getByRole("button", { name: "免费 API", exact: true }).isDisabled(), "samples need hydration");
+  expect(await page.locator('nav[aria-label="常用任务"] a').count() === 4, "direct links stay available");
+});
+
+await check("narrow-task-search", { ...PHONE, viewport: { width: 320, height: 640 } }, async page => {
+  await open(page, "/");
+  const link = page.getByRole("link", { name: "任务搜索", exact: true }).first();
+  expect(await link.evaluate(el => el.offsetHeight <= 44 && document.documentElement.scrollWidth <= innerWidth &&
+    el.innerText.trim() === "搜索"), "narrow header must keep the search label on one line");
+  await link.click();
+  await page.waitForURL("**/search");
+  const input = page.getByRole("searchbox");
+  for (const [q, expected] of [["token是什么意思", "了解上下文窗口"], ["API key是什么", "看免密钥调用示例"],
+    ["检查网站SEO", "查看 SEO 审查工具"], ["检查网页文案", "学习写校对提示词"],
+    ["我的Claude还能用多少次", "看 Claude 使用资料"], ["帮我清理一下桌面文件", "先列整理清单"]]) {
+    await input.fill(q);
+    await input.press("Enter");
+    await page.locator("main [aria-live]").getByText(expected, { exact: false }).waitFor();
+  }
+});
+
+// Simulate an unavailable RSC segment. The quota page must load a full
+// document, then return to search.
+for (const [device, options] of [["desktop", {}], ["mobile", PHONE]]) {
+  await check("quota-document-" + device, options, async page => {
+    await page.route("**/models/free*", route => {
+      if (route.request().headers().rsc) return route.abort();
+      return route.continue();
+    });
+    await open(page, "/search");
+    await page.getByRole("button", { name: "免费 API", exact: true }).click();
+    const response = page.waitForResponse(r => r.request().isNavigationRequest() &&
+      new URL(r.url()).pathname === "/models/free", { timeout: 15000 });
+    await page.locator('main [aria-live] a[href="/models/free"]').click();
+    expect((await response).ok(), "missing quota document");
+    await page.locator("[data-quota-id]").first().waitFor();
+    await page.locator('header a[href="/search"]').click();
+    await page.getByRole("searchbox").waitFor();
+  });
+}
+
+// No external scripts: verify next-themes applies the saved choice before
+// React can mask an error in the inline bootstrap. Also run on a local Worker.
+await check("theme-bootstrap", { colorScheme: "light" }, async (page) => {
+  await page.addInitScript(() => localStorage.setItem("theme", "dark"));
+  await page.route("**/*", (route) => route.request().resourceType() === "script"
+    ? route.abort() : route.fallback());
+  await page.goto(BASE + "/models/free", { waitUntil: "domcontentloaded" });
+  expect(await page.locator("html.dark").count(), "missing dark theme before hydration");
+});
+
+await check("theme-and-free-route", { colorScheme: "dark" }, async (page) => {
+  const prefetch = [];
+  page.on("request", (request) => {
+    if (request.headers()["next-router-prefetch"]) prefetch.push(request.url());
+  });
+  await open(page, "/models/best/free");
+  expect(!prefetch.length, "unexpected prefetch " + prefetch[0]);
+  await page.locator("html.dark").waitFor();
+  await page.getByRole("button", { name: "切换主题" }).click();
+  await page.locator("html.light").waitFor({ timeout: 3000 });
+  const [response] = await Promise.all([
+    page.waitForResponse(r => r.request().resourceType() === "document" &&
+      new URL(r.url()).pathname === "/models/free", { timeout: 10000 }),
+    page.locator('main a[href="/models/free"]').click(),
+  ]);
+  expect(response.ok(), "missing quota document");
+  await page.locator("html.light [data-quota-id]").first().waitFor();
 });
 
 await browser.close();

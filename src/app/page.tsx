@@ -10,6 +10,7 @@ import { RolePicks } from "@/components/home/role-picks";
 import { EditorialHighlights } from "@/components/home/editorial-highlights";
 import { FeaturedTools } from "@/components/home/featured-tools";
 import { LatestArticles } from "@/components/home/latest-articles";
+import { ShowcaseEntry } from "@/components/showcase/feature";
 import { ModelsHub } from "@/components/home/models-hub";
 import { NewsletterCta } from "@/components/home/newsletter-cta";
 import { WebsiteJsonLd } from "@/components/shared/json-ld";
@@ -53,16 +54,17 @@ export default async function Home() {
       <WebsiteJsonLd />
       <HeroSection />
       <section className="border-b border-border/40 bg-muted/30">
-        <StatsBar />
+        <ScenarioShortcuts />
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="border-t border-border/40" />
         </div>
-        <ScenarioShortcuts />
-        <RolePicks />
+        <StatsBar />
       </section>
       <ModelsHub />
+      <RolePicks />
       <EditorialHighlights />
       <FeaturedTools skills={mixSources(skills, 10)} mcpServers={mcpServers} />
+      <ShowcaseEntry />
       <LatestArticles />
       <NewsletterCta />
     </>

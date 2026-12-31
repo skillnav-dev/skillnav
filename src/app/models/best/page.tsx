@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 export default function BestIndexPage() {
-  const jobs = BEST_JOBS.map((job) => ({ job, first: rankJob(job)[0] ?? null, thin: isThinEvidence(job) }));
+  const jobs = BEST_JOBS.map((job) => ({ job, first: job.slug === "free" ? null : rankJob(job)[0] ?? null, thin: isThinEvidence(job) }));
 
   return (
     <>

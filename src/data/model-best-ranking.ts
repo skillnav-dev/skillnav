@@ -86,7 +86,7 @@ export function rankJob(job: Pick<BestJob, "metric" | "filter">): BestRow[] {
     if (f.open && !lb.isOpen) continue;
     if (f.minScore && lb.score < f.minScore) continue;
     if (f.minContext && (model.pricing?.contextLength ?? 0) < f.minContext) continue;
-    if (f.freeTier && !getModelFreeTier(model)) continue;
+    if (f.freeTier && !model.pricing?.isFree) continue;
     const v = domainValue(lb, job.metric);
     if (!v || v.evals < minEvals(job.metric)) continue;
     rows.push({ model, lb, value: v.value, evals: v.evals, blended: blendedPrice(lb) });

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { useReviewedQuotas } from "./use-reviewed-quotas";
 import type { FreeTokenItem } from "@/data/free-tokens";
 import { AffiliateBadge, OutboundLink } from "@/components/models/model-detail/outbound-link";
 
@@ -22,7 +23,50 @@ interface FreeTierListProps {
   providerPages: Record<string, string>;
 }
 
-export function FreeTierList({ items, providerPages }: FreeTierListProps) {
+// Editorial picks: chosen on quota terms only (permanent, no card, broad models), not on affiliate status
+const PICKS: { id: string; why: string }[] = [
+  {
+    id: "z-ai-zhipu-ai",
+    why: "先确认 GLM-4.7-Flash 的可用状态和计费，其他版本条件不同。",
+  },
+  {
+    id: "google-gemini",
+    why: "Gemini Flash 系列按频率限流免费用；代价是免费层输入会被 Google 用来改进产品，别传敏感数据。",
+  },
+  {
+    id: "openrouter",
+    why: "一个 Key 调多家开源模型的 :free 版本，适合先横向试一圈再决定付费给谁。",
+  },
+];
+
+export function FreeTierPicks({ items: initialItems }: { items: FreeTokenItem[] }) {
+  const items = useReviewedQuotas(initialItems);
+  const byId = new Map(items.map((item) => [item.id, item]));
+  const picks = PICKS.map((p) => ({ ...p, item: byId.get(p.id) })).filter((p) => p.item && !p.item.needsReview);
+  if (!picks.length) return null;
+  return (
+    <section className="space-y-3">
+      <h2 className="text-lg font-semibold text-foreground">可以先看的平台</h2>
+      <ol className="space-y-2 text-sm">
+        {picks.map(({ id, why, item }, i) => (
+          <li key={id} className="rounded-lg border border-border/60 px-4 py-3">
+            <div className="flex flex-wrap items-center gap-1.5 font-medium text-foreground">
+              {i + 1}. {item!.provider}
+              <span className="text-xs font-normal text-muted-foreground">{item!.quotaAmount}</span>
+            </div>
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{why}</p>
+          </li>
+        ))}
+      </ol>
+      <p className="text-xs text-muted-foreground">
+        推荐只看额度条件和适用模型，和是否有推广链接无关。
+      </p>
+    </section>
+  );
+}
+
+export function FreeTierList({ items: initialItems, providerPages }: FreeTierListProps) {
+  const items = useReviewedQuotas(initialItems);
   const [region, setRegion] = useState<Region>("全部");
   const [tag, setTag] = useState<string | null>(null);
 
@@ -51,7 +95,7 @@ export function FreeTierList({ items, providerPages }: FreeTierListProps) {
     <div className="space-y-5">
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-1.5">
-          {REGIONS.map((r) => (
+          {REGIONS.filter(({key}) => key === "全部" || items.some(item => item.region === key)).map((r) => (
             <button
               key={r.key}
               type="button"
@@ -95,11 +139,11 @@ export function FreeTierList({ items, providerPages }: FreeTierListProps) {
           </h3>
           <ul className="divide-y divide-border/40 rounded-lg border border-border/60">
             {group.rows.map((item) => (
-              <li key={item.id} className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-start sm:justify-between">
+              <li key={item.id} data-quota-id={item.id} className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-1.5 text-sm font-medium text-foreground">
                     {providerPages[item.id] ? (
-                      <Link href={providerPages[item.id]} className="underline-offset-4 hover:underline">
+                      <Link prefetch={false} href={providerPages[item.id]} className="underline-offset-4 hover:underline">
                         {item.provider}
                       </Link>
                     ) : (

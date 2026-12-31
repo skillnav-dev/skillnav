@@ -21,6 +21,7 @@
 | CAT-01 | 「SkillNav 精选」收录徽章 | shipped | `/badge/skills/<slug>.svg`、`/badge/mcp/<slug>.svg`，仅已上架条目返回 SVG，其余 404；详情页侧栏一键复制 README Markdown（Umami `badge-copy` 事件） |
 | CAT-02 | 权限边界（编辑审核） | shipped | 详情页「权限边界」卡片：读写文件、执行命令、联网、需要密钥 + 风险提示，标注「编辑审核于」日期。AI 初稿由 `scripts/generate-permissions.mjs` 写进 `tool_permissions`（Backfill Data Quality 的 `permissions` 任务，每周三给新条目补稿），在 `/admin/permissions` 审核通过后才公开（RLS 只放行已审核行）。需先执行迁移 `20261101_tool_permissions.sql` |
 | CAT-03 | 装机包 /packs | shipped | 6 个场景包（前端、全栈 SaaS、数据分析、运维、内容创作、论文研究），每包 5–6 个已上架条目 + 三步上手教程；一次复制 Claude Code 全部命令或 Cursor 合并后的 mcp.json（Umami `pack-copy`）。数据在 `src/data/packs.ts`，未上架的 slug 渲染时自动剔除 |
+| SHOW-01 | AI 作品集 | shipped | 首页精选入口、导航和页脚通往 `/showcase`。首件作品「静读」展示阅读、跟读和手抄实景、创作手记、跟读二维码及无声追字演示，体验链接直达静读官网。 |
 | HOME-07 | 首页「按职业发现」 | shipped | 6 个职业 Tab，每个 ≤10 条编辑精选并附推荐理由，数据在 `src/data/roles.ts`，只显示已上架条目 |
 | API-01 | 公开查询 API 文档 | shipped | `/docs/api` 中英双语说明页 + `/llms.txt` 的 Public API 一节，同一份数据 `src/data/public-api.ts`；`/api/skill/query` 加 CORS `*`、边缘缓存 5 分钟，并过滤 q 里的 PostgREST 过滤语法字符。限流依赖 Cloudflare 层，未单独实现 |
 | WKL-01 | 周刊生成 + 页面 | shipped | 三支柱生成 + DB 数据层 + 列表/详情页 + 首期已发布 |
@@ -67,7 +68,7 @@
 
 | ID | 功能 | 状态 | 说明 |
 |----|------|------|------|
-| UI-01 | 首页场景导航 | shipped | Hero + Stats + "你想做什么"8 场景入口 + 编辑精选 + 精选工具 + 最新文章 + X 关注 CTA |
+| UI-01 | 首页场景导航 | shipped | 目标搜索、四个常用任务、更多场景、选型、职业推荐、精选、作品和动态 |
 | UI-02 | 暗色模式 | shipped | next-themes |
 | UI-03 | 移动端适配 | shipped | 响应式 + 触控优化 |
 | UI-04 | Admin 后台 | shipped | Skills/Articles/MCP 统一管理。会话为 jose 签名 cookie，所有 server action 与 admin API 统一校验（`check:admin-guards` 在部署前检查） |
@@ -96,7 +97,7 @@
 
 | ID | 功能 | 状态 | 说明 |
 |----|------|------|------|
-| SEARCH-01 | 全站搜索（Orama → Meilisearch） | planned | |
+| SEARCH-01 | 全站任务搜索 | shipped | 首页与全站页头 /search 共用任务建议、范围选择与跨库结果。沿用公开查询，支持反馈、重试与单库检索。 |
 | USER-01 | 用户系统 | planned | |
 | PAY-01 | 付费 Skill 套件 | planned | LemonSqueezy |
 | DIST-01 | X 社交分发 | wip | @skillnav_dev 已建立，API CreditsDepleted 待解决 |

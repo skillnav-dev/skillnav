@@ -1,3 +1,5 @@
+import { correctedBrief } from "@/lib/price-brief.mjs";
+import priceHistory from "@/data/price-history.json";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Calendar, Newspaper, Radar } from "lucide-react";
@@ -11,10 +13,10 @@ export const revalidate = 300; // 5 min ISR
 
 export const metadata: Metadata = {
   title: "日报",
-  description: "SkillNav AI 日报 — 每日精选 AI 行业动态、工具推荐和论文导读。",
+  description: "SkillNav AI 日报 — 看模型报价变化，按自己的用量试算月费，回顾近期资讯。",
   openGraph: {
     title: "日报 | SkillNav",
-    description: "每日精选 AI 行业动态、工具推荐和论文导读。",
+    description: "看模型报价变化，按自己的用量试算月费，回顾近期资讯。",
     url: `${siteConfig.url}/daily`,
   },
   alternates: {
@@ -32,12 +34,12 @@ async function getDailyBriefs(): Promise<BriefRow[]> {
   const supabase = createStaticClient();
   const { data } = await supabase
     .from("daily_briefs" as "skills")
-    .select("brief_date, title, summary" as "slug")
+    .select("brief_date, title, summary, content_md" as "slug")
     .in("status" as "slug", ["approved", "published"])
     .order("brief_date" as "created_at", { ascending: false })
     .limit(30);
 
-  return (data as unknown as BriefRow[]) ?? [];
+  return ((data as unknown as BriefRow[]) ?? []).map(row => correctedBrief(row, priceHistory));
 }
 
 export default async function DailyPage() {
@@ -56,9 +58,14 @@ export default async function DailyPage() {
         <SectionHeader
           as="h1"
           title="日报"
-          description="每日精选 AI 行业动态、工具推荐和论文导读"
+          description="看模型报价变化，按自己的用量试算月费，回顾近期资讯"
         />
 
+        {briefs[0] && (
+          <p className="mt-3 text-sm text-muted-foreground">
+            最近一期 · {briefs[0].brief_date}（北京时间）　<a className="underline" href="/api/rss/daily">订阅 RSS</a>
+          </p>
+        )}
         {briefs.length === 0 ? (
           <div className="mt-16 flex flex-col items-center text-center">
             <div className="flex size-16 items-center justify-center rounded-2xl bg-primary/10">
@@ -75,6 +82,7 @@ export default async function DailyPage() {
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {briefs.map((brief) => (
               <Link
+                prefetch={false}
                 key={brief.brief_date}
                 href={`/daily/${brief.brief_date}`}
                 className="group rounded-xl ring-1 ring-gray-950/10 dark:ring-gray-50/10 p-6 transition-all hover:ring-primary/40 hover:bg-muted/30 hover:shadow-md"

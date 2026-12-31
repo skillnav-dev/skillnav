@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DestinationLink } from "@/components/shared/destination-link";
 import { getFreeTokenItems } from "@/data/free-tokens";
 import { OutboundLink } from "@/components/models/model-detail/outbound-link";
 
@@ -60,9 +61,9 @@ export function FreeApiCta({
         ))}
       </ul>
       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-        <Link href="/models/free" className="hover:text-foreground">
+        <DestinationLink href="/models/free" className="hover:text-foreground">
           全部免费额度 →
-        </Link>
+        </DestinationLink>
         <Link href="/models/leaderboard" className="hover:text-foreground">
           模型综合榜 →
         </Link>

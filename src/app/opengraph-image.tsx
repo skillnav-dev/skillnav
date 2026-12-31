@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "SkillNav - 中文开发者的 AI 智能体工具站";
+export const alt = "SkillNav - AI 模型选择与实战指南";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -62,7 +62,7 @@ export default function Image() {
           lineHeight: 1.4,
         }}
       >
-        中文开发者的 AI 智能体工具站
+        AI 模型选择与实战指南
       </div>
       <div
         style={{

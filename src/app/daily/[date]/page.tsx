@@ -1,3 +1,6 @@
+import { correctedBrief } from "@/lib/price-brief.mjs";
+import priceHistory from "@/data/price-history.json";
+import { PriceImpact } from "@/components/price-impact";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -33,7 +36,7 @@ async function getBriefByDate(date: string): Promise<BriefRow | null> {
     .limit(1)
     .single();
 
-  return (data as unknown as BriefRow) ?? null;
+  return data ? correctedBrief(data, priceHistory) : null;
 }
 
 async function getAdjacentDates(
@@ -111,6 +114,10 @@ export default async function DailyDetailPage({ params }: PageProps) {
     getBriefCoverage([date]),
   ]);
   const coverage = coverageMap.get(date);
+  const day = brief.content_md.match(/OpenRouter · (\d{4}-\d{2}-\d{2}) 站内快照/)?.[1];
+  const point = priceHistory.find(h => h.to === day);
+  const week = point ? priceHistory.filter(h => h.to <= point.to).slice(-7)
+    .map(h => ({ date: h.to, count: h.changes.length })) : [];
 
   return (
     <>
@@ -135,16 +142,17 @@ export default async function DailyDetailPage({ params }: PageProps) {
         <div className="mt-4 flex items-center gap-3 text-sm text-muted-foreground">
           <time dateTime={date}>{formatDate(date)}</time>
           <span className="text-border">|</span>
-          <Link
+          <a
             href="/api/rss/daily"
             className="inline-flex items-center gap-1 hover:text-primary"
           >
             <Rss className="size-3.5" />
             RSS
-          </Link>
+          </a>
         </div>
         {coverage && <CoverageLine coverage={coverage} />}
 
+        {point && <PriceImpact point={point} week={week} />}
         <div className="mt-8">
           <ArticleContent content={brief.content_md} />
         </div>
@@ -153,6 +161,7 @@ export default async function DailyDetailPage({ params }: PageProps) {
         <nav className="mt-12 grid grid-cols-2 gap-4 border-t border-border/40 pt-8">
           {older ? (
             <Link
+              prefetch={false}
               href={`/daily/${older}`}
               className="group flex items-start gap-2 rounded-lg ring-1 ring-gray-950/10 dark:ring-gray-50/10 p-4 transition-colors hover:ring-primary/40"
             >
@@ -169,6 +178,7 @@ export default async function DailyDetailPage({ params }: PageProps) {
           )}
           {newer ? (
             <Link
+              prefetch={false}
               href={`/daily/${newer}`}
               className="group flex items-end gap-2 rounded-lg ring-1 ring-gray-950/10 dark:ring-gray-50/10 p-4 text-right transition-colors hover:ring-primary/40"
             >

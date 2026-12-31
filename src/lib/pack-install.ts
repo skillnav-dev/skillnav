@@ -7,6 +7,8 @@ import type { ResolvedTool } from "@/lib/data/collections";
 import { ENV_PLACEHOLDER, deriveServerSpec } from "@/lib/install-spec";
 import { buildClientInstalls } from "@/lib/install-snippets";
 import { buildSkillInstallTabs } from "@/lib/skill-install";
+import { siteConfig } from "@/lib/constants";
+import { FILE_GUIDE } from "@/lib/filesystem-guide";
 
 export interface PackInstall {
   claudeCode: string;
@@ -14,6 +16,7 @@ export interface PackInstall {
   cursorMcpJson: string;
   /** Names of items we have no install data for. */
   manual: string[];
+  filesystemGuide?: string;
   needsEnv: boolean;
 }
 
@@ -31,6 +34,7 @@ export function buildPackInstall(tools: ResolvedTool[]): PackInstall {
   const cursorSkills: string[] = [];
   const cursorServers: Record<string, unknown> = {};
   const manual: string[] = [];
+  let filesystemGuide: string | undefined;
 
   for (const tool of tools) {
     const label = `# ${tool.item.nameZh ?? tool.item.name}`;
@@ -46,6 +50,10 @@ export function buildPackInstall(tools: ResolvedTool[]): PackInstall {
       continue;
     }
 
+    if (tool.item.slug === "filesystem") {
+      filesystemGuide = new URL(FILE_GUIDE, siteConfig.url).href;
+      continue;
+    }
     const spec = deriveServerSpec(tool.item);
     if (!spec) {
       manual.push(tool.item.name);
@@ -67,6 +75,7 @@ export function buildPackInstall(tools: ResolvedTool[]): PackInstall {
     cursorSkills: cursorSkills.join("\n"),
     cursorMcpJson,
     manual,
+    filesystemGuide,
     needsEnv: claudeCode.includes(ENV_PLACEHOLDER),
   };
 }
