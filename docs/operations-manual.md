@@ -486,7 +486,7 @@ mkdir -p ~/.claude/skills/skillnav && curl -sL \
 | G曝光页 | GSC Search Analytics | 28 天内有曝光的页面数（收录数的代理指标） |
 | G点击 / G展示 | 同上 | 28 天合计，截止日比窗口早 3 天（GSC 数据延迟） |
 | sitemap URL | GSC Sitemaps API | Google 读到的 sitemap URL 数；脚本每次运行会重新提交 sitemap |
-| 百度推送 | 百度普通收录 API | 本次推送成功数 / 当日剩余额度；推 sitemap 里最新的 N 条 |
+| 百度推送 | 百度普通收录 API | 本次推送成功数 / 当日剩余额度；按 `scripts/lib/push-priority.mjs` 轮推选型页和专题页，每天一批（`indexnow.yml` 每天推，周一由本任务推同一批）；2026-12-28 及以前推的是 sitemap 里最新的 10 条 |
 
 **明细**：同一次运行还会写 `docs/ops-data/traffic-detail/<日期>.md`：7 天热门页面、来源域名、设备（Cloudflare，各 Top 15，含 PV/访问），出站点击按事件、服务商、来源页拆分，GSC 28 天热门页面和查询词。某项采不到会在该节写原因。
 

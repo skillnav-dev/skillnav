@@ -8,10 +8,12 @@
  *
  * Flags:
  *   --all        submit every sitemap URL (first run, or after big changes)
+ *   --priority   submit selection pages only (after changing their titles or copy)
  *   --days N     submit URLs with lastmod in the last N days (default 3)
  *   --dry-run    print what would be sent
  */
 
+import { priorityUrls } from "./lib/push-priority.mjs";
 import { sitemapEntries } from "./lib/traffic-sources.mjs";
 
 const SITE = "https://skillnav.dev";
@@ -26,6 +28,7 @@ const ALWAYS = ["/", "/models", "/models/leaderboard", "/articles", "/mcp", "/tr
 
 const args = process.argv.slice(2);
 const all = args.includes("--all");
+const priority = args.includes("--priority");
 const dryRun = args.includes("--dry-run");
 const daysIdx = args.indexOf("--days");
 const days = daysIdx >= 0 ? Number(args[daysIdx + 1]) : 3;
@@ -35,10 +38,12 @@ async function main() {
   const since = Date.now() - days * DAY;
   const picked = all
     ? entries.map((e) => e.loc)
+    : priority
+      ? priorityUrls(entries)
     : entries.filter((e) => e.lastmod && Date.parse(e.lastmod) >= since).map((e) => e.loc);
   const urls = [...new Set([...ALWAYS.map((p) => `${SITE}${p === "/" ? "" : p}`), ...picked])];
 
-  console.log(`Sitemap ${entries.length} URLs; submitting ${urls.length} (${all ? "all" : `last ${days}d`})`);
+  console.log(`Sitemap ${entries.length} URLs; submitting ${urls.length} (${all ? "all" : priority ? "priority" : `last ${days}d`})`);
   if (dryRun) {
     console.log(urls.slice(0, 20).join("\n"));
     return;
