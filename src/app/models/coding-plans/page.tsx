@@ -53,6 +53,11 @@ const FAQ = [
       "cursor.com 的价格页现在跳转到 grok.com。官方文档写明新用户从 X Subscription 开始，旧的 Cursor Pro、Pro+、Ultra 只给老用户保留。",
   },
   {
+    question: "ClinePass 停用后，Cline 还能用吗？",
+    answer:
+      "能。Cline 加入 Replit 后，官方写明 Cline 积分和 ClinePass 到 2027-01-15 结束，插件本身开源、照常能用，换成自己的 API Key 就行。旧版本到期后请求会直接失败且没有说明，先升级再换。本页的阿里云百炼和火山方舟套餐，官方都写了支持 Cline。",
+  },
+  {
     question: "国产编程套餐能接 Claude Code 吗？",
     answer:
       "阿里云百炼、火山方舟、智谱、MiniMax 的官方文档都写了 Claude Code 的接入方法；Kimi 官方页写的是第三方工具用 API Key 接入。",

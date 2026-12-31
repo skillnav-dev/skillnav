@@ -105,7 +105,7 @@ const nodeVersion: TroubleshootingItem = {
   id: "node-version",
   question: "报 SyntaxError、fetch is not defined 或 Unsupported engine？",
   answer:
-    "多半是 Node 版本太低。大多数 MCP Server 需要 Node 18 以上，建议用 LTS（20 或 22）。用 nvm 装好后，客户端可能仍在用系统自带的旧 Node：用 which npx 查出完整路径，把配置里的 command 换成这个绝对路径。",
+    "多半是 Node 版本太低。建议装 Node 24 或更新的 LTS：官方的 filesystem、memory 等参考服务已要求 24 以上，在 Node 22 上不写版本号，npx 会悄悄装到旧版 1.0.0，不报错。装好后客户端可能仍在用旧 Node：用 which npx 查出完整路径，把 command 换成它，再把所在目录写进 env 的 PATH，否则 npx 找不到 node。",
   code: [
     { label: "查看版本", lang: "bash", code: "node -v" },
     {
@@ -113,7 +113,16 @@ const nodeVersion: TroubleshootingItem = {
       lang: "bash",
       code: "nvm install --lts\nnvm alias default 'lts/*'",
     },
-    { label: "查出 npx 绝对路径", lang: "bash", code: "which npx" },
+    {
+      label: "查出 npx 路径和包要求的 Node 版本",
+      lang: "bash",
+      code: "which npx\nnpm view <包名> version engines",
+    },
+    {
+      label: "写进配置（换成你查到的目录）",
+      lang: "json",
+      code: `"command": "/你查到的目录/npx",\n"env": {\n  "PATH": "/你查到的目录:/usr/local/bin:/usr/bin:/bin"\n}`,
+    },
   ],
 };
 
