@@ -1,6 +1,6 @@
 # SkillNav
 
-**中文开发者的 AI 智能体工具站** — Skills · MCP · 实战资讯
+**AI 模型选择与实战指南** — 按任务选 AI 模型、查免费额度和使用条件，找到 Skills、MCP 工具与实战步骤
 
 [skillnav.dev](https://skillnav.dev) · [@skillnav_dev](https://x.com/skillnav_dev)
 
@@ -20,8 +20,8 @@ SkillNav 帮助中文开发者发现、评估和使用 AI Agent 工具。我们�
 - **[资讯](https://skillnav.dev/articles)** — 每天两次自动采集海外 AI 源并编译成中文。模型打分达标的自动发布，不确定的留给人工审核，不合格的隐藏
 - **[论文](https://skillnav.dev/papers)** — 自动收集候选论文，人工挑选后翻译成中文草稿，再由人工发布
 - **[深度专栏](https://skillnav.dev/guides)** — 11 篇交互式指南，涵盖 AI 架构、Prompt 工程、RAG vs 微调等
-- **[日报](https://skillnav.dev/daily)** — AI 热点速览。2026-12-24 起暂停自动生成，需要时手动生成
-- **[周刊](https://skillnav.dev/weekly)** — 每周一自动生成草稿，人工审核后发布
+- **[日报](https://skillnav.dev/daily)** 与 **[周刊](https://skillnav.dev/weekly)** — AI 热点速览
+- **[AI 作品集](https://skillnav.dev/showcase)** — 用 AI 做出来的作品和创作手记
 
 ## 技术栈
 
