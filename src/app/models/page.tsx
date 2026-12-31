@@ -11,14 +11,14 @@ import modelsPricingData from "@/data/models-pricing.json";
 import { getFreeTokenItems } from "@/data/free-tokens";
 import { getDetailSlugMap } from "@/data/model-catalog";
 import { siteConfig } from "@/lib/constants";
+import { monthLabel } from "@/lib/month-label";
 import { CN_MODEL_PROVIDERS, MODEL_HOSTS } from "@/data/model-providers";
 
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "模型价格与免费额度",
-  description:
-    "主流大模型 API 输入输出单价、上下文窗口每日自动同步对比，以及免费和试用 Token 额度入口汇总。",
+  title: `大模型 API 价格对比（${monthLabel(modelsPricingData.updatedAt)}）：输入输出单价与免费额度`,
+  description: `${modelsPricingData.models.length} 个大模型的 API 输入输出单价、上下文窗口放在一张表里，可切换人民币并按价格排序，每日同步 OpenRouter 公开报价，另有免费和试用额度入口。`,
   alternates: { canonical: `${siteConfig.url}/models` },
 };
 
@@ -37,7 +37,7 @@ export default function ModelsPage() {
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="mb-6">
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            模型价格与免费额度
+            大模型 API 价格对比
           </h1>
           <nav className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
             <span>国产模型 API 价格：</span>
