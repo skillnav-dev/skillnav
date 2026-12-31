@@ -6,6 +6,7 @@ import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 import { BreadcrumbJsonLd } from "@/components/shared/json-ld";
 import { ProviderModelTable } from "@/components/models/provider-model-table";
 import { ProviderAccess, ProviderFit } from "@/components/models/provider-access";
+import { ProviderCodingPlans } from "@/components/models/provider-coding-plans";
 import { TopicLinks } from "@/components/topics/topic-links";
 import { USD_TO_RMB } from "@/components/models/leaderboard-format";
 import { catalogUpdatedAt } from "@/data/model-catalog";
@@ -17,7 +18,9 @@ import {
   getProviderFreeTier,
   getProviderPageModels,
 } from "@/data/model-providers";
+import { getProviderCodingPlans } from "@/data/coding-plans";
 import { siteConfig } from "@/lib/constants";
+import { monthLabel } from "@/lib/month-label";
 import { TOPICS_FOR_MODELS, getTopicSlugForProvider } from "@/data/topics";
 
 interface PageProps {
@@ -36,14 +39,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const provider = getModelProvider(slug);
   if (!provider) return {};
   const count = getProviderPageModels(provider).length;
-  const title =
-    count > 0
-      ? `${provider.shortName} API 价格与免费额度（${count} 个模型）`
-      : `${provider.shortName} API 价格与免费额度`;
-  const description =
-    provider.kind === "host"
-      ? `${provider.name}上热门模型的 API 单价、上下文窗口、综合评测分和免费额度，适合谁、不适合谁，每日自动更新。`
-      : `${provider.name}全系列模型 API 输入输出单价、上下文窗口、综合评测分和免费额度对比，每日自动更新。`;
+  const extras = [
+    getProviderCodingPlans(provider.slug).length > 0 && "Coding Plan",
+    getProviderFreeTier(provider) && "免费额度",
+  ].filter(Boolean);
+  const title = [
+    `${provider.shortName} API 价格（${monthLabel(catalogUpdatedAt)}）`,
+    [count > 0 && `${count} 个模型单价`, ...extras].filter(Boolean).join("、"),
+  ].filter(Boolean).join("：");
+  const priceScope = provider.kind === "host" ? `${provider.name} ` : `${provider.name}`;
+  const description = `${priceScope}的模型 API 输入输出单价、上下文窗口和综合评测分${
+    extras.length > 0 ? `，另有${extras.join("、")}` : ""
+  }，适合谁、不适合谁，价格每日更新。`;
   const url = `${siteConfig.url}/models/providers/${provider.slug}`;
   return {
     title,
@@ -88,7 +95,7 @@ export default async function ProviderPage({ params }: PageProps) {
         />
         <header className="mb-6 space-y-2 border-b border-border/60 pb-5">
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            {provider.shortName} API 价格与免费额度
+            {provider.shortName} API 价格
           </h1>
           <p className="text-sm leading-relaxed text-muted-foreground">
             {provider.intro}
@@ -102,6 +109,8 @@ export default async function ProviderPage({ params }: PageProps) {
           <ProviderFit provider={provider} />
 
           <ProviderAccess provider={provider} freeTier={freeTier} />
+
+          <ProviderCodingPlans plans={getProviderCodingPlans(provider.slug)} />
 
           <section className="space-y-3">
             <h2 className="text-lg font-semibold text-foreground">

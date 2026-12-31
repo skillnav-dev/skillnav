@@ -187,19 +187,19 @@ export const TOPICS: TopicConfig[] = [
     slug: "glm",
     name: "智谱 GLM",
     group: "provider",
-    seoTitle: "智谱 GLM 专题：BigModel 永久免费 Flash 模型、API 价格与动态",
+    seoTitle: "智谱 GLM 专题：GLM Coding Plan 价格、API 单价与免费额度",
     seoDescription:
-      "汇总智谱 GLM 系列模型实时 API 单价、BigModel 永久免费 Flash 额度入口与最新技术动态。",
+      "智谱 GLM Coding Plan 各档月价和积分、GLM 系列模型 API 单价、BigModel 免费模型的使用条件，以及最新中文资讯。",
     geoDefinition:
-      "智谱 AI（Zhipu / Z AI）研发的 GLM 系列大模型兼顾中文理解、工具调用与编程能力，官方开放平台 BigModel 长期提供多款 Flash 轻量模型的永久免费 API 调用。",
+      "智谱 AI（Zhipu / Z AI）研发的 GLM 系列大模型兼顾中文理解、工具调用与编程能力，既能按量调用 API，也能订阅 GLM Coding Plan，官方开放平台 BigModel 还有指定 Flash 型号可以免费调用。",
     keywords: ["glm", "zhipu", "智谱"],
     modelProviders: ["Zhipu"],
     freeTokenIds: ["z-ai-zhipu-ai", "siliconflow"],
     faqs: [
       {
-        question: "智谱 BigModel 真的有永久免费的模型吗？",
+        question: "智谱 BigModel 有免费的模型吗？",
         answer:
-          "有。智谱开放平台长期提供 GLM Flash 系列轻量模型的免费 API 调用，无需绑信用卡，完成账号实名认证即可领取 API Key。",
+          "有，但只限官方列为免费版的指定 Flash 型号，不是全部 Flash 型号都免费。调用前先在官方价格页确认型号和计费。",
       },
       {
         question: "GLM 免费 Flash 模型适合什么场景？",
@@ -207,9 +207,9 @@ export const TOPICS: TopicConfig[] = [
           "适合个人脚本、信息摘要、意图分类、多模态识图（GLM-V-Flash）以及低成本的自动化工作流验证。",
       },
       {
-        question: "如何获取智谱新用户额外额度？",
+        question: "GLM Coding Plan 和按量付费的 API 有什么区别？",
         answer:
-          "通过本页提供的官方邀请入口注册并完成实名，可同步领取平台面向新用户的体验额度包。",
+          "GLM Coding Plan 按月付固定费用，换每 5 小时和每周的积分，官方写明只能在支持的编码工具里用；自建应用、网站和机器人要用按量付费的 API，两边额度互不相通。",
       },
     ],
   },

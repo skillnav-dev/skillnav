@@ -8,7 +8,11 @@ import {
   JsonLd,
 } from "@/components/shared/json-ld";
 import { TopicOutboundLink } from "@/components/topics/topic-outbound-link";
+import { ProviderCodingPlans } from "@/components/models/provider-coding-plans";
+import { DestinationLink } from "@/components/shared/destination-link";
 import { FreeApiCta } from "@/components/shared/free-api-cta";
+import { getTopicCodingPlans } from "@/data/coding-plans";
+import { getFreeTokenItems } from "@/data/free-tokens";
 import { TOPICS, getTopicConfig } from "@/data/topics";
 import { getTopicDetail } from "@/lib/data/topics";
 import { siteConfig } from "@/lib/constants";
@@ -161,12 +165,12 @@ export default async function TopicDetailPage({
                   <h2 className="text-base font-semibold text-foreground">
                     免费与试用 API 入口
                   </h2>
-                  <Link
-                    href="/models"
+                  <DestinationLink
+                    href="/models/free"
                     className="text-xs text-muted-foreground hover:text-foreground"
                   >
-                    全部 24 家 →
-                  </Link>
+                    全部 {getFreeTokenItems().length} 家 →
+                  </DestinationLink>
                 </div>
                 <div className="overflow-x-auto rounded-lg border border-border/60">
                   <table className="w-full border-collapse text-left text-sm max-sm:block">
@@ -300,6 +304,9 @@ export default async function TopicDetailPage({
             )}
           </section>
         )}
+
+        {/* Block 2.5: Subscription prices of the same vendor */}
+        <ProviderCodingPlans plans={getTopicCodingPlans(config.slug)} />
 
         {/* Block 3: Curated Skills & MCP Servers (Internal Link Hub) */}
         {(skills.length > 0 || mcpServers.length > 0) && (
