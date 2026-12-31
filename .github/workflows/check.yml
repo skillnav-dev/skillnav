@@ -36,7 +36,7 @@ jobs:
       - run: python3 -B -m unittest discover -s ops/daily
       - name: Public data checks
         run: |
-          node --experimental-strip-types --test scripts/site-digest.test.mjs scripts/price-window.test.mjs scripts/quota-review.test.mjs scripts/task-search.test.mjs
+          node --experimental-strip-types --test scripts/site-digest.test.mjs scripts/price-window.test.mjs scripts/quota-review.test.mjs scripts/task-search.test.mjs scripts/push-priority.test.mjs
           node scripts/check-quota-reviews.mjs
           node scripts/check-affiliate.mjs --offline
 
@@ -55,7 +55,7 @@ jobs:
           timeout 60 bash -c 'until (: < /dev/tcp/127.0.0.1/4199) 2>/dev/null; do sleep 1; done'
           # Compile the pages first, so slow first loads do not time out the test.
           # A request can hang while the server starts; the smoke test decides, not this.
-          for path in / /skills /mcp /articles /models/free /topics /mcp/filesystem /skills/pdf-reader; do
+          for path in / /skills /mcp /articles /models/free /models/coding-plans /models/providers/zhipu /topics /topics/glm /mcp/filesystem /skills/pdf-reader; do
             curl -sS -o /dev/null -w "%{http_code} %{time_total}s $path\n" --max-time 60 "http://localhost:4199$path" || true
           done
           node .claude/skills/verify/smoke.mjs
