@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T08:13:04.819Z",
+  "updatedAt": "2026-12-31T08:15:29.401Z",
   "methodVersion": "2026.12-v1",
   "domains": [
     {
@@ -4975,7 +4975,7 @@
         "openrouterId": "deepseek/deepseek-v4.1-flash",
         "prompt": 0.05,
         "completion": 0.24,
-        "cacheRead": 0.018
+        "cacheRead": 0.024
       },
       "rank": 36,
       "unrankedReason": null,
@@ -6513,13 +6513,13 @@
       ],
       "price": {
         "openrouterId": "deepseek/deepseek-v4-pro",
-        "prompt": 0.9,
-        "completion": 1.7,
-        "cacheRead": 0.08
+        "prompt": 1.3,
+        "completion": 2.6,
+        "cacheRead": 0.1
       },
       "rank": 51,
       "unrankedReason": null,
-      "valueIndex": 7.3
+      "valueIndex": 4.9
     },
     {
       "key": "kimik27code",
