@@ -590,6 +590,8 @@ done
 2. GPT → 无 fallback（backfill、curated-skills）— 次日自动重试
 3. 手动切换: `LLM_PROVIDER=gemini node scripts/sync-articles.mjs`
 
+**旧译文移出站点地图要退回**：在 `src/app/sitemap.ts` 删掉 `.filter((a) => isListedInSitemap(a))` 和对应的 import，合并即恢复。上线当周流量基线表的「sitemap URL」会从约 2,600 降到约 670，属正常。
+
 **站点地图的更新时间或收录范围要退回**（PR #129，两处修复合并时压成了一个提交 `062c3c0`）:
 
 每日同步每天都会改写 `src/data/model-changes.json`，所以直接 `git revert` 会冲突。它是生成的数据，按下面处理，不用手工合并。在新分支上做，推送后开 PR，合并即部署。

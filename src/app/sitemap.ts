@@ -10,6 +10,7 @@ import {
 } from "@/lib/data";
 import { getTopicsIndex } from "@/lib/data/topics";
 import * as dates from "@/lib/sitemap-dates";
+import { isListedInSitemap } from "@/lib/sitemap-articles";
 import { LEARN_CONCEPTS } from "@/data/learn";
 import { SERIES_META } from "@/data/series";
 import { getModelCatalog } from "@/data/model-catalog";
@@ -265,7 +266,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  const articlePages: MetadataRoute.Sitemap = articles.map((a) => ({
+  const articlePages: MetadataRoute.Sitemap = articles.filter((a) => isListedInSitemap(a)).map((a) => ({
     url: `${siteConfig.url}/articles/${a.slug}`,
     lastModified: new Date(a.updatedAt),
     changeFrequency: "weekly",

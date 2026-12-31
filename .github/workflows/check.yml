@@ -39,6 +39,7 @@ jobs:
           node --experimental-strip-types --test scripts/site-digest.test.mjs scripts/price-window.test.mjs scripts/quota-review.test.mjs scripts/task-search.test.mjs
           node scripts/check-quota-reviews.mjs
           node scripts/check-affiliate.mjs --offline
+          node --experimental-strip-types --test scripts/sitemap-articles.test.mjs
 
       # Pinned and installed outside the repo, so it is not a project dependency.
       - name: Install browser driver
