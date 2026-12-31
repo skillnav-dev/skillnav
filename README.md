@@ -29,7 +29,7 @@ Next.js 16 (App Router + RSC + ISR) · Tailwind CSS + shadcn/ui · Supabase (Pos
 
 ## 本地开发
 
-CI 使用 Node.js 22。不配置数据库时，页面使用 `src/data/` 里的样例数据。
+CI 使用 Node.js 22。不配置数据库时，多数页面使用 `src/data/` 里的样例数据；日报、趋势等页面要连接数据库后才能用。
 
 ```bash
 npm install
