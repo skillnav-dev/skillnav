@@ -1,16 +1,8 @@
 import Link from "next/link";
-import type { CodingPlanProduct, CodingPlanTier } from "@/data/coding-plans";
+import type { CodingPlanProduct } from "@/data/coding-plans";
 import { getCodingPlanAffiliateUrl } from "@/data/coding-plans";
 import { AffiliateBadge, OutboundLink } from "@/components/models/model-detail/outbound-link";
-import { USD_TO_RMB } from "@/components/models/leaderboard-format";
-
-function formatPrice(tier: CodingPlanTier) {
-  if (!tier.monthly) return { main: "官网未写明", sub: null };
-  const { amount, currency } = tier.monthly;
-  if (amount === 0) return { main: "免费", sub: null };
-  if (currency === "CNY") return { main: `¥${amount.toLocaleString("zh-CN")}/月`, sub: null };
-  return { main: `$${amount}/月`, sub: `约 ¥${Math.round(amount * USD_TO_RMB)}` };
-}
+import { formatPlanPrice } from "@/components/models/coding-plan-price";
 
 export function CodingPlanCard({ product }: { product: CodingPlanProduct }) {
   const affiliateUrl = getCodingPlanAffiliateUrl(product);
@@ -62,7 +54,7 @@ export function CodingPlanCard({ product }: { product: CodingPlanProduct }) {
           </thead>
           <tbody className="divide-y divide-border/40">
             {product.tiers.map((tier) => {
-              const price = formatPrice(tier);
+              const price = formatPlanPrice(tier);
               return (
                 <tr key={tier.name} className="align-top">
                   <td className="whitespace-nowrap px-3 py-2 font-medium text-foreground">{tier.name}</td>

@@ -4,9 +4,12 @@ import { DestinationLink } from "@/components/shared/destination-link";
 import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 import { BreadcrumbJsonLd, FAQJsonLd } from "@/components/shared/json-ld";
 import { CodingPlanCard } from "@/components/models/coding-plan-card";
-import { CODING_PLANS, CODING_PLAN_CHANGES } from "@/data/coding-plans";
+import { CodingPlanEntryTable } from "@/components/models/coding-plan-entry-table";
+import { formatPlanPrice } from "@/components/models/coding-plan-price";
+import { CODING_PLANS, CODING_PLAN_CHANGES, getEntryTiers } from "@/data/coding-plans";
 import { USD_TO_RMB } from "@/components/models/leaderboard-format";
 import { siteConfig } from "@/lib/constants";
+import { monthLabel } from "@/lib/month-label";
 
 export const revalidate = 86400;
 
@@ -24,11 +27,21 @@ const PICKS = [
   },
   {
     who: "只用国产模型",
-    pick: "想一个套餐用千问、Kimi、GLM 多家模型，选阿里云百炼 Pro（¥200/月，新客首月 ¥39.90）；预算最紧看火山方舟 Lite（原价 40 元）；只认 Kimi 就选 Kimi Code Plus（¥99/月）。",
+    pick: "想一个套餐用多家新模型，先看火山方舟 Agent Plan（¥40/月起，含 GLM-5.4、Kimi K3.1 Pro、DeepSeek V4.1 Flash）；想按请求次数算清额度，看阿里云百炼 Pro（¥200/月，新客首月 ¥39.90）；只认一家就选 Kimi Code Plus（¥99/月）、GLM Coding Plan Lite（¥118/月）或 MiniMax Go（¥49/月）。",
   },
 ];
 
 const FAQ = [
+  {
+    question: "GLM Coding Plan 多少钱？",
+    answer:
+      "智谱官网的连续包月价是 Lite ¥118、Pro ¥538、Max ¥1,078；包季打 8 折，包年打 7 折，Lite 包年折合 ¥82.6/月。2026-07-30 前的 V1 老用户，官方写明到期前可按 ¥49、¥149、¥469 续订。",
+  },
+  {
+    question: "哪个 Coding Plan 最便宜？",
+    answer:
+      "只看官网连续包月标价，火山方舟 Coding Plan Lite 和 Agent Plan Small 都是 ¥40，MiniMax M Plan Go 是 ¥49，海外的 ChatGPT Go 和 X Subscription Plus 是 $8。各家用量单位不同，便宜不等于够用。",
+  },
   {
     question: "编程套餐和按量付费 API 有什么区别？",
     answer:
@@ -46,13 +59,17 @@ const FAQ = [
   },
 ];
 
+const ENTRY_PRICES = getEntryTiers(USD_TO_RMB)
+  .map(({ product, tier }) => `${product.name.replace(/（.*?）/g, "")} ${formatPlanPrice(tier).main.replace("/月", "")}`)
+  .join("、");
+const TITLE = `Coding Plan 价格对比（${monthLabel(LAST_CHECKED)}）：GLM、Kimi、百炼、Claude、Codex`;
+
 export const metadata: Metadata = {
-  title: "AI 编程套餐对比：Claude Code、Codex、Copilot、GLM、Kimi 多少钱",
-  description:
-    "Claude、ChatGPT Codex、Cursor/Grok Build、GitHub Copilot 和阿里云百炼、Kimi、火山方舟、智谱、MiniMax 编程套餐的月价、用量上限、可用模型和能接的工具，逐家按官网核对。",
+  title: TITLE,
+  description: `入门价从低到高：${ENTRY_PRICES}。逐家列出用量上限、可用模型和能接的工具，注明官方来源和核对日期。`,
   alternates: { canonical: `${siteConfig.url}/models/coding-plans` },
   openGraph: {
-    title: "AI 编程套餐对比：Claude Code、Codex、Copilot、GLM、Kimi 多少钱",
+    title: TITLE,
     url: `${siteConfig.url}/models/coding-plans`,
     type: "website",
   },
@@ -82,15 +99,17 @@ export default function CodingPlansPage() {
           ]}
         />
         <header className="mb-6 space-y-2 border-b border-border/60 pb-5">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">AI 编程套餐对比</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">AI 编程套餐（Coding Plan）价格对比</h1>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            一句话：重度用 Claude Code 选 Claude Max，轻度选 GitHub Copilot Pro，只用国产选阿里云百炼 Pro。
+            一句话：重度用 Claude Code 选 Claude Max，轻度选 GitHub Copilot Pro，只用国产先比火山方舟 Agent Plan 和阿里云百炼 Pro。
             本页收录 {CODING_PLANS.length} 个产品、{tierCount} 档套餐，价格和用量逐家按官网核对，最近核对于{" "}
             <span className="font-mono tabular-nums">{LAST_CHECKED}</span>。
           </p>
         </header>
 
         <div className="space-y-10">
+          <CodingPlanEntryTable />
+
           <section className="space-y-3">
             <h2 className="text-lg font-semibold text-foreground">按你的用法选</h2>
             <ul className="space-y-2 text-sm">
