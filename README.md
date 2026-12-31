@@ -1,6 +1,6 @@
 # SkillNav
 
-**AI 模型选择与实战指南** — 按任务选 AI 模型、查免费额度和使用条件，找到 Skills、MCP 工具与实战步骤
+**中文开发者的 AI 智能体工具站** — Skills · MCP · 实战资讯
 
 [skillnav.dev](https://skillnav.dev) · [@skillnav_dev](https://x.com/skillnav_dev)
 
