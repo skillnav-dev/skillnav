@@ -23,7 +23,7 @@ const PICKS = [
   },
   {
     who: "轻度用户：主要在 IDE 里补全和问答",
-    pick: "先看 GitHub Copilot Pro（$10/月），补全不限量；只是偶尔用 Codex，ChatGPT Go 更便宜（$8/月，用量较少）；想顺带用 Claude Code 就选 Claude Pro（$20/月）。",
+    pick: "先看 GitHub Copilot Pro（$10/月），补全不限量；只是偶尔用 Codex，ChatGPT Go 更便宜（$8/月，官方只列了桌面端，不适合要 IDE 插件的人）；想顺带用 Claude Code 就选 Claude Pro（$20/月）。",
   },
   {
     who: "只用国产模型",

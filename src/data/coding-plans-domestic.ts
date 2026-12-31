@@ -16,12 +16,12 @@ export const DOMESTIC_CODING_PLANS: CodingPlanProduct[] = [
     checkedAt: RECHECKED,
     affiliateId: "aliyun-bailian",
     providerPage: "/models/providers/qwen",
-    note: "Lite 套餐已于 2026-03-20 停止新购，目前只卖 Pro。Pro 限量抢购，每天 09:30 补充名额，不一定买得到。",
+    note: "Lite 套餐已于 2026-03-20 停止新购，目前只卖 Pro。Pro 限量抢购，每天 09:30 补充名额，不一定买得到。官方文档导航已把 Coding Plan 标为「旧版」，排在前面的是 Token Plan，没写 Pro 是否停售。",
     tiers: [
       {
         name: "Pro",
         monthly: { amount: 200, currency: "CNY" },
-        priceNote: "新客首月 ¥39.90",
+        priceNote: "新客首月 ¥39.90；限量抢购",
         usage: "每 5 小时 6,000 次请求，每周 45,000 次，每月 90,000 次",
         models: "qwen3.7-plus、qwen3.6-plus、kimi-k2.5、glm-5、MiniMax-M2.5 等",
         tools: "Claude Code、Codex、Qwen Code、OpenCode、Cline、Kilo CLI 等",
@@ -119,7 +119,7 @@ export const DOMESTIC_CODING_PLANS: CodingPlanProduct[] = [
       {
         name: "Small",
         monthly: { amount: 40, currency: "CNY" },
-        priceNote: "限量优惠：前两个月 ¥9.9/月",
+        priceNote: "限量优惠：前两个月 ¥9.9/月，到 2027-03-31",
         usage: "每 5 小时 2,000 AFP，每周 7,000，每月 20,000",
         models: "GLM-5.4、Kimi K3.1 Pro、DeepSeek V4.1 Flash、MiniMax M4、豆包 Seed 系列等",
         tools: "Claude Code、Codex CLI、Cursor、OpenCode、Cline、TraeCode 等",
@@ -127,7 +127,7 @@ export const DOMESTIC_CODING_PLANS: CodingPlanProduct[] = [
       {
         name: "Medium",
         monthly: { amount: 200, currency: "CNY" },
-        priceNote: "限量优惠：前两个月 ¥49.9/月",
+        priceNote: "限量优惠：前两个月 ¥49.9/月，到 2027-03-31",
         usage: "每 5 小时 10,000 AFP，每周 35,000，每月 100,000",
         models: "同 Small",
         tools: "同 Small",

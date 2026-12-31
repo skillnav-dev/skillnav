@@ -45,7 +45,7 @@ export const OVERSEAS_CODING_PLANS: CodingPlanProduct[] = [
     id: "chatgpt-codex",
     name: "ChatGPT（含 Codex）",
     region: "海外",
-    summary: "用 Codex CLI 或 Codex 桌面端的人选它，Go 档起就能用 Codex。",
+    summary: "用 Codex CLI 或 Codex 桌面端的人选它。Go 档官方只列了桌面端，CLI 和 IDE 插件从 Plus 起。",
     cnPayment: NOT_STATED,
     officialUrl: "https://learn.chatgpt.com/docs/pricing",
     sourceUrl: "https://learn.chatgpt.com/docs/pricing",
