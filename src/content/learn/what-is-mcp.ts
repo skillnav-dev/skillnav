@@ -38,11 +38,11 @@ MCP 采用客户端-服务器架构：
 在 Claude Code 中使用 MCP Server，只需要一行配置：
 
 \`\`\`bash
-# 添加一个 GitHub MCP Server
-claude mcp add github -- npx -y @modelcontextprotocol/server-github
+# 添加一个查最新开发文档的 Context7 Server
+claude mcp add context7 -- npx -y @upstash/context7-mcp
 
-# 添加一个本地文件系统 Server
-claude mcp add filesystem -- npx -y @modelcontextprotocol/server-filesystem /path/to/dir
+# 添加一个只读的本地文件系统 Server（需要 Node.js 24 以上，锁定版本避免装到旧版）
+claude mcp add filesystem -- npx -y @modelcontextprotocol/server-filesystem@2.6.0 --read-only /path/to/dir
 \`\`\`
 
 配置后，Claude Code 会自动发现这些 Server 提供的工具，并在需要时调用。

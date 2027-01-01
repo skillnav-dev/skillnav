@@ -1,6 +1,7 @@
 import type { CodingPlanProduct } from "./coding-plans";
 
 const CHECKED = "2026-12-11";
+const RECHECKED = "2026-12-31";
 const NOT_STATED = "官网未写明";
 
 /** Overseas coding plans; see coding-plans.ts for the maintenance rules. */
@@ -13,7 +14,7 @@ export const OVERSEAS_CODING_PLANS: CodingPlanProduct[] = [
     cnPayment: NOT_STATED,
     officialUrl: "https://claude.com/pricing",
     sourceUrl: "https://claude.com/pricing",
-    checkedAt: CHECKED,
+    checkedAt: RECHECKED,
     note: "原 Max 20x 已于 2026-10-30 改名为 Ultra，价格不变。",
     tiers: [
       {
@@ -44,11 +45,11 @@ export const OVERSEAS_CODING_PLANS: CodingPlanProduct[] = [
     id: "chatgpt-codex",
     name: "ChatGPT（含 Codex）",
     region: "海外",
-    summary: "用 Codex CLI 或 Codex 桌面端的人选它，Go 档起就能用 Codex。",
+    summary: "用 Codex CLI 或 Codex 桌面端的人选它。Go 档官方只列了桌面端，CLI 和 IDE 插件从 Plus 起。",
     cnPayment: NOT_STATED,
     officialUrl: "https://learn.chatgpt.com/docs/pricing",
     sourceUrl: "https://learn.chatgpt.com/docs/pricing",
-    checkedAt: CHECKED,
+    checkedAt: RECHECKED,
     tiers: [
       {
         name: "Go",
@@ -61,7 +62,7 @@ export const OVERSEAS_CODING_PLANS: CodingPlanProduct[] = [
         name: "Plus",
         monthly: { amount: 20, currency: "USD" },
         usage: "每 5 小时本地消息数按模型估算，例如 GPT-6.2 Sol 约 17–180 条；另有每周上限",
-        models: "GPT-6.2 / 6.1 / 6 系列",
+        models: "GPT-6.3 Astra、GPT-6.2 Sol、GPT-6.1 Terra、GPT-6 Luna",
         tools: "Codex 网页、CLI、IDE 插件、桌面端",
       },
       {
@@ -69,7 +70,7 @@ export const OVERSEAS_CODING_PLANS: CodingPlanProduct[] = [
         monthly: { amount: 100, currency: "USD" },
         priceNote: "分 $100 / $200 / $500 三档，表中为起步价",
         usage: "目前没有 5 小时限制，每周上限官网未写明",
-        models: "GPT-6.2 / 6.1 / 6 系列",
+        models: "同 Plus",
         tools: "Codex 网页、CLI、IDE 插件、桌面端",
       },
     ],
@@ -82,7 +83,7 @@ export const OVERSEAS_CODING_PLANS: CodingPlanProduct[] = [
     cnPayment: NOT_STATED,
     officialUrl: "https://grok.com/pricing",
     sourceUrl: "https://grok.com/pricing",
-    checkedAt: CHECKED,
+    checkedAt: RECHECKED,
     note: "cursor.com 的价格页现在跳转到 grok.com。官方文档写明新用户从 X Subscription 开始，旧的 Pro $20、Pro+ $60、Ultra $200 只给已订阅的老用户保留。",
     tiers: [
       {
@@ -119,7 +120,7 @@ export const OVERSEAS_CODING_PLANS: CodingPlanProduct[] = [
     id: "github-copilot",
     name: "GitHub Copilot",
     region: "海外",
-    summary: "海外付费档里最便宜，补全不限量，适合主要在 IDE 里写代码的人。",
+    summary: "付费档 $10/月起，补全不限量，适合主要在 IDE 里写代码的人。",
     cnPayment: NOT_STATED,
     officialUrl: "https://github.com/features/copilot/plans",
     sourceUrl: "https://github.com/features/copilot/plans",

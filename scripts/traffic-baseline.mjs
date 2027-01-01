@@ -4,7 +4,7 @@ import { appendFileSync } from "node:fs";
  * Weekly traffic baseline (issue #53).
  * Pulls Cloudflare Web Analytics, outbound clicks from Supabase and Google
  * Search Console numbers, submits the sitemap to Google,
- * pushes recent URLs to Baidu, and appends one row to the weekly table in
+ * pushes the day's batch of selection pages to Baidu, and appends one row to the weekly table in
  * docs/operations-manual.md §7.5 (between the traffic-weekly markers).
  *
  * Every source is optional: a missing secret or a failed call leaves "—" in
@@ -35,6 +35,7 @@ import {
   baiduPush,
   sitemapEntries,
 } from "./lib/traffic-sources.mjs";
+import { dailyBatch } from "./lib/push-priority.mjs";
 import { cloudflareTop, outboundClickDetail, gscTop, renderDetail } from "./lib/traffic-detail.mjs";
 
 import { qualityReport } from "./lib/traffic-quality.mjs";
@@ -113,7 +114,7 @@ const gsc = await attempt("GSC", GSC_ENV, () =>
 
 const baidu = await attempt("Baidu push", ["BAIDU_PUSH_TOKEN"], async () => {
   const limit = Number(env.BAIDU_PUSH_LIMIT || 10);
-  const urls = (await sitemapEntries(SITEMAP_URL)).slice(0, limit).map((e) => e.loc);
+  const urls = dailyBatch(await sitemapEntries(SITEMAP_URL), limit);
   if (DRY_RUN) return { success: 0, remain: null, planned: urls.length };
   return baiduPush({ token: env.BAIDU_PUSH_TOKEN, site: SITE, urls });
 });

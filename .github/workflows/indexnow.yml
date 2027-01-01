@@ -12,6 +12,10 @@ on:
         description: "Submit every sitemap URL"
         type: boolean
         default: false
+      priority:
+        description: "Submit model selection and topic pages only"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -28,4 +32,11 @@ jobs:
           node-version: "22"
 
       - name: Submit URLs
-        run: node scripts/indexnow-push.mjs ${{ inputs.all && '--all' || '' }}
+        run: node scripts/indexnow-push.mjs ${{ inputs.all && '--all' || inputs.priority && '--priority' || '' }}
+
+      # Baidu's daily quota is about 10 URLs; walk through the selection pages.
+      - name: Push today's selection pages to Baidu
+        if: always()
+        run: node scripts/baidu-push.mjs
+        env:
+          BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}

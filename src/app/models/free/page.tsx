@@ -8,6 +8,7 @@ import { getFreeTokenItems } from "@/data/free-tokens";
 import { XTEM_RELAY, isOwnedProductLive } from "@/data/owned-products";
 import { ALL_PROVIDER_PAGES } from "@/data/model-providers";
 import { siteConfig } from "@/lib/constants";
+import { monthLabel } from "@/lib/month-label";
 
 export const revalidate = 300;
 
@@ -30,9 +31,11 @@ const FAQ = [
 ];
 
 export async function generateMetadata(): Promise<Metadata> {
-  const count = getFreeTokenItems().length;
-  const title = `免费 API 额度：${count} 家大模型平台免费 Token 汇总`;
-  const description = `${count} 家大模型平台的免费 API 额度、能用的模型、限制条件（限流、试用期限等）和领取入口，按国内、海外分组，每条注明核对日期和官方来源。`;
+  const items = getFreeTokenItems();
+  const count = items.length;
+  const checked = items.map((i) => i.lastVerified).sort().at(-1)!;
+  const title = `大模型 API 免费额度汇总（${monthLabel(checked)}）：${count} 家平台`;
+  const description = `智谱、硅基流动、阿里云百炼、火山方舟、Google AI Studio 等 ${count} 家平台的免费 Token 额度、能用的模型、限流和试用期限，按国内、海外分组，每条注明核对日期和官方来源。`;
   const url = `${siteConfig.url}/models/free`;
   return {
     title,
