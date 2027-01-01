@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T08:15:29.401Z",
+  "updatedAt": "2027-01-01T08:41:49.829Z",
   "methodVersion": "2026.12-v1",
   "domains": [
     {
@@ -3344,13 +3344,13 @@
       ],
       "price": {
         "openrouterId": "google/gemini-3.7-flash",
-        "prompt": 0.75,
-        "completion": 3.75,
-        "cacheRead": 0.075
+        "prompt": 1.5,
+        "completion": 7.5,
+        "cacheRead": 0.15
       },
       "rank": 22,
       "unrankedReason": null,
-      "valueIndex": 6.9
+      "valueIndex": 3.5
     },
     {
       "key": "gemini38flash",
@@ -3471,13 +3471,13 @@
       ],
       "price": {
         "openrouterId": "google/gemini-3.8-flash",
-        "prompt": 0.825,
-        "completion": 4.125,
-        "cacheRead": 0.0825
+        "prompt": 1.65,
+        "completion": 8.25,
+        "cacheRead": 0.165
       },
       "rank": 23,
       "unrankedReason": null,
-      "valueIndex": 6.3
+      "valueIndex": 3.2
     },
     {
       "key": "gpt56terra",
@@ -4973,13 +4973,13 @@
       ],
       "price": {
         "openrouterId": "deepseek/deepseek-v4.1-flash",
-        "prompt": 0.05,
-        "completion": 0.24,
-        "cacheRead": 0.024
+        "prompt": 0.13,
+        "completion": 0.59,
+        "cacheRead": 0.002
       },
       "rank": 36,
       "unrankedReason": null,
-      "valueIndex": 96.7
+      "valueIndex": 38.5
     },
     {
       "key": "musesparkopen",
@@ -5381,13 +5381,13 @@
       ],
       "price": {
         "openrouterId": "google/gemini-3.6-flash",
-        "prompt": 0.75,
-        "completion": 3.75,
-        "cacheRead": 0.075
+        "prompt": 1.5,
+        "completion": 7.5,
+        "cacheRead": 0.15
       },
       "rank": 40,
       "unrankedReason": null,
-      "valueIndex": 6.1
+      "valueIndex": 3.1
     },
     {
       "key": "gpt6luna",
