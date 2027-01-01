@@ -523,13 +523,14 @@ export async function getSitemapWeeklies(): Promise<
  * Get published article slugs with updated_at for sitemap.
  */
 export async function getSitemapArticles(): Promise<
-  { slug: string; updatedAt: string }[]
+  { slug: string; updatedAt: string; contentTier: string }[]
 > {
   if (!isSupabaseConfigured()) {
     const { mockArticles } = await import("@/data/mock-articles");
     return mockArticles.map((a) => ({
       slug: a.slug,
       updatedAt: a.publishedAt,
+      contentTier: a.contentTier,
     }));
   }
 
@@ -537,19 +538,19 @@ export async function getSitemapArticles(): Promise<
   const supabase = createStaticClient();
 
   // Page by primary key so the API row cap cannot truncate the sitemap.
-  const entries: { slug: string; updatedAt: string }[] = [];
+  const entries: { slug: string; updatedAt: string; contentTier: string }[] = [];
   let cursor: string | undefined;
   for (;;) {
     let query = supabase
       .from("articles")
-      .select("id, slug, published_at, created_at")
+      .select("id, slug, published_at, created_at, content_tier")
       .eq("status", "published")
       .order("id", { ascending: true })
       .limit(500);
     if (cursor) query = query.gt("id", cursor);
 
     const { data, error } = (await query) as {
-      data: Pick<ArticleRow, "id" | "slug" | "published_at" | "created_at">[] | null;
+      data: Pick<ArticleRow, "id" | "slug" | "published_at" | "created_at" | "content_tier">[] | null;
       error: unknown;
     };
     if (error) throw error;
@@ -559,6 +560,7 @@ export async function getSitemapArticles(): Promise<
       entries.push({
         slug: article.slug,
         updatedAt: article.published_at ?? article.created_at,
+        contentTier: article.content_tier,
       });
     }
     cursor = data[data.length - 1].id;
