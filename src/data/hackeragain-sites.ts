@@ -160,16 +160,6 @@ export const hackerAgainSites: HackerAgainSite[] = [
     status: "online",
   },
   {
-    slug: "qiaomu-hacker-papers",
-    nameZh: "乔木黑客论文",
-    nameEn: "Qiaomu Hacker Papers",
-    blurbZh: "面向中文读者的 HN / 黑客圈论文精选与导读。",
-    category: "论文",
-    language: "zh",
-    url: "https://hackerpapers.qiaomu.ai",
-    status: "online",
-  },
-  {
     slug: "hackerpapers",
     nameZh: "HackerPapers",
     nameEn: "HackerPapers",

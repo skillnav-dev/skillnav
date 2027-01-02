@@ -299,7 +299,7 @@ export const TOPICS: TopicConfig[] = [
       {
         question: "哪里可以找现成的独立开发复刻练手 Prompt？",
         answer:
-          "可以访问 SkillNav 的 `/hackeragain` 页面，34 个经典 HN 极客小站均已配齐一键可复制的架构级复刻 Prompt。",
+          "可以访问 SkillNav 的 `/hackeragain` 页面，浏览 38 个经典 HN 极客小站及其提供的架构级复刻 Prompt。",
       },
     ],
   },
