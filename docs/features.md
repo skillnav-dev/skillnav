@@ -1,5 +1,9 @@
 # 功能全景清单
 
+[接手规则](../AGENTS.md) · 本表记录实现和历史里程碑。状态沿用记录时的口径，shipped 不能单独证明已验收或当前线上可用。产品取舍按编号查决策行。
+
+编号修订（2026-12-26）：“模型页和资讯互链”沿用 MOD-10（db316af3）。“推广计划登记表与自营入口”（a8baf5a1）从重号 MOD-10 改为 MOD-12。追溯旧记录时同时核对名称。
+
 ## 内容板块
 
 | ID | 功能 | 状态 | 说明 |
@@ -33,7 +37,7 @@
 | HN-01 | HN 灵感站导航 | shipped | `/hackeragain` 外链导航页：按品类筛选（视频/书/论文/电影/游戏/地点/工具/产品/播客/维基/目录/评测/博客/代码库）+ 搜索，39 个站点，含 HackerTV、HackerBlogs、hnrepos、HackerPapers、HackerGames、HackerEverything、HackerShow、Hacker Living、HackTok、Y Recombinator、Still Working On It、School of HN、HackerFriction、HackerCinema、HN Atlas、HN Arcade 等。数据在 `src/data/hackeragain-sites.ts`，条目按筛选按钮的品类顺序排列 |
 | MOD-01 | 模型详情页 | shipped | `/models/[slug]`：价格表和综合榜合并成一份目录（`src/data/model-catalog.ts`），每个模型一页，含价格（美元+人民币折算）、上下文、分领域评测原始成绩、其它计费方式、调用入口、同厂商与排名相近模型、FAQ JSON-LD。数据随每日模型同步重建；有评测数据的进 sitemap，没有的照常可访问、暂不列入 |
 | MOD-02 | 国产厂商 API 价格页 + 推广链接说明 | shipped | `/models/providers/[provider]`：10 家国产厂商（DeepSeek / 通义千问 / 智谱 GLM / Kimi / MiniMax / 豆包 / 文心 ERNIE / 腾讯混元 / 阶跃星辰 / 小米 MiMo）+ 2 个推理平台（硅基流动 / OpenRouter，`kind: "host"`，列平台上热门模型的参考价），配置在 `src/data/model-provider-list.ts`，每页带适合谁 / 不适合谁；新厂商价格靠 `scripts/sync-models.mjs` 的 `PROVIDER_META` 每日同步，未同步到时显示占位说明，开通入口复用 `free-tokens.ts` 的推广链接，标「广告」并带 `rel="sponsored"`；外链点击上报 Umami `model_outbound_click`。`/about/affiliate` 说明推广链接规则 |
-| MOD-10 | 推广计划登记表与自营入口 | shipped | `src/data/affiliate-programs.ts` 统一登记推广计划（状态 live / to_apply / applied / to_verify / paused、条款摘要、核对日期），`AFFILIATE_OVERRIDES` 由此派生；`npm run check:affiliate` 校验 id 与链接，`sync-models.yml` 每日运行（不阻塞同步）。`/about/affiliate` 改为从登记表生成名单，补自营、赞助、点击记录、联系方式，新增英文版 `/en/about/affiliate`。自营产品 `src/data/owned-products.ts`（XTEM）默认关闭，`NEXT_PUBLIC_XTEM_ENTRY=on` 时在 `/models/free` 与费用计算器显示「自营」卡片。规范见 `docs/specs/affiliate-ops.md`、`docs/specs/xtem-entry.md` |
+| MOD-12 | 推广计划登记表与自营入口 | shipped | `src/data/affiliate-programs.ts` 统一登记推广计划（状态 live / to_apply / applied / to_verify / paused、条款摘要、核对日期），`AFFILIATE_OVERRIDES` 由此派生；`npm run check:affiliate` 校验 id 与链接，`sync-models.yml` 每日运行（不阻塞同步）。`/about/affiliate` 改为从登记表生成名单，补自营、赞助、点击记录、联系方式，新增英文版 `/en/about/affiliate`。自营产品 `src/data/owned-products.ts`（XTEM）默认关闭，`NEXT_PUBLIC_XTEM_ENTRY=on` 时在 `/models/free` 与费用计算器显示「自营」卡片。规范见 `docs/specs/affiliate-ops.md`、`docs/specs/xtem-entry.md` |
 | MOD-03 | 免费 API 额度专页 | shipped | `/models/free`：复用 `free-tokens.ts`（去掉只按量付费的条目），按国内 / 海外 / 全球分组，可按限制标签筛选；页首三家推荐、适合谁 / 不适合谁、FAQ JSON-LD；每条带核对日期、数据来源和官方页链接，「去领」走推广链接（标「广告」+ `rel="sponsored"`），点击上报 `model_outbound_click`（tab=free_page）。`/models` 和各厂商价格页有入口，进 sitemap |
 | MOD-04 | AI 编程套餐对比页 | shipped | `/models/coding-plans`：Claude、ChatGPT（Codex）、Cursor/Grok Build、GitHub Copilot 与阿里云百炼、Kimi Code、火山方舟（Coding Plan、Agent Plan）、智谱、MiniMax 的编程套餐，页首有入门价从低到高的总表，厂商页和 GLM、Qwen、Claude、OpenAI 专题页复用同一份套餐价，数据手工维护在 `src/data/coding-plans.ts`（每家带官方来源和核对日期，官网没写的标「官网未写明」）。页首按重度 / 轻度 / 只用国产给推荐，页尾变更记录；百炼和智谱接现有推广链接（标「广告」+ `rel="sponsored"`）。改价格时同步更新 `CODING_PLAN_CHANGES` |
 | MOD-05 | 按任务选模型页 | shipped | `/models/best` 总入口 + `/models/best/[job]` 15 个任务页（编程、编程性价比、国产编程、写作、网页开发、科研推理、办公、Agent、知识问答、长文本、最便宜、性价比、免费可用、国产、开源）。任务配置和编辑判断在 `src/data/model-best-for.ts`，排序在 `src/data/model-best-ranking.ts`，构建时按综合榜分项 / 单项评测 / 价格重排，结论句由当前排名生成（前两名差距不到 1 分写「没有明确第一」），单项评测或无专项评测的页标「数据不足，仅供参考」。每页前 5 名链到 `/models/[slug]`、适合谁 / 不适合谁、去试用（免费额度推广链接标「广告」+ `rel="sponsored"`）、分数来源和署名、FAQ JSON-LD。`/models` 和综合榜有入口，进 sitemap |
@@ -90,10 +94,10 @@
 | SEO-09 | IndexNow 推送 | shipped | `indexnow.yml` 每天 UTC 03:30 把 sitemap 里近 3 天更新的 URL 和主要入口页推给 IndexNow（Bing / ChatGPT 搜索等），手动触发可选全量或只推选型页（`priority`）；同一任务每天给百度推 10 个选型页或专题页，按 `scripts/lib/push-priority.mjs` 轮换；key 文件在 `public/`。sitemap 补上 `/trending`、`/papers`、`/daily` 和日报详情 |
 | SEO-10 | 内容页免费 API 入口 | shipped | `FreeApiCta`（`src/components/shared/free-api-cta.tsx`）放在 MCP 详情侧栏、Skill 详情侧栏（tab=skill_detail）和文章正文后：列出有推广链接的免费额度平台（标「广告」+ `rel="sponsored"`，上报 `model_outbound_click`，tab=mcp_detail / article），并链到 `/models/free`、综合榜和费用计算器。专题页推广链接补上 `rel="sponsored"` |
 | SEO-11 | 文章给 AI 读 | shipped | 每篇文章有 Markdown 镜像 `/md/articles/[slug]`（标题、摘要、原文页面、发布日期、编译来源 + 正文，带 canonical Link 头），文章页 `<link rel="alternate" type="text/markdown">` 指向它；`llms.txt` 链接改成绝对 URL，`llms-full.txt` 加全部模型和最新 200 篇文章（含 Markdown 地址） |
-| SEO-12 | Google 收录抽查 | shipped | `gsc-inspect.yml` 每周一 UTC 01:20（也可手动）用 URL Inspection API 抽查入口页 + 各栏目样本（模型详情 / 对比 / 任务 / 厂商 / MCP / Skill / 文章 / 专题各 8 个），结果写 `docs/ops-data/index-status/<日期>.md`（按栏目收录数、按状态、明细） |
+| SEO-12 | Google 收录抽查 | shipped | `gsc-inspect.yml` 每周一 UTC 01:20（也可手动）用 URL Inspection API 优先检查[固定样本](ops-data/index-status/fixed-sample.json)（缺少清单时按栏目抽样，不能混作同组比较），结果写 `docs/ops-data/index-status/<日期>.md`（按栏目收录数、按状态、明细） |
 | SEO-13 | 首页模型入口 | shipped | 首页「模型价格与选型」区块（`src/components/home/models-hub.tsx`）：8 个模型栏目入口、综合榜前 8 模型和国产厂商价格页链接。首页是 Google 抓取最勤的页面，模型页此前多为「已发现 - 尚未编入索引」 |
 
-## 待开发
+## 其他功能与计划
 
 | ID | 功能 | 状态 | 说明 |
 |----|------|------|------|
@@ -114,3 +118,20 @@
 | PAPER-02 | 论文独立页面 /papers | shipped | 独立列表页（ISR 5min），资讯页排除 arxiv 论文，导航栏+footer 入口 |
 | PAPER-03 | 论文雷达自动翻译 | shipped | auto-translate-radar.mjs 扫描 [x] 论文 → 去重 → 翻译入库。launchd 22:00 定时 |
 | PAPER-04 | 论文雷达定时感知 | shipped | paper-radar.mjs launchd 每天 06:50 自动跑，三源采集 → Vault 输出 |
+
+## 已占用的候选编号
+
+为公开任务保留以下编号，避免重用。这里只做定位，范围、进度和验收回原任务核对。
+
+- MCP-07 国内 MCP 专区 · [#29](https://github.com/skillnav-dev/skillnav/issues/29)
+- CAT-04 自动质量分 · [#31](https://github.com/skillnav-dev/skillnav/issues/31)
+- CAT-05 工具趋势榜 · [#32](https://github.com/skillnav-dev/skillnav/issues/32)
+- SKILL-03 本地一键安装 · [#34](https://github.com/skillnav-dev/skillnav/issues/34)
+- MOD-13 模型榜单徽章 · [#64](https://github.com/skillnav-dev/skillnav/issues/64)
+- WKL-02 周刊邮件订阅 · [#65](https://github.com/skillnav-dev/skillnav/issues/65)
+- MOD-14 模型赞助位 · [#66](https://github.com/skillnav-dev/skillnav/issues/66)
+- MOD-15 模型上下线日历 · [#67](https://github.com/skillnav-dev/skillnav/issues/67)
+- UI-08 工具与作品入口 · [#93](https://github.com/skillnav-dev/skillnav/pull/93)
+- DAILY-05 日报邮件订阅 · [#94](https://github.com/skillnav-dev/skillnav/pull/94)
+- UI-07 主导航与选型旅程 · [#105](https://github.com/skillnav-dev/skillnav/issues/105)
+- OPS-18 信息收件箱与雷达试点 · [#119](https://github.com/skillnav-dev/skillnav/issues/119)、[#120](https://github.com/skillnav-dev/skillnav/pull/120)
